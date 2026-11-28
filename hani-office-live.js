@@ -2608,13 +2608,17 @@
                 if(crosses)crossArrival=Math.max(crossArrival,m.out.at(-1).end+.2);
               }
               if(crossArrival>t.out.at(-1).end){const waitAtHome=crossArrival-t.out.at(-1).end;for(const l of t.out){l.start+=waitAtHome;l.end+=waitAtHome}}
-              for(let i=0;i<t.out.length;i++){
-                const leg=t.out[i],duration=leg.end-leg.start,conflicts=usedOut.filter(other=>leg.from===other.from||leg.from===other.to||leg.to===other.from||leg.to===other.to);
-                let b=leg.start,changed=true;
-                while(changed){changed=false;for(const other of conflicts)if(b<other.end+.2&&other.start<b+duration){b=other.end+.2;changed=true}}
-                const shift=b-leg.start;if(shift)for(const l of t.out.slice(i)){l.start+=shift;l.end+=shift}
-                usedOut.push(leg);
+              // 12/1: a member who must yield waits at the desk, never mid-route;
+              // a mid-route dwell is not a leg, so it could stand on a shared node.
+              for(let settled=false;!settled;){
+                settled=true;
+                for(const leg of t.out){
+                  const duration=leg.end-leg.start;let b=leg.start;
+                  for(const other of usedOut)if((leg.from===other.from||leg.from===other.to||leg.to===other.from||leg.to===other.to)&&b<other.end+.4&&other.start<b+duration)b=Math.max(b,other.end+.4);
+                  if(b>leg.start){const shift=b-leg.start;for(const l of t.out){l.start+=shift;l.end+=shift}settled=false;break}
+                }
               }
+              usedOut.push(...t.out);
             }
             e.performStart=Math.max(...e.people.map(t=>t.out.at(-1).end));
             const commonEnd=e.performStart+stay;
@@ -2654,7 +2658,7 @@
               const cooldown=away?rule.cooldowns.crossFloorSeconds:rest?rule.cooldowns.personNonWorkSeconds:0;
               return e.start<q.end+cooldown&&q.start<e.end+cooldown;
             }))continue;
-            if(roomPeopleCount(e.start,e.end)>=4||anchorTaken(target,e.start,e.end))continue;
+            if(result.some(q=>q.card.floor===e.card.floor&&q.start<e.end&&e.start<q.end)&&result.filter(q=>q.start<e.end&&e.start<q.end).length>=4)continue;
             e.id=day+'|'+rule.id+'|'+id;e.creative=true;e.personalNonWork=rule.roomId!=='studio';
             if(!reserve(e,reservations,allowed))continue;
             if(lunch){e.replacesFormalId=lunch.id;ledger.push(e)}
