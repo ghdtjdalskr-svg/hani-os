@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "group-scenes-draft-v1",
+  "status": "draft-only",
+  "targetContractPath": "data/hani-building/spatial-contract-v4.json#floors[id=creative].visitRules",
+  "basedOn": "group-naeun-fitness",
+  "rules": [
+    {
+      "id": "group-terrace-lunch",
+      "floorId": "5f",
+      "roomId": "terrace",
+      "category": "program",
+      "priority": 60,
+      "who": {
+        "required": [
+          "sooyeon"
+        ],
+        "optional": [
+          "hina",
+          "sua",
+          "yuna"
+        ],
+        "minParticipants": 3,
+        "maxParticipants": 4
+      },
+      "when": {
+        "days": "weekday",
+        "timeWindows": [
+          [
+            "12:00",
+            "13:00"
+          ]
+        ]
+      },
+      "trigger": {
+        "mode": "deterministic_slot"
+      },
+      "where": {
+        "anchors": [
+          "rooftop_table_slot_2",
+          "rooftop_table_slot_3",
+          "rooftop_table_slot_4",
+          "rooftop_table_slot_6"
+        ]
+      },
+      "durationSeconds": [
+        360,
+        540
+      ],
+      "cooldowns": {
+        "personNonWorkSeconds": 2700,
+        "crossFloorSeconds": 5400
+      },
+      "go": "테라스 점심 수다 가는 중",
+      "lines": [
+        "점심 먹고 테라스에서 잠깐 쉬어요!"
+      ],
+      "beats": {
+        "gather": {
+          "sooyeon": "테라스 바람 오늘 진짜 시원하네요!",
+          "hina": "햇볕 따뜻해서 자리 잘 잡았어용!",
+          "sua": "다 같이 앉으니 소풍 나온 기분이에요",
+          "yuna": "와, 점심 하늘 구름이 너무 맑아요!"
+        },
+        "exercise": {
+          "sooyeon": "주말에 가볼 산책길 하나 찾았어요!",
+          "hina": "전 맛있는 디저트 레시피 봤어용!",
+          "sua": "다음엔 다 같이 보드게임도 해요!",
+          "yuna": "오, 그거 재밌겠다! 저도 낄래요!"
+        },
+        "finish": {
+          "sooyeon": "바람 쐬니까 오후도 거뜬하겠어요!",
+          "hina": "차 한 모금 마시고 힘내서 가용!",
+          "sua": "즐거운 수다 덕에 충전 완료예요!",
+          "yuna": "이제 내려가서 오후 일정 챙겨요!"
+        }
+      }
+    },
+    {
+      "id": "group-evening-cinema",
+      "floorId": "creative",
+      "roomId": "library_cinema",
+      "category": "program",
+      "priority": 55,
+      "who": {
+        "required": [
+          "minji"
+        ],
+        "optional": [
+          "haru",
+          "dohyun",
+          "yoonseul"
+        ],
+        "minParticipants": 3,
+        "maxParticipants": 4
+      },
+      "when": {
+        "days": "weekday",
+        "timeWindows": [
+          [
+            "18:00",
+            "18:45"
+          ]
+        ]
+      },
+      "trigger": {
+        "mode": "deterministic_slot"
+      },
+      "where": {
+        "anchors": [
+          "cinema_sofa_a",
+          "cinema_sofa_b",
+          "lib_study_a",
+          "lib_study_b"
+        ]
+      },
+      "durationSeconds": [
+        360,
+        480
+      ],
+      "cooldowns": {
+        "personNonWorkSeconds": 2700,
+        "crossFloorSeconds": 5400
+      },
+      "go": "시네마 영화 미리보기 가는 중",
+      "lines": [
+        "퇴근 전에 예고편 한 편 같이 봐요!"
+      ],
+      "beats": {
+        "gather": {
+          "minji": "오늘 골라온 예고편 같이 봐요!",
+          "haru": "자리에 딱 맞게 잘 모였네요!",
+          "dohyun": "퇴근 전 잠깐 휴식 딱 좋네요!",
+          "yoonseul": "이야기 전개 벌써 궁금해져요!"
+        },
+        "exercise": {
+          "minji": "이 오프닝 음악이랑 색감 좋죠?",
+          "haru": "첫 장면부터 분위기가 확 사네요!",
+          "dohyun": "반전 있을 것 같아 기대되는데요?",
+          "yoonseul": "대사 한 줄이 여운이 길게 남네요"
+        },
+        "finish": {
+          "minji": "본편은 주말에 꼭 정주행해요!",
+          "haru": "다음 주에 감상평 꼭 나눠요!",
+          "dohyun": "기분 전환 제대로 했네요, 굿!",
+          "yoonseul": "이제 가방 챙겨서 퇴근 준비해요!"
+        }
+      }
+    }
+  ]
+}
