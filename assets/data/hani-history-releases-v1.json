@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.334",
+      "date": "2026-11-30",
+      "status": "released",
+      "title": "개발 히스토리 연결 개선",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.334 개발 히스토리 연결 개선"
+      }
+    },
+    {
       "id": "v2.9.333",
       "date": "2026-11-30",
       "status": "released",
@@ -33,8 +45,8 @@
       "category": "하니 그룹",
       "credits": [],
       "source": {
-        "commit": "",
-        "subject": "release: v2.9.333 이음·혜진 캐릭터 복구"
+        "commit": "06734313ec91ff86f68039c964b59eab2101602a",
+        "subject": "release: v2.9.333 이음·혜진 캐릭터 복구 (#603)"
       }
     },
     {
