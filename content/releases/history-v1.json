@@ -1,0 +1,2531 @@
+{
+  "schema": 1,
+  "asOf": "2026-11-01",
+  "base": "c7b2c202eb9eed0d2ebc7449525c1d913ddf8ebf",
+  "scope": "기존 연혁 시작 v2.9.120 이후 main의 index.html 변경 커밋에 버전이 명시된 배포 기록. 날짜는 병합 커밋 KST. 숫자 사이의 빈 버전은 추정하지 않음.",
+  "excluded": [
+    {
+      "versions": [
+        "v2.9.176",
+        "v2.9.179",
+        "v2.9.182"
+      ],
+      "reason": "작업/후보 이력은 있지만 main의 버전별 index.html 배포 커밋 근거 없음. 후속 실제 배포에 통합된 내용을 별도 릴리스로 세지 않음."
+    },
+    {
+      "versions": [
+        "v2.9.124",
+        "v2.9.130",
+        "v2.9.140",
+        "v2.9.141",
+        "v2.9.142",
+        "v2.9.143"
+      ],
+      "reason": "기존 카탈로그에 항목이 없고 제공된 main 릴리스 목록에도 해당 버전의 행이 없어 제외. 배포 내용·날짜를 추정하지 않음."
+    }
+  ],
+  "entries": [
+    {
+      "id": "v2.9.332",
+      "date": "2026-11-30",
+      "status": "released",
+      "title": "AI 업무현황 최신화",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.332 AI 업무현황 최신화"
+      }
+    },
+    {
+      "id": "v2.9.331",
+      "date": "2026-11-30",
+      "status": "released",
+      "title": "4층 라운지 티타임",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "5794781a835c9f59393546a48e675368abe56958",
+        "subject": "release: v2.9.331 4층 라운지 티타임 (#598)"
+      }
+    },
+    {
+      "id": "v2.9.330",
+      "date": "2026-11-30",
+      "status": "released",
+      "title": "단체 장면 3종 (운동·점심·영화)",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "beac331fa47cdf35c4a9641d7aefa9908e2b1743",
+        "subject": "release: v2.9.330 단체 장면 3종 (#595)"
+      }
+    },
+    {
+      "id": "v2.9.329",
+      "date": "2026-11-30",
+      "status": "released",
+      "title": "운동 포즈·말풍선 조사",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "2cdc55c46204bde381494eb415f6eb4147dc8b23",
+        "subject": "release: v2.9.329 운동 포즈·말풍선 조사 (#593)"
+      }
+    },
+    {
+      "id": "v2.9.328",
+      "date": "2026-11-29",
+      "status": "released",
+      "title": "말풍선 카드·단톡방 새 단장",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "cb393fb03f5110e7c51e6f318c888719ed6a0b15",
+        "subject": "release: v2.9.328 말풍선 카드·단톡방 새 단장 (#589)"
+      }
+    },
+    {
+      "id": "v2.9.327",
+      "date": "2026-11-29",
+      "status": "released",
+      "title": "직원 휴식·운동 늘리기",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "ef5e5d4c4c84b09bd9295ac1e467f1eb6590ba43",
+        "subject": "release: v2.9.327 직원 휴식·운동 늘리기 (#588)"
+      }
+    },
+    {
+      "id": "v2.9.326",
+      "date": "2026-11-28",
+      "status": "released",
+      "title": "로비 스태프 소개 · 하니툰 3편",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "2fa20c0d9b37b267c1e202cd7a6f4e387394de68",
+        "subject": "release: v2.9.326 로비 스태프 소개 · 하니툰 3편 (#585)"
+      }
+    },
+    {
+      "id": "v2.9.325",
+      "date": "2026-11-28",
+      "status": "released",
+      "title": "뉴스룸 시황 4컷 4호",
+      "category": "뉴스룸",
+      "credits": [],
+      "source": {
+        "commit": "3c3775d8eb1fe37fd5f50bf6ca4e653798b30745",
+        "subject": "release: v2.9.325 뉴스룸 시황 4컷 4호 (#582)"
+      }
+    },
+    {
+      "id": "v2.9.324",
+      "date": "2026-11-28",
+      "status": "released",
+      "title": "1층 교대 장면 (걸어서 인수인계)",
+      "category": "하니 그룹 · 대공사",
+      "credits": [],
+      "source": {
+        "commit": "49400a0ef49a7fe7c45e1a216034ef9cbd5b7beb",
+        "subject": "release: v2.9.324 1층 교대 장면 (걸어서 인수인계) (#580)"
+      }
+    },
+    {
+      "id": "v2.9.323",
+      "date": "2026-11-27",
+      "status": "released",
+      "title": "혜진 비서 입사 · 4층 팀 책상",
+      "category": "하니 그룹 · 대공사",
+      "credits": [],
+      "source": {
+        "commit": "48278fa18aecfbe32ffface88f1f40e841e0f4ba",
+        "subject": "release: v2.9.323 신입 혜진 비서 입사 · 4층 4인용 팀 책상 (#577)"
+      }
+    },
+    {
+      "id": "v2.9.322",
+      "date": "2026-11-26",
+      "status": "released",
+      "title": "직원 대화 대폭 추가",
+      "category": "하니 그룹 · 대공사",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.322 직원 대화 대폭 추가"
+      }
+    },
+    {
+      "id": "v2.9.321",
+      "date": "2026-11-26",
+      "status": "released",
+      "title": "가구 피해 걷기 (동선 정리)",
+      "category": "하니 그룹 · 대공사",
+      "credits": [],
+      "source": {
+        "commit": "dbcc1f81d25b1dc239f6bf01aa48fa7dbe73a25c",
+        "subject": "release: v2.9.321 가구 피해 걷기 (동선 정리) (#571)"
+      }
+    },
+    {
+      "id": "v2.9.320",
+      "date": "2026-11-26",
+      "status": "released",
+      "title": "면접·상담 손님 맞이하기",
+      "category": "하니 그룹 · 대공사",
+      "credits": [],
+      "source": {
+        "commit": "e38d283bd3c3306d0565a505c71d80f5e5bb087d",
+        "subject": "release: v2.9.320 면접·상담 손님 맞이하기 (#569)"
+      }
+    },
+    {
+      "id": "v2.9.319",
+      "date": "2026-11-26",
+      "status": "released",
+      "title": "부서 이름표 새 단장",
+      "category": "하니 그룹 · 대공사",
+      "credits": [],
+      "source": {
+        "commit": "dbf410407dcb49d20caa7c76b022eb1dc48fd507",
+        "subject": "release: v2.9.319 부서 이름표 새 단장 (#567)"
+      }
+    },
+    {
+      "id": "v2.9.318",
+      "date": "2026-11-26",
+      "status": "released",
+      "title": "편의점 직원 자리 바로잡기",
+      "category": "하니 그룹 · 대공사",
+      "credits": [],
+      "source": {
+        "commit": "a272c9e6ef462418d9f0284fc8e2837b2c88cb24",
+        "subject": "release: v2.9.318 편의점 직원 자리 바로잡기 (#565)"
+      }
+    },
+    {
+      "id": "v2.9.317",
+      "date": "2026-11-25",
+      "status": "released",
+      "title": "1층 자리 바로잡기",
+      "category": "하니 그룹 · 대공사",
+      "credits": [],
+      "source": {
+        "commit": "cff353c87e0719529a2bbfea6e144608bc3cff73",
+        "subject": "release: v2.9.317 1층 자리 바로잡기 (#563)"
+      }
+    },
+    {
+      "id": "v2.9.316",
+      "date": "2026-11-24",
+      "status": "released",
+      "title": "대공사 4-1 · 동물 순간이동 없애기",
+      "category": "하니 그룹 · 대공사",
+      "credits": [],
+      "source": {
+        "commit": "98de8547402ac531914ea07c9ebfb1b3fb8b35ae",
+        "subject": "release: v2.9.316 대공사 4-1 · 동물 순간이동 없애기 (#561)"
+      }
+    },
+    {
+      "id": "v2.9.315",
+      "date": "2026-11-24",
+      "status": "released",
+      "title": "대공사 3단계 · 1층 직원·유나 자리",
+      "category": "하니 그룹 · 대공사",
+      "credits": [],
+      "source": {
+        "commit": "acaac62f3e024b7fab60d0ecba981814c70eb8bb",
+        "subject": "release: v2.9.315 대공사 3단계 · 1층 직원·유나 자리 (#559)"
+      }
+    },
+    {
+      "id": "v2.9.314",
+      "date": "2026-11-24",
+      "status": "released",
+      "title": "미룬 일 4차 · 도움봇 얼굴",
+      "category": "재미 · 생활",
+      "credits": [],
+      "source": {
+        "commit": "3ef351f144f0fd98e25a0e841a8f915c7067dc3d",
+        "subject": "release: v2.9.314 미룬 일 4차 · 도움봇 얼굴 (#556)"
+      }
+    },
+    {
+      "id": "v2.9.313",
+      "date": "2026-11-23",
+      "status": "released",
+      "title": "하니툰 오픈 · 사내 웹툰 게시판",
+      "category": "재미 · 생활",
+      "credits": [],
+      "source": {
+        "commit": "7534e0e918537ae5913ef15c1b8eaa9e33faac26",
+        "subject": "release: v2.9.313 하니툰 오픈 · 사내 웹툰 게시판 (#552)"
+      }
+    },
+    {
+      "id": "v2.9.312",
+      "date": "2026-11-23",
+      "status": "released",
+      "title": "미룬 일 3차 · 출석 보상",
+      "category": "재미 · 생활",
+      "credits": [],
+      "source": {
+        "commit": "b1acf02db426871a2dbb490a4a96c91be828a6d5",
+        "subject": "release: v2.9.312 미룬 일 3차 · 출석 보상 (#548)"
+      }
+    },
+    {
+      "id": "v2.9.311",
+      "date": "2026-11-23",
+      "status": "released",
+      "title": "밝은 테마 · 출석판 새 단장",
+      "category": "화면 다듬기 · 재미",
+      "credits": [],
+      "source": {
+        "commit": "c807bf1b99516c8d25210c2b09b91f13e3f01ca6",
+        "subject": "release: v2.9.311 밝은 테마 · 출석판 새 단장 (#546)"
+      }
+    },
+    {
+      "id": "v2.9.310",
+      "date": "2026-11-22",
+      "status": "released",
+      "title": "주간 출석 도장판",
+      "category": "생활 기록 · 재미",
+      "credits": [],
+      "source": {
+        "commit": "71a46417a7985c32e3ecf7ead2ac71ae846f007b",
+        "subject": "release: v2.9.310 주간 출석 도장판 (#542)"
+      }
+    },
+    {
+      "id": "v2.9.309",
+      "date": "2026-11-22",
+      "status": "released",
+      "title": "AI 예산 화면 · 4컷 문구 정리",
+      "category": "AI 업무 · 화면 다듬기",
+      "credits": [],
+      "source": {
+        "commit": "c367660a969163ea05c1176ffb8b1d4b96242543",
+        "subject": "release: v2.9.309 AI 예산 화면 · 4컷 문구 정리 (#539)"
+      }
+    },
+    {
+      "id": "v2.9.308",
+      "date": "2026-11-21",
+      "status": "released",
+      "title": "사무실 움직임 · 새 5층 오픈",
+      "category": "하니 그룹 · 대공사",
+      "credits": [],
+      "source": {
+        "commit": "ee6e617c1b3fb88ba85ee8f19df776613c559d6f",
+        "subject": "release: v2.9.308 사무실 움직임 · 새 5층 오픈 (#537)"
+      }
+    },
+    {
+      "id": "v2.9.307",
+      "date": "2026-11-21",
+      "status": "released",
+      "title": "메뉴 NEW 배지 · 봤으면 꺼지기",
+      "category": "메뉴 · 사용성",
+      "credits": [],
+      "source": {
+        "commit": "4c3761da46ff1d1618555cc39fc0ddfe458b675a",
+        "subject": "release: v2.9.307 메뉴 NEW 배지 · 봤으면 꺼지기 (#535)"
+      }
+    },
+    {
+      "id": "v2.9.306",
+      "date": "2026-11-21",
+      "status": "released",
+      "title": "도우미 한마디 말풍선",
+      "category": "도우미 · 사용성",
+      "credits": [],
+      "source": {
+        "commit": "077df04dea15d27d530ba957ad544381cf45ae60",
+        "subject": "release: v2.9.306 도우미 한마디 말풍선 (#533)"
+      }
+    },
+    {
+      "id": "v2.9.305",
+      "date": "2026-11-21",
+      "status": "released",
+      "title": "뉴스룸 시황 4컷 3호",
+      "category": "뉴스룸",
+      "credits": [],
+      "source": {
+        "commit": "8a46ac79705ac515da41d0dccf9ef72283bfad50",
+        "subject": "release: v2.9.305 뉴스룸 시황 4컷 3호 (#531)"
+      }
+    },
+    {
+      "id": "v2.9.304",
+      "date": "2026-11-21",
+      "status": "released",
+      "title": "화면 다듬기 1차",
+      "category": "디자인 · 대시보드",
+      "credits": [],
+      "source": {
+        "commit": "cb1b9376aac575eb3f60a98f01afbe3855282798",
+        "subject": "release: v2.9.304 화면 다듬기 1차 (#530)"
+      }
+    },
+    {
+      "id": "v2.9.303",
+      "date": "2026-11-20",
+      "status": "released",
+      "title": "이달의 퀸 레이스 중계",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "af76a87f9456a0b0b25676fda5178aec75f91afc",
+        "subject": "release: v2.9.303 이달의 퀸 레이스 중계 (#526)"
+      }
+    },
+    {
+      "id": "v2.9.302",
+      "date": "2026-11-20",
+      "status": "released",
+      "title": "어두운 테마 다듬기",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "d748920f90dd200dddec2befd262fee0959047a0",
+        "subject": "release: v2.9.302 어두운 테마 다듬기 (#524)"
+      }
+    },
+    {
+      "id": "v2.9.301",
+      "date": "2026-11-20",
+      "status": "released",
+      "title": "이음·유나 자리 교체",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "0558dc341827e578f956e396fd952be80ead14a7",
+        "subject": "release: v2.9.301 이음·유나 자리 교체 (#522)"
+      }
+    },
+    {
+      "id": "v2.9.300",
+      "date": "2026-11-19",
+      "status": "released",
+      "title": "점검 반영 1차",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "9f49286882e2efacd128e2920cc12f38d473a8e9",
+        "subject": "release: v2.9.300 점검 반영 1차 (#519)"
+      }
+    },
+    {
+      "id": "v2.9.299",
+      "date": "2026-11-14",
+      "status": "released",
+      "title": "디자인 다듬기 2차",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "1881888a2ca970ab86adda9b193a90256027be1c",
+        "subject": "release: v2.9.299 디자인 다듬기 2차 (#515)"
+      }
+    },
+    {
+      "id": "v2.9.298",
+      "date": "2026-11-14",
+      "status": "released",
+      "title": "도우미 끄기·켜기 스위치",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "98cc7debbf9bf365b5db97aabac9b616b2889d20",
+        "subject": "release: v2.9.298 도우미 끄기·켜기 스위치 (#514)"
+      }
+    },
+    {
+      "id": "v2.9.297",
+      "date": "2026-11-14",
+      "status": "released",
+      "title": "치비 3탄 생일·일기·시청",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "bc3b22c8fdaab3bd786980a5e0ca61e28ee3acde",
+        "subject": "release: v2.9.297 치비 3탄 생일·일기·시청 (#512)"
+      }
+    },
+    {
+      "id": "v2.9.296",
+      "date": "2026-11-14",
+      "status": "released",
+      "title": "디자인 다듬기 1차",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "56c3105391cec207d9c55a4a3bbf76906749a0a4",
+        "subject": "release: v2.9.296 디자인 다듬기 1차 (#509)"
+      }
+    },
+    {
+      "id": "v2.9.295",
+      "date": "2026-11-14",
+      "status": "released",
+      "title": "치비 2탄 독서·퀴즈·여행",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "396511a28ca227e1f77c9bcba96965af7d077478",
+        "subject": "release: v2.9.295 치비 2탄 독서·퀴즈·여행 (#507)"
+      }
+    },
+    {
+      "id": "v2.9.294",
+      "date": "2026-11-13",
+      "status": "released",
+      "title": "THAW · 해빙의 정원 예고",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "846e8d2dbda63be75822f9b56c1d85e6bf5c8b6d",
+        "subject": "release: v2.9.294 THAW · 해빙의 정원 예고 (#504)"
+      }
+    },
+    {
+      "id": "v2.9.293",
+      "date": "2026-11-13",
+      "status": "released",
+      "title": "빈 화면에 하니 치비 그림 1탄",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "9d6ecdd389186e467143f5dde05d14cfae67042d",
+        "subject": "release: v2.9.293 빈 화면에 하니 치비 그림 1탄 (#500)"
+      }
+    },
+    {
+      "id": "v2.9.292",
+      "date": "2026-11-13",
+      "status": "released",
+      "title": "직원 말풍선 가끔 안 뜨던 문제 수정",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "99bedbe2d694f3c81fd33e9d1540eb38cc57957c",
+        "subject": "release: v2.9.292 사무실 직원 탭 말풍선 수정 (#499)"
+      }
+    },
+    {
+      "id": "v2.9.291",
+      "date": "2026-11-13",
+      "status": "released",
+      "title": "어두운 테마 글자색 잘 보이게 수정",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "55942f120fc06a87649009c21776a572fb8081e6",
+        "subject": "release: v2.9.291 (#497)"
+      }
+    },
+    {
+      "id": "v2.9.290",
+      "date": "2026-11-13",
+      "status": "released",
+      "title": "신입 이음 사원 입사",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "9e3fe97f5e58cb7a5ebc1f5796f6b523d417e5a1",
+        "subject": "release: v2.9.290 신입 이음 사원 입사 (#492)"
+      }
+    },
+    {
+      "id": "v2.9.289",
+      "date": "2026-11-12",
+      "status": "released",
+      "title": "예산 화면 Codex 보조 칸 정리",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "91d4943d2386a25d7ed49dc56de25c4d1ab5bd8f",
+        "subject": "release: v2.9.289 예산 화면 Codex 보조 칸 정리 (#487)"
+      }
+    },
+    {
+      "id": "v2.9.288",
+      "date": "2026-11-12",
+      "status": "released",
+      "title": "뉴스룸 4컷 PC 크기와 오른쪽 요약",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "98e21fab1bd0e7838e8245dd36423aca3fdeedd6",
+        "subject": "release: v2.9.288 뉴스룸 4컷 PC 크기와 오른쪽 요약 (#486)"
+      }
+    },
+    {
+      "id": "v2.9.287",
+      "date": "2026-11-11",
+      "status": "released",
+      "title": "다른 창 저장 덮어쓰기 방지",
+      "category": "기록·보호",
+      "credits": [],
+      "source": {
+        "commit": "4086b9d1855e097c8551425e2a78f3f45ab5e598",
+        "subject": "release: v2.9.287 다른 창 저장 덮어쓰기 방지 (#483)"
+      }
+    },
+    {
+      "id": "v2.9.286",
+      "date": "2026-11-09",
+      "status": "released",
+      "title": "꼬마 남매 평일 매일 방문",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "5f40eb405cc057a16dc8f30ebc195ff5aed8d77c",
+        "subject": "release: v2.9.286 꼬마 남매 평일 저녁 방문 (#481)"
+      }
+    },
+    {
+      "id": "v2.9.285",
+      "date": "2026-11-09",
+      "status": "released",
+      "title": "뉴스룸 4컷 2호와 지난 호 보기",
+      "category": "뉴스·학습",
+      "credits": [],
+      "source": {
+        "commit": "b5f54978226bc209ee60ec7f10cd3d92474bfa05",
+        "subject": "release: v2.9.285 뉴스룸 4컷 2호와 지난 호 보기 (#477)"
+      }
+    },
+    {
+      "id": "v2.9.284",
+      "date": "2026-11-08",
+      "status": "released",
+      "title": "미룬 일 치비툰",
+      "category": "생활·공부",
+      "credits": [],
+      "source": {
+        "commit": "5c375d970065b1ee44946aa82dcd9c9d27d02d7d",
+        "subject": "release: v2.9.284 미룬 일 치비툰 (#473)"
+      }
+    },
+    {
+      "id": "v2.9.283",
+      "date": "2026-11-08",
+      "status": "released",
+      "title": "학습 재시도·미룬 일 보드·위시 링크",
+      "category": "생활·공부",
+      "credits": [],
+      "source": {
+        "commit": "a28918df50ba5fef3e7dab498eaa5eec4a27a103",
+        "subject": "release: v2.9.283 학습 재시도·미룬 일 보드·위시 링크 (#470)"
+      }
+    },
+    {
+      "id": "v2.9.282",
+      "date": "2026-11-08",
+      "status": "released",
+      "title": "서윤 M9 호외와 특별 합류 기념 컷",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "86feee3aae7888b0dacfac51121f3ffa7d9ba242",
+        "subject": "release: v2.9.282 서윤 M9 호외와 특별 합류 기념 컷 (#467)"
+      }
+    },
+    {
+      "id": "v2.9.281",
+      "date": "2026-11-08",
+      "status": "released",
+      "title": "친밀도 하루 2점과 부서 마스코트 이름표",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "43eda9e2e3f69115c3569f585506904965c26c18",
+        "subject": "release: v2.9.281 친밀도 하루 2점과 부서 마스코트 이름표 (#465)"
+      }
+    },
+    {
+      "id": "v2.9.280",
+      "date": "2026-11-07",
+      "status": "released",
+      "title": "보리 기상과 서윤 M9 특별상장",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "985cc150958f2efffcee78dbdc92403d26ce31d0",
+        "subject": "release: v2.9.280 보리 기상과 서윤 M9 특별상장 (#461)"
+      }
+    },
+    {
+      "id": "v2.9.279",
+      "date": "2026-11-07",
+      "status": "released",
+      "title": "동행 동물들 부서 상주",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "af29e398bf53b44e5271df39e6004bef661fad12",
+        "subject": "release: v2.9.279 동행 동물들 부서 상주 (#459)"
+      }
+    },
+    {
+      "id": "v2.9.278",
+      "date": "2026-11-07",
+      "status": "released",
+      "title": "회장님 순찰과 활발한 사무실",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "882e6c604c5bdc1a72cb7fde1151f67d7b4f236f",
+        "subject": "release: v2.9.278 회장님 순찰과 활발한 사무실 (#457)"
+      }
+    },
+    {
+      "id": "v2.9.277",
+      "date": "2026-11-07",
+      "status": "released",
+      "title": "회장님 전용 동행과 꼬마 남매",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "6ea322bc85540f6ba484670558c268bef0666d1d",
+        "subject": "release: v2.9.277 회장님 전용 동행과 꼬마 남매 (#455)"
+      }
+    },
+    {
+      "id": "v2.9.276",
+      "date": "2026-11-07",
+      "status": "released",
+      "title": "투자 리포트 적정가 빈칸 수정",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "42330554aa4378803bbdb919154ed4e86540f0e8",
+        "subject": "release: v2.9.276 투자 리포트 적정가 빈칸 수정 (#452)"
+      }
+    },
+    {
+      "id": "v2.9.275",
+      "date": "2026-11-07",
+      "status": "released",
+      "title": "직원 단톡방·오늘의 운세·큰 도움봇",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "20f091d92251d7a1cec35c47febf69570e2e11a1",
+        "subject": "release: v2.9.275 직원 단톡방·오늘의 운세·큰 도움봇 (#448)"
+      }
+    },
+    {
+      "id": "v2.9.274",
+      "date": "2026-11-07",
+      "status": "released",
+      "title": "직원 친밀도와 비밀 대화",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "0b98a29c592fe2fff4e98e12a2a42c7f3c34b9be",
+        "subject": "release: v2.9.274 직원 친밀도와 비밀 대화 (#446)"
+      }
+    },
+    {
+      "id": "v2.9.273",
+      "date": "2026-11-07",
+      "status": "released",
+      "title": "야간 바리스타 은하",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "08e038785c3c1dfeaebc22944061299f5d5b07b9",
+        "subject": "release: v2.9.273 야간 바리스타 은하 (#444)"
+      }
+    },
+    {
+      "id": "v2.9.272",
+      "date": "2026-11-07",
+      "status": "released",
+      "title": "새 식구 보리·반려 이름표",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "c338bdab8589676979f85e1a5626fca2af5b86d8",
+        "subject": "release: v2.9.272 새 식구 보리·반려 이름표 (#441)"
+      }
+    },
+    {
+      "id": "v2.9.271",
+      "date": "2026-11-07",
+      "status": "released",
+      "title": "도움봇이 숨는 문제 수정",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "5f13d8d794184b35b29fb45e6539fd0d68c08b76",
+        "subject": "release: v2.9.271 도움봇이 숨는 문제 수정 (#436)"
+      }
+    },
+    {
+      "id": "v2.9.270",
+      "date": "2026-11-07",
+      "status": "released",
+      "title": "오늘의 당번 도움봇",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "6be1b2b940a46c55db5515ac1af0b8322eb52b57",
+        "subject": "release: v2.9.270 오늘의 당번 도움봇 (#434)"
+      }
+    },
+    {
+      "id": "v2.9.269",
+      "date": "2026-11-06",
+      "status": "released",
+      "title": "크리스마스 사무실 장식",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "1bb98046973098959b7feaf906578710cdf3fe73",
+        "subject": "release: v2.9.269 크리스마스 사무실 장식 (#432)"
+      }
+    },
+    {
+      "id": "v2.9.268",
+      "date": "2026-11-06",
+      "status": "released",
+      "title": "반려동물 움직임·말풍선 닫기",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "f753c66af9d2b6a7535924e8d237e8b1980ae67a",
+        "subject": "release: v2.9.268 반려동물 움직임·말풍선 닫기 (#429)"
+      }
+    },
+    {
+      "id": "v2.9.267",
+      "date": "2026-11-06",
+      "status": "released",
+      "title": "사무실 움직이는 소품 6종",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "eddac134b502b798459ea01f79f11e8e8e5c005b",
+        "subject": "release: v2.9.267 사무실 움직이는 소품 6종 (#427)"
+      }
+    },
+    {
+      "id": "v2.9.266",
+      "date": "2026-11-06",
+      "status": "released",
+      "title": "바리스타 이슬·말풍선 닫기",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "2e1ab8b253132df40e1d077384ae695deb984fdb",
+        "subject": "release: v2.9.266 바리스타 이슬·말풍선 닫기 (#424)"
+      }
+    },
+    {
+      "id": "v2.9.265",
+      "date": "2026-11-06",
+      "status": "released",
+      "title": "책갈피·마무리 쪽지·앙코르",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "f271729b1a3a55cfcca02790aedbcce8b4264295",
+        "subject": "release: v2.9.265 책갈피·마무리 쪽지·앙코르 (#422)"
+      }
+    },
+    {
+      "id": "v2.9.264",
+      "date": "2026-11-06",
+      "status": "released",
+      "title": "회장님 이벤트 5종",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "813cedc5aaaa372d569d7d882a1d98cececc6b42",
+        "subject": "release: v2.9.264 회장님 이벤트 5종 (#420)"
+      }
+    },
+    {
+      "id": "v2.9.263",
+      "date": "2026-11-06",
+      "status": "released",
+      "title": "반려동물 산책과 애정 표현",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "0fa5866663edad7689157a1cf80e8fbe848d3a13",
+        "subject": "release: v2.9.263 반려동물 산책과 애정 표현 (#418)"
+      }
+    },
+    {
+      "id": "v2.9.262",
+      "date": "2026-11-05",
+      "status": "released",
+      "title": "회장님 간식 돌리기",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "068c864e703eb64a87b187c25f3730501dc54d63",
+        "subject": "release: v2.9.262 회장님 간식 돌리기 (#416)"
+      }
+    },
+    {
+      "id": "v2.9.261",
+      "date": "2026-11-02",
+      "status": "released",
+      "title": "3층 팀장석 T자 배치",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "41a91fb0f0ace885ce31fc67921d376479bd3328",
+        "subject": "release: v2.9.261 3층 팀장석 T자 배치 (#414)"
+      }
+    },
+    {
+      "id": "v2.9.260",
+      "date": "2026-11-02",
+      "status": "released",
+      "title": "로비 액자 퀸과 말풍선 닫기",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "0d5f8534363a435c09f1cba9d463a623b2cb8345",
+        "subject": "release: v2.9.260 로비 액자 퀸과 말풍선 닫기 (#410)"
+      }
+    },
+    {
+      "id": "v2.9.259",
+      "date": "2026-11-02",
+      "status": "released",
+      "title": "토끼 모찌와 로비 포스터, 마스코트",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "476210cdbe0408039672932aa3ab6bbde825860a",
+        "subject": "release: v2.9.259 토끼 모찌와 로비 포스터, 마스코트 (#408)"
+      }
+    },
+    {
+      "id": "v2.9.258",
+      "date": "2026-11-02",
+      "status": "released",
+      "title": "캐릭터 크게 보기와 대기 표시",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "9eae97cce55169893e8b089071d08fed466ef2a4",
+        "subject": "release: v2.9.258 캐릭터 크게 보기와 대기 표시 (#405)"
+      }
+    },
+    {
+      "id": "v2.9.257",
+      "date": "2026-11-02",
+      "status": "released",
+      "title": "치즈 크림 생활과 이달의 퀸 한 달 투표",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "72ec5ca1eff0ea5478cfa7dcd5c90975e5f6b2df",
+        "subject": "release: v2.9.257 치즈 크림 생활과 이달의 퀸 한 달 투표 (#403)"
+      }
+    },
+    {
+      "id": "v2.9.256",
+      "date": "2026-11-02",
+      "status": "released",
+      "title": "층 입장 말풍선과 문구 분류 수정",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "00fe8e8ee3e4a3a22584b590b576da13e0a5d6ee",
+        "subject": "release: v2.9.256 층 입장 말풍선과 문구 분류 수정 (#401)"
+      }
+    },
+    {
+      "id": "v2.9.255",
+      "date": "2026-11-01",
+      "status": "released",
+      "title": "사무실 고양이·강아지·NPC 추가",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "a5bc2e35a358ebf8f95ed58ba7eb7fd90311f861",
+        "subject": "release: v2.9.255 사무실 고양이·강아지·NPC 추가 (#399)"
+      }
+    },
+    {
+      "id": "v2.9.254",
+      "date": "2026-11-01",
+      "status": "released",
+      "title": "투자 리포트 새 종목 포함과 다음 단계 안내",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "301362d1b76085bce34fe0e175e139cf01c8343d",
+        "subject": "release: v2.9.254 투자 리포트 새 종목 포함과 다음 단계 안내 (#395)"
+      }
+    },
+    {
+      "id": "v2.9.253",
+      "date": "2026-11-01",
+      "status": "released",
+      "title": "회장님 할 일 표시 복구와 건강 화면 수정",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "012dfbc27e347416e63b72b7757cc1f110680463",
+        "subject": "release: v2.9.253 회장님 할 일 표시 복구와 건강 화면 수정 (#393)"
+      }
+    },
+    {
+      "id": "v2.9.252",
+      "date": "2026-11-01",
+      "status": "released",
+      "title": "사무실 휴대폰 문구와 머리 위 아이콘",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "333b0358960d9b60def7eb014670346bf3ffe351",
+        "subject": "release: v2.9.252 사무실 휴대폰 문구와 머리 위 아이콘 (#391)"
+      }
+    },
+    {
+      "id": "v2.9.251",
+      "date": "2026-11-01",
+      "status": "released",
+      "title": "대시보드 소식과 건강 화면 개선",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "4576dfe385a990e03ddd758f744d84cb8a2a7d2d",
+        "subject": "release: v2.9.251 대시보드 소식과 건강 화면 개선 (#387)"
+      }
+    },
+    {
+      "id": "v2.9.250",
+      "date": "2026-11-01",
+      "status": "released",
+      "title": "소파 상담과 사무실 문구 정리",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "f726cb6d988d871813b3dc1a98fbcae6d4a7f693",
+        "subject": "release: v2.9.250 소파 상담과 사무실 문구 정리 (#385)"
+      }
+    },
+    {
+      "id": "v2.9.249",
+      "date": "2026-11-01",
+      "status": "released",
+      "title": "사무실 이름표와 행동 문구 정리",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "51f6ba41347034d386e4ab225c264aeceed0d0a4",
+        "subject": "release: v2.9.249 사무실 이름표와 행동 문구 정리 (#382)"
+      }
+    },
+    {
+      "id": "v2.9.248",
+      "date": "2026-11-01",
+      "status": "released",
+      "title": "라운지 광고판과 이달의 퀸",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "a8ca1f24950a3b07f7ec6345dc9d92157c5f256c",
+        "subject": "release: v2.9.248 라운지 광고판과 이달의 퀸 (#380)"
+      }
+    },
+    {
+      "id": "v2.9.247",
+      "date": "2026-11-01",
+      "status": "released",
+      "title": "1층 카페와 휴식, 방문 손님 정리",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "e47b09bcecccf6aa18c7fffe94718c5725866e2e",
+        "subject": "release: v2.9.247 1층 카페와 휴식, 방문 손님 정리 (#378)"
+      }
+    },
+    {
+      "id": "v2.9.246",
+      "date": "2026-11-01",
+      "status": "released",
+      "title": "회장님 QA 화면 개선 1차",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "6085beb3726e10bc23aaaa3f24d962391645bda0",
+        "subject": "release: v2.9.246 회장님 QA 화면 개선 1차 (#373)"
+      }
+    },
+    {
+      "id": "v2.9.245",
+      "date": "2026-11-01",
+      "status": "released",
+      "title": "하니 라운지 11월 새 글 40편",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "c7b2c202eb9eed0d2ebc7449525c1d913ddf8ebf",
+        "subject": "release: v2.9.245 하니 라운지 11월 새 글 40편 (#370)"
+      }
+    },
+    {
+      "id": "v2.9.244",
+      "date": "2026-11-01",
+      "status": "released",
+      "title": "본사 주간 미니 연속극",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "275a39ce7780cbf84fa915e18cdbb9f9ad9ae46d",
+        "subject": "release: v2.9.244 본사 주간 미니 연속극 (#369)"
+      }
+    },
+    {
+      "id": "v2.9.243",
+      "date": "2026-11-01",
+      "status": "released",
+      "title": "사무실 시간대 빛·옥상 밤",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "86a153b509d91b479ed384c55d9d07623e5cfcdb",
+        "subject": "release: v2.9.243 사무실 시간대 빛과 옥상 밤 (#367)"
+      }
+    },
+    {
+      "id": "v2.9.242",
+      "date": "2026-11-01",
+      "status": "released",
+      "title": "사무실 캐릭터 움직임 1차",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "39ce4a137a20c7531b96e6e539dfe53762223138",
+        "subject": "release: v2.9.242 사무실 캐릭터 움직임 1차 (#365)"
+      }
+    },
+    {
+      "id": "v2.9.241",
+      "date": "2026-10-31",
+      "status": "released",
+      "title": "휴대폰 혼잡 자리 이름표 표시",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "b6656b43ecd9595367c177c569ea34a810f7a71d",
+        "subject": "release: v2.9.241 휴대폰 사무실 혼잡 자리 이름표 표시 (#363)"
+      }
+    },
+    {
+      "id": "v2.9.240",
+      "date": "2026-10-31",
+      "status": "released",
+      "title": "휴대폰 사무실 상단 활동 글씨",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "19f9fad4f8f2b9eed785b94e9d2938bb6d9cd7f0",
+        "subject": "release: v2.9.240 휴대폰 사무실 위쪽 캐릭터 활동 글씨 표시 (#361)"
+      }
+    },
+    {
+      "id": "v2.9.239",
+      "date": "2026-10-31",
+      "status": "released",
+      "title": "마일스톤 이미지·글꼴 통일",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "f82f5d18e8052ed65ad75f0834ff401d59967acd",
+        "subject": "release: v2.9.239 대시보드 마일스톤 카드 이미지와 글꼴 통일 (#360)"
+      }
+    },
+    {
+      "id": "v2.9.238",
+      "date": "2026-10-31",
+      "status": "released",
+      "title": "뉴스룸 주간 시황 4컷 제1호",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "5122c7cd8c3de3bd1dad70255abc48bcc5d11e6e",
+        "subject": "release: v2.9.238 뉴스룸 주간 시황 4컷 제1호 공개 (#357)"
+      }
+    },
+    {
+      "id": "v2.9.237",
+      "date": "2026-10-31",
+      "status": "released",
+      "title": "어두운 테마 대비·화면 깨짐 수정",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "8e1d1b1ecb5b3699cd1e02ddc19ac9bc9e3db8fc",
+        "subject": "release: v2.9.237 어두운 테마 글자 대비와 화면 깨짐 수정 (#356)"
+      }
+    },
+    {
+      "id": "v2.9.236",
+      "date": "2026-10-31",
+      "status": "released",
+      "title": "본사 활기·인사·마일스톤 카드",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "4eafeb7d87cf8b6d827f49b5ab34a01a1ddd404d",
+        "subject": "release: v2.9.236 본사 활기·이름표·회장님 인사, 마일스톤 출범·30kg·달성 대기 카드 (#353)"
+      }
+    },
+    {
+      "id": "v2.9.235",
+      "date": "2026-10-31",
+      "status": "released",
+      "title": "마일스톤 치비·가계부·자산 복구",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "0e34544d514b06c1f90b5d0dddc18e31102c3ff2",
+        "subject": "release: v2.9.235 마일스톤 치비 수집 카드·가계부/자산 화면 복구 (#349)"
+      }
+    },
+    {
+      "id": "v2.9.234",
+      "date": "2026-10-29",
+      "status": "released",
+      "title": "개구리 회장님·본사 행동 다듬기",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "ead7eff653bcbf3055003088bd5764149ee484e3",
+        "subject": "release: v2.9.234 개구리 회장님 등장·본사 행동 다듬기 (#345)"
+      }
+    },
+    {
+      "id": "v2.9.233",
+      "date": "2026-10-24",
+      "status": "released",
+      "title": "본사·마일스톤·자산 입력·QA·히어로",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "beffc3850ea890ec84ce623579b26b4b5a3cd35c",
+        "subject": "release: v2.9.233 본사 재설계·마일스톤·자산 입력 v2·QA 1차·히어로 (#343)"
+      }
+    },
+    {
+      "id": "v2.9.232",
+      "date": "2026-10-23",
+      "status": "released",
+      "title": "다온·윤슬 정식 입사",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "4ac6b6c0119eeacc7332f1c53c3c760675657c11",
+        "subject": "release: v2.9.232 다온·윤슬 정식 입사 (#337)"
+      }
+    },
+    {
+      "id": "v2.9.231",
+      "date": "2026-10-23",
+      "status": "released",
+      "title": "책상 마스코트·4컷·리포트 4편",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "13dedc67be96310d472537c72b088050e847d49e",
+        "subject": "release: v2.9.231 책상 마스코트 · 뉴스룸 4컷 칸 · 개발 리포트 4편 (#336)"
+      }
+    },
+    {
+      "id": "v2.9.230",
+      "date": "2026-10-22",
+      "status": "released",
+      "title": "사무실 순번·문 산책·1층 방문객",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "04fb2b377f28958aec1480ca09244f4567c3a339",
+        "subject": "release: v2.9.230 본사 사무실 3차 (차분한 순번·문으로 산책·1층 방문객) (#331)"
+      }
+    },
+    {
+      "id": "v2.9.229",
+      "date": "2026-10-22",
+      "status": "released",
+      "title": "사무실 활기·층별 딴짓·산책",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "83391f0258629924bbbad7f1d793c56ab8284604",
+        "subject": "release: v2.9.229 본사 사무실 활기 2차 (기본 근무 점만·층별 동시 딴짓·산책) (#328)"
+      }
+    },
+    {
+      "id": "v2.9.228",
+      "date": "2026-10-22",
+      "status": "released",
+      "title": "히어로 배너·리모컨 배경 복원",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "902b5ab7235c10d08069d88b52c0e2d4ea51c18e",
+        "subject": "release: v2.9.228 히어로 배너 217형 복원·리모컨 세로 그림 배경 (#326)"
+      }
+    },
+    {
+      "id": "v2.9.227",
+      "date": "2026-10-22",
+      "status": "released",
+      "title": "하니 스트리트 저널·직원 움직임",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "a306df16fd0685868f7e4ecdfd9d9b09a9c97d36",
+        "subject": "release: v2.9.227 하니 스트리트 저널·본사 직원 움직임 활발하게 (#323)"
+      }
+    },
+    {
+      "id": "v2.9.226",
+      "date": "2026-10-21",
+      "status": "released",
+      "title": "자산 입력·키움·토스·하나 계좌",
+      "category": "투자",
+      "credits": [],
+      "source": {
+        "commit": "94ead73706157bda23b94c6f5673b65377106c6a",
+        "subject": "release: v2.9.226 자산 입력 개선 (키움 코드·토스 현재가·하나 계좌) (#320)"
+      }
+    },
+    {
+      "id": "v2.9.225",
+      "date": "2026-10-21",
+      "status": "released",
+      "title": "설정 6그룹·개발 히스토리 디자인",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "776752c971f2ce48edf376a707eb345ae57da98c",
+        "subject": "release: v2.9.225 설정 6그룹 정리·개발 히스토리 디자인 (#314)"
+      }
+    },
+    {
+      "id": "v2.9.224",
+      "date": "2026-10-21",
+      "status": "released",
+      "title": "직원 탭 대사·캐릭터·리모컨",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "f5d3762c4be670f5638ba5e5838fe2a8f27086a0",
+        "subject": "release: v2.9.224 사무실 직원 탭 대사·선명한 캐릭터·리모컨 카드 밝게 (#311)"
+      }
+    },
+    {
+      "id": "v2.9.223",
+      "date": "2026-10-21",
+      "status": "released",
+      "title": "장애 시 기기 기록 열기·사진 백업",
+      "category": "기록·보호",
+      "credits": [],
+      "source": {
+        "commit": "d6d04554d1d0f99b7ac16d05b634d0a1eb480960",
+        "subject": "release: v2.9.223 Cloud 장애 시 이 기기 기록으로 열기·사진 백업 문구 정리 (#308)"
+      }
+    },
+    {
+      "id": "v2.9.222",
+      "date": "2026-10-20",
+      "status": "released",
+      "title": "밤·주말 사무실·치비툰 인사",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "d91d7739c07360d3a517449d69f5d325f0b56a33",
+        "subject": "release: v2.9.222 밤·주말 사무실 행동·치비툰 시작 인사·사진 Drive 백업 (#306)"
+      }
+    },
+    {
+      "id": "v2.9.221",
+      "date": "2026-10-20",
+      "status": "released",
+      "title": "클라우드 절감·기기 기록 입장",
+      "category": "기록·보호",
+      "credits": [],
+      "source": {
+        "commit": "c905c9ee2808c0c03153f8f35c20a1227265fbe9",
+        "subject": "release: v2.9.221 Cloud 전송량 절감·Cloud 중단 시 기기 기록으로 입장 (#303)"
+      }
+    },
+    {
+      "id": "v2.9.220",
+      "date": "2026-10-19",
+      "status": "released",
+      "title": "휴대폰 화면 회전 잠금 따르기",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "4a913303afb3de11e948c899387b4760810684c1",
+        "subject": "release: v2.9.220 휴대폰 화면 회전 잠금 따르기 (#302)"
+      }
+    },
+    {
+      "id": "v2.9.219",
+      "date": "2026-10-19",
+      "status": "released",
+      "title": "리모컨 음악 카드·버튼 수리",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "9493eae8d1a21cc8bf6a5496aac19a783b3ad248",
+        "subject": "release: v2.9.219 리모컨 음악 카드·리모컨 버튼 수리·사무실 상태 점 (#298)"
+      }
+    },
+    {
+      "id": "v2.9.218",
+      "date": "2026-10-19",
+      "status": "released",
+      "title": "밤 사무실·이름 통일·새 배너",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "42da518f74d156940472e5cee9a1560ad2c33fd0",
+        "subject": "release: v2.9.218 밤 사무실·HANI 이름 통일·히어로 22종·독서 그래프·설명 배너 정리·대시보드 % (#296)"
+      }
+    },
+    {
+      "id": "v2.9.217",
+      "date": "2026-10-18",
+      "status": "released",
+      "title": "대시보드·새 얼굴·본사 소품",
+      "category": "대시보드 · 캐릭터 · 하니 본사",
+      "credits": [],
+      "source": {
+        "commit": "60db7b53ffe9e9e10d02054e3311887e064ab7f3",
+        "subject": "release: v2.9.217 대시보드 카드·다온/윤슬 새 얼굴·차콜 문패·로비 로고·책상 소품 (#293)",
+        "document": "docs/gemini-reports/2026-10-18-v2.9.217-dashboard-faces-interior.md"
+      }
+    },
+    {
+      "id": "v2.9.216",
+      "date": "2026-10-18",
+      "status": "released",
+      "title": "라운지 개편·사무실 놀이",
+      "category": "사용성 · 독서/가계부/공부 · 라운지 · 하니 본사",
+      "credits": [],
+      "source": {
+        "commit": "c335f9aed3911d953d97b8fc67488ec89e475022",
+        "subject": "release: v2.9.216 삭제 확인·폴드 첫 화면·독서 추이·실용 기능·라운지 개편·사무실 놀이 (#290)",
+        "document": "docs/gemini-reports/2026-10-18-v2.9.216-usability-lounge-office-play.md"
+      }
+    },
+    {
+      "id": "v2.9.215",
+      "date": "2026-10-18",
+      "status": "released",
+      "title": "하니 본사 오픈",
+      "category": "하니 본사 · 테마 · 일보 · 가계부 · 공부",
+      "credits": [],
+      "source": {
+        "commit": "763a19eed4cd321b4586412396932b3479c743ce",
+        "subject": "release: v2.9.215 새 하니 본사 오픈 (층별 컨셉·인테리어 문패·5F 옥상), Pure White, 하니일보 배너, AI팀 현황, 다온·윤슬 프로필, 지은 첨삭 (#287)",
+        "document": "docs/gemini-reports/2026-10-18-v2.9.215-hani-hq-open.md"
+      }
+    },
+    {
+      "id": "v2.9.214",
+      "date": "2026-10-16",
+      "status": "released",
+      "title": "직원 프로필·시험지·폴드 화면",
+      "category": "오피스 · 공부 · 모바일 PWA · 하니일보",
+      "credits": [],
+      "source": {
+        "commit": "6b4ea0cc51278c0f831653fc2f11f78da5f8f672",
+        "subject": "release: v2.9.214 new staff portraits + floor art, exam popup, Galaxy PWA + Fold layout, 하니 일보 visual cards (#278)",
+        "document": "docs/gemini-reports/2026-10-16-v2.9.210-214-ilbo-pwa-staff-profiles.md"
+      }
+    },
+    {
+      "id": "v2.9.213",
+      "date": "2026-10-16",
+      "status": "released",
+      "title": "하니일보 창간·실시간 댓글",
+      "category": "하니일보 · AI · 클라우드",
+      "credits": [],
+      "source": {
+        "commit": "0b3d3d23cec4965c7ba76a8bf83a566bc4c184d1",
+        "subject": "release: v2.9.213 AI live lounge comments, 하니 일보 issue 1, Google return + chart refresh (#273)",
+        "document": "docs/gemini-reports/2026-10-16-v2.9.210-214-ilbo-pwa-staff-profiles.md"
+      }
+    },
+    {
+      "id": "v2.9.212",
+      "date": "2026-10-16",
+      "status": "released",
+      "title": "라운지·할 일·차트·백업 정비",
+      "category": "커뮤니티 · 투자 · 클라우드",
+      "credits": [],
+      "source": {
+        "commit": "18bf0c1d9061258d50cae626c0a27f6183d94682",
+        "subject": "release: v2.9.212 QA batch: lounge cleanup, tasks/dashboard, economy quiz news, compact review + monthly report, Toss chart, Google Drive (#269)",
+        "document": "docs/gemini-reports/2026-10-16-v2.9.210-214-ilbo-pwa-staff-profiles.md"
+      }
+    },
+    {
+      "id": "v2.9.211",
+      "date": "2026-10-14",
+      "status": "released",
+      "title": "자연스러운 라운지·투자 의견",
+      "category": "커뮤니티 · 투자 AI",
+      "credits": [],
+      "source": {
+        "commit": "255bfbe4df5786c181885dca8f3a5686b05b4a40",
+        "subject": "release: v2.9.211 natural lounge, staff views/likes, centred cheer, Gemini auto second opinion, 하니 final review (#267)",
+        "document": "docs/gemini-reports/2026-10-16-v2.9.210-214-ilbo-pwa-staff-profiles.md"
+      }
+    },
+    {
+      "id": "v2.9.210",
+      "date": "2026-10-13",
+      "status": "released",
+      "title": "퀴즈 이의제기·채점 노트",
+      "category": "디자인 · 공부",
+      "credits": [],
+      "source": {
+        "commit": "8833943c62eedf251cb9266477a96cb7d7a29a74",
+        "subject": "release: v2.9.210 QA contrast, 히나 첨삭 copy, quiz dispute/regrade, remote today quizzes (#265)",
+        "document": "docs/gemini-reports/2026-10-16-v2.9.210-214-ilbo-pwa-staff-profiles.md"
+      }
+    },
+    {
+      "id": "v2.9.209",
+      "date": "2026-10-11",
+      "status": "released",
+      "title": "뉴스룸 말투·투자 2차 의견",
+      "category": "뉴스룸 · 투자 · 퀴즈 · 패키지",
+      "credits": [],
+      "source": {
+        "commit": "e4af5185ecaf5e6a300bbd17b1214c4485083e01",
+        "subject": "release: v2.9.209 newsroom tone, Gemini 2nd opinion, quiz rules, lounge vocatives (#263)",
+        "document": "docs/gemini-reports/2026-10-11-v2.9.201-209-lounge-investment-automation.md"
+      }
+    },
+    {
+      "id": "v2.9.208",
+      "date": "2026-10-11",
+      "status": "released",
+      "title": "공부 집계·사이드바 정돈",
+      "category": "공부 · UI · 모션",
+      "credits": [],
+      "source": {
+        "commit": "759ae689a2cd85507b6c82d9fdcf92816bc498cd",
+        "subject": "release: v2.9.208 study counts, collapsed sidebar, micro-interactions (#261)",
+        "document": "docs/gemini-reports/2026-10-11-v2.9.201-209-lounge-investment-automation.md"
+      }
+    },
+    {
+      "id": "v2.9.207",
+      "date": "2026-10-11",
+      "status": "released",
+      "title": "라운지 직원 말투 정비",
+      "category": "커뮤니티",
+      "credits": [],
+      "source": {
+        "commit": "eafccf3186f7c7b39674a3df21576812dbf2633a",
+        "subject": "release: v2.9.207 하니 라운지 tone refresh (#257)",
+        "document": "docs/gemini-reports/2026-10-11-v2.9.201-209-lounge-investment-automation.md"
+      }
+    },
+    {
+      "id": "v2.9.206",
+      "date": "2026-10-11",
+      "status": "released",
+      "title": "대표실 층별 이동·유나 접수",
+      "category": "오피스 · 인포데스크 · 모바일",
+      "credits": [],
+      "source": {
+        "commit": "124f16412289327f8079caaeef4533169ac322f2",
+        "subject": "release: v2.9.206 4-floor 대표실 scene, infodesk fixes, remote polish (#255)",
+        "document": "docs/gemini-reports/2026-10-11-v2.9.201-209-lounge-investment-automation.md"
+      }
+    },
+    {
+      "id": "v2.9.205",
+      "date": "2026-10-11",
+      "status": "released",
+      "title": "하니 라운지·투자 리포트",
+      "category": "네비게이션 · AI 운영",
+      "credits": [],
+      "source": {
+        "commit": "2563da9348a7c9c67a158397a778ef453a0bff7d",
+        "subject": "release: v2.9.205 report polish, HANI building floors, renames (#253)",
+        "document": "docs/gemini-reports/2026-10-11-v2.9.201-209-lounge-investment-automation.md"
+      }
+    },
+    {
+      "id": "v2.9.204",
+      "date": "2026-10-11",
+      "status": "released",
+      "title": "로그인 그림·공부 알림·투자",
+      "category": "로그인 · 공부 · 투자",
+      "credits": [],
+      "source": {
+        "commit": "5188d54cbc84b66a6ece5f495bebb74d5ec18bcc",
+        "subject": "release: v2.9.204 login hero, proactive cards, 투자/투자위원회 split, basis-labelled totals, 적립식 accounts (#251)",
+        "document": "docs/gemini-reports/2026-10-11-v2.9.201-209-lounge-investment-automation.md"
+      }
+    },
+    {
+      "id": "v2.9.203",
+      "date": "2026-10-11",
+      "status": "released",
+      "title": "투자위원회·로그인 화면 정돈",
+      "category": "투자 · UI · 뉴스룸",
+      "credits": [],
+      "source": {
+        "commit": "cdfc7e86b3da914fbc3a57e7cbda8cbcd019f5fa",
+        "subject": "release: v2.9.203 fixes, banners, login/NEW/report polish, Investment Committee (#249)",
+        "document": "docs/gemini-reports/2026-10-11-v2.9.201-209-lounge-investment-automation.md"
+      }
+    },
+    {
+      "id": "v2.9.202",
+      "date": "2026-10-11",
+      "status": "released",
+      "title": "게시판 글 모음·기기 동기화",
+      "category": "동기화 · 오피스",
+      "credits": [],
+      "source": {
+        "commit": "7fa167e3a17763de09c5514c1e69c4f19cdf1209",
+        "subject": "release: v2.9.202 board library + cloud-first sync + office menu + login entry + AI budget (#246)",
+        "document": "docs/gemini-reports/2026-10-11-v2.9.201-209-lounge-investment-automation.md"
+      }
+    },
+    {
+      "id": "v2.9.201",
+      "date": "2026-10-10",
+      "status": "released",
+      "title": "사내 게시판·직원 관계도",
+      "category": "오피스 · 커뮤니티",
+      "credits": [],
+      "source": {
+        "commit": "7b63fbf16cf173822e8f15b5146f6dd34ca74c36",
+        "subject": "release: v2.9.201 community table board + relationship seed (#242)",
+        "document": "docs/gemini-reports/2026-10-11-v2.9.201-209-lounge-investment-automation.md"
+      }
+    },
+    {
+      "id": "v2.9.200",
+      "date": "2026-10-10",
+      "status": "released",
+      "title": "사내 게시판 확장·개발 보고",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "17dd426edb37403b5aa2a4fdd7a387973ff2ca03",
+        "subject": "release: v2.9.200 community board phase 2-3, dev reports, media C button feedback, SUNGMIN labels (#240)"
+      }
+    },
+    {
+      "id": "v2.9.199",
+      "date": "2026-10-10",
+      "status": "released",
+      "title": "메뉴 정리·담당 직원 한마디",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "0e0615a7eacacbe954a5166a6fc762297c02452f",
+        "subject": "release: v2.9.199 nav regroup, character lines, banner, media C fix (#237)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.198",
+      "date": "2026-10-10",
+      "status": "released",
+      "title": "드라이브 백업·사내 게시판",
+      "category": "보호·안전",
+      "credits": [],
+      "source": {
+        "commit": "9e92deb42c824696556bfa8732aa7c246ef59412",
+        "subject": "release: v2.9.198 Drive vault, media stage C, conflict choice, board phase 1 (#235)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.197",
+      "date": "2026-10-10",
+      "status": "released",
+      "title": "이중 보관 버튼 대기 보정",
+      "category": "보호·안전",
+      "credits": [],
+      "source": {
+        "commit": "963f13372777704399f6441500f1be5e3b959c83",
+        "subject": "release: v2.9.197 stage B button waits for Cloud checks (#232)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.196",
+      "date": "2026-10-10",
+      "status": "released",
+      "title": "표지·포스터 이중 보관",
+      "category": "보호·안전",
+      "credits": [],
+      "source": {
+        "commit": "efd7eb10d17ebc3785787e30aa14e709e981b41b",
+        "subject": "release: v2.9.196 media separation stage B (owner-run dual storage) (#231)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.195",
+      "date": "2026-10-10",
+      "status": "released",
+      "title": "표지·포스터 분리 준비",
+      "category": "보호·안전",
+      "credits": [],
+      "source": {
+        "commit": "ecec88e68dc1bff318516ccc8f0eff53370039e5",
+        "subject": "release: v2.9.195 media separation stage A (compatibility reader) (#230)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.194",
+      "date": "2026-10-10",
+      "status": "released",
+      "title": "다이어트 페이스 계산 보정",
+      "category": "목표·데이터",
+      "credits": [],
+      "source": {
+        "commit": "85f47f548ca38ba7189148e7cf87fb2b30fe73ad",
+        "subject": "HANI OS v2.9.194 · 배포 열차 10호 (다이어트 페이스메이커 정확도) (#226)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.193",
+      "date": "2026-10-10",
+      "status": "released",
+      "title": "먼저 챙겨 주는 하니",
+      "category": "목표·데이터",
+      "credits": [
+        "dohyun",
+        "serin"
+      ],
+      "source": {
+        "commit": "f850b0cde9f83f4140ea3ba0322141df5701bdf0",
+        "subject": "release: HANI OS v2.9.193 release train 9 (proactive care) (#225)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      },
+      "creditEvidence": {
+        "document": "docs/gemini-reports/2026-10-10-trains-7-10.md",
+        "quote": "도연 구현·세린 검수 PASS"
+      }
+    },
+    {
+      "id": "v2.9.192",
+      "date": "2026-10-10",
+      "status": "released",
+      "title": "조직도·앨범·회의 보고서",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "d218f50714c939aba763521bb2cd7cf4a3952f02",
+        "subject": "HANI OS v2.9.192 · 배포 열차 8호 (디자인 정렬 + 조직도·AI 예산·컨퍼런스 룸) (#224)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.191",
+      "date": "2026-10-10",
+      "status": "released",
+      "title": "캐릭터 앨범·동기화 안정화",
+      "category": "목표·데이터",
+      "credits": [],
+      "source": {
+        "commit": "762eb36c562d31a042a7c3d4524f903103d53102",
+        "subject": "release: HANI OS v2.9.191 release train 7 (#221)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.190",
+      "date": "2026-10-06",
+      "status": "released",
+      "title": "대시보드 월별 입력 안내",
+      "category": "목표·데이터",
+      "credits": [],
+      "source": {
+        "commit": "c5e2dd0bc8c7d562f7f1d1c0f12e02d7b63f26c6",
+        "subject": "release: HANI OS v2.9.190 release train 6 (post-audit stabilization hotfix + dashboard monthly basis) (#215)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.189",
+      "date": "2026-10-06",
+      "status": "released",
+      "title": "분기·연간 목표 진행 조회",
+      "category": "목표·데이터",
+      "credits": [],
+      "source": {
+        "commit": "4a777fc64570be43f6fb1df5e97ead69baf25760",
+        "subject": "release: HANI OS v2.9.189 release train (goal quarter/annual progress view) (#214)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.188",
+      "date": "2026-10-06",
+      "status": "released",
+      "title": "목표 한 건 삭제 전 확인",
+      "category": "목표·데이터",
+      "credits": [],
+      "source": {
+        "commit": "0a12cae59922722532597e9828473b7d75226c9b",
+        "subject": "HANI OS v2.9.188 · 배포 열차 4호 (목표 한 건 삭제) (#210)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.187",
+      "date": "2026-10-06",
+      "status": "released",
+      "title": "유나 일정 입력 미리보기",
+      "category": "AI 팀·개발도구",
+      "credits": [],
+      "source": {
+        "commit": "e0e9da1b1ae9c7570eaca252cc78a55d22056fb7",
+        "subject": "HANI OS v2.9.187 · 배포 열차 3호 (YUNA 일정 입력 해석) (#209)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.186",
+      "date": "2026-10-06",
+      "status": "released",
+      "title": "실제 뉴스로 공부 퀴즈 출제",
+      "category": "뉴스·학습",
+      "credits": [],
+      "source": {
+        "commit": "ab5bbbf5361b3aaeabfaf45cff6b8e112cb2439c",
+        "subject": "release: HANI OS v2.9.186 release train (Study actual news material) (#207)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.185",
+      "date": "2026-10-06",
+      "status": "released",
+      "title": "목표 관리·기록 보관함 복구",
+      "category": "목표·데이터",
+      "credits": [],
+      "source": {
+        "commit": "57719dcac0b221392dbe0a5ee3f5c7fb6e58cc02",
+        "subject": "release: HANI OS v2.9.185 release train (restore settings Data Hub library and Goal Registry panels) (#206)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.184",
+      "date": "2026-10-05",
+      "status": "released",
+      "title": "승인한 배포 확인 창 개선",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "adb2e3bc34e6859a21bd092e1d5e149402358fdb",
+        "subject": "fix: deploy approved candidates through accessible confirmation v2.9.184 (#203)"
+      }
+    },
+    {
+      "id": "v2.9.183",
+      "date": "2026-10-05",
+      "status": "released",
+      "title": "체질량·체지방률 목표 등록",
+      "category": "목표·데이터",
+      "credits": [],
+      "source": {
+        "commit": "2940fa24cc65d205af1e9f997c6bc77002270842",
+        "subject": "HANI OS v2.9.183 · BMI·체지방률 목표 등록 (#198)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.181",
+      "date": "2026-10-05",
+      "status": "released",
+      "title": "대시보드 지표 이름 복원",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "a7bb9137083d83f8170ac103ad7603bc6d6ac603",
+        "subject": "fix: restore canonical dashboard index names v2.9.181 (#196)"
+      }
+    },
+    {
+      "id": "v2.9.180",
+      "date": "2026-10-05",
+      "status": "released",
+      "title": "데이터 보호·백업·품질 개선",
+      "category": "기록·보호",
+      "credits": [],
+      "source": {
+        "commit": "f516d5421f0b6aa28cbe595e280a3a499ce10d08",
+        "subject": "HANI OS v2.9.180 데이터 보호 및 품질 개선 (#192)"
+      }
+    },
+    {
+      "id": "v2.9.178",
+      "date": "2026-10-05",
+      "status": "released",
+      "title": "목표 등록·데이터 허브",
+      "category": "목표·데이터",
+      "credits": [],
+      "source": {
+        "commit": "90b7440bf3bb285cfbe1713ac6c7a870e502f5bc",
+        "subject": "feat: P2 Goal Registry and read-only Data Hub v2.9.178 (#180)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.177",
+      "date": "2026-10-05",
+      "status": "released",
+      "title": "뉴스룸 가독성·주차 안내",
+      "category": "뉴스·학습",
+      "credits": [],
+      "source": {
+        "commit": "2c2ce5778aa69cfa4748208a86b89a5d79089ec6",
+        "subject": "fix: newsroom readability and archive week context v2.9.177 (#178)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.175",
+      "date": "2026-10-05",
+      "status": "released",
+      "title": "모바일 조작·대시보드 기간",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "69ea05d8523b9f6b148f987692c213992f3ba34c",
+        "subject": "fix: mobile controls and dashboard period clarity v2.9.175 (#176)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.174",
+      "date": "2026-10-05",
+      "status": "released",
+      "title": "개발·보고팀 화면 분리",
+      "category": "AI 팀·개발도구",
+      "credits": [],
+      "source": {
+        "commit": "eec4955801402a3165527f1f2ba3ef65bcd20234",
+        "subject": "feat: release separate AI development reporting team v2.9.174 (#175)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.173",
+      "date": "2026-10-05",
+      "status": "released",
+      "title": "국내 주식 매입 원가 연결",
+      "category": "투자",
+      "credits": [],
+      "source": {
+        "commit": "fc1922eb6bba75eda54a8405062478792145be4d",
+        "subject": "fix: link legacy domestic portfolio cost v2.9.173 (#174)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.172",
+      "date": "2026-10-05",
+      "status": "released",
+      "title": "포트폴리오 최신 화면 갱신",
+      "category": "투자",
+      "credits": [],
+      "source": {
+        "commit": "e53542f05d7aed93b2a83260f97a707d6f44cad1",
+        "subject": "fix: refresh portfolio runtime cache tags v2.9.172 (#173)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.171",
+      "date": "2026-10-05",
+      "status": "released",
+      "title": "종목 지도·캔들 차트",
+      "category": "투자",
+      "credits": [],
+      "source": {
+        "commit": "eb22b47a9d96320ff9dd7b005c399936f920a56f",
+        "subject": "HANI OS release · Portfolio stock map and candle scale v2.9.171 (#172)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.170",
+      "date": "2026-10-05",
+      "status": "released",
+      "title": "와이드 포스터·계절 사이드바",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "b211be47a6b0dd71ef11407f9c15e168cea14113",
+        "subject": "feat: AURA wide posters and varied seasonal sidebar v2.9.170 (#170)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.169",
+      "date": "2026-10-04",
+      "status": "released",
+      "title": "세린 개발 보고서 메뉴",
+      "category": "AI 팀·개발도구",
+      "credits": [],
+      "source": {
+        "commit": "1cb3f71dae932575684c82e693b4836b80f3ecd9",
+        "subject": "release: Gemini 개발 보고서 별도 메뉴 v2.9.169 (#168)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.168",
+      "date": "2026-10-04",
+      "status": "released",
+      "title": "자산 입력·평균 매입가 선택",
+      "category": "투자",
+      "credits": [],
+      "source": {
+        "commit": "9099d894dbb1de99233552fb59730eda7e73c82f",
+        "subject": "HANI OS release · Asset Input canonical holding contract v2.9.168 (#165)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.167",
+      "date": "2026-10-04",
+      "status": "released",
+      "title": "계절 캠페인 포스터",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "d67f3beeaeae69fbf8b549b7976b23980a72db3d",
+        "subject": "HANI OS release · HANI AURA campaign posters v2.9.167 (#164)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.166",
+      "date": "2026-10-04",
+      "status": "released",
+      "title": "기록 보호·투자 화면 가독성",
+      "category": "보호·안전",
+      "credits": [],
+      "source": {
+        "commit": "3a7979d1782eefab539fc0ba441eec0b961ab8e3",
+        "subject": "HANI OS v2.9.166 · P1 Safety and Portfolio Contrast (#161)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.165",
+      "date": "2026-10-04",
+      "status": "released",
+      "title": "디자인·배포 메뉴 정리",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "b80c620ae817a469ee13d837656899654da25c74",
+        "subject": "fix: group AURA and deployment sidebar menus v2.9.165 (#159)",
+        "document": "docs/gemini-reports/_SOURCE-release-log.md"
+      }
+    },
+    {
+      "id": "v2.9.164",
+      "date": "2026-10-04",
+      "status": "released",
+      "title": "데이터 허브·생활 지표 연결",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "f5274cebc24b617ad13df70d354e31504470de70",
+        "subject": "HANI OS release · HANI Data Hub v2.9.164 (#156)",
+        "document": "docs/gemini-reports/2026-10-04-v2.9.164-data-hub.md"
+      }
+    },
+    {
+      "id": "v2.9.163",
+      "date": "2026-10-04",
+      "status": "released",
+      "title": "화면별 담당 직원 한마디",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "ad3a04103f32e4e5b1a75f8a0b7f01a275634f88",
+        "subject": "HANI OS release · v2.9.163 Canonical tab character quotes (#153)"
+      }
+    },
+    {
+      "id": "v2.9.162",
+      "date": "2026-10-04",
+      "status": "released",
+      "title": "실시간 포트폴리오",
+      "category": "투자",
+      "credits": [],
+      "source": {
+        "commit": "022b296b827abe8ccea7df43931ecf8422890b28",
+        "subject": "feat(portfolio): runtime-only live analytics v2.9.162 (#151)"
+      }
+    },
+    {
+      "id": "v2.9.161",
+      "date": "2026-10-03",
+      "status": "released",
+      "title": "테마 스튜디오·사계절 컬렉션",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "6d46ec9d6651f0ccc27f3044418d7e6732f659ca",
+        "subject": "feat(ui): HANI AURA compact showroom and seasonal collection v2.9.161 (#148)"
+      }
+    },
+    {
+      "id": "v2.9.160",
+      "date": "2026-10-03",
+      "status": "released",
+      "title": "계절 조명·컬렉션 카드",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "85c8110ee310c1d0cb4aa3cdbf3275a07e5593e6",
+        "subject": "feat(ui): HANI seasonal ambient light and collection cards v2.9.160 (#147)"
+      }
+    },
+    {
+      "id": "v2.9.159",
+      "date": "2026-10-03",
+      "status": "released",
+      "title": "원본 기록 소유자 확인",
+      "category": "기록·보호",
+      "credits": [],
+      "source": {
+        "commit": "d9109aa4850288c4c8b47dc79acb9cadd31ebfc7",
+        "subject": "HANI OS v2.9.159 · read-only source owner verification (#145)"
+      }
+    },
+    {
+      "id": "v2.9.158",
+      "date": "2026-10-03",
+      "status": "released",
+      "title": "캐릭터 테마·메인 배너",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "d6cfd623ad686374a73ccdaf08b26a588b299c90",
+        "subject": "feat(ui): HANI character finish showroom and responsive Hero v2.9.158 (#144)"
+      }
+    },
+    {
+      "id": "v2.9.157",
+      "date": "2026-10-03",
+      "status": "released",
+      "title": "테마 색상·리모컨 그림 정돈",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "fe07619e488cc00d7c009a4ce2e8bc8b07df7f1f",
+        "subject": "HANI OS v2.9.157 - Signature Finishes and Remote artwork fit"
+      }
+    },
+    {
+      "id": "v2.9.156",
+      "date": "2026-10-03",
+      "status": "released",
+      "title": "사계절 테마·갤럭시 호환",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "cb6f6d11aeeffaf236f726688be7f7e9460951bd",
+        "subject": "HANI OS v2.9.156 - Seasonal architecture and Galaxy compatibility (#141)"
+      }
+    },
+    {
+      "id": "v2.9.155",
+      "date": "2026-10-03",
+      "status": "released",
+      "title": "갤럭시 화면 개선",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "321acc064d9dafca2efc56375baab0f290ea0097",
+        "subject": "HANI OS release · HANI GALAXY Batch B Preview v2.9.155 (#140)"
+      }
+    },
+    {
+      "id": "v2.9.154",
+      "date": "2026-10-02",
+      "status": "released",
+      "title": "대시보드·다이어트 화면 정돈",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "ff8c9ea22ba990d0771b390972e7ccb39610d097",
+        "subject": "Neutral Dashboard and Diet surfaces v2.9.154 (#139)"
+      }
+    },
+    {
+      "id": "v2.9.153",
+      "date": "2026-10-02",
+      "status": "released",
+      "title": "대시보드 상단·지표 전광판",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "03b4c99f9e2689fc9f414a347f06bc38a09cf911",
+        "subject": "HANI OS v2.9.153 · Dashboard Topbar + LIFE MARKET Ticker (#138)"
+      }
+    },
+    {
+      "id": "v2.9.152",
+      "date": "2026-10-02",
+      "status": "released",
+      "title": "월간 보고서 화면 갱신",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "f895c490863592f5c9ff685f41799e3b3f30bf51",
+        "subject": "Invalidate cached Life Report presenter UI in v2.9.152 (#137)"
+      }
+    },
+    {
+      "id": "v2.9.151",
+      "date": "2026-10-02",
+      "status": "released",
+      "title": "월간 보고서·담당자 한줄평",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "09bdd1ac4a3117bf255b243507b33797434eb4d0",
+        "subject": "라이프 리포트 · 담당자 한줄평·수동 월별 보관·발표형 디자인 · v2.9.151 (#126)"
+      }
+    },
+    {
+      "id": "v2.9.150",
+      "date": "2026-10-02",
+      "status": "released",
+      "title": "직원 교차 검토·회의 복구",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "2c9e989f683934c86ab4d6d3ca6bf693234182fb",
+        "subject": "HANI BOARDROOM: 실제 Agent 교차 검토와 회의 복구 · v2.9.150 (#132)"
+      }
+    },
+    {
+      "id": "v2.9.149",
+      "date": "2026-10-01",
+      "status": "released",
+      "title": "배포 패키지·안전 검사",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "90b8508a3b1a1dda0cc2c941ada8cc98ec8e57e4",
+        "subject": "배포센터 One-Pass 패키지 수용·기존 PR 읽기 전용 HINA 검증 · v2.9.149 (#134)"
+      }
+    },
+    {
+      "id": "v2.9.148",
+      "date": "2026-10-01",
+      "status": "released",
+      "title": "시세 차트·보유종목 갱신",
+      "category": "투자",
+      "credits": [],
+      "source": {
+        "commit": "e4be98743e410015995c530109c937e6af435621",
+        "subject": "HANI OS v2.9.148 — market chart detail and holdings-only updates (#127)"
+      }
+    },
+    {
+      "id": "v2.9.147",
+      "date": "2026-10-01",
+      "status": "released",
+      "title": "팀 카드·리모컨 사진 정돈",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "9ea7f70c83531efc15e64057e0e7f30c80804d13",
+        "subject": "Fix sidebar team card and Remote photo fit · v2.9.147 (#125)"
+      }
+    },
+    {
+      "id": "v2.9.146",
+      "date": "2026-09-29",
+      "status": "released",
+      "title": "리모컨 배너 자동 전환",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "6fd975743c3ce407929ae2a45d190f773f1df105",
+        "subject": "HANI Remote rotating banners · v2.9.146 (#124)"
+      }
+    },
+    {
+      "id": "v2.9.145",
+      "date": "2026-09-29",
+      "status": "released",
+      "title": "토스 시세·종목 검색",
+      "category": "투자",
+      "credits": [],
+      "source": {
+        "commit": "eeccbef35badeaf06a27337f2bd9a03c54a4fbd8",
+        "subject": "Toss market data and instrument search · v2.9.145 (#123)"
+      }
+    },
+    {
+      "id": "v2.9.144",
+      "date": "2026-09-28",
+      "status": "released",
+      "title": "발표형 보고서 화면",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "edd73d7ab9fcf12b7bf26fa77a4b91d20395e30b",
+        "subject": "Executive Report Room · v2.9.144 (#122)"
+      }
+    },
+    {
+      "id": "v2.9.139",
+      "date": "2026-09-27",
+      "status": "released",
+      "title": "퀴즈 출제 다양화",
+      "category": "생활·공부",
+      "credits": [],
+      "source": {
+        "commit": "f8fc07a350311e3ffa6ce9c430d65a3ee3ec838c",
+        "subject": "HANI OS v2.9.139 · Learning Quiz Diversity (#119)"
+      }
+    },
+    {
+      "id": "v2.9.138",
+      "date": "2026-09-27",
+      "status": "released",
+      "title": "대시보드·아카이브 점검",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "8c0c545a4e075189f948599a4f8911fdeee61d27",
+        "subject": "HANI OS v2.9.138 · Dashboard and archive QA (#118)"
+      }
+    },
+    {
+      "id": "v2.9.137",
+      "date": "2026-09-27",
+      "status": "released",
+      "title": "뉴스룸 직원 말투 정리",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "27791a19ec4823d2c643141bc4d427ec644e3cff",
+        "subject": "HANI OS release · v2.9.137-newsroom-comment-persona (#116)"
+      }
+    },
+    {
+      "id": "v2.9.136",
+      "date": "2026-09-27",
+      "status": "released",
+      "title": "유나 독서 접수 수정",
+      "category": "생활·공부",
+      "credits": [],
+      "source": {
+        "commit": "849ec41c19f9cd84c52b5962f241070ed10b5bab",
+        "subject": "HANI OS v2.9.136 · YUNA Book Preview Correction (#115)"
+      }
+    },
+    {
+      "id": "v2.9.135",
+      "date": "2026-09-27",
+      "status": "released",
+      "title": "화면별 리모컨·개발 연혁",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "633516e2e7dee694528844cf90853391677484ce",
+        "subject": "HANI OS v2.9.135 · Context Remote + Development History (#113)"
+      }
+    },
+    {
+      "id": "v2.9.134",
+      "date": "2026-09-26",
+      "status": "released",
+      "title": "부족한 퀴즈만 다시 출제",
+      "category": "생활·공부",
+      "credits": [],
+      "source": {
+        "commit": "2152453e5827f83a2d5358945c55e9052ea9a9d0",
+        "subject": "HANI OS release · HANI OS v2.9.134 (#112)"
+      }
+    },
+    {
+      "id": "v2.9.133",
+      "date": "2026-09-21",
+      "status": "released",
+      "title": "매일 퀴즈 중복 방지",
+      "category": "생활·공부",
+      "credits": [],
+      "source": {
+        "commit": "6d1016a821de2dc750fb90303f24abbff3ee1e04",
+        "subject": "HANI OS v2.9.133 · Daily Quiz duplicate guard and partial regeneration (#110)"
+      }
+    },
+    {
+      "id": "v2.9.132",
+      "date": "2026-09-21",
+      "status": "released",
+      "title": "실제 안건으로 열리는 회의",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "61b5df31d50fdd386aa8b27608238e6d661812c7",
+        "subject": "HANI OS v2.9.132 · Living Office 실제 Case 회의 연결 (#109)"
+      }
+    },
+    {
+      "id": "v2.9.131",
+      "date": "2026-09-21",
+      "status": "released",
+      "title": "유나 접수·미리보기 수정",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "bf3ef764310e5d2681c80363828f741bad6f76f3",
+        "subject": "HANI OS release · v2.9.131 (#108)"
+      }
+    },
+    {
+      "id": "v2.9.129",
+      "date": "2026-09-20",
+      "status": "released",
+      "title": "자산 입력 전 계좌 확인",
+      "category": "투자",
+      "credits": [],
+      "source": {
+        "commit": "f19a6357a45ef53608079cf3833dfa29c3355e46",
+        "subject": "HANI OS release · v2.9.129 asset account-first review (#106)"
+      }
+    },
+    {
+      "id": "v2.9.128",
+      "date": "2026-09-20",
+      "status": "released",
+      "title": "기업·산업 주간 소식",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "020c59f31dae06247f408ba411552a79bb7bc29c",
+        "subject": "HANI OS release · v2.9.128-weekly-company-followup (#105)"
+      }
+    },
+    {
+      "id": "v2.9.127",
+      "date": "2026-09-20",
+      "status": "released",
+      "title": "시청 시즌·회차 구분",
+      "category": "생활·공부",
+      "credits": [],
+      "source": {
+        "commit": "121ec88b382e22cf4476b8aef524af0b82ba49ed",
+        "subject": "HANI OS release · v2.9.127-movie-episode-parser (#104)"
+      }
+    },
+    {
+      "id": "v2.9.126",
+      "date": "2026-09-20",
+      "status": "released",
+      "title": "회의 추가 질문·답변",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "8b7f364cf8f07c7c5444e1af7c8ac77bec54db50",
+        "subject": "HANI OS v2.9.126 · Meeting Engine v2 Batch 1 (#102)"
+      }
+    },
+    {
+      "id": "v2.9.125",
+      "date": "2026-09-20",
+      "status": "released",
+      "title": "계좌 캡처 안전하게 반영",
+      "category": "투자",
+      "credits": [],
+      "source": {
+        "commit": "01efcec4033bf351e3ab00f255cf58f7b9be3564",
+        "subject": "HANI OS v2.9.125 · Safe account screenshot update and cleanup (#101)"
+      }
+    },
+    {
+      "id": "v2.9.123",
+      "date": "2026-09-20",
+      "status": "released",
+      "title": "공부방·퀴즈 안정화",
+      "category": "생활·공부",
+      "credits": [],
+      "source": {
+        "commit": "4f011bea98fb10f01587b8d8248a76f92df55240",
+        "subject": "HANI OS v2.9.123 · Learning Board UX and quiz reliability (#100)"
+      }
+    },
+    {
+      "id": "v2.9.122",
+      "date": "2026-09-19",
+      "status": "released",
+      "title": "계좌 캡처 붙여넣기",
+      "category": "투자",
+      "credits": [],
+      "source": {
+        "commit": "3f028188885d58e57b97c114b01be4f343c54c64",
+        "subject": "HANI OS v2.9.122 · Screenshot-only account update and clipboard paste (#99)"
+      }
+    },
+    {
+      "id": "v2.9.121",
+      "date": "2026-09-19",
+      "status": "released",
+      "title": "스포츠 결과 자동 확인",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "83c6368b0b81cd6b0160e40bd93a465cddf10b6d",
+        "subject": "HANI OS Sports background sync v2.9.121 (#98)"
+      }
+    },
+    {
+      "id": "v2.9.120",
+      "date": "2026-09-15",
+      "status": "released",
+      "title": "서재·시청 아카이브",
+      "category": "생활·공부",
+      "credits": [],
+      "source": {
+        "commit": "654af6b1e9e7473882d30320307db3576b369877",
+        "subject": "HANI OS release · v2.9.120-library-watch-archive (#97)"
+      }
+    }
+  ]
+}
