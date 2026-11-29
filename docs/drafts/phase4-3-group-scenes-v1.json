@@ -1,0 +1,546 @@
+{
+  "schemaVersion": "phase4-3-group-scenes-v1",
+  "status": "draft",
+  "author": "세린 연구원 (Gemini · AI플랫폼개발실)",
+  "sourceContracts": [
+    "data/hani-building/spatial-contract-v4.json",
+    "data/hani-building/office-places-v3.json",
+    "docs/drafts/office-scenes-v1.json",
+    "docs/drafts/character-bible-v1.md"
+  ],
+  "notes": [
+    "단체 장면 4종 설계 초안",
+    "성민 회장님(seongmin)과 아이들(수현·수연) 제외, 연애·외모 묘사 및 업무 대사 금지",
+    "모든 앵커는 spatial-contract-v4.json 실제 ID 사용, 단계별 모든 참가자 대사 1개씩(22자 이하)"
+  ],
+  "scenes": [
+    {
+      "id": "group-rooftop-badminton",
+      "title": "옥상 배드민턴·캐치볼",
+      "when": {
+        "days": [
+          "weekday",
+          "weekend"
+        ],
+        "timeWindows": [
+          [
+            "17:45",
+            "19:00"
+          ],
+          [
+            "15:00",
+            "17:30"
+          ]
+        ]
+      },
+      "where": {
+        "floorId": "5f",
+        "roomId": "event_roof",
+        "anchors": [
+          "rooftop_event",
+          "approach_rooftop_event",
+          "junction_event_roof"
+        ]
+      },
+      "participants": {
+        "required": [
+          {
+            "id": "sooyeon",
+            "hobbyReason": "스포츠·현장 체험 취미와 승부욕으로 야외 운동 모임을 주도함"
+          }
+        ],
+        "optional": [
+          {
+            "id": "naeun",
+            "hobbyReason": "운동·건강 루틴·산책 취미로 준비운동과 안전한 템포를 챙김"
+          },
+          {
+            "id": "dohyun",
+            "hobbyReason": "빠른 반응과 게임 감각으로 랠리 승부에 적극 참여함"
+          },
+          {
+            "id": "yoonseul",
+            "hobbyReason": "러닝 기록과 야외 신체 활동을 즐겨 가볍게 합류함"
+          },
+          {
+            "id": "minji",
+            "hobbyReason": "촬영·리뷰 취미로 랠리 명장면을 즐겁게 구경·기록함"
+          }
+        ],
+        "minParticipants": 3,
+        "maxParticipants": 5
+      },
+      "beats": [
+        {
+          "stage": "모이기",
+          "anchor": "junction_event_roof",
+          "dialogues": [
+            {
+              "who": "sooyeon",
+              "line": "옥상 바람 딱 좋다! 시작할까?"
+            },
+            {
+              "who": "naeun",
+              "line": "공 던지기 전에 손목부터 돌리자"
+            },
+            {
+              "who": "dohyun",
+              "line": "오늘 한 번도 안 떨어뜨릴게요"
+            },
+            {
+              "who": "yoonseul",
+              "line": "운동화 끈 묶고 바로 뛸게요!"
+            },
+            {
+              "who": "minji",
+              "line": "명장면 나오면 바로 찍을게요!"
+            }
+          ]
+        },
+        {
+          "stage": "하는 중",
+          "anchor": "rooftop_event",
+          "dialogues": [
+            {
+              "who": "sooyeon",
+              "line": "좋아, 저쪽 코너로 높게 보낸다!"
+            },
+            {
+              "who": "naeun",
+              "line": "무리하지 말고 리듬 맞춰 받아요"
+            },
+            {
+              "who": "dohyun",
+              "line": "방금 건 진짜 잘 받아냈죠?"
+            },
+            {
+              "who": "yoonseul",
+              "line": "스무 번 넘겼다! 호흡 딱 맞아"
+            },
+            {
+              "who": "minji",
+              "line": "오, 방금 점프 폼 완전 멋졌어요"
+            }
+          ]
+        },
+        {
+          "stage": "마무리",
+          "anchor": "approach_rooftop_event",
+          "dialogues": [
+            {
+              "who": "sooyeon",
+              "line": "시원하게 땀 내니까 기분 최고!"
+            },
+            {
+              "who": "naeun",
+              "line": "자, 물 한 모금씩 마시고 정리해요"
+            },
+            {
+              "who": "dohyun",
+              "line": "다음엔 복식 한 판 더 해봐요"
+            },
+            {
+              "who": "yoonseul",
+              "line": "다리가 가볍네요, 또 모이죠!"
+            },
+            {
+              "who": "minji",
+              "line": "오늘 베스트 컷 다 건졌습니다!"
+            }
+          ]
+        }
+      ],
+      "artNeeds": [
+        "팔 올린 스윙·캐치 동작 포즈",
+        "배드민턴 라켓·셔틀콕(또는 캐치볼 공) 소품",
+        "event_roof 다인 배치용 보조 슬롯 좌표(현재 rooftop_event 단일 앵커)"
+      ]
+    },
+    {
+      "id": "group-terrace-lunch",
+      "title": "테라스 점심 도시락",
+      "when": {
+        "days": [
+          "weekday"
+        ],
+        "timeWindows": [
+          [
+            "12:00",
+            "13:10"
+          ]
+        ]
+      },
+      "where": {
+        "floorId": "5f",
+        "roomId": "terrace",
+        "anchors": [
+          "rooftop_table_slot_1",
+          "rooftop_table_slot_2",
+          "rooftop_table_slot_3",
+          "rooftop_table_slot_4",
+          "rooftop_table_slot_5"
+        ]
+      },
+      "participants": {
+        "required": [
+          {
+            "id": "naeun",
+            "hobbyReason": "식단·건강 루틴 취미로 균형 잡힌 점심 도시락 모임을 이끔"
+          }
+        ],
+        "optional": [
+          {
+            "id": "haru",
+            "hobbyReason": "생활용품 큐레이션 취미로 새로 장만한 도시락통을 나눔"
+          },
+          {
+            "id": "jieun",
+            "hobbyReason": "예산 최적화 취미로 알뜰하고 알찬 집밥 도시락을 즐김"
+          },
+          {
+            "id": "hina",
+            "hobbyReason": "일본어·음식 감성으로 주먹밥과 달콤한 디저트를 챙겨 옴"
+          },
+          {
+            "id": "sua",
+            "hobbyReason": "단정한 정리 습관대로 테이블 세팅과 점심 수다를 챙김"
+          }
+        ],
+        "minParticipants": 3,
+        "maxParticipants": 5
+      },
+      "beats": [
+        {
+          "stage": "모이기",
+          "anchor": "rooftop_table_slot_1",
+          "dialogues": [
+            {
+              "who": "naeun",
+              "line": "햇살 좋은 테라스 자리 잡았어요!"
+            },
+            {
+              "who": "haru",
+              "line": "오늘 새 도시락통 개시했어요"
+            },
+            {
+              "who": "jieun",
+              "line": "집밥 도시락이라 속이 편하겠다"
+            },
+            {
+              "who": "hina",
+              "line": "짠! 동글동글 주먹밥 싸 왔어용"
+            },
+            {
+              "who": "sua",
+              "line": "젓가락이랑 물티슈 여기 둘게요"
+            }
+          ]
+        },
+        {
+          "stage": "하는 중",
+          "anchor": "rooftop_table_slot_1",
+          "dialogues": [
+            {
+              "who": "naeun",
+              "line": "채소 먼저 먹으면 오후도 든든해"
+            },
+            {
+              "who": "haru",
+              "line": "이 계란말이 진짜 부드럽네요!"
+            },
+            {
+              "who": "jieun",
+              "line": "반찬 조합이 알차서 대만족이야"
+            },
+            {
+              "who": "hina",
+              "line": "후식으로 딸기 모찌도 있습니당"
+            },
+            {
+              "who": "sua",
+              "line": "밖에서 먹으니 소풍 온 기분이에요"
+            }
+          ]
+        },
+        {
+          "stage": "마무리",
+          "anchor": "rooftop_table_slot_1",
+          "dialogues": [
+            {
+              "who": "naeun",
+              "line": "천천히 잘 먹었다! 산책할까?"
+            },
+            {
+              "who": "haru",
+              "line": "보온 도시락통 오늘 합격이네요"
+            },
+            {
+              "who": "jieun",
+              "line": "다음 주엔 유부초밥 싸 올게요"
+            },
+            {
+              "who": "hina",
+              "line": "깔끔하게 다 비웠어요! 최고!"
+            },
+            {
+              "who": "sua",
+              "line": "자리 정리 끝! 내려가 볼까요"
+            }
+          ]
+        }
+      ],
+      "artNeeds": [
+        "도시락 소품(도시락통·젓가락·보온병)",
+        "테라스 테이블 위 음식 세팅 오버레이"
+      ]
+    },
+    {
+      "id": "group-cinema-watch",
+      "title": "시네마 같이 영화 보기",
+      "when": {
+        "days": [
+          "weekday",
+          "weekend"
+        ],
+        "timeWindows": [
+          [
+            "19:15",
+            "21:15"
+          ],
+          [
+            "14:00",
+            "17:00"
+          ]
+        ]
+      },
+      "where": {
+        "floorId": "creative",
+        "roomId": "library_cinema",
+        "anchors": [
+          "cinema_sofa_a",
+          "cinema_sofa_b",
+          "lib_study_a",
+          "lib_study_b"
+        ]
+      },
+      "participants": {
+        "required": [
+          {
+            "id": "minji",
+            "hobbyReason": "영화·드라마·OTT·리뷰 취미로 상영작을 고르고 감상을 이끔"
+          }
+        ],
+        "optional": [
+          {
+            "id": "haru",
+            "hobbyReason": "독서·전자기기 취미로 원작 이야기와 음향 감상을 즐김"
+          },
+          {
+            "id": "hina",
+            "hobbyReason": "일본어·영상 콘텐츠 취미로 OST와 명대사에 크게 반응함"
+          },
+          {
+            "id": "arin",
+            "hobbyReason": "시각 디테일 취향으로 영상 색감과 화면 구도를 감상함"
+          }
+        ],
+        "minParticipants": 3,
+        "maxParticipants": 4
+      },
+      "beats": [
+        {
+          "stage": "모이기",
+          "anchor": "cinema_sofa_a",
+          "dialogues": [
+            {
+              "who": "minji",
+              "line": "오늘 상영작, 예고편부터 명작각!"
+            },
+            {
+              "who": "haru",
+              "line": "이 영화 원작 소설도 재밌었어요"
+            },
+            {
+              "who": "hina",
+              "line": "조용히 볼 간식 딱 챙겨 왔어용"
+            },
+            {
+              "who": "arin",
+              "line": "화면 색감이 포근해서 기대돼요"
+            }
+          ]
+        },
+        {
+          "stage": "하는 중",
+          "anchor": "cinema_sofa_a",
+          "dialogues": [
+            {
+              "who": "minji",
+              "line": "쉿, 여기 장면 연출 진짜 좋다"
+            },
+            {
+              "who": "haru",
+              "line": "배경 음악 들어오는 타이밍 대박"
+            },
+            {
+              "who": "hina",
+              "line": "와… 방금 대사 너무 감동이에용"
+            },
+            {
+              "who": "arin",
+              "line": "노을빛 색 조합이 눈이 편하네"
+            }
+          ]
+        },
+        {
+          "stage": "마무리",
+          "anchor": "cinema_sofa_a",
+          "dialogues": [
+            {
+              "who": "minji",
+              "line": "엔딩 크레딧 끝까지 보고 가요!"
+            },
+            {
+              "who": "haru",
+              "line": "여운 길게 남는 좋은 영화였어요"
+            },
+            {
+              "who": "hina",
+              "line": "오늘 OST 집에 가며 또 들을래용"
+            },
+            {
+              "who": "arin",
+              "line": "다음 상영작은 제가 골라볼게요"
+            }
+          ]
+        }
+      ],
+      "artNeeds": [
+        "시네마 스크린 상영 점등 오버레이",
+        "팝콘·음료 소품(선택)",
+        "5인 이상 확장 시 cinema_sofa_c·d 좌석 앵커 추가(현재 cinema_sofa 2석 + lib_study 2석)"
+      ]
+    },
+    {
+      "id": "group-naeun-fitness",
+      "title": "나은이 이끄는 운동 모임",
+      "when": {
+        "days": [
+          "weekday"
+        ],
+        "timeWindows": [
+          [
+            "18:10",
+            "19:30"
+          ]
+        ]
+      },
+      "where": {
+        "floorId": "creative",
+        "roomId": "fitness",
+        "anchors": [
+          "fit_mat_a",
+          "fit_mat_b",
+          "fit_treadmill_a",
+          "fit_treadmill_b"
+        ]
+      },
+      "participants": {
+        "required": [
+          {
+            "id": "naeun",
+            "hobbyReason": "운동·건강 루틴·회복 총괄로 무리 없는 20분 코스를 지도함"
+          }
+        ],
+        "optional": [
+          {
+            "id": "seoyun",
+            "hobbyReason": "장시간 착석 뒤 굳은 목과 어깨를 풀고 컨디션을 회복함"
+          },
+          {
+            "id": "arin",
+            "hobbyReason": "균형 감각과 자세 디테일을 살피며 스트레칭에 참여함"
+          },
+          {
+            "id": "yuri",
+            "hobbyReason": "체크리스트 성격대로 동작 횟수와 플랭크 초를 정확히 셈"
+          }
+        ],
+        "minParticipants": 3,
+        "maxParticipants": 4
+      },
+      "beats": [
+        {
+          "stage": "모이기",
+          "anchor": "fit_mat_a",
+          "dialogues": [
+            {
+              "who": "naeun",
+              "line": "오늘 20분만 가볍게 몸 풀어요!"
+            },
+            {
+              "who": "seoyun",
+              "line": "하루 종일 굳어 있던 어깨 좀 풀죠"
+            },
+            {
+              "who": "arin",
+              "line": "매트 색깔 차분해서 집중 잘 되네"
+            },
+            {
+              "who": "yuri",
+              "line": "스톱워치 준비 완료! 시작할까요"
+            }
+          ]
+        },
+        {
+          "stage": "하는 중",
+          "anchor": "fit_mat_a",
+          "dialogues": [
+            {
+              "who": "naeun",
+              "line": "허리 펴고 열 번만 더 버텨요!"
+            },
+            {
+              "who": "seoyun",
+              "line": "생각보다 코어에 힘이 딱 오네요"
+            },
+            {
+              "who": "arin",
+              "line": "양쪽 균형 맞추니까 훨씬 시원해"
+            },
+            {
+              "who": "yuri",
+              "line": "다섯, 넷… 자세 흔들리지 마요!"
+            }
+          ]
+        },
+        {
+          "stage": "마무리",
+          "anchor": "fit_mat_a",
+          "dialogues": [
+            {
+              "who": "naeun",
+              "line": "좋아요! 물 마시고 천천히 호흡!"
+            },
+            {
+              "who": "seoyun",
+              "line": "몸이 훨씬 가벼워진 느낌이에요"
+            },
+            {
+              "who": "arin",
+              "line": "눈이랑 어깨 피로가 싹 풀렸어요"
+            },
+            {
+              "who": "yuri",
+              "line": "오늘 루틴 네 단계 전부 완료!"
+            }
+          ]
+        }
+      ],
+      "artNeeds": [
+        "팔 올린 운동 포즈(스트레칭·플랭크)",
+        "요가 매트·물병 소품"
+      ]
+    }
+  ]
+}

@@ -4461,6 +4461,77 @@
               "yoonseul": "이제 가방 챙겨서 퇴근 준비해요!"
             }
           }
+        },
+        {
+          "id": "group-lounge-teatime",
+          "floorId": "4f",
+          "roomId": "mir_nook",
+          "category": "program",
+          "priority": 55,
+          "who": {
+            "required": [
+              "hani"
+            ],
+            "optional": [
+              "gaeun",
+              "ieum",
+              "mir"
+            ],
+            "minParticipants": 3,
+            "maxParticipants": 4
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "16:30",
+                "17:30"
+              ]
+            ]
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "lounge-armchair",
+              "hani-side",
+              "lounge-center",
+              "lounge-east"
+            ]
+          },
+          "durationSeconds": [
+            360,
+            540
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "4층 라운지 티타임 가는 중",
+          "lines": [
+            "4층 라운지에서 잠깐 차 한 잔 해요!"
+          ],
+          "beats": {
+            "gather": {
+              "hani": "다들 4층 라운지로 잠깐 모여요!",
+              "gaeun": "따뜻한 캐모마일 티 준비했어요",
+              "ieum": "오후 티타임이라니 기분 좋네요!",
+              "mir": "은은한 차 향기가 여기까지 나네요"
+            },
+            "exercise": {
+              "hani": "노곤한 시간에 차 마시니 딱 좋네",
+              "gaeun": "라벤더 쿠키도 같이 곁들여 봐요",
+              "ieum": "바삭하고 향긋해서 너무 맛있어요!",
+              "mir": "다들 웃는 목소리가 참 포근해요"
+            },
+            "finish": {
+              "hani": "잠깐 쉬었으니 오후 마무리 잘하자!",
+              "gaeun": "찻잔은 제가 깔끔하게 치워 둘게요",
+              "ieum": "덕분에 마음까지 따뜻해졌어요!",
+              "mir": "오늘 따뜻한 공기 기억해 둘게요"
+            }
+          }
         }
       ]
     }

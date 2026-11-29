@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "phase4-3-slots-v1",
+  "status": "draft",
+  "author": "세린 연구원 (Gemini · AI플랫폼개발실)",
+  "coordinateSystem": {
+    "unit": "percent",
+    "origin": "좌상단",
+    "anchor": "actor shoe pivot (art-map-v4.json 기준 1672x941)"
+  },
+  "sources": [
+    "data/hani-building/spatial-contract-v4.json",
+    "data/hani-building/art-map-v4.json",
+    "assets/building/floor-5f-217.webp",
+    "assets/building/floor-5f-creative-v1.webp",
+    "assets/building/floor-2f-217.webp"
+  ],
+  "slots": {
+    "rooftop_event_slot_1": {
+      "floor": "5f",
+      "room": "event_roof",
+      "posture": "standing",
+      "x": 35.5,
+      "y": 74.0,
+      "facing": "right",
+      "reason": "BBQ 테이블 앞·오른쪽 의자 바깥의 빈 타일 바닥, 위쪽 싱크대 화분(y≈69% 이하) 및 아래쪽 화분(y≈81% 이상)과 겹치지 않음"
+    },
+    "rooftop_event_slot_2": {
+      "floor": "5f",
+      "room": "event_roof",
+      "posture": "standing",
+      "x": 43.0,
+      "y": 66.0,
+      "facing": "right",
+      "reason": "싱크대 오른쪽 화분(x≈33~40%)과 중앙 러너 카펫(x≈46%+) 사이의 빈 타일 바닥, door_event_roof(41,55)와 세로 11% 이격"
+    },
+    "rooftop_event_slot_3": {
+      "floor": "5f",
+      "room": "event_roof",
+      "posture": "standing",
+      "x": 43.5,
+      "y": 77.5,
+      "facing": "right",
+      "reason": "BBQ 테이블 오른쪽 빈 타일 바닥으로 하단 화분(y≈81%+) 위쪽에 서며 slot_1·2와 겹치지 않음"
+    },
+    "rooftop_event_slot_4": {
+      "floor": "5f",
+      "room": "event_roof",
+      "posture": "standing",
+      "x": 55.0,
+      "y": 66.5,
+      "facing": "left",
+      "reason": "중앙 러너 카펫 오른쪽 경계(x≈54.4%) 밖·쉼터 파고라 왼쪽 기둥(x≈58.5%) 앞 빈 타일 바닥에서 왼편 팀과 마주 봄"
+    },
+    "rooftop_event_slot_5": {
+      "floor": "5f",
+      "room": "event_roof",
+      "posture": "standing",
+      "x": 54.5,
+      "y": 78.0,
+      "facing": "left",
+      "reason": "중앙 러너 카펫 오른쪽 아래 빈 타일 바닥, 파고라 앞 화분(x≈57.5%, y≈81%)과 겹치지 않고 왼편 팀과 마주 봄"
+    },
+    "cinema_sofa_c": {
+      "floor": "creative",
+      "room": "library_cinema",
+      "posture": "sitting",
+      "x": null,
+      "y": null,
+      "status": "가구 없음",
+      "reason": "가구 없음 — 시네마 2인용 소파는 cinema_sofa_a/b가 이미 사용 중이고, 원형 스툴 위(76.56, 42.51)는 junction_library_cinema와 겹쳐 앉을 여분 소파·의자가 없음"
+    },
+    "cinema_sofa_d": {
+      "floor": "creative",
+      "room": "library_cinema",
+      "posture": "sitting",
+      "x": null,
+      "y": null,
+      "status": "가구 없음",
+      "reason": "가구 없음 — 도서관·시네마 방에 소파 1개(2석)와 책상 의자 2개(lib_study_a/b) 외 추가 의자·소파가 그려져 있지 않음"
+    },
+    "pantry_2f_slot_1": {
+      "floor": "2f",
+      "room": "pantry",
+      "posture": "standing",
+      "x": 87.0,
+      "y": 26.5,
+      "reason": "팬트리 소파(x≤81.5%) 오른쪽·창가 큰 화분(y≤22%) 아래의 빈 타일 바닥, window_2f_1(83.5,19) 및 lounge 경로 앵커와 3% 이상 이격"
+    },
+    "pantry_2f_slot_2": {
+      "floor": "2f",
+      "room": "pantry",
+      "posture": "standing",
+      "x": 92.0,
+      "y": 30.5,
+      "reason": "오른쪽 책장·화분(x≈94.5%+) 왼편의 빈 타일 바닥으로 스툴·화분·slot_1과 겹치지 않음"
+    },
+    "pantry_2f_slot_3": {
+      "floor": "2f",
+      "room": "pantry",
+      "posture": "standing",
+      "x": 88.5,
+      "y": 38.0,
+      "reason": "원형 스툴(x≈80.5~85%) 오른쪽과 팀 협업실 유리벽(y≈41%) 위쪽 사이 빈 타일 바닥, pantry_2f(83,38)·approach_pantry_2f(85,43)와 3% 이상 이격"
+    }
+  }
+}
