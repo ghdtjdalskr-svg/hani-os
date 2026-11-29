@@ -6,8 +6,8 @@
   "layout": "Row 0 columns 0..3 hold standing, sitting, walk-a, walk-b. Columns 4..5 now hold exercise and exercise-b for the 21 office staff. Other cells are transparent reserved capacity. This is the user-requested front-only pose subset, not a completed four-direction animation set. Resident humans use the same first four columns; pets use five poses in left/right rows.",
   "shadow": "Generated translucent floor shadow included per frame. Do not double-render; future split shadow pass requires mask/extraction work.",
   "pivotMeaning": "Bottom center of included floor shadow; chair/desk masking must be validated by runtime owner.",
-  "spriteBytes": 1629878,
-  "maxSpriteBytes": 1650000,
+  "spriteBytes": 1705840,
+  "maxSpriteBytes": 1750000,
   "entries": [
     {
       "id": "hani",
@@ -6355,6 +6355,530 @@
         "opaque": 1982
       },
       "maxBytes": 100000,
+      "generator": "built-in image_gen",
+      "scale": 3,
+      "quality": 88
+    },
+    {
+      "id": "npc-studio-yeonwoo",
+      "name": "연우 · 스튜디오 PD",
+      "kind": "npc",
+      "planned": false,
+      "file": "npc-studio-yeonwoo.webp",
+      "sizeBytes": 18460,
+      "sha256": "85adc9aab7a98f2be7e2034fb95606c030d294e99be9c2148699ca2a3bf02455",
+      "sourceSha256": "36ac85b4e76fbbb616737da8d0a4810b32b2b63ba8bf14ff94f6e2a41c6aad9f",
+      "identityReference": null,
+      "atlas": [
+        768,
+        768
+      ],
+      "cell": [
+        96,
+        144
+      ],
+      "direction": "front",
+      "frames": [
+        {
+          "name": "standing",
+          "rect": [
+            0,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            16,
+            15,
+            64,
+            120
+          ],
+          "sourceRect": [
+            90,
+            89,
+            356,
+            663
+          ]
+        },
+        {
+          "name": "sitting",
+          "rect": [
+            96,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            19,
+            30,
+            58,
+            105
+          ],
+          "sourceRect": [
+            570,
+            107,
+            355,
+            646
+          ]
+        },
+        {
+          "name": "walk-a",
+          "rect": [
+            192,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            20,
+            24,
+            57,
+            111
+          ],
+          "sourceRect": [
+            95,
+            794,
+            356,
+            693
+          ]
+        },
+        {
+          "name": "walk-b",
+          "rect": [
+            288,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            20,
+            24,
+            57,
+            111
+          ],
+          "sourceRect": [
+            572,
+            794,
+            358,
+            693
+          ]
+        }
+      ],
+      "alpha": {
+        "transparent": 570339,
+        "partial": 18540,
+        "opaque": 945
+      },
+      "maxBytes": 50000,
+      "generator": "built-in image_gen",
+      "scale": 3,
+      "quality": 88
+    },
+    {
+      "id": "npc-librarian-seoah",
+      "name": "서아 · 사서",
+      "kind": "npc",
+      "planned": false,
+      "file": "npc-librarian-seoah.webp",
+      "sizeBytes": 18588,
+      "sha256": "5c79dd22275ab154a6f0cb85ae2cf74bd314a2225f425b5cfcb8b2322a4085f8",
+      "sourceSha256": "c1df68196d1a52f282468f78d0eb9e19144c3061bb4072d271905330912fe6d9",
+      "identityReference": null,
+      "atlas": [
+        768,
+        768
+      ],
+      "cell": [
+        96,
+        144
+      ],
+      "direction": "front",
+      "frames": [
+        {
+          "name": "standing",
+          "rect": [
+            0,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            17,
+            15,
+            62,
+            120
+          ],
+          "sourceRect": [
+            101,
+            87,
+            334,
+            642
+          ]
+        },
+        {
+          "name": "sitting",
+          "rect": [
+            96,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            20,
+            30,
+            56,
+            105
+          ],
+          "sourceRect": [
+            592,
+            105,
+            332,
+            624
+          ]
+        },
+        {
+          "name": "walk-a",
+          "rect": [
+            192,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            19,
+            24,
+            58,
+            111
+          ],
+          "sourceRect": [
+            588,
+            816,
+            336,
+            641
+          ]
+        },
+        {
+          "name": "walk-b",
+          "rect": [
+            288,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            19,
+            24,
+            58,
+            111
+          ],
+          "sourceRect": [
+            101,
+            815,
+            335,
+            641
+          ]
+        }
+      ],
+      "alpha": {
+        "transparent": 570731,
+        "partial": 18355,
+        "opaque": 738
+      },
+      "maxBytes": 50000,
+      "generator": "built-in image_gen",
+      "scale": 3,
+      "quality": 88
+    },
+    {
+      "id": "npc-trainer-danbi",
+      "name": "단비 · 트레이너",
+      "kind": "npc",
+      "planned": false,
+      "file": "npc-trainer-danbi.webp",
+      "sizeBytes": 19646,
+      "sha256": "bbe77dae6089a471ea11bd8754927ad727a8c90f685a760c5b79189e7243f829",
+      "sourceSha256": "ef37f4e599832853f54a4e439e62ae2011bc45b7f003849c952370b1c246d687",
+      "identityReference": null,
+      "atlas": [
+        768,
+        768
+      ],
+      "cell": [
+        96,
+        144
+      ],
+      "direction": "front",
+      "frames": [
+        {
+          "name": "standing",
+          "rect": [
+            0,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            15,
+            15,
+            67,
+            120
+          ],
+          "sourceRect": [
+            84,
+            50,
+            403,
+            726
+          ]
+        },
+        {
+          "name": "sitting",
+          "rect": [
+            96,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            18,
+            30,
+            61,
+            105
+          ],
+          "sourceRect": [
+            559,
+            82,
+            405,
+            694
+          ]
+        },
+        {
+          "name": "walk-a",
+          "rect": [
+            192,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            17,
+            24,
+            63,
+            111
+          ],
+          "sourceRect": [
+            83,
+            793,
+            407,
+            713
+          ]
+        },
+        {
+          "name": "walk-b",
+          "rect": [
+            288,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            16,
+            24,
+            64,
+            111
+          ],
+          "sourceRect": [
+            556,
+            796,
+            411,
+            710
+          ]
+        }
+      ],
+      "alpha": {
+        "transparent": 569906,
+        "partial": 18891,
+        "opaque": 1027
+      },
+      "maxBytes": 50000,
+      "generator": "built-in image_gen",
+      "scale": 3,
+      "quality": 88
+    },
+    {
+      "id": "npc-lounge-boram",
+      "name": "보람 · 키즈·펫 라운지 돌보미",
+      "kind": "npc",
+      "planned": false,
+      "file": "npc-lounge-boram.webp",
+      "sizeBytes": 19268,
+      "sha256": "09cbab24cb80e527b092f5a75fbe655b915b59c6f0abd50f18ed36f77f3b3aa0",
+      "sourceSha256": "4cff2988fb55b5c82256f77aceb2e9ceb5c43741e856fed6fb88335e4833de11",
+      "identityReference": null,
+      "atlas": [
+        768,
+        768
+      ],
+      "cell": [
+        96,
+        144
+      ],
+      "direction": "front",
+      "frames": [
+        {
+          "name": "standing",
+          "rect": [
+            0,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            15,
+            15,
+            67,
+            120
+          ],
+          "sourceRect": [
+            96,
+            83,
+            373,
+            671
+          ]
+        },
+        {
+          "name": "sitting",
+          "rect": [
+            96,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            18,
+            30,
+            60,
+            105
+          ],
+          "sourceRect": [
+            545,
+            111,
+            370,
+            643
+          ]
+        },
+        {
+          "name": "walk-a",
+          "rect": [
+            192,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            17,
+            24,
+            62,
+            111
+          ],
+          "sourceRect": [
+            101,
+            797,
+            374,
+            671
+          ]
+        },
+        {
+          "name": "walk-b",
+          "rect": [
+            288,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            17,
+            24,
+            62,
+            111
+          ],
+          "sourceRect": [
+            548,
+            798,
+            373,
+            670
+          ]
+        }
+      ],
+      "alpha": {
+        "transparent": 570024,
+        "partial": 18843,
+        "opaque": 957
+      },
+      "maxBytes": 50000,
       "generator": "built-in image_gen",
       "scale": 3,
       "quality": 88
