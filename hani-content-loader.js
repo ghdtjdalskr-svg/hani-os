@@ -36,14 +36,25 @@
     return clean;
   }
 
-  async function requestJson(url, validate) {
+  async function requestJson(url, validate, timeoutMs) {
     if (typeof global.fetch !== "function") {
       throw new Error("Global fetch is not available");
     }
-    const res = await global.fetch(url, {
-      cache: "no-store",
-      credentials: "omit"
-    });
+    const init = { cache: "no-store", credentials: "omit" };
+    let timer = null;
+    if (typeof timeoutMs === "number" && timeoutMs > 0 && typeof global.AbortController === "function" && typeof global.setTimeout === "function") {
+      const controller = new global.AbortController();
+      init.signal = controller.signal;
+      timer = global.setTimeout(() => controller.abort(), timeoutMs);
+    }
+    try {
+      return await readJson(await global.fetch(url, init), validate);
+    } finally {
+      if (timer !== null && typeof global.clearTimeout === "function") global.clearTimeout(timer);
+    }
+  }
+
+  async function readJson(res, validate) {
     if (!res || res.ok === false || (typeof res.status === "number" && res.status !== 200)) {
       const status = res && typeof res.status === "number" ? res.status : "unknown";
       throw new Error("Content HTTP " + status);
@@ -67,15 +78,16 @@
     const primaryUrl = HANI_CONTENT_BASE + cleanPath;
     const fallbackUrl = typeof opts.fallbackUrl === "string" ? opts.fallbackUrl.trim() : "";
     const validate = opts.validate;
+    const timeoutMs = opts.timeoutMs;
 
     try {
-      const data = await requestJson(primaryUrl, validate);
+      const data = await requestJson(primaryUrl, validate, timeoutMs);
       return { data, source: "content" };
     } catch (primaryError) {
       if (!fallbackUrl) {
         throw primaryError;
       }
-      const data = await requestJson(fallbackUrl, validate);
+      const data = await requestJson(fallbackUrl, validate, timeoutMs);
       return { data, source: "fallback" };
     }
   }
