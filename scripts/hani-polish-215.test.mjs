@@ -9,7 +9,7 @@ import http from 'node:http';
 import {pathToFileURL} from 'node:url';
 import {collectReferences} from './hani-runtime-closure.mjs';
 const root=path.resolve(import.meta.dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
-const code=read('hani-main.js'),data=JSON.parse(read('assets/data/ai-team-status.json'));
+const code=read('hani-main.js'),data=JSON.parse(read('assets/data/ai-team-status.json')),liveData=JSON.parse(read('content/status/ai-team-status.json'));
 const keys=['seoyun','doyeon','gemini','work-hani','work-yuri','work-arin','work-hina'];
 const ids=['seoyun','dohyun','serin','hani','yuri','arin','hina'];
 const out=path.join(root,'artifacts/polish-215');fs.mkdirSync(out,{recursive:true});
@@ -62,7 +62,7 @@ try{
  for(const width of [390,1440]){
   const context=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce',serviceWorkers:'block'});
   await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
-  let feedCalls=0;await context.route('**/assets/data/ai-team-status.json',r=>{feedCalls++;return r.continue()});
+  let feedCalls=0;await context.route(/\/(?:assets\/data|content\/status)\/ai-team-status\.json(?:\?.*)?$/,r=>{feedCalls++;return r.continue()});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(origin);await page.waitForFunction(()=>typeof unlockLoginGate==='function'&&typeof aiTeamStatus!=='undefined'&&!!aiTeamStatus);
   await page.evaluate(()=>{unlockLoginGate();cloudStopAutoSync();document.documentElement.dataset.theme='light';document.documentElement.dataset.finish='pure-white';document.body.dataset.finishActive='true';});
@@ -90,7 +90,7 @@ try{
    const card=page.locator(`#developmentTeamList [data-team-key="${keys[i]}"]`);await card.click();
    await page.waitForFunction(()=>[...document.querySelectorAll('#aiWork [data-development-portrait]')].every(x=>x.complete&&x.naturalWidth>0));
    assert.equal(await page.locator('#developmentTeamProfilePanel img').getAttribute('src'),`./assets/profiles/hani-profile-${ids[i]}.webp`);
-   const row=data.members.find(x=>x.id===ids[i]),text=await page.locator('#developmentTeamProfilePanel').textContent();
+   const row=liveData.members.find(x=>x.id===ids[i]),text=await page.locator('#developmentTeamProfilePanel').textContent();
    for(const value of [...row.now,...row.recent,...row.next,row.role])assert.ok(text.includes(value),value);
    assert.doesNotMatch(text,/v2.9.205|2026-10-11|COMING SOON/);
   }
@@ -104,13 +104,13 @@ try{
   assert.deepEqual(await page.evaluate(()=>polishWrites.filter(x=>x.key!=='hani_os_navigation_v1')),[]);assert.equal(feedCalls,1);
   // Feed is authoritative: changed fixture fields appear as text, without executing HTML.
   const changed=structuredClone(data);changed.updatedAt='2026-10-17';Object.assign(changed.members[0],{role:'배포 팀장 · 동적 역할',now:['<img src=x onerror="window.polishXss=1">'],recent:['동적 최근 진행'],next:['동적 다음 행동']});
-  await context.route('**/assets/data/ai-team-status.json',r=>r.fulfill({json:changed}));
+  await context.route(/\/(?:assets\/data|content\/status)\/ai-team-status\.json(?:\?.*)?$/,r=>r.fulfill({json:changed}));
   await page.evaluate(async()=>{aiTeamStatusPromise=null;await loadAiTeamStatus();openTeamProfile('seoyun')});
   assert.match(await page.locator('#aiTeamStatusSummary').textContent(),/2026-10-17/);assert.equal(await page.evaluate(()=>!!window.polishXss),false);
   assert.ok((await page.locator('#developmentTeamProfilePanel').textContent()).includes(changed.members[0].now[0]));
   assert.equal(await page.locator('#developmentTeamList img').count(),7,'feed HTML escaped');
   for(const failure of ['http','json','shape']){
-   await context.route('**/assets/data/ai-team-status.json',r=>failure==='http'?r.fulfill({status:503,body:'unavailable'}):failure==='json'?r.fulfill({contentType:'application/json',body:'{broken'}):r.fulfill({json:{}}));
+   await context.route(/\/(?:assets\/data|content\/status)\/ai-team-status\.json(?:\?.*)?$/,r=>failure==='http'?r.fulfill({status:503,body:'unavailable'}):failure==='json'?r.fulfill({contentType:'application/json',body:'{broken'}):r.fulfill({json:{}}));
    await page.evaluate(async()=>{aiTeamStatusPromise=null;await loadAiTeamStatus();openTeamProfile('doyeon')});
    assert.equal(await page.locator('#aiTeamStatusSummary').textContent(),'현황을 불러오지 못했어요');
    const text=await page.locator('#developmentTeamProfilePanel').textContent();assert.match(text,/현황을 불러오지 못했어요/);assert.doesNotMatch(text,/205|209|2026-10-11|동적/);

@@ -5140,16 +5140,23 @@ async function loadAiTeamRelease(){
 globalThis.addEventListener?.('hani-release-catalog-ready',loadAiTeamRelease);
 function developmentMemberStatus(member){return aiTeamStatus?.members.find(row=>row.id===member.imageKey)}
 function developmentMemberView(member){const status=developmentMemberStatus(member);return {...member,role:status?.role||member.role,desc:status?status.now[0]+" · 업무 내용은 "+aiTeamStatus.updatedAt+" 기준":"현황을 불러오지 못했어요"}}
+function validAiTeamStatus(data){
+  if(!data||typeof data.updatedAt!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(data.updatedAt)||!/^2\.9\.\d+$/.test(data.productionVersion)||!Array.isArray(data.members))return false;
+  for(const member of developmentTeam){const rows=data.members.filter(row=>row?.id===member.imageKey),row=rows[0];if(rows.length!==1||typeof row.role!=='string'||!row.role.trim()||!['now','recent','next'].every(key=>Array.isArray(row[key])&&row[key].length&&row[key].every(value=>typeof value==='string'&&value.trim())))return false;}
+  return true;
+}
 function loadAiTeamStatus(){
   if(aiTeamStatusPromise)return aiTeamStatusPromise;
   aiTeamStatusPromise=(async()=>{
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000),loader=globalThis.HaniContentLoader;
     try{
-      const response=await fetch('./assets/data/ai-team-status.json',{cache:'no-store',signal:controller.signal});
+      let data;
+      // 11/29 content split 1-a: read content/ first, keep the old feed as fallback; same all-or-nothing check
+      if(loader)data=(await loader.fetchJson('status/ai-team-status.json',{fallbackUrl:'./assets/data/ai-team-status.json',validate:validAiTeamStatus,timeoutMs:8000})).data;
+      else{const response=await fetch('./assets/data/ai-team-status.json',{cache:'no-store',signal:controller.signal});
       if(!response.ok)throw new Error('AI team status unavailable');
-      const data=await response.json();
-      if(!data||typeof data.updatedAt!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(data.updatedAt)||!/^2\.9\.\d+$/.test(data.productionVersion)||!Array.isArray(data.members))throw new Error('Invalid AI team status');
-      for(const member of developmentTeam){const rows=data.members.filter(row=>row?.id===member.imageKey),row=rows[0];if(rows.length!==1||typeof row.role!=='string'||!row.role.trim()||!['now','recent','next'].every(key=>Array.isArray(row[key])&&row[key].length&&row[key].every(value=>typeof value==='string'&&value.trim())))throw new Error('Invalid AI team member');}
+      data=await response.json();}
+      if(!validAiTeamStatus(data))throw new Error('Invalid AI team status');
       aiTeamStatus=data;
     }catch(_){aiTeamStatus=null}finally{clearTimeout(timer)}
     await loadAiTeamRelease();renderAiTeamStatusSummary();
