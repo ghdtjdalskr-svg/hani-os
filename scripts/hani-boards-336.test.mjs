@@ -143,7 +143,7 @@ test('F: step journey uses entered km only, with correct stop boundaries, and sa
   assert.ok(html.includes('id="exerciseStepJourney"'));
   let saves = 0;
   const ctx = vm.createContext({ n: v => Number(v) || 0, esc: s => String(s ?? ''), save: () => { saves++; }, commit: () => { saves++; } });
-  vm.runInContext(extractSlice(js, 'const STEP_JOURNEY_STOPS=', 'function renderExercise(){') + ';globalThis.STOPS=STEP_JOURNEY_STOPS', ctx);
+  vm.runInContext(extractSlice(js, 'const STEP_JOURNEY_STOPS=', 'function drawExercise(){') + ';globalThis.STOPS=STEP_JOURNEY_STOPS', ctx);
   assert.deepEqual(JSON.parse(JSON.stringify(ctx.STOPS)), [['수원', 34], ['천안', 84], ['대전', 140], ['대구', 238], ['부산', 325]]);
   const at = km => ctx.stepJourney([{ distance: km, steps: 1000 }]);
   const empty = ctx.stepJourney([]);
