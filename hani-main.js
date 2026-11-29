@@ -3931,6 +3931,7 @@ function renderLedger(){
   renderChibiNote("ledgerChibiNote",$("ledgerDetailTable"),"jieun-think","지은 · 이번 달 소비 기록을 남겨봐요.",items.length===0);
   $("ledgerItemCount").textContent=`전체 ${items.length}건 중 ${visibleItems.length}건`;
   const editing=ledgerEditMonth===month;document.querySelector(".ledger-detail-card")?.classList.toggle("editing",editing);$("ledgerEditModeBar").hidden=!editing;
+  const detailEditBtn=$("ledgerDetailEditBtn");if(detailEditBtn){const canEdit=!editing&&items.length>0;detailEditBtn.dataset.ledgerEdit=canEdit?month:"";detailEditBtn.hidden=!canEdit;detailEditBtn.disabled=!canEdit}
   $("ledgerItemRows").innerHTML=visibleItems.map(x=>`<tr>
     <td>${esc(x.date||"-")}</td><td><b>${esc(x.content||x.detail||"-")}</b>${x.category==='special'?' <span class="pill ledger-special-badge">특수</span>':''}</td><td>${esc(x.payment||"-")}</td>
     <td><span class="money-category-pill ${esc(x.category)}">${LEDGER_CATEGORY_LABELS[x.category]}</span></td><td>${esc(x.subcategory||"-")}</td><td>${esc(x.detail||"-")}</td><td>${won(x.amount)}</td><td>${won(x.reimbursement)}</td><td>${esc(x.note||"-")}</td>${editing?`<td class="ledger-manage-column"><div class="ledger-item-actions"><button class="btn sm" ${recordIdAttributes("data-ledger-item-edit",x.id)}>수정</button><button class="btn sm danger" ${recordIdAttributes("data-ledger-item-delete",x.id)}>삭제</button></div></td>`:""}
@@ -3943,7 +3944,7 @@ function renderLedger(){
     <div class="actions"><button class="btn sm" data-ledger-open="${esc(r.month)}">열기</button><button class="btn sm finance" data-ledger-edit="${esc(r.month)}">수정</button><button class="btn sm danger" ${recordIdAttributes("data-ledger-month-delete",r.id)}>삭제</button></div>
   </div>`}).join("")||'<div class="money-empty">월간 결산을 시작하면 여기에 기록이 쌓입니다.</div>';
   document.querySelectorAll("[data-ledger-open]").forEach(b=>b.onclick=()=>{ledgerEditMonth="";state.ui.ledgerMonth=b.dataset.ledgerOpen;save();resetLedgerItemForm();renderLedger();setTimeout(drawLedgerTrend,30);window.scrollTo({top:0,behavior:"smooth"})});
-  document.querySelectorAll("[data-ledger-edit]").forEach(b=>b.onclick=()=>{ledgerEditMonth=b.dataset.ledgerEdit;state.ui.ledgerMonth=ledgerEditMonth;save();resetLedgerItemForm();renderLedger();document.querySelector(".ledger-detail-card")?.scrollIntoView({behavior:"smooth",block:"start"})});
+  document.querySelectorAll("[data-ledger-edit]").forEach(b=>b.onclick=()=>{const target=b.dataset.ledgerEdit;if(!target)return;ledgerEditMonth=target;state.ui.ledgerMonth=ledgerEditMonth;save();resetLedgerItemForm();renderLedger();document.querySelector(".ledger-detail-card")?.scrollIntoView({behavior:"smooth",block:"start"})});
   document.querySelectorAll("[data-ledger-item-edit]").forEach(b=>b.onclick=()=>openLedgerItemEditor(b.dataset.ledgerItemEdit));
   document.querySelectorAll("[data-ledger-item-delete]").forEach(b=>b.onclick=async()=>{const rec=ledgerFind(),item=rec?.items?.find(x=>x.id===b.dataset.ledgerItemDelete);if(!item||ledgerEditMonth!==rec.month)return;if(!await confirmRecordDelete(item,'소비 항목'))return;rec.items=rec.items.filter(x=>x.id!==item.id);rec.updatedAt=new Date().toISOString();commit("소비 항목을 삭제했습니다.")});
   document.querySelectorAll("[data-ledger-month-delete]").forEach(b=>b.onclick=async()=>{const r=state.ledgerMonths.find(x=>x.id===b.dataset.ledgerMonthDelete);if(!r)return;if(!await confirmRecordDelete(r,'월간 소비 결산','이 결산의 모든 소비 항목도 삭제됩니다.'))return;state.ledgerMonths=state.ledgerMonths.filter(x=>x.id!==r.id);if(state.ui.ledgerMonth===r.month)state.ui.ledgerMonth=monthKeyNow();commit("월간 소비 결산을 삭제했습니다.")});
@@ -4299,7 +4300,19 @@ $("addBody").onclick=saveEntry($("addBody"),()=>{const weight=optionalNumber($("
 $("editWeightGoals").onclick=()=>{$("heightCm").value=state.profile.heightCm;$("weightGoal1").value=state.goals.weight1;$("weightGoal2").value=state.goals.weight2;openModal("weightGoalModal")};
 $("saveWeightGoals").onclick=saveEntry($("saveWeightGoals"),()=>{const h=n($("heightCm").value),a=n($("weightGoal1").value),b=n($("weightGoal2").value);if(h<=0||a<=0||b<=0)return alert("키와 목표 체중을 입력하세요.");state.profile.heightCm=h;state.goals.weight1=a;state.goals.weight2=b;state.body=state.body.map(r=>normalizeBodyRecord(r,h));closeModal("weightGoalModal");commit("신체 설정을 수정했습니다.")});
 
+// Display only. Straight-line km between Seoul City Hall and each city hall (rounded); walked km come only from entered distances.
+const STEP_JOURNEY_STOPS=Object.freeze([['수원',34],['천안',84],['대전',140],['대구',238],['부산',325]]);
+function stepJourney(yearRows){
+  const rows=Array.isArray(yearRows)?yearRows:[],km=Math.round(rows.reduce((s,r)=>s+n(r?.distance),0)*100)/100,missing=rows.filter(r=>n(r?.steps)>0&&!(n(r?.distance)>0)).length;
+  const next=STEP_JOURNEY_STOPS.find(([,d])=>km<d)||null,reached=STEP_JOURNEY_STOPS.filter(([,d])=>km>=d).length,last=STEP_JOURNEY_STOPS[STEP_JOURNEY_STOPS.length-1],show=x=>x.toFixed(1).replace(/\.0$/,'');
+  const line=!(km>0)?'오빠, 걸은 거리(km)를 적으면 여행이 시작돼요. 오늘 10분만 같이 걸어요!':next?`오빠, ${reached?STEP_JOURNEY_STOPS[reached-1][0]+'까지 왔어요! ':''}${next[0]}까지 약 ${show(Math.max(.1,next[1]-km))}km 남았어요.`:`오빠, 서울에서 ${last[0]}까지 완주했어요! 정말 최고예요 🎉`;
+  return {km,kmText:show(km),missing,reached,next:next?next[0]:null,line};
+}
+function stepJourneyMarkup(j){
+  return `<div class="step-journey-head"><img src="./assets/profiles/thumb/hani-profile-naeun-256.webp" alt="" width="44" height="44" loading="lazy"><div><h4>나은의 걸음 여행 · 올해 ${j.kmText}km</h4><p>${esc(j.line)}</p></div></div><ol class="step-journey-stops">${STEP_JOURNEY_STOPS.map(([name,d],i)=>`<li class="${i<j.reached?'is-reached':''}">${i<j.reached?'✅ ':''}${name}<small>약 ${d}km</small></li>`).join('')}</ol><p class="step-journey-basis">서울에서 각 도시까지 시청 간 직선거리예요. 걸은 거리(km)를 적은 날만 더해요.${j.missing?` 걸음 수만 있는 ${j.missing}일은 빠졌어요.`:''}</p>`;
+}
 function renderExercise(){
+  if($('exerciseStepJourney'))$('exerciseStepJourney').innerHTML=stepJourneyMarkup(stepJourney(lifePeriodRows(state.exercise||[],'year')));
   if($('exerciseStepCalendar'))$('exerciseStepCalendar').innerHTML=stepCalendarMarkup(stepCalendarData(state.exercise,state.ui.exercisePeriod||'year'));
   if(!exerciseChanged.size)loadExerciseDate();
   const allRows=[...(state.exercise||[])].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))),period=state.ui.exercisePeriod||'year',rows=exercisePeriodRows(allRows),totalSteps=rows.reduce((s,r)=>s+n(r.steps),0),totalDistance=rows.reduce((s,r)=>s+n(r.distance),0),strengthDays=rows.filter(r=>r.strength).length,stepDays=rows.filter(r=>n(r.steps)>0),avgSteps=stepDays.length?Math.round(totalSteps/stepDays.length):0;
@@ -4803,9 +4816,10 @@ const DIARY_MOODS={happy:"😊",calm:"🙂",excited:"🤩",tired:"😮‍💨",s
 let activeDiaryId=null;
 function diaryMoodIcon(key){return DIARY_MOODS[key]||DIARY_MOODS.neutral}
 function diaryCard(d){return `<article class="diary-card phase1-post-row"><div class="diary-mood">${diaryMoodIcon(d.mood)}</div><div class="phase1-post-main"><div class="diary-date">${esc(d.date||'')} · ${d.updatedAt&&d.updatedAt!==d.createdAt?'수정됨':'작성'}</div><h4>${esc(d.title||'제목 없는 일기')}</h4><div class="diary-preview">${esc(d.content||'')}</div></div><div class="diary-actions"><button class="btn sm" ${recordIdAttributes("data-diary-view",d.id)}>열어보기</button><button class="btn sm" ${recordIdAttributes("data-diary-edit",d.id)}>수정</button><button class="btn sm danger" ${recordIdAttributes("data-diary-delete",d.id)}>삭제</button></div></article>`}
-function resetDiaryForm(){["diaryEditId","diaryTitle","diaryContent"].forEach(id=>$(id).value="");$("diaryDate").value=today();$("diaryMood").value="happy";$("saveDiary").textContent="일기 저장"}
+function syncDiaryMoodPicker(mood=$("diaryMood")?.value){const picker=$("diaryMoodPicker"),select=$("diaryMood");if(!picker||!select)return null;const next=Object.prototype.hasOwnProperty.call(DIARY_MOODS,mood)?mood:select.value;if(select.value!==next)select.value=next;picker.querySelectorAll("[data-diary-mood]").forEach(btn=>{const active=btn.dataset.diaryMood===select.value;btn.setAttribute("aria-pressed",active?"true":"false")});return select.value}
+function resetDiaryForm(){["diaryEditId","diaryTitle","diaryContent"].forEach(id=>$(id).value="");$("diaryDate").value=today();$("diaryMood").value="happy";syncDiaryMoodPicker("happy");$("saveDiary").textContent="일기 저장"}
 function openDiaryDetail(id){const d=state.diaries.find(x=>x.id===id);if(!d)return;activeDiaryId=id;$("diaryModalTitle").textContent=d.title||"제목 없는 일기";$("diaryModalMood").textContent=diaryMoodIcon(d.mood);$("diaryModalDate").textContent=d.date||"";$("diaryModalContent").textContent=d.content||"";openModal("diaryModal")}
-function editDiary(id){const d=state.diaries.find(x=>x.id===id);if(!d)return;$("diaryEditId").value=d.id;$("diaryDate").value=d.date||today();$("diaryMood").value=d.mood||"neutral";$("diaryTitle").value=d.title||"";$("diaryContent").value=d.content||"";$("saveDiary").textContent="수정 저장";closeModal("diaryModal");$("diary").scrollIntoView({behavior:"smooth"})}
+function editDiary(id){const d=state.diaries.find(x=>x.id===id);if(!d)return;$("diaryEditId").value=d.id;$("diaryDate").value=d.date||today();$("diaryMood").value=d.mood||"neutral";syncDiaryMoodPicker($("diaryMood").value);$("diaryTitle").value=d.title||"";$("diaryContent").value=d.content||"";$("saveDiary").textContent="수정 저장";closeModal("diaryModal");$("diary").scrollIntoView({behavior:"smooth"})}
 async function deleteDiary(id){if(!await confirmRecordDelete(state.diaries.find(x=>x.id===id),'일기'))return;state.diaries=state.diaries.filter(x=>x.id!==id);if(activeDiaryId===id)activeDiaryId=null;closeModal("diaryModal");commit("일기를 삭제했습니다.")}
 function renderDiary(){
   renderChibiNote("diaryChibiNote",$("diaryList"),"yoonseul-notebook","윤슬 · 오늘 한 줄부터 남겨 볼까요?",!Array.isArray(state.diaries)||state.diaries.length===0);
@@ -4822,6 +4836,8 @@ function renderDiary(){
   document.querySelectorAll('[data-diary-delete]').forEach(b=>b.onclick=()=>deleteDiary(b.dataset.diaryDelete));
 }
 $("cancelDiaryEdit").onclick=resetDiaryForm;
+$("diaryMoodPicker")?.querySelectorAll("[data-diary-mood]").forEach(btn=>btn.onclick=()=>{if(!$("diaryMood"))return;$("diaryMood").value=btn.dataset.diaryMood;syncDiaryMoodPicker(btn.dataset.diaryMood)});
+$("diaryMood")?.addEventListener("change",()=>syncDiaryMoodPicker());
 $("saveDiary").onclick=saveEntry($("saveDiary"),()=>{const title=$("diaryTitle").value.trim(),content=$("diaryContent").value.trim(),date=$("diaryDate").value||today();if(!title)return alert("일기 제목을 입력하세요.");if(!content)return alert("일기 내용을 입력하세요.");const id=$("diaryEditId").value,old=state.diaries.find(d=>d.id===id),now=new Date().toISOString(),row={id:old?.id||uid(),date,mood:$("diaryMood").value,title,content,createdAt:old?.createdAt||now,updatedAt:now};if(old)Object.assign(old,row);else state.diaries.push(row);if(commit(old?"일기를 수정했습니다.":"일기를 저장했습니다."))resetDiaryForm()});
 $("diaryModalEdit").onclick=()=>activeDiaryId&&editDiary(activeDiaryId);$("diaryModalDelete").onclick=()=>activeDiaryId&&deleteDiary(activeDiaryId);
 
@@ -5027,6 +5043,11 @@ function renderTaskDerived(model){
   slot.querySelectorAll('[data-task-learning]').forEach(b=>b.onclick=()=>{if(b.dataset.taskQuiz)window.HANI_STUDY_V02984_TEST?.openPendingQuiz(b.dataset.taskQuiz);else{showView('study');window.HANI_STUDY_V02984_TEST?.openTaskProject(b.dataset.taskLearning)}});
 }
 function renderTasks(){const model=taskReadModel(),rows=model.own.slice().sort((a,b)=>Number(a.done)-Number(b.done)||taskEffectiveDate(a).localeCompare(taskEffectiveDate(b)));$("taskCount").textContent=model.count+"개";$("taskCount").title="직접 등록한 미완료 + 오늘 실행할 자동 항목";$("taskList").innerHTML=rows.map(taskRowMarkup).join("")||'<div class="empty">직접 등록한 할 일이 없습니다.</div>';renderTaskDerived(model);document.querySelectorAll("[data-task-check]").forEach(x=>x.onchange=()=>{const t=state.tasks.find(t=>t.id===x.dataset.taskCheck);const wasDone=!!t?.done,anchor=x.getBoundingClientRect();if(t)t.done=x.checked;const ok=commit("할 일 상태를 변경했습니다.",false);if(ok&&t)window.HaniMotion?.completion('task:'+t.id,wasDone,!!t.done,anchor,'tasks')});document.querySelectorAll("[data-task-calendar-sync]").forEach(b=>b.onclick=()=>googleCalendarSyncOne(b.dataset.taskCalendarSync));document.querySelectorAll("[data-task-delete]").forEach(b=>b.onclick=async()=>{const t=state.tasks.find(t=>t.id===b.dataset.taskDelete);if(!await confirmRecordDelete(t,"할 일",taskCalendarMeta(t).eventId?"Google Calendar 일정은 자동 삭제되지 않습니다.":""))return;state.tasks=state.tasks.filter(t=>t.id!==b.dataset.taskDelete);commit("할 일을 삭제했습니다.")});renderTaskCalendarHub();renderHaniCareHome()}
+function taskDueOffsetDay(offsetDays=0,baseDay=today()){const [y,m,day]=String(baseDay||"").split("-").map(Number);if(!y||!m||!day)return today();const d=new Date(y,m-1,day+offsetDays);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+function applyTaskDueInput(value){const input=$("taskDue");if(!input)return;input.value=value;input.classList.remove("date-text-invalid");}
+if($("taskDueToday"))$("taskDueToday").onclick=()=>applyTaskDueInput(taskDueOffsetDay(0));
+if($("taskDueTomorrow"))$("taskDueTomorrow").onclick=()=>applyTaskDueInput(taskDueOffsetDay(1));
+if($("taskDueNone"))$("taskDueNone").onclick=()=>applyTaskDueInput("");
 $("addTask").onclick=saveEntry($("addTask"),()=>{const text=$("taskText").value.trim();if(!text)return alert("할 일을 입력하세요.");state.tasks.push({id:uid(),text,due:$("taskDue").value,done:false,createdAt:new Date().toISOString()});$("taskText").value="";commit("할 일을 추가했습니다.")});
 if($("taskCalendarConnect"))$("taskCalendarConnect").onclick=()=>googleCalendarRuntime.connected?googleCalendarRefreshStatus():googleCalendarConnect();
 if($("taskCalendarDisconnect"))$("taskCalendarDisconnect").onclick=()=>googleCalendarDisconnect();
