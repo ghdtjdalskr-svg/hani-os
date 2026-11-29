@@ -37,20 +37,26 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node scripts/hani-release-preqa.mjs --base "$BASE_SHA" --head "$HEAD_SHA"
+      - name: Content gate checks
+        if: steps.scope.outputs.content_only == 'true'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/hani-content-gate.mjs --base "$BASE_SHA" --head "$HEAD_SHA"
       - name: Self-test release contract
         if: steps.scope.outputs.tooling == 'true'
         run: node scripts/hani-one-pass-release.mjs --self-test
       - name: Build frozen runtime package
-        if: steps.scope.outputs.docs_only != 'true'
+        if: steps.scope.outputs.docs_only != 'true' && steps.scope.outputs.content_only != 'true'
         run: node scripts/hani-release-package.mjs build --candidate "${{ github.event.pull_request.head.sha }}" --base "${{ github.event.pull_request.base.sha }}" --output "$RUNNER_TEMP/hani-one-pass-package.json"
       - name: One-Pass Preflight
-        if: steps.scope.outputs.docs_only != 'true'
+        if: steps.scope.outputs.docs_only != 'true' && steps.scope.outputs.content_only != 'true'
         env:
           HANI_PROTECTED_WRITE_APPROVAL: ${{ vars.HANI_PROTECTED_WRITE_APPROVAL }}
           HANI_PROTECTED_WRITE_EVIDENCE: ${{ vars.HANI_PROTECTED_WRITE_EVIDENCE }}
         run: node scripts/hani-one-pass-release.mjs --package "$RUNNER_TEMP/hani-one-pass-package.json" --base "${{ github.event.pull_request.base.sha }}" > "$RUNNER_TEMP/hani-one-pass-evidence.json"
       - name: Publish immutable package and evidence
-        if: steps.scope.outputs.docs_only != 'true'
+        if: steps.scope.outputs.docs_only != 'true' && steps.scope.outputs.content_only != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: hani-one-pass-${{ github.event.pull_request.head.sha }}
