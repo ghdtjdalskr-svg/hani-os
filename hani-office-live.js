@@ -2565,6 +2565,8 @@
       const allowedIds=new Set(allowed.map(p=>p.id));
       const roomPeopleCount=(start,end)=>result.reduce((n,q)=>n+(q.start<end&&start<q.end?q.people.length:0),0);
       const anchorTaken=(anchorId,start,end)=>result.some(q=>q.start<end&&start<q.end&&q.people.some(t=>t.seat.anchor===anchorId));
+      // 12/1: groups occupy several sprites; keep a floor within its drawn capacity.
+      const floorCap=id=>floorRegistry.get(id)?.maxVisible??6,floorPeople=(floor,start,end)=>result.reduce((n,q)=>n+(q.card.floor===floor&&q.start<end&&start<q.end?q.people.length:0),0);
       const orderedRules=[...rules].sort((a,b)=>(b.priority||0)-(a.priority||0));
       for(const rule of orderedRules){
         if((rule.when.days==='weekend')!==weekend)continue;
@@ -2628,7 +2630,7 @@
             e.end=Math.max(...e.people.map(t=>t.back.at(-1).end));
             if(e.end>end)continue;
             if(result.some(q=>q.people.some(t=>roster.includes(t.id))&&e.start<q.end+rule.cooldowns.crossFloorSeconds&&q.start<e.end+rule.cooldowns.crossFloorSeconds))continue;
-            if(roomPeopleCount(e.start,e.end)+e.people.length>4)continue;
+            if(roomPeopleCount(e.start,e.end)+e.people.length>4||floorPeople(rule.floorId,e.start,e.end)+e.people.length>floorCap(rule.floorId))continue;
             if(e.people.some(t=>anchorTaken(t.seat.anchor,e.start,e.end)))continue;
             if(!reserve(e,ledger,allowed))continue;
             result.push(e);break;
@@ -2659,6 +2661,7 @@
               return e.start<q.end+cooldown&&q.start<e.end+cooldown;
             }))continue;
             if(result.some(q=>q.card.floor===e.card.floor&&q.start<e.end&&e.start<q.end)&&result.filter(q=>q.start<e.end&&e.start<q.end).length>=4)continue;
+            if(result.some(q=>q.creativeGroup&&q.card.floor===e.card.floor&&q.start<e.end&&e.start<q.end)&&floorPeople(e.card.floor,e.start,e.end)+1>floorCap(e.card.floor))continue;
             e.id=day+'|'+rule.id+'|'+id;e.creative=true;e.personalNonWork=rule.roomId!=='studio';
             if(!reserve(e,reservations,allowed))continue;
             if(lunch){e.replacesFormalId=lunch.id;ledger.push(e)}
