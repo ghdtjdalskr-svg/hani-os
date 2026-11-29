@@ -90,7 +90,10 @@
   function loadHistoryReleases(){
     if(historyReleasesRequested)return historyReleasesPromise;
     historyReleasesRequested=true;
-    return historyReleasesPromise=fetch('./assets/data/hani-history-releases-v1.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('release catalog');return r.json()}).then(value=>{
+    // 11/29 content split 1-b: content/releases first, old feed as fallback when missing or not schema 1
+    const loader=globalThis.HaniContentLoader,usable=value=>value?.schema===1&&Array.isArray(value.entries);
+    const read=loader?loader.fetchJson('releases/history-v1.json',{fallbackUrl:'./assets/data/hani-history-releases-v1.json',validate:usable,timeoutMs:8000}).then(result=>result.data):fetch('./assets/data/hani-history-releases-v1.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('release catalog');return r.json()});
+    return historyReleasesPromise=read.then(value=>{
       if(value?.schema!==1||!Array.isArray(value.entries))throw Error('release metadata');
       const validEntries=value.entries.filter(r=>/^v\d+\.\d+\.\d+$/.test(r?.id)&&typeof r.title==='string'&&/[가-힣]/.test(r.title)&&[...r.title].length<=24&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(Date.parse(r.date+'T00:00:00Z'))&&new Date(r.date+'T00:00:00Z').toISOString().slice(0,10)===r.date&&['released','pages'].includes(r.status)&&Array.isArray(r.credits));
       historyReleases=validEntries;renderOverview();return historyReleases;

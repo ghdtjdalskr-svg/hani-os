@@ -2023,7 +2023,9 @@ window.HaniMotion = Object.freeze({completion, trackGoal, countUp, refresh:refre
     update();
     const read = url => fetch(url, {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error('Helper data unavailable'); return r.json(); });
     read('./assets/data/office-tap-lines-v1.json').then(value => { bank = value; update(); }).catch(() => {});
-    read('./assets/data/hani-history-releases-v1.json').then(value => { loadNews = news(value, people()); update(); }).catch(() => { loadNews = {dot: false, text: '소식을 확인하지 못했어요.'}; update(); });
+    // 11/29 content split 1-b: same release feed as the history screen (content/ first, old feed as fallback)
+    const contentLoader = globalThis.HaniContentLoader, releases = contentLoader ? contentLoader.fetchJson('releases/history-v1.json', {fallbackUrl: './assets/data/hani-history-releases-v1.json', validate: value => Array.isArray(value?.entries), timeoutMs: 8000}).then(result => result.data) : read('./assets/data/hani-history-releases-v1.json');
+    releases.then(value => { loadNews = news(value, people()); update(); }).catch(() => { loadNews = {dot: false, text: '소식을 확인하지 못했어요.'}; update(); });
   }
   window.HaniHelperBot = Object.freeze({init, update, duty, kstDate, timeBand, greeting, help, news, slot, bubble: onViewChange, bubbleText});
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once: true}); else init();
