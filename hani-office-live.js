@@ -4683,7 +4683,8 @@
   const motion=matchMedia('(prefers-reduced-motion: reduce)');let reduced=motion.matches;
   motion.addEventListener?.('change',event=>{reduced=event.matches;if(reduced)for(const actor of actors.values()){finishTravel(actor);clearMotion(actor)}if(sceneVisible())updateBuilding(true,false)});
   const spriteEntries=new Map((assets?.sprites.entries||[]).map(e=>[e.id,e])),spriteCache=new Map();
-  const hdEntries=new Map((assets?.spritesV3?.entries||[]).filter(e=>e.scale===3&&(e.frames?.length===4||['pet-cat','pet-dog'].includes(e.id)&&e.frames?.length===10)&&e.cell?.length===2&&e.atlas?.length===2).map(e=>[e.id,e]));
+  // 11/29: sheets gained exercise poses (6 frames); accept 4+ so HD-only staff (ieum, hyejin) keep their sprite
+  const hdEntries=new Map((assets?.spritesV3?.entries||[]).filter(e=>e.scale===3&&(e.frames?.length>=4||['pet-cat','pet-dog'].includes(e.id)&&e.frames?.length===10)&&e.cell?.length===2&&e.atlas?.length===2).map(e=>[e.id,e]));
   // Seed newly registered HD-only colleagues in the existing sprite registry.
   for(const [id]of people)if(!spriteEntries.has(id)&&hdEntries.has(id))spriteEntries.set(id,hdEntries.get(id));
   const residentSlots=assets?.spritesV3?[...HaniBuildingScene.residents.people,...HaniBuildingScene.residents.companions]:[];
