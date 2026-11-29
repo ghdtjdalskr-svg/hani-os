@@ -377,6 +377,8 @@
 .hani-office-room-plate[data-tone]:not([data-brand="true"]) b{font-size:min(8px,.92cqw);letter-spacing:.04em;opacity:.78}
 .hani-office-room-plate[data-tone]:not([data-brand="true"]) small{margin-top:0;font-size:min(10px,1.12cqw);font-weight:600}
 .hani-office-room-plate[data-room-view][data-tone]:not([hidden]){width:auto!important;min-height:0;padding:.3cqw .8cqw .3cqw .3cqw;text-align:left}
+/* 11/30: the tone rules above outranked the phone rule that swaps map signs for the buttons below the map. */
+@media(max-width:700px){.hani-office-room-plate[data-room-view][data-tone]:not([data-brand="true"]):not([hidden]){display:none}}
 .hani-office-room-mobile-labels button[data-tone]{display:flex;align-items:center;justify-content:center;gap:6px;border-color:color-mix(in srgb,var(--plate-dot) 55%,transparent);border-radius:999px;background:var(--plate-bg);color:var(--plate-ink);font-weight:600}
 .hani-office-room-mobile-labels button[data-tone]::before{content:attr(data-icon);display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:var(--plate-dot);font-size:13px;line-height:1}
 
