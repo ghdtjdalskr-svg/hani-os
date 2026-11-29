@@ -1567,6 +1567,7 @@ body[data-view="monthlyReport"] #app .ui26-top{position:relative;top:auto}
 #app .ledger-practical summary{cursor:pointer;font-weight:700;padding:8px 0}
 #app #settlementQuickCheck .home-update-item{width:100%;text-align:left;margin-top:8px}
 #app #studyQuickWrong{margin:12px 0}
+@media(min-width:651px){#app #exercise>.grid>.card.sidec{order:-2}#app #exercise>.grid>.card.wide{order:-1}}
 @media(max-width:650px){
  #app #diet>.grid{display:flex;flex-direction:column}
  #app #diet>.grid>.body-quick-input{order:-2;width:100%}
