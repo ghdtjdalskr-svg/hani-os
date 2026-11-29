@@ -3931,7 +3931,7 @@ function renderLedger(){
   renderChibiNote("ledgerChibiNote",$("ledgerDetailTable"),"jieun-think","지은 · 이번 달 소비 기록을 남겨봐요.",items.length===0);
   $("ledgerItemCount").textContent=`전체 ${items.length}건 중 ${visibleItems.length}건`;
   const editing=ledgerEditMonth===month;document.querySelector(".ledger-detail-card")?.classList.toggle("editing",editing);$("ledgerEditModeBar").hidden=!editing;
-  const detailEditBtn=$("ledgerDetailEditBtn");if(detailEditBtn){const canEdit=!editing&&items.length>0;detailEditBtn.dataset.ledgerEdit=canEdit?month:"";detailEditBtn.hidden=!canEdit;detailEditBtn.disabled=!canEdit}
+  const detailEditBtn=$("ledgerDetailEditBtn");if(detailEditBtn?.dataset){const canEdit=!editing&&items.length>0;detailEditBtn.dataset.ledgerEdit=canEdit?month:"";detailEditBtn.hidden=!canEdit;detailEditBtn.disabled=!canEdit}
   $("ledgerItemRows").innerHTML=visibleItems.map(x=>`<tr>
     <td>${esc(x.date||"-")}</td><td><b>${esc(x.content||x.detail||"-")}</b>${x.category==='special'?' <span class="pill ledger-special-badge">특수</span>':''}</td><td>${esc(x.payment||"-")}</td>
     <td><span class="money-category-pill ${esc(x.category)}">${LEDGER_CATEGORY_LABELS[x.category]}</span></td><td>${esc(x.subcategory||"-")}</td><td>${esc(x.detail||"-")}</td><td>${won(x.amount)}</td><td>${won(x.reimbursement)}</td><td>${esc(x.note||"-")}</td>${editing?`<td class="ledger-manage-column"><div class="ledger-item-actions"><button class="btn sm" ${recordIdAttributes("data-ledger-item-edit",x.id)}>수정</button><button class="btn sm danger" ${recordIdAttributes("data-ledger-item-delete",x.id)}>삭제</button></div></td>`:""}
@@ -4300,6 +4300,16 @@ $("addBody").onclick=saveEntry($("addBody"),()=>{const weight=optionalNumber($("
 $("editWeightGoals").onclick=()=>{$("heightCm").value=state.profile.heightCm;$("weightGoal1").value=state.goals.weight1;$("weightGoal2").value=state.goals.weight2;openModal("weightGoalModal")};
 $("saveWeightGoals").onclick=saveEntry($("saveWeightGoals"),()=>{const h=n($("heightCm").value),a=n($("weightGoal1").value),b=n($("weightGoal2").value);if(h<=0||a<=0||b<=0)return alert("키와 목표 체중을 입력하세요.");state.profile.heightCm=h;state.goals.weight1=a;state.goals.weight2=b;state.body=state.body.map(r=>normalizeBodyRecord(r,h));closeModal("weightGoalModal");commit("신체 설정을 수정했습니다.")});
 
+function renderExercise(){
+  if($('exerciseStepJourney'))$('exerciseStepJourney').innerHTML=stepJourneyMarkup(stepJourney((state.exercise||[]).filter(r=>String(r.date||'').startsWith(today().slice(0,4)))));
+  if($('exerciseStepCalendar'))$('exerciseStepCalendar').innerHTML=stepCalendarMarkup(stepCalendarData(state.exercise,state.ui.exercisePeriod||'year'));
+  if(!exerciseChanged.size)loadExerciseDate();
+  const allRows=[...(state.exercise||[])].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))),period=state.ui.exercisePeriod||'year',rows=exercisePeriodRows(allRows),totalSteps=rows.reduce((s,r)=>s+n(r.steps),0),totalDistance=rows.reduce((s,r)=>s+n(r.distance),0),strengthDays=rows.filter(r=>r.strength).length,stepDays=rows.filter(r=>n(r.steps)>0),avgSteps=stepDays.length?Math.round(totalSteps/stepDays.length):0;
+  if($('exercisePeriod'))$('exercisePeriod').value=period;if($('exerciseSummaryPeriod'))$('exerciseSummaryPeriod').textContent=`${lifePeriodLabel(period)} 기준`;if($('exercisePeriodBasis'))$('exercisePeriodBasis').textContent=`${lifePeriodBasis(period)} · 전체 기록 ${allRows.length}건`;
+  $('exerciseStats').innerHTML=[['기록 일수',rows.length+'일'],['총 걸음',totalSteps.toLocaleString()+'보'],['하루 평균 걸음',avgSteps.toLocaleString()+'보'],['총 거리',totalDistance.toFixed(1)+'km'],['근력운동',strengthDays+'일']].map(([l,v])=>`<div class="stat"><div class="label">${l}</div><div class="value">${v}</div></div>`).join('');
+  const ordered=[...rows].reverse(),pageData=uiPageSlice('exercise',ordered,uiPageSize(8,5));$('exerciseCount').textContent=`${rows.length}건 · 전체 ${allRows.length}건`;$('exerciseRows').innerHTML=pageData.rows.map(r=>`<tr><td>${esc(r.date)}</td><td>${n(r.steps).toLocaleString()}보</td><td>${n(r.distance).toFixed(2)}km</td><td>${r.strength?'✅ 했음':'—'}</td><td>${esc(r.note||'')||'—'}</td><td><button class="btn sm danger" ${recordIdAttributes("data-delete-exercise",r.id)}>삭제</button></td></tr>`).join('')||'<tr><td colspan="6">선택한 기간에 운동 기록이 없습니다.</td></tr>';uiMountPagination($('exerciseRows'),'exercise',pageData,renderExercise,'건');
+  document.querySelectorAll('[data-delete-exercise]').forEach(b=>b.onclick=async()=>{const record=state.exercise.find(r=>r.id===b.dataset.deleteExercise);if(!await confirmRecordDelete(record,'운동 기록'))return;state.exercise=state.exercise.filter(r=>r.id!==b.dataset.deleteExercise);commit('운동 기록을 삭제했습니다.')});if($('exercisePeriod'))$('exercisePeriod').onchange=()=>{state.ui.exercisePeriod=$('exercisePeriod').value;uiResetPage('exercise');save();renderExercise()};drawExercise();
+}
 // Display only. Straight-line km between Seoul City Hall and each city hall (rounded); walked km come only from entered distances.
 const STEP_JOURNEY_STOPS=Object.freeze([['수원',34],['천안',84],['대전',140],['대구',238],['부산',325]]);
 function stepJourney(yearRows){
@@ -4310,16 +4320,6 @@ function stepJourney(yearRows){
 }
 function stepJourneyMarkup(j){
   return `<div class="step-journey-head"><img src="./assets/profiles/thumb/hani-profile-naeun-256.webp" alt="" width="44" height="44" loading="lazy"><div><h4>나은의 걸음 여행 · 올해 ${j.kmText}km</h4><p>${esc(j.line)}</p></div></div><ol class="step-journey-stops">${STEP_JOURNEY_STOPS.map(([name,d],i)=>`<li class="${i<j.reached?'is-reached':''}">${i<j.reached?'✅ ':''}${name}<small>약 ${d}km</small></li>`).join('')}</ol><p class="step-journey-basis">서울에서 각 도시까지 시청 간 직선거리예요. 걸은 거리(km)를 적은 날만 더해요.${j.missing?` 걸음 수만 있는 ${j.missing}일은 빠졌어요.`:''}</p>`;
-}
-function renderExercise(){
-  if($('exerciseStepJourney'))$('exerciseStepJourney').innerHTML=stepJourneyMarkup(stepJourney(lifePeriodRows(state.exercise||[],'year')));
-  if($('exerciseStepCalendar'))$('exerciseStepCalendar').innerHTML=stepCalendarMarkup(stepCalendarData(state.exercise,state.ui.exercisePeriod||'year'));
-  if(!exerciseChanged.size)loadExerciseDate();
-  const allRows=[...(state.exercise||[])].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))),period=state.ui.exercisePeriod||'year',rows=exercisePeriodRows(allRows),totalSteps=rows.reduce((s,r)=>s+n(r.steps),0),totalDistance=rows.reduce((s,r)=>s+n(r.distance),0),strengthDays=rows.filter(r=>r.strength).length,stepDays=rows.filter(r=>n(r.steps)>0),avgSteps=stepDays.length?Math.round(totalSteps/stepDays.length):0;
-  if($('exercisePeriod'))$('exercisePeriod').value=period;if($('exerciseSummaryPeriod'))$('exerciseSummaryPeriod').textContent=`${lifePeriodLabel(period)} 기준`;if($('exercisePeriodBasis'))$('exercisePeriodBasis').textContent=`${lifePeriodBasis(period)} · 전체 기록 ${allRows.length}건`;
-  $('exerciseStats').innerHTML=[['기록 일수',rows.length+'일'],['총 걸음',totalSteps.toLocaleString()+'보'],['하루 평균 걸음',avgSteps.toLocaleString()+'보'],['총 거리',totalDistance.toFixed(1)+'km'],['근력운동',strengthDays+'일']].map(([l,v])=>`<div class="stat"><div class="label">${l}</div><div class="value">${v}</div></div>`).join('');
-  const ordered=[...rows].reverse(),pageData=uiPageSlice('exercise',ordered,uiPageSize(8,5));$('exerciseCount').textContent=`${rows.length}건 · 전체 ${allRows.length}건`;$('exerciseRows').innerHTML=pageData.rows.map(r=>`<tr><td>${esc(r.date)}</td><td>${n(r.steps).toLocaleString()}보</td><td>${n(r.distance).toFixed(2)}km</td><td>${r.strength?'✅ 했음':'—'}</td><td>${esc(r.note||'')||'—'}</td><td><button class="btn sm danger" ${recordIdAttributes("data-delete-exercise",r.id)}>삭제</button></td></tr>`).join('')||'<tr><td colspan="6">선택한 기간에 운동 기록이 없습니다.</td></tr>';uiMountPagination($('exerciseRows'),'exercise',pageData,renderExercise,'건');
-  document.querySelectorAll('[data-delete-exercise]').forEach(b=>b.onclick=async()=>{const record=state.exercise.find(r=>r.id===b.dataset.deleteExercise);if(!await confirmRecordDelete(record,'운동 기록'))return;state.exercise=state.exercise.filter(r=>r.id!==b.dataset.deleteExercise);commit('운동 기록을 삭제했습니다.')});if($('exercisePeriod'))$('exercisePeriod').onchange=()=>{state.ui.exercisePeriod=$('exercisePeriod').value;uiResetPage('exercise');save();renderExercise()};drawExercise();
 }
 function drawExercise(){
   const rows=exercisePeriodRows(state.exercise||[]);
