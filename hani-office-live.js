@@ -2562,9 +2562,82 @@
       const weekend=[0,6].includes(new Date(day+'T00:00:00Z').getUTCDay()),result=[];
       // Formal group meetings/rest outrank programs; desk expressions yield.
       const locked=events.filter(e=>{const a=actions.get(e.actionId);return a?.layer>=3||a?.personalNonWork}),ledger=[...locked,...outings.filter(e=>e.patrol||e.report||e.visitor||e.guestId)];
-      for(const rule of rules){
+      const allowedIds=new Set(allowed.map(p=>p.id));
+      const roomPeopleCount=(start,end)=>result.reduce((n,q)=>n+(q.start<end&&start<q.end?q.people.length:0),0);
+      const anchorTaken=(anchorId,start,end)=>result.some(q=>q.start<end&&start<q.end&&q.people.some(t=>t.seat.anchor===anchorId));
+      // 12/1: groups occupy several sprites; keep a floor within its drawn capacity.
+      const floorCap=id=>floorRegistry.get(id)?.maxVisible??6,floorPeople=(floor,start,end)=>result.reduce((n,q)=>n+(q.card.floor===floor&&q.start<end&&start<q.end?q.people.length:0),0);
+      const orderedRules=[...rules].sort((a,b)=>(b.priority||0)-(a.priority||0));
+      for(const rule of orderedRules){
         if((rule.when.days==='weekend')!==weekend)continue;
-        const [begin,end]=rule.when.timeWindows[0].map(t=>minute(t)*60),people=rule.who.optional.filter(id=>allowed.some(p=>p.id===id));
+        const [begin,end]=rule.when.timeWindows[0].map(t=>minute(t)*60);
+        if(rule.who?.required?.length||rule.beats){
+          const req=rule.who.required||[];
+          if(req.some(id=>!allowedIds.has(id)))continue;
+          const opt=(rule.who.optional||[]).filter(id=>allowedIds.has(id)&&!req.includes(id));
+          const roster=[...req,...opt].slice(0,rule.who.maxParticipants||req.length+opt.length);
+          if(roster.length<(rule.who.minParticipants||1))continue;
+          const targets=roster.map((id,i)=>rule.where.anchors[i%rule.where.anchors.length]);
+          const stay=rule.durationSeconds[0]+seed(day+'|'+rule.id+'|stay')%(rule.durationSeconds[1]-rule.durationSeconds[0]+1);
+          const span=Math.max(0,end-begin-stay),slotSpan=Math.min(960,Math.max(60,span-900));
+          const baseOffset=rule.trigger?.mode==='deterministic_slot'&&span>=900?900+(seed(day+'|'+rule.id+'|slot')%slotSpan):seed(day+'|'+rule.id+'|slot')%Math.max(60,Math.floor(span/2));
+          const baseStart=begin+Math.floor(baseOffset/60)*60;
+          const starts=[baseStart];
+          for(let d=60;baseStart+d<end||baseStart-d>=begin;d+=60){
+            if(baseStart+d<end)starts.push(baseStart+d);
+            if(baseStart-d>=begin)starts.push(baseStart-d);
+          }
+          const card={id:rule.id,kind:'program',floor:rule.floorId,room:rule.roomId,slots:rule.where.anchors,pose:'stand',go:rule.go,at:rule.lines};
+          for(const start of starts){
+            const trips=roster.map((id,i)=>{
+              const p=personById.get(id),target=targets[i],a=anchors.get(target);
+              const c={...card,pose:a.posture==='sitting'?'sit':'stand'};
+              return excursion(id,homeAt(p,start),c,target,start+i*1.5,stay,day,null,end);
+            });
+            if(trips.some(t=>!t))continue;
+            const e={...trips[0],id:day+'|'+rule.id+'|group',start,people:trips.flatMap(t=>t.people),creative:true,creativeGroup:true,personalNonWork:rule.roomId!=='studio',beats:rule.beats,beatRoster:roster,
+              resources:[...new Set(trips.flatMap(t=>t.resources))],floors:[...new Set(trips.flatMap(t=>t.floors))]};
+            const outOrder=travelOrder(e.people,'outbound'),usedOut=[];
+            for(let idx=0;idx<outOrder.length;idx++){
+              const t=outOrder[idx],tPoint=pixels([t.seat.x,t.seat.y]),tFloor=anchors.get(t.seat.anchor).floor;
+              let crossArrival=-Infinity;
+              for(let j=0;j<idx;j++){
+                const m=outOrder[j];
+                const crosses=m.outbound.slice(1).some((to,k)=>{const from=m.outbound[k];if(from.floor!==tFloor||to.floor!==tFloor)return false;
+                  const a=pixels(visualPoint(from)),b=pixels(visualPoint(to)),dx=b[0]-a[0],dy=b[1]-a[1],len=dx*dx+dy*dy,u=len?Math.max(0,Math.min(1,((tPoint[0]-a[0])*dx+(tPoint[1]-a[1])*dy)/len)):0;
+                  return Math.hypot(a[0]+u*dx-tPoint[0],a[1]+u*dy-tPoint[1])<24.01;
+                });
+                if(crosses)crossArrival=Math.max(crossArrival,m.out.at(-1).end+.2);
+              }
+              if(crossArrival>t.out.at(-1).end){const waitAtHome=crossArrival-t.out.at(-1).end;for(const l of t.out){l.start+=waitAtHome;l.end+=waitAtHome}}
+              // 12/1: a member who must yield waits at the desk, never mid-route;
+              // a mid-route dwell is not a leg, so it could stand on a shared node.
+              for(let settled=false;!settled;){
+                settled=true;
+                for(const leg of t.out){
+                  const duration=leg.end-leg.start;let b=leg.start;
+                  for(const other of usedOut)if((leg.from===other.from||leg.from===other.to||leg.to===other.from||leg.to===other.to)&&b<other.end+.4&&other.start<b+duration)b=Math.max(b,other.end+.4);
+                  if(b>leg.start){const shift=b-leg.start;for(const l of t.out){l.start+=shift;l.end+=shift}settled=false;break}
+                }
+              }
+              usedOut.push(...t.out);
+            }
+            e.performStart=Math.max(...e.people.map(t=>t.out.at(-1).end));
+            const commonEnd=e.performStart+stay;
+            e.performEnd=commonEnd;
+            let cursor=commonEnd;
+            for(const t of travelOrder(e.people,'inbound')){const shift=cursor-t.back[0].start;for(const l of t.back){l.start+=shift;l.end+=shift}cursor=t.back.at(-1).end}
+            e.end=Math.max(...e.people.map(t=>t.back.at(-1).end));
+            if(e.end>end)continue;
+            if(result.some(q=>q.people.some(t=>roster.includes(t.id))&&e.start<q.end+rule.cooldowns.crossFloorSeconds&&q.start<e.end+rule.cooldowns.crossFloorSeconds))continue;
+            if(roomPeopleCount(e.start,e.end)+e.people.length>4||floorPeople(rule.floorId,e.start,e.end)+e.people.length>floorCap(rule.floorId))continue;
+            if(e.people.some(t=>anchorTaken(t.seat.anchor,e.start,e.end)))continue;
+            if(!reserve(e,ledger,allowed))continue;
+            result.push(e);break;
+          }
+          continue;
+        }
+        const people=rule.who.optional.filter(id=>allowedIds.has(id));
         let booked=0;
         for(const id of people){
           if(booked>=rule.who.maxParticipants)break;
@@ -2588,6 +2661,7 @@
               return e.start<q.end+cooldown&&q.start<e.end+cooldown;
             }))continue;
             if(result.some(q=>q.card.floor===e.card.floor&&q.start<e.end&&e.start<q.end)&&result.filter(q=>q.start<e.end&&e.start<q.end).length>=4)continue;
+            if(result.some(q=>q.creativeGroup&&q.card.floor===e.card.floor&&q.start<e.end&&e.start<q.end)&&floorPeople(e.card.floor,e.start,e.end)+1>floorCap(e.card.floor))continue;
             e.id=day+'|'+rule.id+'|'+id;e.creative=true;e.personalNonWork=rule.roomId!=='studio';
             if(!reserve(e,reservations,allowed))continue;
             if(lunch){e.replacesFormalId=lunch.id;ledger.push(e)}
@@ -2598,6 +2672,19 @@
       if(creativePlans.size>=4)creativePlans.delete(creativePlans.keys().next().value);creativePlans.set(key,result);return result;
     }
 
+    function creativeGroupPhase(event,seconds){
+      if(!event?.creativeGroup||!event.beats)return null;
+      const roster=event.beatRoster||event.people.map(t=>t.id);
+      const finishLen=roster.length*2.8,finishStart=Math.max(event.performStart,event.performEnd-finishLen);
+      const gatherEnd=Math.min(event.performStart+Math.max(8,roster.length*2.5),finishStart);
+      if(seconds<gatherEnd)return {beat:'gather',gatherEnd,finishStart};
+      if(seconds<finishStart)return {beat:'exercise',gatherEnd,finishStart};
+      if(seconds<event.performEnd){
+        const idx=Math.min(roster.length-1,Math.floor((seconds-finishStart)/2.8)),speaker=roster[idx];
+        return {beat:'finish',gatherEnd,finishStart,speaker,line:event.beats.finish?.[speaker]||event.card?.at?.[0]||'',key:event.id+'|finish|'+idx};
+      }
+      return null;
+    }
     function snapshot(now,options={}){
       const kst=new Date(new Date(now).getTime()+32400000),day=kst.toISOString().slice(0,10),seconds=kst.getUTCHours()*3600+kst.getUTCMinutes()*60+kst.getUTCSeconds()+kst.getUTCMilliseconds()/1000;
       const events=plan(day,options),cancelled=options.cancelled||new Set(),blocked=new Set(options.summoned||[]);
@@ -2641,7 +2728,8 @@
             line=p.visitor?'안녕히 계세요~':voice?.length?voice[Math.floor(event.start/90)%voice.length]:'자리로 돌아가는 중';
           }
           else if(state.state==='AT_PLACE'||t.seat.anchor===home.anchorId){
-            line=event.report?(p.id==='seongmin'?'보고 기다리는 중':card.at[0]):p.visitor?event.visitor.at:event.staffChat?'잠깐 이야기 나누는 중':card?placeLine(card,p.id,day,event,t,seconds):speech(action,p.id,day);
+            const groupPhase=event.creativeGroup&&state.state==='AT_PLACE'?creativeGroupPhase(event,seconds):null;
+            line=event.report?(p.id==='seongmin'?'보고 기다리는 중':card.at[0]):p.visitor?event.visitor.at:event.staffChat?'잠깐 이야기 나누는 중':event.creativeGroup&&state.state==='AT_PLACE'?(groupPhase?event.beats?.[groupPhase.beat]?.[p.id]:event.beats?.finish?.[p.id])||card.at[0]:card?placeLine(card,p.id,day,event,t,seconds):speech(action,p.id,day);
             if(event.group&&state.state==='AT_PLACE'){
               const partners=event.group.filter(id=>id!==p.id).map(id=>persons.find(p=>p.id===id).name).join('·'),location=card.at[0].split('에서')[0];
               line=seconds<event.performStart?location+'에서 '+partners+' 기다리는 중':seconds>=event.performEnd?location+'에서 '+withJosa(partners,['과','와'])+' 나눈 이야기 정리 중':withJosa(partners,['과','와'])+' '+location+'에서 '+(event.companion?.topic||'잠깐 수다')+' 중';
@@ -2656,10 +2744,11 @@
         // A brief stretch uses the existing pose slot at the same reserved
         // chair. Keep the long-rest words and reduced-motion seated pose intact.
         if(card?.id==='cafe-1f'&&performing&&!options.reducedMotion&&Math.floor(seconds+seed(p.id)%30)%30===0)state.seat=slot(t.seat.anchor,'stand');
+        const groupPhase=event?.creativeGroup&&state.state==='AT_PLACE'?creativeGroupPhase(event,seconds):null;
         return {id:p.id,...state,visitor:!!p.visitor,...(p.visitor?event.visitor:{}),idle:!event||!!card,plain,stroll:!!card&&!p.visitor&&!options.reducedMotion,home:p.home?.floor||'1f',
           // Exercise programs (11/29): mats and rooftop stretch loop the two
           // exercise frames; treadmills run in place with the walk frames.
-          pose:state.walking?(Math.floor((seconds+seed(day+'|walk|'+p.id)%10/10)*5)%2?'walk-a':'walk-b'):event?.creative&&state.state==='AT_PLACE'&&/fit|stretch|pilates/.test(event.id.split('|')[1]||'')?(/treadmill/.test(state.seat.anchor||'')?(options.reducedMotion?'standing':Math.floor(seconds*3)%2?'walk-a':'walk-b'):options.reducedMotion?'exercise':Math.floor(seconds/1.6+seed(p.id)%2)%2?'exercise-b':'exercise'):state.seat.posture,activity:p.visitor?'visit':event?.creative?(event.personalNonWork?'rest':'work'):event&&!card?(action.personalNonWork?'rest':action.layer===3?'meeting':'work'):lounge||card?.id==='cafe-1f'&&state.state==='AT_PLACE'?'rest':'work',
+          pose:state.walking?(Math.floor((seconds+seed(day+'|walk|'+p.id)%10/10)*5)%2?'walk-a':'walk-b'):event?.creative&&state.state==='AT_PLACE'&&/fit|stretch|pilates/.test(event.id.split('|')[1]||'')&&(!event.creativeGroup||groupPhase?.beat==='exercise')?(/treadmill/.test(state.seat.anchor||'')?(options.reducedMotion?'standing':Math.floor((groupPhase?seconds-groupPhase.gatherEnd:seconds)*3)%2?'walk-a':'walk-b'):options.reducedMotion?'exercise':Math.floor((groupPhase?(seconds-groupPhase.gatherEnd)/1.6:seconds/1.6+seed(p.id)%2))%2?'exercise-b':'exercise'):state.seat.posture,activity:p.visitor?'visit':event?.creative?(event.personalNonWork?'rest':'work'):event&&!card?(action.personalNonWork?'rest':action.layer===3?'meeting':'work'):lounge||card?.id==='cafe-1f'&&state.state==='AT_PLACE'?'rest':'work',
           actionId:event&&!card&&(performing||state.state==='AT_PLACE')?action.id:'base-work',eventId:card?undefined:event?.id,outingId:card?event.id:undefined,groupIds:event?.group,placeId:card?.id,targetAnchor:t?.seat.anchor,line,...(event?.patrol?{patrol:event.patrol,patrolArrival:t.out.at(-1).end}:{}),
           emoji:performing&&!card?(action.actorOverrides?.[p.id]?.emoji||action.performance.emoji):'',personalNonWork:action?.personalNonWork};
       };
@@ -2702,7 +2791,7 @@
         if(!p.outingId||p.state!=='AT_PLACE')continue;
         const e=visibleOutings.find(e=>e.id===p.outingId),card=e.card;
         // Arrival/return FIFO waits own their words until every partner is ready.
-        if(seconds<e.performStart||seconds>=e.performEnd)continue;
+        if(e.creativeGroup||seconds<e.performStart||seconds>=e.performEnd)continue;
         const signatures=placeTable?.behavior?.signatures[p.id]?.filter(s=>s.place===card.id)||[];
         if(!p.groupIds&&signatures.length){const signature=signatures[seed(day+'|signature|'+p.id+e.start)%signatures.length],t=e.people.find(t=>t.id===p.id);p.line=placeLine(card,p.id,day,e,t,seconds,card.at[0].split('에서')[0]+'에서 '+signature.task);p.behaviorKind=signature.id}
         if(placeTable?.behavior?.gathering.kinds.includes(card.kind)&&card.slots.length>=2){
@@ -2753,7 +2842,10 @@
       const visitors=guests.map(guest=>render({id:guest.people[0].id,visitor:true},guest)).filter(p=>p&&(!options.reducedMotion||p.state==='AT_PLACE'));
       for(const guest of guests){const visitor=visitors.find(v=>v.id===guest.people[0].id);if(visitor?.state==='AT_PLACE')for(const p of entries){const host=visibleOutings.find(e=>e.id===p.outingId&&e.guestId===guest.id);if(host&&p.state==='AT_PLACE'&&seconds>=host.performStart&&seconds<host.performEnd){p.visitorPartner=guest.id;visitor.hostId=p.id;const interview=guest.visitor.kind==='candidate',consultation=interview||guest.visitor.kind==='client';visitor.line=visitor.at=consultation?(interview?'면접 보는 중':'상담 받는 중'):placeTable.behavior.visitorReply;p.line=interview?'면접 진행 중':consultation?'상담 중':placeTable.behavior.visitorHostLine}}}
       for(const p of [...entries,...visitors]){p.shortLine=shortLine(p.line);if(p.deskPartner&&(p.id==='seongmin'||p.deskPartner==='seongmin')){const peer=entries.find(q=>q.id===p.deskPartner);if(peer&&peer.floor===p.floor)p.facing=peer.seat.x<p.seat.x?'left':'right';}}
-      return {day,minutes:seconds/60,seconds,entries,visitors,events:active,presenceNote};
+      const groupEvent=visibleOutings.find(e=>e.creativeGroup&&e.start<=seconds&&seconds<e.end);
+      const groupPhase=groupEvent?creativeGroupPhase(groupEvent,seconds):null;
+      const groupScene=groupPhase?.beat==='finish'&&entries.some(p=>p.id===groupPhase.speaker&&p.floor===groupEvent.card.floor&&!p.walking)?{id:groupEvent.id,floor:groupEvent.card.floor,speaker:groupPhase.speaker,line:groupPhase.line,key:groupPhase.key}:null;
+      return {day,minutes:seconds/60,seconds,entries,visitors,events:active,presenceNote,groupScene};
     }
 
     // Optional conversations reserve gaps AFTER every existing work/rest trip.
@@ -2865,6 +2957,9 @@
     [/회장님.*인사|회장님.*오셨|회장님.*안녕/,'도착 인사|환영 인사|인사 건네기'],
     [/돌아가는|복귀|안녕히 계세요/,'자리 복귀|자리로 복귀|복귀 걷기'],
     [/커피 내리러/,'커피 내리러|커피준비 이동|커피준비하러'],[/커피.*(?:가[는기]|이동)/,'커피 사러감|커피점 이동|커피로 이동'],
+    [/피트니스|운동 모임.*가/,'운동하러 감|운동 모임감|운동 이동'],
+    [/시네마 영화|예고편|오프닝 음악|첫 장면부터|반전 있을|여운이|정주행|감상평/,'영화 보기|예고편 감상|영화 수다'],
+    [/테라스 점심|테라스 바람|햇볕 따뜻|소풍 나온|하늘 구름|산책길 하나|디저트 레시피|보드게임|낄래요|오후도 거뜬|수다 덕에|오후 일정/,'점심 수다|테라스 수다|바람 쐬기'],
     [/가는 중|이동 중|안내받아 가/,'목적지 이동|걸어서 이동|목적지 걷기'],
     [/커피.*내리/,'커피 내리기|커피 추출|커피 만들기'],[/커피.*주문/,'커피 주문|커피 고르기|커피 주문중'],
     [/커피.*(?:마시|모금|한 잔)/,'커피 마시기|커피 한모금|커피 홀짝'],[/커피.*리필/,'리필 고민|커피 더고민|리필 고르기'],
@@ -2887,7 +2982,7 @@
     [/별.*그리|별표|동그라미|밑줄/,'메모 표시|별표 그리기|밑줄 긋기|표시 남기기'],[/아이디어|구상/,'구상 메모|아이디어 짜기|생각 적기'],
     [/음악|노래|플레이리스트|흥얼/,'음악 감상|노래 듣기|음악 듣기|노래 흥얼'],[/인스타/,'인스타 보기|피드 둘러봄|인스타 순찰'],
     [/영상|고양이/,'영상 보기|영상 감상|영상 시청'],[/간식.*가격|가격표|구독.*비교/,'가격 비교|가격 대조|가격 살피기'],
-    [/기지개|스트레칭|어깨|손목|발목|손가락/,'몸 풀기|기지개 켜기|관절 풀기|몸 늘이기'],
+    [/기지개|스트레칭|어깨|손목|발목|손가락|몸 풀|매트|스톱워치|코어|균형|자세|호흡|가벼워|루틴/,'운동 하는중|몸 풀기|기지개 켜기|같이 운동|자세 잡기|가볍게 운동|운동 마무리|스트레칭'],
     [/물.*모금|물.*마시|차.*모금/,'물 마시기|물 한모금|목 축이기'],[/수다|이야기 나누|이야기 중|질문 나누/,'수다 나누기|대화 나누기|말 주고받기|이야기 나눔'],
     [/쉬는|휴식|눈.*쉬|눈 감고/,'눈 쉬기|잠깐 쉬기|눈 휴식|휴식 취하기'],[/졸|꾸벅|하품/,'졸음 쫓기|잠 깨기|졸음 참기'],
     [/인사|손 흔드/,'인사 건네기|작별 인사|안부 나누기'],[/테스트|검증/,'테스트 점검|결과 살피기|검증하기'],
@@ -4699,7 +4794,7 @@
     for(let i=0;i<rows.length;i++)if(rows[i].actor.dataset.resident)groups[i].nameOnly=groups[i].name;
     // Reserve the separate mascot owner's actual visible sprite boxes.
     const obstacles=[];
-    if(compact&&!actorBubble.hidden&&(actors.get(bubblePerson)?.dataset.companion==='true'||bubbleSelection?.kidsVisit||bubbleSelection?.staffChat)){const b=actorBubble.getBoundingClientRect();if(b.width&&b.height)obstacles.push(b)}
+    if(compact&&!actorBubble.hidden&&(actors.get(bubblePerson)?.dataset.companion==='true'||bubbleSelection?.kidsVisit||bubbleSelection?.staffChat||bubbleSelection?.groupScene)){const b=actorBubble.getBoundingClientRect();if(b.width&&b.height)obstacles.push(b)}
     for(const node of root.querySelectorAll('.hani-desk-mascots:not([hidden]) .hani-desk-mascot[data-ready="true"]')){const r=HaniBuildingScene.motion.stableMascotBox(node,floor);if(r.width&&r.height)obstacles.push(r)}
     const placements=HaniBuildingScene.labels.place(floor,groups,obstacles);
     for(const {actor}of rows)if(compact||actor.dataset.resident)actor.dataset.labelMode=actor.dataset.resident?'name':placements.get(actor.dataset.person)?.dot?'dot':placements.get(actor.dataset.person)?.mode||'pill';
@@ -4824,7 +4919,7 @@
   function bubbleDuration(ms=3000){return globalThis.innerWidth<=480?Math.max(5000,ms):ms}
   function autoBubbleQuiet(){return reduced||document.hidden||!sceneVisible()||!actorBubble.hidden||Date.now()-lastBubbleTap<5000||!document.getElementById('app')||document.getElementById('app').classList.contains('login-locked')}
   function scheduleFloorBubble(){
-    if(staffChats?.current())return;
+    if(staffChats?.current()||floorSnapshot?.groupScene)return;
     if(!autoBubbleEntry||map.dataset.art==='loading'||!sceneVisible())return;
     autoBubbleEntry=false;
     if(autoBubbleQuiet()||Date.now()-(autoBubbleFloors.get(activeFloor)??-Infinity)<60000)return;
@@ -4850,7 +4945,7 @@
   }
   function actionRunning(actor){return meeting||!!actor.officeTravel||actor.dataset.walking==='true'||!!actor.dataset.event||actor.dataset.action&&actor.dataset.action!=='base-work'}
   function bubbleText(actor){
-    if(bubbleSelection?.kidsVisit||bubbleSelection?.staffChat)return bubbleSelection.name+' · '+bubbleSelection.line;
+    if(bubbleSelection?.kidsVisit||bubbleSelection?.staffChat||bubbleSelection?.groupScene)return bubbleSelection.name+' · '+bubbleSelection.line;
     if(bubbleSelection?.affinity)return actor.dataset.name+' · '+bubbleSelection.line;
     if(actor.dataset.resident)return actor.dataset.name+' · '+(bubbleSelection?.line||actor.dataset.line);
     if(bubbleSelection&&(bubbleSelection.drama||bubbleSelection.ownerEvent||!actionRunning(actor))){const speaker=actors.get(bubbleSelection.speaker);return (speaker?.dataset.name||actor.dataset.name)+' · '+actor.querySelector('.hani-office-status').dataset.full+' · '+bubbleSelection.line}
@@ -4897,7 +4992,7 @@
     bubbleSprite.style.setProperty('--bubble-sprite-ratio',String(entry.cell[0]/entry.cell[1]));
     bubbleSprite.dataset.pose=actor.dataset.pose;
   }
-  function showBubble(actor,selection,duration=3000,automatic=false){showAffinity(actor.dataset.person,selection?.affinity||(!automatic?actor.officeAffinityTap:null));actor.officeAffinityTap=null;bubblePerson=actor.dataset.person;bubbleSelection=selection;updateBubbleSprite(actor,automatic);actorBubble.hidden=false;setBubbleText(bubbleText(actor));syncBubbleMeta(bubblePerson);profileLink.href='#organization/people/'+bubblePerson;profileLink.hidden=!!actor.dataset.resident||actors.get(bubblePerson)?.dataset.visitor==='true';for(const a of actors.values())a.dataset.speaking=String(a===actor);if(actor.dataset.companion==='true'&&matchMedia('(max-width:600px)').matches){fitBubble();fitStatusLabels()}else{fitStatusLabels();fitBubble()}const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial){bubbleTimer=null;const next=selection?.residentTrio?.lines[selection.trioIndex+1],speaker=next&&actors.get(next.id);if(speaker&&!speaker.hidden&&selection.residentTrio.key===building.residents.clock(new Date()).day+'|'+Math.floor(building.residents.clock(new Date()).seconds/900))showBubble(speaker,{speaker:next.id,line:next.line,resident:true,residentTrio:selection.residentTrio,trioIndex:selection.trioIndex+1},duration,automatic);else closeBubble(globalThis.innerWidth<=480)}},selection?.kidsVisit||selection?.staffChat?duration:bubbleDuration(duration))}
+  function showBubble(actor,selection,duration=3000,automatic=false){showAffinity(actor.dataset.person,selection?.affinity||(!automatic?actor.officeAffinityTap:null));actor.officeAffinityTap=null;bubblePerson=actor.dataset.person;bubbleSelection=selection;updateBubbleSprite(actor,automatic);actorBubble.hidden=false;setBubbleText(bubbleText(actor));syncBubbleMeta(bubblePerson);profileLink.href='#organization/people/'+bubblePerson;profileLink.hidden=!!actor.dataset.resident||actors.get(bubblePerson)?.dataset.visitor==='true';for(const a of actors.values())a.dataset.speaking=String(a===actor);if(actor.dataset.companion==='true'&&matchMedia('(max-width:600px)').matches){fitBubble();fitStatusLabels()}else{fitStatusLabels();fitBubble()}const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial){bubbleTimer=null;const next=selection?.residentTrio?.lines[selection.trioIndex+1],speaker=next&&actors.get(next.id);if(speaker&&!speaker.hidden&&selection.residentTrio.key===building.residents.clock(new Date()).day+'|'+Math.floor(building.residents.clock(new Date()).seconds/900))showBubble(speaker,{speaker:next.id,line:next.line,resident:true,residentTrio:selection.residentTrio,trioIndex:selection.trioIndex+1},duration,automatic);else closeBubble(globalThis.innerWidth<=480)}},selection?.kidsVisit||selection?.staffChat||selection?.groupScene?duration:bubbleDuration(duration))}
   function openBubble(actor,automatic=false,event=null){
     if(!automatic){lastBubbleTap=Date.now();autoBubbleEntry=false;clearBubbleTimer()}
     if(actor.hidden)return;
@@ -5344,6 +5439,18 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       scheduleFloorBubble();
     });
   }
+  function updateGroupSceneBubble(){
+    const scene=floorSnapshot?.groupScene;
+    if(scene&&scene.floor===activeFloor&&!meeting&&!activeEvent&&!kidsVisits.current()&&!staffChats?.current()&&sceneVisible()&&!document.hidden){
+      if(root.officeGroupSceneLine!==scene.key&&(actorBubble.hidden||bubbleSelection?.groupScene)&&(bubbleSelection?.groupScene||Date.now()-lastBubbleTap>=5000)){
+        const speaker=actors.get(scene.speaker);
+        if(speaker&&!speaker.hidden){
+          root.officeGroupSceneLine=scene.key;
+          showBubble(speaker,{speaker:scene.speaker,name:speaker.dataset.name,line:scene.line,groupScene:true,ownerEvent:true},2800,true);
+        }
+      }
+    }else if(bubbleSelection?.groupScene)closeBubble();
+  }
   function updateBuilding(force=false,animate=true){
     syncEventButtons();
     if(sceneVisible()&&!tapCatalogStarted){tapCatalogStarted=true;void tapLines.load().then(()=>{if(sceneVisible())updateBuilding(true,false)})}
@@ -5362,7 +5469,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     const entries=selected?building.assignSeats(activeFloor,selected.map(id=>({id,activity:"meeting"}))):meeting&&activeFloor==='4f'&&selectedAgents().includes('mir')?building.assignSeats(activeFloor,[...floor.visible.filter(p=>p.id!=='mir'),{id:'mir',activity:'meeting'}]):[...floor.visible,...(meeting?[]:(floorSnapshot.visitors||[]).filter(v=>v.floor===activeFloor))];
     const nextKey=floorSnapshot.day+":"+activeFloor+":"+entries.map(p=>p.id+"/"+p.activity+"/"+p.seat?.id+"/"+p.actionId+"/"+p.eventId+"/"+p.outingId+"/"+p.line+"/"+p.state+"/"+(p.walking?'walk':p.pose)).join(",")+":"+Boolean(selected)+":"+Math.floor(floorSnapshot.minutes/5);
     updateQueenFrame(now.getTime());updateBarista();
-    if(!force&&nextKey===layoutKey)return;
+    if(!force&&nextKey===layoutKey){updateGroupSceneBubble();return}
     const sameFloor=displayedFloor===activeFloor;displayedFloor=activeFloor;
     for(const [id,list] of roomLabels)list.hidden=id!==activeFloor;
     layoutKey=nextKey;map.dataset.floor=activeFloor;map.style.setProperty("--floor-tint",floor.tint);map.setAttribute("aria-labelledby",floorButtons.get(activeFloor).id);map.setAttribute("aria-label",floor.label);floorLabel.textContent=floor.label;
@@ -5412,7 +5519,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     if(pendingTap){const {actor,selection,floor}=pendingTap;if(floor!==activeFloor||actor.hidden)pendingTap=null;else if(!actionRunning(actor)&&sceneVisible()){pendingTap=null;showBubble(actor,selection)}}
     if(bubblePerson&&actors.get(bubblePerson)?.hidden)closeBubble();
     updateAtmosphere(now);
-    fitStatusLabels();fitBubble();
+    fitStatusLabels();fitBubble();updateGroupSceneBubble();
     scheduleFloorBubble();
   }
   const kidsVisits=building.residents.createKidsVisits();
