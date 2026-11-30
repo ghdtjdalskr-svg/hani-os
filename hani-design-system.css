@@ -3391,6 +3391,72 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 :root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-group[data-tone="gray"] h4{background:#35353b;color:#e4e4ea}
 @media print{#app #weeklyBoard .wb-shell{display:none!important}#app #weeklyBoard .wb-print{display:block}}
 
+/* 컨퍼런스 콜: 담당자와 논의 */
+#app #monthlyReport :is(.cc-host,.cc-talk,.cc-record,.cc-base,.cc-chip){--cc-card:#fff;--cc-ink:#28374c;--cc-sub:#566074;--cc-line:#ddd3e6;--cc-main:#684aa3;--cc-soft:#f3edf9;--cc-talk:#f0e8fa;--cc-talk-ink:#33294a;--cc-record:#eaf1fb;--cc-warn:#fff4dc;--cc-warn-ink:#69450b;--cc-ok:#dff1e5;--cc-ok-ink:#235a35}
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #app #monthlyReport .cc-host{--cc-card:#1c2433;--cc-ink:#f2f4fa;--cc-sub:#c3cad9;--cc-line:#465069;--cc-main:#7253b5;--cc-soft:#273044;--cc-talk:#33294a;--cc-talk-ink:#f3ecfb;--cc-record:#1d3350;--cc-warn:#3a2a10;--cc-warn-ink:#fde3a5;--cc-ok:#163b2a;--cc-ok-ink:#a9e8c1}
+#app #monthlyReport .cc-host{container-type:inline-size;min-width:0;margin:16px 0;color:var(--cc-ink)}
+#app #monthlyReport .cc-host *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+#app #monthlyReport .cc-host [hidden]{display:none!important}
+#app #monthlyReport :is(.cc-prep,.cc-list,[data-cc-annual]){display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#app #monthlyReport .cc-hero{padding:26px;border-radius:22px;background:linear-gradient(120deg,#23243d,#4b3f72);color:#fff}
+#app #monthlyReport .cc-hero>p{margin:0;font-size:12px;letter-spacing:.1em;color:#e3d5f4}
+#app #monthlyReport .cc-hero h3{margin:8px 0 16px;font-size:27px;line-height:1.35;color:#fff}
+#app #monthlyReport .cc-progress{display:flex;align-items:center;gap:14px;color:#fff}
+#app #monthlyReport .cc-bar{flex:1;max-width:440px;height:10px;border-radius:9px;background:#ffffff38;overflow:hidden}
+#app #monthlyReport .cc-bar i{display:block;height:100%;background:#f1c97b}
+#app #monthlyReport .cc-hani{display:flex;align-items:center;gap:10px;margin-top:16px}
+#app #monthlyReport .cc-hani p{margin:0;padding:9px 14px;border-radius:14px;background:#3f3a60;color:#fff;line-height:1.6}
+#app #monthlyReport :is(.cc-hani,.cc-head) img{flex:none;border-radius:50%;object-fit:cover;object-position:50% 0}
+#app #monthlyReport .cc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;counter-reset:cc}
+#app #monthlyReport .cc-steps li{padding:11px 4px;border:1px solid var(--cc-line);border-radius:14px;background:var(--cc-card);color:var(--cc-ink);text-align:center;font-weight:700;counter-increment:cc}
+#app #monthlyReport .cc-steps li:before{content:counter(cc) ". "}
+#app #monthlyReport .cc-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+#app #monthlyReport :is(.cc-card,.cc-section,.cc-annual-scene){padding:18px;border:1px solid var(--cc-line);border-radius:20px;background:var(--cc-card);color:var(--cc-ink)}
+#app #monthlyReport .cc-card.is-done{border-color:var(--cc-ok-ink)}
+#app #monthlyReport .cc-section{margin-top:14px}
+#app #monthlyReport .cc-section h3{margin:0 0 12px;color:var(--cc-ink)}
+#app #monthlyReport .cc-head{display:flex;align-items:center;gap:12px}
+#app #monthlyReport .cc-head>div{flex:1}
+#app #monthlyReport .cc-head b{display:block;font-size:17px;color:var(--cc-ink)}
+#app #monthlyReport .cc-head div span{font-size:13px;color:var(--cc-sub)}
+#app #monthlyReport .cc-badge{padding:4px 10px;border-radius:99px;background:var(--cc-soft);color:var(--cc-ink);font-size:12px;font-weight:700;white-space:nowrap}
+#app #monthlyReport .is-done .cc-badge{background:var(--cc-ok);color:var(--cc-ok-ink)}
+#app #monthlyReport .cc-line{display:-webkit-box;margin:12px 0 4px;overflow:hidden;color:var(--cc-ink);line-height:1.6;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#app #monthlyReport .cc-small{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--cc-sub)}
+#app #monthlyReport .cc-small .is-over{font-weight:700;color:var(--cc-warn-ink);background:var(--cc-warn)}
+#app #monthlyReport .cc-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px;margin-top:12px}
+#app.app #monthlyReport :is([data-quarter-tab],.cc-host :is(button,select,summary)){min-height:44px!important}
+#app.app #monthlyReport .cc-host button:not(.btn){padding:8px 12px;border:1px solid var(--cc-line);border-radius:13px;background:var(--cc-card);color:var(--cc-ink);font:inherit;font-weight:700}
+#app.app #monthlyReport .cc-host button.cc-main{border-color:var(--cc-main);background:var(--cc-main);color:#fff}
+#app.app #monthlyReport .cc-host button:disabled{border-style:dashed;background:var(--cc-soft);color:var(--cc-sub);opacity:1}
+#app #monthlyReport .cc-host :is(button,select,textarea,summary,pre):focus-visible{outline:3px solid var(--cc-main);outline-offset:2px}
+#app #monthlyReport .cc-panel{display:grid;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--cc-line)}
+#app #monthlyReport .cc-panel :is(h4,label){margin:0;font-weight:700;color:var(--cc-ink)}
+#app #monthlyReport :is(.cc-panel pre,.cc-full){margin:0;padding:13px;border-radius:13px;background:var(--cc-soft);color:var(--cc-ink);font:inherit;line-height:1.7;white-space:pre-wrap}
+#app #monthlyReport .cc-panel pre{max-height:320px;overflow:auto}
+#app.app #monthlyReport .cc-panel textarea{width:100%;min-height:150px!important;padding:12px;border:1px solid var(--cc-sub);border-radius:13px;background:var(--cc-card);color:var(--cc-ink);font:inherit;font-size:16px;line-height:1.7;resize:vertical}
+#app #monthlyReport .cc-preview .cc-full{background:var(--cc-talk);color:var(--cc-talk-ink)}
+#app #monthlyReport :is(.cc-warn,.cc-message){margin:10px 0 0;padding:11px 13px;border-radius:13px;background:var(--cc-warn);color:var(--cc-warn-ink);line-height:1.6}
+#app #monthlyReport .cc-year{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:700;color:inherit}
+#app #monthlyReport .cc-quarters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;align-items:start}
+#app #monthlyReport .cc-quarter{padding:12px;border:1px dashed var(--cc-sub);border-radius:14px;color:var(--cc-sub)}
+#app #monthlyReport .cc-quarter.has{border-style:solid;color:var(--cc-ink)}
+#app #monthlyReport .cc-quarter[open]{grid-column:1/-1}
+#app #monthlyReport :is(.cc-quarter,.cc-quarter>summary)>b+span{margin-left:8px}
+#app #monthlyReport .cc-quarter h4{margin:12px 0 0;color:var(--cc-ink)}
+#app #monthlyReport :is(.cc-talk,.cc-record,.cc-base){margin:14px 0;padding:14px 16px;border-radius:14px;text-align:left}
+#app #monthlyReport .cc-talk{background:var(--cc-talk)}
+#app #monthlyReport .cc-record{background:var(--cc-record)}
+#app #monthlyReport .cc-base{border:1px dashed var(--cc-sub);background:var(--cc-card)}
+#app #monthlyReport :is(.cc-talk,.cc-record,.cc-base)>span{display:block;margin-bottom:6px;font-size:13px;font-weight:700;color:var(--cc-ink)}
+#app #monthlyReport :is(.cc-record,.cc-base) :is(p,li){margin:0;color:var(--cc-ink);line-height:1.7}
+#app #monthlyReport :is(.cc-record,.cc-base) ul{margin:0;padding-left:20px}
+#app #monthlyReport .cc-talk>:is(span,p){color:var(--cc-talk-ink)}
+#app #monthlyReport .cc-talk p{margin:0;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+#app.app #monthlyReport .cc-host button.cc-show{width:100%;min-height:54px!important;font-size:17px}
+#app #monthlyReport .cc-show-note{margin:0;text-align:center}
+#app #monthlyReport .cc-chip{display:inline-block;margin:14px 0 0;padding:7px 14px;border-radius:99px;background:#f3edf9;color:#33294a;font-size:14px}
+@container (max-width:520px){#app #monthlyReport .cc-hero{padding:20px}#app #monthlyReport .cc-hero h3{font-size:22px}#app #monthlyReport .cc-progress{flex-wrap:wrap;gap:8px}#app #monthlyReport .cc-bar{flex:1 0 100%;max-width:none}#app #monthlyReport .cc-steps li{font-size:13px}#app #monthlyReport :is(.cc-card,.cc-section,.cc-annual-scene){padding:15px}}
 /* light finish fix 1 */
 /* L1: Unify fixed blue/purple/teal/orange controls, tabs and accents to active light-finish tokens. */
 :root:not([data-finish="midnight-black"]):not([data-finish="titanium-graphite"]) body[data-finish-active] #app .view:not(#investmentIntake):not(#deployment) .btn:not(#group-backup .btn):not(#group-cloud .btn):not(#cloudBridgeCard .btn):not(#loadRecoveryPanel .btn):focus-visible,
