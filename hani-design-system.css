@@ -3292,6 +3292,105 @@ html[data-theme="dark"] #app #investment :is(.tabs,.investment-tabs,.investment-
   }
 }
 
+/* ===== 주간 업무현황 (회장님 계정 전용 · 읽기만) ===== */
+#app #weeklyBoard .wb-shell{container-type:inline-size;display:grid;gap:14px;max-width:1120px;margin:0 auto;color:var(--text-primary,var(--text))}
+#app #weeklyBoard :is(p,h2,h3,h4,figure,ul,ol){margin:0}
+#app #weeklyBoard [hidden]{display:none!important}
+#app #weeklyBoard :is(.wb-hero,.wb-panel){background:var(--surface-panel,var(--panel));border:1px solid var(--border-subtle,var(--line));border-radius:18px;padding:20px;min-width:0}
+#app #weeklyBoard .wb-hero{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(115deg,#f7ecee,#fffaf1);border-color:#e4d0d3;color:#2d261d}
+#app #weeklyBoard .wb-kicker{font-size:12px;font-weight:700;letter-spacing:.04em;color:#70444e}
+#app #weeklyBoard .wb-hero h2{margin:4px 0 8px;font-size:28px;line-height:1.25;color:#2d261d}
+#app #weeklyBoard .wb-owner{display:inline-block;padding:4px 10px;border:1px solid #dcc5c9;border-radius:99px;background:#fff;color:#70444e;font-size:12px}
+#app #weeklyBoard .wb-faces{display:flex;gap:12px;flex:0 0 auto}
+#app #weeklyBoard .wb-faces figure{text-align:center}
+#app #weeklyBoard .wb-faces img{width:74px;height:74px;border:3px solid #fff;border-radius:50%;object-fit:cover}
+#app #weeklyBoard .wb-faces figcaption{margin-top:4px;font-size:12px;color:#5d4b42;white-space:nowrap}
+#app #weeklyBoard .wb-body{display:grid;gap:14px;min-width:0}
+#app #weeklyBoard .wb-notice{padding:11px 14px;border:1px solid var(--border-strong,var(--line));border-radius:12px;background:var(--surface-raised,var(--panel2));color:var(--text-primary,var(--text));font-size:13.5px}
+#app #weeklyBoard .wb-say{display:flex;align-items:center;gap:9px;font-size:13.5px}
+#app #weeklyBoard .wb-say img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+#app #weeklyBoard .wb-say span{padding:6px 12px;border-radius:12px;background:var(--surface-raised,var(--panel2));color:var(--text-primary,var(--text))}
+#app #weeklyBoard .wb-meta{margin:15px 0 5px;font-size:13px;color:var(--text-secondary,var(--muted))}
+#app #weeklyBoard .wb-badge{margin-left:7px;padding:2px 9px;border-radius:99px;background:#fbf0bf;color:#5f4a08;font-size:12px;font-weight:700}
+#app #weeklyBoard .wb-badge[data-done="true"]{background:#e3f1e5;color:#285c35}
+#app #weeklyBoard :is(.wb-summary,.wb-title){font-size:19px;line-height:1.45;overflow-wrap:anywhere;color:var(--text-primary,var(--text))}
+#app #weeklyBoard .wb-focus{margin-top:12px;padding:10px 13px;border-radius:12px;background:var(--surface-raised,var(--panel2));overflow-wrap:anywhere}
+#app #weeklyBoard .wb-focus b{margin-right:8px;color:var(--text-secondary,var(--muted))}
+#app #weeklyBoard .wb-title small,#app #weeklyBoard .wb-past summary small{font-size:13px;color:var(--text-secondary,var(--muted))}
+#app #weeklyBoard .wb-title-line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+#app #weeklyBoard .wb-hint{margin-top:8px;font-size:13px;line-height:1.5;color:var(--text-secondary,var(--muted))}
+#app #weeklyBoard .wb-empty{padding:12px 0 2px;font-size:14px;color:var(--text-secondary,var(--muted))}
+#app #weeklyBoard .wb-warn{font-weight:700;color:var(--text-primary,var(--text))}
+#app #weeklyBoard .wb-todo-list{margin-top:10px;padding:0;list-style:none}
+#app #weeklyBoard .wb-todo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:12px 4px;border-top:1px solid var(--border-subtle,var(--line))}
+#app #weeklyBoard .wb-todo-main{display:grid;gap:2px;flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+#app #weeklyBoard .wb-todo-main span{font-size:13px;color:var(--text-secondary,var(--muted))}
+#app #weeklyBoard .wb-chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap}
+#app #weeklyBoard .wb-chip[data-tone="orange"]{background:#ffe8d1;color:#7a3b08}
+#app #weeklyBoard .wb-chip[data-tone="purple"]{background:#efe5fa;color:#5b3488}
+#app #weeklyBoard .wb-chip[data-tone="pink"]{background:#fce4ee;color:#87274f}
+#app #weeklyBoard .wb-chip[data-tone="yellow"]{background:#fbf0bf;color:#5f4a08}
+#app #weeklyBoard .wb-chip[data-tone="blue"]{background:#e0edfb;color:#1f4f82}
+#app #weeklyBoard .wb-chip[data-tone="gray"]{background:#ece9e3;color:#4c463e}
+#app #weeklyBoard .wb-group{margin-top:15px}
+#app #weeklyBoard .wb-group h4{padding:8px 12px;border-radius:10px;font-size:15px}
+#app #weeklyBoard .wb-group[data-tone="red"] h4{background:#fde7e4;color:#5c1f18}
+#app #weeklyBoard .wb-group[data-tone="yellow"] h4{background:#fdf2cf;color:#54410a}
+#app #weeklyBoard .wb-group[data-tone="blue"] h4{background:#e3eefb;color:#1d4269}
+#app #weeklyBoard .wb-group[data-tone="gray"] h4{background:#efede8;color:#4c463e}
+#app #weeklyBoard :is(.wb-row-head,.wb-row){display:grid;grid-template-columns:150px 128px minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;padding:11px 12px}
+#app #weeklyBoard .wb-row-head{padding-bottom:3px;font-size:12px;color:var(--text-secondary,var(--muted))}
+#app #weeklyBoard .wb-row{border-bottom:1px solid var(--border-subtle,var(--line));font-size:14.5px;line-height:1.5}
+#app #weeklyBoard .wb-row:last-child{border-bottom:0}
+#app #weeklyBoard .wb-row>*{min-width:0;overflow-wrap:anywhere}
+#app #weeklyBoard .wb-next{font-weight:700}
+#app #weeklyBoard .wb-next i{display:none}
+#app #weeklyBoard .wb-past summary{cursor:pointer;font-weight:700}
+#app #weeklyBoard .wb-past ul{margin-top:8px;padding:0;list-style:none}
+#app #weeklyBoard .wb-past-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 4px;border-top:1px solid var(--border-subtle,var(--line));color:var(--text-primary,var(--text));text-decoration:none}
+#app #weeklyBoard .wb-past-row span{font-size:13px;color:var(--text-secondary,var(--muted))}
+#app #weeklyBoard .wb-past-row b{min-width:0;overflow-wrap:anywhere}
+#app #weeklyBoard :is(a,button,summary):focus-visible{outline:2px solid var(--control-accent,#7656b3);outline-offset:2px}
+#app #weeklyBoard .wb-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:0 4px;font-size:13px;color:var(--text-secondary,var(--muted))}
+#app #weeklyBoard .wb-foot-right{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+#app #weeklyBoard .wb-foot button{min-height:44px!important;padding:0 15px;border:1px solid var(--border-strong,var(--line));border-radius:12px;background:var(--surface-panel,var(--panel));color:var(--text-primary,var(--text));font:inherit;font-weight:700;cursor:pointer}
+#app #weeklyBoard .wb-foot button:disabled{cursor:default}
+#app #weeklyBoard .wb-print{display:none}
+@container (max-width:640px){
+ #app #weeklyBoard .wb-panel{padding:16px}
+ #app #weeklyBoard .wb-hero{padding:16px}
+ #app #weeklyBoard .wb-hero h2{font-size:23px}
+ #app #weeklyBoard .wb-faces{gap:6px}
+ #app #weeklyBoard .wb-faces img{width:54px;height:54px}
+ #app #weeklyBoard .wb-faces figcaption{font-size:11px}
+ #app #weeklyBoard :is(.wb-summary,.wb-title){font-size:17.5px}
+ #app #weeklyBoard .wb-row-head{display:none}
+ #app #weeklyBoard .wb-row{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:13px 6px}
+ #app #weeklyBoard :is(.wb-progress,.wb-next){grid-column:1/-1}
+ #app #weeklyBoard .wb-progress{font-size:14px;color:var(--text-secondary,var(--muted))}
+ #app #weeklyBoard .wb-next i{display:inline-block;margin-right:7px;padding:1px 7px;border-radius:6px;background:var(--surface-raised,var(--panel2));color:var(--text-secondary,var(--muted));font-size:11.5px;font-style:normal}
+}
+@media(max-width:900px){#app.app #weeklyBoard :is(a[href],summary,button):not(.hani-office-actor){min-height:44px!important}#app #weeklyBoard .wb-past summary{padding:10px 0}}
+/* 이 화면은 자체 소개 영역이 있어서 공용 배너를 겹쳐 보여주지 않는다 */
+body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-hero{background:linear-gradient(115deg,#3a2b33,#2a2730);border-color:#57444d;color:#f7eef0}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-hero h2{color:#f7eef0}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard :is(.wb-kicker,.wb-faces figcaption){color:#f0ccd5}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-owner{border-color:#6d535d;background:#2a2228;color:#f0ccd5}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-badge{background:#43390f;color:#fbe58f}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-badge[data-done="true"]{background:#203d29;color:#bfe8c9}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-chip[data-tone="orange"]{background:#4a2c14;color:#ffd2a6}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-chip[data-tone="purple"]{background:#382950;color:#e0ccff}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-chip[data-tone="pink"]{background:#4a2236;color:#ffc6dd}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-chip[data-tone="yellow"]{background:#43390f;color:#fbe58f}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-chip[data-tone="blue"]{background:#1c3450;color:#bcdcff}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-chip[data-tone="gray"]{background:#35353b;color:#dddde3}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-group[data-tone="red"] h4{background:#4b2623;color:#ffd3cd}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-group[data-tone="yellow"] h4{background:#43390f;color:#fbe9a6}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-group[data-tone="blue"] h4{background:#1c3450;color:#cbe4ff}
+:root:is([data-finish="midnight-black"], [data-finish="titanium-graphite"], [data-theme="dark"]) #app #weeklyBoard .wb-group[data-tone="gray"] h4{background:#35353b;color:#e4e4ea}
+@media print{#app #weeklyBoard .wb-shell{display:none!important}#app #weeklyBoard .wb-print{display:block}}
+
 /* light finish fix 1 */
 /* L1: Unify fixed blue/purple/teal/orange controls, tabs and accents to active light-finish tokens. */
 :root:not([data-finish="midnight-black"]):not([data-finish="titanium-graphite"]) body[data-finish-active] #app .view:not(#investmentIntake):not(#deployment) .btn:not(#group-backup .btn):not(#group-cloud .btn):not(#cloudBridgeCard .btn):not(#loadRecoveryPanel .btn):focus-visible,
