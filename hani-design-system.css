@@ -3453,6 +3453,11 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 #app #monthlyReport :is(.cc-record,.cc-base) ul{margin:0;padding-left:20px}
 #app #monthlyReport .cc-talk>:is(span,p){color:var(--cc-talk-ink)}
 #app #monthlyReport .cc-talk p{margin:0;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+#monthlyReportQuarterlyPanel{overflow-anchor:none}
+#app #monthlyReport .cc-jump{margin:0 0 14px}
+#app.app #monthlyReport .cc-jump button{width:100%;min-height:48px!important;padding:10px 14px;border:0;border-radius:14px;background:#684aa3;color:#fff;font:inherit;font-weight:700}
+#app.app #monthlyReport .cc-host button.cc-show{width:100%;min-height:54px!important;font-size:17px}
+#app #monthlyReport .cc-show-note{margin:0;text-align:center}
 #app #monthlyReport .cc-chip{display:inline-block;margin:14px 0 0;padding:7px 14px;border-radius:99px;background:#f3edf9;color:#33294a;font-size:14px}
 @container (max-width:520px){#app #monthlyReport .cc-hero{padding:20px}#app #monthlyReport .cc-hero h3{font-size:22px}#app #monthlyReport .cc-progress{flex-wrap:wrap;gap:8px}#app #monthlyReport .cc-bar{flex:1 0 100%;max-width:none}#app #monthlyReport .cc-steps li{font-size:13px}#app #monthlyReport :is(.cc-card,.cc-section,.cc-annual-scene){padding:15px}}
 /* light finish fix 1 */

@@ -9247,12 +9247,13 @@ function earningsRender(kind,period){
   if(!goalPeriodReadContext()){const host=$('earningsQuarterly');if(host){
     const periods=earningsPeriods(kind),now=monthlyReportKoreaDate().slice(0,7),picked=periods.includes(period)?period:periods.includes(host.dataset.period)?host.dataset.period:periods.find(p=>earningsMonths(kind,p).at(-1)<now)||periods[0];
     host.dataset.period=picked;host.dataset.ccWaiting="1";
-    if(typeof conferenceCallPrepRender==="function")conferenceCallPrepRender($("conferenceCallQuarterly"),"quarterly",picked,null,()=>earningsRender("quarterly"));
-  }if(host)host.innerHTML='<p role="status">원본 검증 대기 · 발표와 PPT는 원본 검증 후 표시합니다.</p>';return}
+    const html='<p role="status">원본 검증 대기 · 발표와 PPT는 원본 검증 후 표시합니다.</p>';
+    if(typeof conferenceCallQuarterly==="function")conferenceCallQuarterly(picked,null,html);else host.innerHTML=html;
+  }return}
   const host=$(kind==="annual"?"earningsAnnual":"earningsQuarterly");if(!host)return;const periods=earningsPeriods(kind);period=period||host.dataset.period||periods.find(p=>earningsAggregate(kind,p).closed)||periods[0];if(!periods.includes(period))period=periods[0];host.dataset.period=period;delete host.dataset.ccWaiting;
   const r=earningsAggregate(kind,period),draft=earningsDraft(kind,period),narrative=earningsNarrative(r),list=items=>items.map(item=>`<p>${esc(item)}</p>`).join("");
-  if(typeof conferenceCallPrepRender==="function")conferenceCallPrepRender($("conferenceCallQuarterly"),"quarterly",period,r,()=>earningsRender("quarterly"));
-  host.innerHTML=`<div class="earnings-controls"><label>보고 기간 <select data-earnings-period>${periods.map(p=>`<option ${p===period?"selected":""}>${esc(p)}</option>`).join("")}</select></label><button type="button" data-earnings-ppt ${r.records?"":"disabled"}>PPT 다운로드</button></div><p class="sub">${r.closed?"완료 기간":"진행 중 · 누적 Preview"} · 기록 있는 달 ${r.coverage}/${r.months.length} · 확인 ${esc(r.asOf)} · 원본에서 다시 집계하는 읽기 전용 보고</p><div class="earnings-call-programme">${earningsCallProgramme(r,draft).scenes.map(earningsCallSceneHtml).join("")}</div><details class="card"><summary>월별 근거 · 빈 달은 0으로 판정하지 않습니다</summary><div class="earnings-table"><table><thead><tr><th>월</th><th>투자 자산</th><th>생활 지출</th><th>완독</th><th>학습</th></tr></thead><tbody>${r.rows.map(row=>`<tr><th>${esc(row.month)}</th><td>${row.investmentCalc?esc(won(row.investmentCalc.total)):"—"}</td><td>${row.ledgerSummary?esc(won(row.ledgerSummary.jispiT)):"—"}</td><td>${row.books.length||"—"}</td><td>${row.quizTotal?`${row.quizCorrect}/${row.quizTotal}`:"—"}</td></tr>`).join("")}</tbody></table></div><p>확정 스냅샷과 완료 기록을 원본에서 다시 집계합니다. 원본 수정 후 이 보고는 달라질 수 있습니다.</p></details><form class="card earnings-chat"><h3>하니와 이야기하기</h3><label>현재 상황·이전 목표·기억할 장면<textarea data-earnings-context maxlength="1800" placeholder="예: 올해 감량 목표는 달성했고, 내년에는 유지가 우선이야." ${draft.busy?"disabled":""}>${esc(draft.context)}</textarea></label><p class="sub">질문할 때 선택 기간 요약과 입력한 상황·최근 대화만 AI 서버로 보냅니다. 원본·목표·대화는 저장하지 않으며 새로고침하면 대화는 사라집니다.</p><div class="earnings-messages" aria-live="polite">${draft.messages.map(m=>`<p><b>${m.role==="user"?"대표님":"하니"}</b><br>${esc(m.content)}</p>`).join("")}</div><label>질문<input data-earnings-question maxlength="800" placeholder="이번 실적을 어떻게 해석하면 좋을까?" ${draft.busy?"disabled":""}></label><button type="submit" ${draft.busy||!r.records?"disabled":""}>${draft.busy?"하니가 생각하고 있어요…":"하니에게 질문"}</button><p role="status">${esc(draft.error)}</p></form>`;
+  const html=`<div class="earnings-controls"><label>보고 기간 <select data-earnings-period>${periods.map(p=>`<option ${p===period?"selected":""}>${esc(p)}</option>`).join("")}</select></label><button type="button" data-earnings-ppt ${r.records?"":"disabled"}>PPT 다운로드</button></div><p class="sub">${r.closed?"완료 기간":"진행 중 · 누적 Preview"} · 기록 있는 달 ${r.coverage}/${r.months.length} · 확인 ${esc(r.asOf)} · 원본에서 다시 집계하는 읽기 전용 보고</p><div class="earnings-call-programme">${earningsCallProgramme(r,draft).scenes.map(earningsCallSceneHtml).join("")}</div><details class="card"><summary>월별 근거 · 빈 달은 0으로 판정하지 않습니다</summary><div class="earnings-table"><table><thead><tr><th>월</th><th>투자 자산</th><th>생활 지출</th><th>완독</th><th>학습</th></tr></thead><tbody>${r.rows.map(row=>`<tr><th>${esc(row.month)}</th><td>${row.investmentCalc?esc(won(row.investmentCalc.total)):"—"}</td><td>${row.ledgerSummary?esc(won(row.ledgerSummary.jispiT)):"—"}</td><td>${row.books.length||"—"}</td><td>${row.quizTotal?`${row.quizCorrect}/${row.quizTotal}`:"—"}</td></tr>`).join("")}</tbody></table></div><p>확정 스냅샷과 완료 기록을 원본에서 다시 집계합니다. 원본 수정 후 이 보고는 달라질 수 있습니다.</p></details><form class="card earnings-chat"><h3>하니와 이야기하기</h3><label>현재 상황·이전 목표·기억할 장면<textarea data-earnings-context maxlength="1800" placeholder="예: 올해 감량 목표는 달성했고, 내년에는 유지가 우선이야." ${draft.busy?"disabled":""}>${esc(draft.context)}</textarea></label><p class="sub">질문할 때 선택 기간 요약과 입력한 상황·최근 대화만 AI 서버로 보냅니다. 원본·목표·대화는 저장하지 않으며 새로고침하면 대화는 사라집니다.</p><div class="earnings-messages" aria-live="polite">${draft.messages.map(m=>`<p><b>${m.role==="user"?"대표님":"하니"}</b><br>${esc(m.content)}</p>`).join("")}</div><label>질문<input data-earnings-question maxlength="800" placeholder="이번 실적을 어떻게 해석하면 좋을까?" ${draft.busy?"disabled":""}></label><button type="submit" ${draft.busy||!r.records?"disabled":""}>${draft.busy?"하니가 생각하고 있어요…":"하니에게 질문"}</button><p role="status">${esc(draft.error)}</p></form>`;
+  if(typeof conferenceCallQuarterly==="function")conferenceCallQuarterly(period,r,html);else host.innerHTML=html;
   host.querySelector("[data-earnings-period]").onchange=e=>earningsRender(kind,e.target.value);host.querySelector("[data-earnings-context]").oninput=e=>draft.context=e.target.value;const questionInput=host.querySelector("[data-earnings-question]");questionInput.value=draft.question;questionInput.oninput=e=>draft.question=e.target.value;host.querySelector("[data-earnings-ppt]").onclick=()=>earningsDownload(r,draft);host.querySelector("form").onsubmit=async e=>{e.preventDefault();const question=questionInput.value.trim();if(!question||draft.busy)return;await earningsAsk(r,draft,question);if(host.dataset.period===period)earningsRender(kind,period)};
 }
 async function earningsAsk(r,draft,question){
@@ -9309,7 +9310,7 @@ function conferenceCallTicket(kind,period,staff){
 function conferenceCallInvalidate(){
   conferenceCallEpoch++;
   conferenceCallOwner="";
-  conferenceCallDrafts?.clear();
+  conferenceCallDrafts=new Map();
   document.querySelectorAll("[data-cc-root],#conferenceCallAnnual [data-cc-prep]").forEach(node=>{node.replaceChildren();delete node.ccContext;delete node.dataset.ccWaiting});
   document.querySelectorAll("#earningsQuarterly .cc-talk,#earningsQuarterly .cc-chip").forEach(node=>node.remove());
 }
@@ -9420,6 +9421,18 @@ function conferenceCallPrompt(r,staff){
     "회장님이 정리해 달라고 하시면 "+person.name+"이 회장님께 말하듯 3~6문장으로, 제목·표·목록 없이 정리해 주세요. 회장님이 말하지 않은 내용과 제공하지 않은 숫자는 만들지 마세요.");
   return lines.join("\n");
 }
+function conferenceCallJumpHtml(period){
+  return '<p class="cc-jump"><button type="button" data-cc-jump>🎤 담당자와 논의 · 5명 중 '+conferenceCallNotesIn("quarterly",period).length+'명 완료</button></p>';
+}
+function conferenceCallQuarterly(period,r,html){
+  const host=$("earningsQuarterly"),prep=$("conferenceCallQuarterly"),cards=prep?[...prep.querySelectorAll("[data-cc-staff]")]:[],
+    anchor=cards.find(card=>card.contains(document.activeElement))||cards.find(card=>card.getBoundingClientRect().bottom>80),
+    top=anchor?.getBoundingClientRect().top,keep=!!anchor&&anchor.offsetParent!==null&&top<innerHeight;
+  host.innerHTML=conferenceCallJumpHtml(period)+html;
+  host.querySelector("[data-cc-jump]").onclick=()=>prep?.scrollIntoView({block:"start",behavior:"instant"});
+  conferenceCallPrepRender(prep,"quarterly",period,r,()=>earningsRender("quarterly"));
+  if(keep)scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:"instant"});
+}
 async function conferenceCallCopy(text){
   try{if(!navigator.clipboard?.writeText)throw Error("unavailable");await navigator.clipboard.writeText(text);return true}catch{return false}
 }
@@ -9481,7 +9494,7 @@ function conferenceCallPrepUpdate(host){
 function conferenceCallPrepRender(host,kind,period,r,refresh){
   if(!host||!loginGateUnlocked)return;
   if(!host.querySelector("[data-cc-list]")){
-    host.innerHTML='<div class="cc-prep"><div class="cc-hero"><p>HANI GROUP · CONFERENCE CALL</p><h3 data-cc-title></h3><div class="cc-progress"><div class="cc-bar"><i data-cc-bar></i></div><b data-cc-progress></b></div><div class="cc-hani"><img src="./assets/profiles/hani-profile-hani.webp" alt="하니 전무" width="42" height="42" loading="lazy"><p data-cc-state role="status"></p></div></div><ol class="cc-steps"><li>자료 복사</li><li>GPT에서 대화</li><li>결과 붙여넣기</li></ol><div class="cc-list" data-cc-list></div></div>';
+    host.innerHTML='<div class="cc-prep"><div class="cc-hero"><p>HANI GROUP · CONFERENCE CALL</p><h3 data-cc-title></h3><div class="cc-progress"><div class="cc-bar"><i data-cc-bar></i></div><b data-cc-progress></b></div><div class="cc-hani"><img src="./assets/profiles/hani-profile-hani.webp" alt="하니 전무" width="42" height="42" loading="lazy"><p data-cc-state role="status"></p></div></div><ol class="cc-steps"><li>자료 복사</li><li>GPT에서 대화</li><li>결과 붙여넣기</li></ol><div class="cc-list" data-cc-list></div><button type="button" class="cc-main cc-show" data-cc-show>🎬 지금 발표 보기</button><p class="cc-small cc-show-note">아직인 담당자는 기본 발표로 나와요. 논의한 것처럼 꾸미지 않아요.</p></div>';
     host.querySelector("[data-cc-list]").append(...CONFERENCE_CALL_STAFF.map(conferenceCallCard));
   }
   host.ccContext={kind,period,r,refresh};
@@ -9499,6 +9512,9 @@ function conferenceCallPrepRender(host,kind,period,r,refresh){
     host.addEventListener("compositionend",event=>{const box=input(event);if(box){delete box.dataset.ccComposing;edited(event)}});
     host.addEventListener("input",edited);
     host.addEventListener("click",event=>{
+      if(event.target.closest?.("[data-cc-show]")&&host.ccContext){
+        (host.ccContext.kind==="annual"?document.querySelector("#conferenceCallAnnual [data-cc-annual]"):$("earningsQuarterly"))?.scrollIntoView({block:"start",behavior:"instant"});return;
+      }
       const button=event.target.closest?.("[data-cc-act]"),card=button?.closest("[data-cc-staff]");
       if(card&&host.ccContext&&loginGateUnlocked)void conferenceCallAct(host,card,button.dataset.ccAct);
     });
@@ -9528,8 +9544,7 @@ async function conferenceCallAct(host,card,act){
     if(epoch!==conferenceCallEpoch||!loginGateUnlocked||!card.isConnected||host.ccContext?.kind!==kind||host.ccContext.period!==period||draft.step!=="copy")return;
     draft.message=copied?"복사했어요. GPT에 붙여넣고 이야기해 보세요.":"자동으로 복사하지 못했어요. 아래 글을 길게 누르거나 Ctrl+C로 복사해 주세요.";
     conferenceCallCardUpdate(card,host.ccContext);
-    if(!copied){const manual=card.querySelector('[data-cc="manual"]');manual.value=shown;manual.hidden=false;manual.focus();manual.select()}
-    return;
+    if(!copied){const manual=card.querySelector('[data-cc="manual"]');manual.value=shown;manual.hidden=false;manual.focus();manual.select()}return;
   }else if(act==="save"||act==="doRestore"){
     if(act==="save"&&(draft.step!=="preview"||draft.preview!==draft.text))draft.message="글이 바뀌었어요. 다시 미리보기를 눌러 주세요.";
     else{
