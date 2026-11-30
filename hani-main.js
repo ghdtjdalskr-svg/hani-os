@@ -2783,13 +2783,14 @@ async function loginGateResumeSession(){
   }
 }
 function clearLoginGateSession(){
+  if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();
   loginGateSession=false;loginGateAttempt++;
   document.cookie="hani_login_session=; Path="+loginGateCookiePath()+"; Max-Age=0; Secure; SameSite=Strict";
   try{localStorage.removeItem(HANI_GATE_SESSION_KEY);sessionStorage.removeItem(HANI_GATE_SESSION_KEY)}catch(e){console.warn("Gate session marker clear failed",e)}
 }
 function lockLoginGate(message="이메일과 비밀번호로 로그인해 주세요."){
   document.body.classList.add("login-scroll-locked");
-  loginGateUnlocked=false;
+  loginGateUnlocked=false;if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();
   const gate=$("loginGate"),app=$("app");
   gate?.classList.remove("is-hidden","is-recovery");
   app?.classList.add("login-locked");
@@ -2804,7 +2805,7 @@ function lockLoginGate(message="이메일과 비밀번호로 로그인해 주세
 }
 function showLoginRecoveryGate(message="복구 링크를 확인하고 있습니다."){
   document.body.classList.add("login-scroll-locked");
-  loginGateUnlocked=false;
+  loginGateUnlocked=false;if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();
   const gate=$("loginGate"),app=$("app");
   gate?.classList.remove("is-hidden");
   gate?.classList.add("is-recovery");
@@ -4954,6 +4955,475 @@ window.addEventListener('message',e=>{
   else if(e.data?.type==='HANI_GOOGLE_CALENDAR_ERROR'){googleDrivePopup=null;googleDriveRuntime.error='Google 연결이 완료되지 않았어요. 다시 연결해 주세요.';googleDriveRender()}
 });
 // End Google Drive FILE LIBRARY.
+// Home "오늘의 회장님" Read-Only Notion Card: memory-only state, persistent slot, textContent-only rendering.
+const HOME_NOTION_COOLDOWN_MS = 60_000;
+const HOME_NOTION_MANUAL_DEBOUNCE_MS = 3_000;
+const HOME_NOTION_CLIENT_TIMEOUT_MS = 13_000; // 서버 9초 제한보다 길게 두어 504 JSON 응답 우선 수신
+const HOME_NOTION_ALLOWED_HOSTS = new Set(['www.notion.so', 'notion.so', 'app.notion.com']);
+let homeNotionEpoch = 0;
+let homeNotionDeniedOwner = '';
+
+function homeNotionFresh() {
+  return {
+    owner: cloudUser?.id || '',
+    busy: false,
+    loaded: false,
+    open: false,
+    status: 'idle', // idle | loading | ready | unavailable | error | offline
+    notice: '',
+    lastAttemptAt: 0,
+    retryAfterUntil: 0,
+    checkedAt: '',
+    counts: { action: 0, inProgress: 0, truncated: false },
+    actionItems: [],
+    inProgressItems: [],
+    releases: [],
+  };
+}
+let homeNotionRuntime = homeNotionFresh();
+let homeNotionDom = null;
+
+function homeNotionSlot() {
+  return document.getElementById('homeNotionCard');
+}
+
+function homeNotionSafeUrl(raw) {
+  try {
+    const u = new URL(String(raw ?? '').trim());
+    if (u.protocol !== 'https:') return '';
+    if (!HOME_NOTION_ALLOWED_HOSTS.has(u.hostname)) return '';
+    if (u.username || u.password) return '';
+    return u.href;
+  } catch {
+    return '';
+  }
+}
+
+function homeNotionFormatTime(iso) {
+  if (!iso) return '아직 확인 전';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '아직 확인 전';
+  return (
+    new Intl.DateTimeFormat('ko-KR', {
+      timeZone: 'Asia/Seoul',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(d) + ' KST'
+  );
+}
+
+function homeNotionShortDate(iso) {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[2]}/${m[3]}` : '';
+}
+
+function homeNotionCountText(rt, key) {
+  if (!rt.loaded) return '–';
+  const count = Number(rt.counts?.[key] || 0);
+  return rt.counts?.truncated ? `${count}+` : String(count);
+}
+
+function homeNotionCreateColumn(titleText, emptyText) {
+  const section = document.createElement('section');
+  section.className = 'home-notion-col';
+  const h3 = document.createElement('h3');
+  h3.className = 'home-notion-col-title';
+  h3.textContent = titleText;
+  const list = document.createElement('ul');
+  list.className = 'home-notion-list';
+  const empty = document.createElement('p');
+  empty.className = 'home-notion-empty';
+  empty.textContent = emptyText;
+  section.append(h3, list, empty);
+  return { section, list, empty, shown: '' };
+}
+
+function homeNotionEnsureDom(slot) {
+  if (homeNotionDom && homeNotionDom.slot === slot && slot.contains(homeNotionDom.details)) {
+    return homeNotionDom;
+  }
+  slot.replaceChildren();
+
+  const details = document.createElement('details');
+  details.className = 'home-notion-details';
+
+  const summary = document.createElement('summary');
+  const sumLeft = document.createElement('div');
+  sumLeft.className = 'home-notion-summary-left';
+
+  const titleEl = document.createElement('span');
+  titleEl.className = 'home-notion-title';
+  titleEl.textContent = '📌 오늘의 회장님';
+
+  const actionPill = document.createElement('span');
+  actionPill.className = 'home-notion-pill home-notion-pill--action';
+
+  const progressPill = document.createElement('span');
+  progressPill.className = 'home-notion-pill home-notion-pill--progress';
+
+  sumLeft.append(titleEl, actionPill, progressPill);
+
+  const statusHintEl = document.createElement('span');
+  statusHintEl.className = 'home-notion-summary-right';
+
+  summary.append(sumLeft, statusHintEl);
+
+  const noticeEl = document.createElement('p');
+  noticeEl.className = 'home-notion-notice';
+  noticeEl.hidden = true;
+
+  const gridEl = document.createElement('div');
+  gridEl.className = 'home-notion-grid';
+  gridEl.hidden = true;
+
+  const colAction = homeNotionCreateColumn('🔴 회장님 차례', '지금 회장님 차례가 없어요.');
+  const colProgress = homeNotionCreateColumn('🟡 진행 중', '진행 중인 개발 작업이 없어요.');
+  const colRelease = homeNotionCreateColumn('🟢 최근 배포', '최근 배포 완료 기록이 없어요.');
+  gridEl.append(colAction.section, colProgress.section, colRelease.section);
+
+  const footer = document.createElement('div');
+  footer.className = 'home-notion-footer';
+  const footerLeft = document.createElement('span');
+  footerLeft.textContent = '노션에서 보기만 해요';
+  const footerRight = document.createElement('div');
+  footerRight.className = 'home-notion-footer-right';
+  const checkedAtEl = document.createElement('span');
+  const refreshBtn = document.createElement('button');
+  refreshBtn.type = 'button';
+  refreshBtn.className = 'home-notion-refresh';
+  refreshBtn.dataset.notionRefresh = '1';
+  refreshBtn.textContent = '새로고침';
+  footerRight.append(checkedAtEl, refreshBtn);
+  footer.append(footerLeft, footerRight);
+
+  details.append(summary, noticeEl, gridEl, footer);
+  slot.append(details);
+
+  homeNotionDom = {
+    slot,
+    details,
+    actionPill,
+    progressPill,
+    statusHintEl,
+    noticeEl,
+    gridEl,
+    colAction,
+    colProgress,
+    colRelease,
+    checkedAtEl,
+    refreshBtn,
+  };
+  return homeNotionDom;
+}
+
+function homeNotionUpdateColumn(col, items, { isRelease = false } = {}) {
+  const visible = Array.isArray(items) ? items.slice(0, 3) : [];
+  // Same content: keep the rows so keyboard focus stays where it is.
+  const shown = JSON.stringify(visible);
+  if (col.shown === shown) return;
+  col.shown = shown;
+  col.list.hidden = visible.length === 0;
+  col.empty.hidden = visible.length > 0;
+  col.list.replaceChildren();
+
+  for (const item of visible) {
+    const li = document.createElement('li');
+    const href = homeNotionSafeUrl(item?.url);
+    const row = document.createElement(href ? 'a' : 'div');
+    row.className = href ? 'home-notion-row' : 'home-notion-row is-static';
+    if (href) {
+      row.href = href;
+      row.target = '_blank';
+      row.rel = 'noopener noreferrer';
+    }
+
+    const leftEl = document.createElement('span');
+    leftEl.className = 'home-notion-row-text';
+    const rawText = String(item?.text || '');
+    const badgeText = String(item?.badge || '').trim();
+    const shortDate = homeNotionShortDate(item?.date);
+    if (isRelease) {
+      leftEl.textContent = badgeText ? `${badgeText} · ${rawText}` : rawText;
+    } else {
+      leftEl.textContent = rawText;
+    }
+
+    const sideEl = document.createElement('span');
+    sideEl.className = 'home-notion-row-side';
+    const metaLabel = isRelease
+      ? shortDate || '날짜 없음'
+      : [badgeText, shortDate].filter(Boolean).join(' · ');
+
+    if (metaLabel) {
+      const badgeEl = document.createElement('span');
+      badgeEl.className = 'home-notion-badge';
+      badgeEl.textContent = metaLabel;
+      sideEl.append(badgeEl);
+    }
+    if (href) {
+      const chevEl = document.createElement('span');
+      chevEl.className = 'home-notion-chevron';
+      chevEl.setAttribute('aria-hidden', 'true');
+      chevEl.textContent = '›';
+      sideEl.append(chevEl);
+    }
+
+    row.append(leftEl, sideEl);
+    li.append(row);
+    col.list.append(li);
+  }
+}
+
+function homeNotionInvalidate({ denyOwner = '' } = {}) {
+  homeNotionEpoch++;
+  homeNotionDeniedOwner = denyOwner;
+  homeNotionRuntime = homeNotionFresh();
+  const slot = homeNotionSlot();
+  if (!slot) return;
+  slot.hidden = true;
+  if (homeNotionDom && homeNotionDom.slot === slot && slot.contains(homeNotionDom.details)) {
+    homeNotionDom.details.open = false;
+    homeNotionDom.actionPill.textContent = '🔴 내 차례 –';
+    homeNotionDom.progressPill.textContent = '🟡 –';
+    homeNotionDom.statusHintEl.textContent = '';
+    homeNotionDom.noticeEl.textContent = '';
+    homeNotionDom.noticeEl.hidden = true;
+    homeNotionDom.gridEl.hidden = true;
+    homeNotionDom.colAction.list.replaceChildren();
+    homeNotionDom.colAction.shown = '';
+    homeNotionDom.colProgress.list.replaceChildren();
+    homeNotionDom.colProgress.shown = '';
+    homeNotionDom.colRelease.list.replaceChildren();
+    homeNotionDom.colRelease.shown = '';
+    homeNotionDom.checkedAtEl.textContent = '아직 확인 전';
+    homeNotionDom.refreshBtn.disabled = false;
+  }
+}
+
+function homeNotionRender() {
+  const slot = homeNotionSlot();
+  if (!slot) return;
+
+  const owner = cloudUser?.id || '';
+  if (homeNotionDeniedOwner && homeNotionDeniedOwner !== owner) {
+    homeNotionDeniedOwner = '';
+  }
+  if (homeNotionRuntime.owner !== owner) {
+    homeNotionInvalidate({ denyOwner: homeNotionDeniedOwner });
+  }
+
+  // 로그인 전 또는 소유 계정 거부(403) 세션에서는 카드 숨김 유지
+  if (!owner || !loginGateUnlocked || homeNotionDeniedOwner === owner) {
+    slot.hidden = true;
+    return;
+  }
+
+  const rt = homeNotionRuntime;
+  const dom = homeNotionEnsureDom(slot);
+  slot.hidden = false;
+
+  dom.details.open = !!rt.open;
+  dom.actionPill.textContent = `🔴 내 차례 ${homeNotionCountText(rt, 'action')}`;
+  dom.progressPill.textContent = `🟡 ${homeNotionCountText(rt, 'inProgress')}`;
+
+  const timeLabel = homeNotionFormatTime(rt.checkedAt);
+  dom.statusHintEl.textContent = rt.busy
+    ? '불러오는 중…'
+    : rt.loaded
+      ? `확인 ${timeLabel}`
+      : rt.status === 'offline'
+        ? '오프라인'
+        : rt.status === 'unavailable'
+          ? '준비 중'
+          : rt.status === 'error'
+            ? '연결 확인'
+            : '대기 중';
+
+  dom.noticeEl.textContent = rt.notice || '';
+  dom.noticeEl.hidden = !rt.notice;
+
+  dom.gridEl.hidden = !rt.loaded;
+  if (rt.loaded) {
+    homeNotionUpdateColumn(dom.colAction, rt.actionItems, { isRelease: false });
+    homeNotionUpdateColumn(dom.colProgress, rt.inProgressItems, { isRelease: false });
+    homeNotionUpdateColumn(dom.colRelease, rt.releases, { isRelease: true });
+  }
+
+  dom.checkedAtEl.textContent = timeLabel;
+  dom.refreshBtn.disabled = !!rt.busy;
+}
+
+async function homeNotionLoad({ force = false } = {}) {
+  homeNotionRender();
+  const owner = cloudUser?.id || '';
+  if (!owner || !loginGateUnlocked || !cloudClient || homeNotionDeniedOwner === owner) return;
+
+  const rt = homeNotionRuntime;
+  if (rt.busy) return;
+
+  const prevSuffix = rt.loaded ? ' 지금 보이는 내용은 이전 내용이에요.' : '';
+
+  // 인터넷 끊김 / 오프라인 모드 방어
+  if ((typeof offlineEntry !== 'undefined' && offlineEntry.active) || navigator.onLine === false) {
+    rt.status = 'offline';
+    rt.notice = `인터넷이 연결되어 있지 않아 노션 현황을 불러오지 않았어요.${prevSuffix}`;
+    homeNotionRender();
+    return;
+  }
+
+  const now = Date.now();
+  if (rt.retryAfterUntil && now < rt.retryAfterUntil) {
+    if (force) {
+      const waitSec = Math.max(1, Math.ceil((rt.retryAfterUntil - now) / 1000));
+      rt.status = 'error';
+      rt.notice = `노션 요청 제한 중이에요. 약 ${waitSec}초 뒤 다시 눌러 주세요.${prevSuffix}`;
+      homeNotionRender();
+    }
+    return;
+  }
+
+  const minGap = force ? HOME_NOTION_MANUAL_DEBOUNCE_MS : HOME_NOTION_COOLDOWN_MS;
+  if (rt.lastAttemptAt && now - rt.lastAttemptAt < minGap) {
+    return;
+  }
+
+  const epoch = ++homeNotionEpoch;
+  const isCurrent = () => epoch === homeNotionEpoch && owner === cloudUser?.id && rt === homeNotionRuntime;
+
+  rt.busy = true;
+  rt.lastAttemptAt = now;
+  if (!rt.loaded) {
+    rt.status = 'loading';
+    rt.notice = '노션 현황을 불러오고 있어요…';
+  }
+  homeNotionRender();
+
+  const ac = new AbortController();
+  const timeoutId = setTimeout(() => ac.abort('TIMEOUT'), HOME_NOTION_CLIENT_TIMEOUT_MS);
+  const timedOut = new Promise((_, reject) => ac.signal.addEventListener('abort', () => reject(new Error('TIMEOUT')), { once: true }));
+  timedOut.catch(() => {});
+
+  try {
+    const cfg = cloudConfig();
+    const {
+      data: { session },
+      error,
+    } = await Promise.race([cloudClient.auth.getSession(), timedOut]);
+    if (!isCurrent()) return;
+    if (error || !session?.access_token || session.user?.id !== owner) {
+      throw Object.assign(new Error('AUTH_REQUIRED'), { status: 401, code: 'AUTH_REQUIRED' });
+    }
+
+    const res = await cloudReadFetch(`${cfg.url}/functions/v1/hani-notion-status`, {
+      method: 'POST',
+      signal: ac.signal,
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: cfg.key,
+        Authorization: `Bearer ${session.access_token}`,
+      },
+      body: JSON.stringify({ action: 'status' }),
+    });
+    if (!isCurrent()) return;
+
+    const result = await res.json().catch(() => null);
+    if (!isCurrent()) return;
+
+    if (!res.ok || !result?.ok) {
+      const code = result?.code || (res.status === 404 ? 'NOT_DEPLOYED' : 'NOTION_UNAVAILABLE');
+      if (res.status === 403 || code === 'OWNER_ACCESS_DENIED') {
+        homeNotionInvalidate({ denyOwner: owner });
+        return;
+      }
+      if (code === 'NOTION_NOT_SHARED') {
+        rt.status = 'error';
+        rt.notice = `노션 표 연결을 확인해 주세요.${prevSuffix}`;
+        return;
+      }
+      if (code === 'NOTION_PERMISSION_ERROR') {
+        rt.status = 'error';
+        rt.notice = `노션 읽기 권한 설정을 확인해 주세요.${prevSuffix}`;
+        return;
+      }
+      if (
+        code === 'NOT_DEPLOYED' ||
+        res.status === 503 ||
+        code === 'NOTION_NOT_CONFIGURED' ||
+        code === 'OWNER_ACCESS_NOT_CONFIGURED'
+      ) {
+        rt.status = 'unavailable';
+        rt.notice = rt.loaded
+          ? `노션 현황 서버를 잠시 확인하지 못했어요.${prevSuffix}`
+          : '노션 현황 서버가 아직 준비되지 않았어요. (다른 홈 기능은 정상 동작합니다)';
+        return;
+      }
+      if (res.status === 429 || code === 'NOTION_RATE_LIMIT') {
+        const waitSec = Math.min(Math.max(Number(result?.retryAfterSec || 10), 1), 120);
+        rt.retryAfterUntil = Date.now() + waitSec * 1000;
+        rt.status = 'error';
+        rt.notice = `노션 요청이 잠시 많아요. 약 ${waitSec}초 뒤 새로고침해 주세요.${prevSuffix}`;
+        return;
+      }
+      rt.status = 'error';
+      rt.notice = `노션 현황을 잠시 불러오지 못했어요. 잠시 후 다시 시도해 주세요.${prevSuffix}`;
+      return;
+    }
+
+    rt.loaded = true;
+    rt.status = 'ready';
+    rt.notice = '';
+    rt.retryAfterUntil = 0;
+    rt.checkedAt = String(result.checkedAt || '');
+    rt.counts = {
+      action: Number(result.counts?.action || 0),
+      inProgress: Number(result.counts?.inProgress || 0),
+      truncated: !!result.counts?.truncated,
+    };
+    rt.actionItems = Array.isArray(result.actionItems) ? result.actionItems.slice(0, 3) : [];
+    rt.inProgressItems = Array.isArray(result.inProgressItems) ? result.inProgressItems.slice(0, 3) : [];
+    rt.releases = Array.isArray(result.releases) ? result.releases.slice(0, 3) : [];
+  } catch (err) {
+    if (!isCurrent()) return;
+    const msg = String(err?.message || '');
+    if (msg.includes('오프라인') || navigator.onLine === false) {
+      rt.status = 'offline';
+      rt.notice = `인터넷이 연결되어 있지 않아 노션 현황을 불러오지 않았어요.${prevSuffix}`;
+    } else {
+      rt.status = 'error';
+      rt.notice = `노션 현황을 잠시 불러오지 못했어요. 잠시 후 다시 시도해 주세요.${prevSuffix}`;
+    }
+  } finally {
+    clearTimeout(timeoutId);
+    rt.busy = false;
+    if (isCurrent()) {
+      homeNotionRender();
+    }
+  }
+}
+
+// 카드 슬롯 내부 이벤트만 1회 바인딩 (document 전역 리스너 0개)
+const homeNotionEl = homeNotionSlot();
+if (homeNotionEl) {
+  homeNotionEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-notion-refresh]');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    homeNotionLoad({ force: true });
+  });
+  homeNotionEl.addEventListener(
+    'toggle',
+    (e) => {
+      if (e.target.matches('.home-notion-details')) {
+        homeNotionRuntime.open = !!e.target.open;
+      }
+    },
+    true,
+  );
+}
 
 // Google OAuth app return: consume once, then refresh only after the existing login gate opens.
 let googleOAuthReturnPending=false;
@@ -5694,7 +6164,7 @@ function renderHome(){
   if($("homeExerciseLabel"))$("homeExerciseLabel").textContent=`${year}년 운동`;
   // Dashboard metric is rendered by dataHubRenderDashboard.
   // Dashboard metric is rendered by dataHubRenderDashboard.
-  renderHomeMiniCharts();renderLifeMarket();window.HaniAiBudget?.render()}
+  renderHomeMiniCharts();renderLifeMarket();window.HaniAiBudget?.render();if(typeof homeNotionLoad==="function")void homeNotionLoad()}
 
 let activeLifeIndex="hasdaq";
 const LIFE_MARKET_BRIEFS={
@@ -5948,6 +6418,7 @@ function cloudBindAuthEvents(){
     dataHubInvalidate();
     if(typeof googleDriveInvalidate==="function"&&(event==="SIGNED_OUT"||googleDriveRuntime.owner!==session?.user?.id))googleDriveInvalidate();
     if(event==="SIGNED_OUT"||(annualReportState.owner&&annualReportState.owner!==session?.user?.id))annualReportInvalidate();
+    if(typeof homeNotionInvalidate==="function"&&(event==="SIGNED_OUT"||homeNotionRuntime.owner!==(session?.user?.id||"")))homeNotionInvalidate();
     if($("cloudOwnerVerificationResult"))$("cloudOwnerVerificationResult").textContent="세션 변경: 소유권 검증을 다시 실행해 주세요.";
     if(event==="SIGNED_OUT"){
       clearLoginGateSession();cloudComparisonEpoch++;cloudStopAutoSync();cloudUser=null;cloudRecoveryMode=false;
@@ -7912,7 +8383,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.337";
+const HANI_DISPLAY_VERSION="2.9.338";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
