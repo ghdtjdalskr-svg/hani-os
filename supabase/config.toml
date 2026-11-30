@@ -6,3 +6,6 @@ verify_jwt = true
 
 [functions.hani-notion-status]
 verify_jwt = true
+
+[functions.hani-weekly-status]
+verify_jwt = true
