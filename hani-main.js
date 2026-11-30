@@ -1659,7 +1659,7 @@ const pageMeta={
  agentReview:["HANI GROUP","AI TEAM의 검토 안건과 대표 결정을 한곳에서 관리합니다.","team"],
  monthlyReport:["컨퍼런스 룸","월간 기록을 돌아보고, 담당자들과 분기 성과를 발표하고 연간 보고서를 나누는 공간입니다.","team"],
  policy:["사내 규칙","AI TEAM이 공통으로 참고하는 운영 원칙과 학습 규정을 관리합니다.","team"],
- aiWork:["AI 업무 현황","AI 서비스 바로가기와 개발·보고 업무를 확인합니다.","development"],
+ weeklyBoard:["주간 업무현황","노션의 주간 보고와 고객별 현황을 읽기만 해요.","work"],aiWork:["AI 업무 현황","AI 서비스 바로가기와 개발·보고 업무를 확인합니다.","development"],
  aiTeam:["AI 팀","역할별 담당 AI와 서비스 바로가기를 확인합니다.","team"],
  characterArchive:["M9 + MIR","HANI GROUP CHARACTER ARCHIVE · 각자의 방식으로 함께하는 멤버들.","team"],
  organization:["회사 소개","사람과 전문성으로 연결되는 우리의 조직.","team"],
@@ -1701,7 +1701,7 @@ const canonicalProfileImages=Object.freeze({
 const agentImages=Object.freeze({...canonicalProfileImages,nauen:canonicalProfileImages.naeun,suyeon:canonicalProfileImages.sooyeon});
 // Small avatars (30-150px) use pre-resized 256px thumbnails; the 720px originals look jagged when the browser shrinks them 10-20x.
 const sidebarAgentImages=Object.freeze(Object.fromEntries(Object.entries(agentImages).map(([k,v])=>[k,v.replace("./assets/profiles/","./assets/profiles/thumb/").replace(/\.webp$/,"-256.webp")])));
-const pageAgentImage={home:"hani",investment:"hani",investmentCommittee:"hani",newsroom:"hani",asset:"jieun",ledger:"jieun",cards:"jieun",wishlist:"haru",diet:"nauen",exercise:"nauen",travel:"suyeon",university:"hina",study:"hina",certificate:"hina",reading:"haru",movie:"minji",diary:"minji",game:"suyeon",settings:"hani",work:"sua",tasks:"sua",calendar:"sua",drive:"sua",dev:"hani",deployment:"hani",intake:"yuna",agentReview:"hani",monthlyReport:"hani",policy:"hani",aiTeam:"hani",aiWork:"dohyun",geminiReports:"serin",aiBudget:"seoyun"};
+const pageAgentImage={home:"hani",investment:"hani",investmentCommittee:"hani",newsroom:"hani",asset:"jieun",ledger:"jieun",cards:"jieun",wishlist:"haru",diet:"nauen",exercise:"nauen",travel:"suyeon",university:"hina",study:"hina",certificate:"hina",reading:"haru",movie:"minji",diary:"minji",game:"suyeon",settings:"hani",work:"sua",tasks:"sua",calendar:"sua",drive:"sua",dev:"hani",deployment:"hani",intake:"yuna",agentReview:"hani",monthlyReport:"hani",policy:"hani",aiTeam:"hani",aiWork:"dohyun",weeklyBoard:"sua",geminiReports:"serin",aiBudget:"seoyun"};
 const YUNA_AVATAR=canonicalProfileImages.yuna;
 const YUNA_PORTRAIT=canonicalProfileImages.yuna;
 
@@ -1995,6 +1995,7 @@ function showView(id){
 const BOARD_VIEW_ID='board';
   if(boardHash)id=BOARD_VIEW_ID; // view id kept in a const so static DOM-id scans don't see a second id literal
   if(!$(id))id="home";
+  if(id!=="weeklyBoard"&&typeof weeklyBoardLeave==="function")weeklyBoardLeave();
   if(typeof markMenuSeen==="function")markMenuSeen(id);
   if(typeof renderNavNewBadges==="function")renderNavNewBadges();
   clearTimeout(navigationTimer);navigationCurrent=NAVIGATION_VIEWS.has(id)?id:'';
@@ -2016,6 +2017,7 @@ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",
   if(id==="ilbo")window.HaniIlbo?.enter();
   if(id==="hanitoon")window.HaniToons?.enter();
   if(id==="milestones")window.HaniMilestones?.enter();
+  if(id==="weeklyBoard"&&typeof weeklyBoardEnter==="function")weeklyBoardEnter();
   // BEGIN PROCRASTINATION ENTER
   if(id==="procrastination")window.HaniProcrastination?.render(state);
   // END PROCRASTINATION ENTER
@@ -2045,7 +2047,7 @@ const QUICK_JUMP_ITEMS=[
   ["diet","계체량 측정","다이어트 체중 건강"],["exercise","헬스클럽","운동 걸음 근력"],["reading","성민의 서재","독서 서재 책 완독"],["study","공부","일본어 AI 학습"],
   ["university","낭만 캠퍼스 라이프","대학교 대학 캠퍼스 과목 학사일정"],["certificate","자격증","시험 일정"],["wishlist","Wish-list","위시 희망 구매 경험"],["travel","여행","여행 기록 장소 숙소"],["movie","시청 아카이브","관람 감상 아카이브"],
   ["diary","일기","오늘 기록"],["game","스포츠","MLB KBO 해외축구 LCK 양키스 KIA 레알 마드리드 Dplus"],["tasks","할 일","태스크 월간"],["calendar","캘린더","일정"],
-  ["work","업무 보조","업무 후속조치"],["drive","Drive","구글 드라이브"],["deployment","배포센터","릴리스 GitHub 브랜치 PR 자동배포"],["intake","인포데스크","유나 인턴 데스크 자료 입력 자동 분류 Preview 승인"],["agentReview","HANI GROUP","대표실 하니 본사 HANI 본사 HANI BOARDROOM AI 심의 결재 승인 보류 반려 수정"],["monthlyReport","컨퍼런스 룸","HANI MONTHLY REPORT 투자 소비 건강 활동 문화 읽기 전용"],["settings/policy","사내 규칙","Policy Registry 규정 학습 원칙 Evidence"],["aiTeam","AI 팀","캐릭터 파트너"],["aiWork","AI 업무 현황","개발 운영 보고"],["settings","설정·데이터","백업 복원 클라우드"]
+  ["work","업무 보조","업무 후속조치"],["drive","Drive","구글 드라이브"],["deployment","배포센터","릴리스 GitHub 브랜치 PR 자동배포"],["intake","인포데스크","유나 인턴 데스크 자료 입력 자동 분류 Preview 승인"],["agentReview","HANI GROUP","대표실 하니 본사 HANI 본사 HANI BOARDROOM AI 심의 결재 승인 보류 반려 수정"],["weeklyBoard","주간 업무현황","기업솔루션사업부 수아 채원 주간 보고"],["monthlyReport","컨퍼런스 룸","HANI MONTHLY REPORT 투자 소비 건강 활동 문화 읽기 전용"],["settings/policy","사내 규칙","Policy Registry 규정 학습 원칙 Evidence"],["aiTeam","AI 팀","캐릭터 파트너"],["aiWork","AI 업무 현황","개발 운영 보고"],["settings","설정·데이터","백업 복원 클라우드"]
 ];
 function quickJumpMatches(query=""){
   const q=String(query||"").trim().toLocaleLowerCase("ko-KR");
@@ -2783,14 +2785,14 @@ async function loginGateResumeSession(){
   }
 }
 function clearLoginGateSession(){
-  if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();
+  if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();if(typeof weeklyBoardInvalidate==="function")weeklyBoardInvalidate();
   loginGateSession=false;loginGateAttempt++;
   document.cookie="hani_login_session=; Path="+loginGateCookiePath()+"; Max-Age=0; Secure; SameSite=Strict";
   try{localStorage.removeItem(HANI_GATE_SESSION_KEY);sessionStorage.removeItem(HANI_GATE_SESSION_KEY)}catch(e){console.warn("Gate session marker clear failed",e)}
 }
 function lockLoginGate(message="이메일과 비밀번호로 로그인해 주세요."){
   document.body.classList.add("login-scroll-locked");
-  loginGateUnlocked=false;if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();
+  loginGateUnlocked=false;if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();if(typeof weeklyBoardInvalidate==="function")weeklyBoardInvalidate();
   const gate=$("loginGate"),app=$("app");
   gate?.classList.remove("is-hidden","is-recovery");
   app?.classList.add("login-locked");
@@ -2805,7 +2807,7 @@ function lockLoginGate(message="이메일과 비밀번호로 로그인해 주세
 }
 function showLoginRecoveryGate(message="복구 링크를 확인하고 있습니다."){
   document.body.classList.add("login-scroll-locked");
-  loginGateUnlocked=false;if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();
+  loginGateUnlocked=false;if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();if(typeof weeklyBoardInvalidate==="function")weeklyBoardInvalidate();
   const gate=$("loginGate"),app=$("app");
   gate?.classList.remove("is-hidden");
   gate?.classList.add("is-recovery");
@@ -2828,7 +2830,7 @@ function unlockLoginGate(){
   app?.setAttribute("aria-hidden","false");
   if(app)app.inert=false;
   gate?.classList.add("is-hidden");
-  navigationRestore();
+  navigationRestore();if(typeof weeklyBoardEnter==="function")weeklyBoardEnter();
   $("title")?.setAttribute("tabindex","-1");$("title")?.focus({preventScroll:true});
 }
 function loginGateConfig(email=""){
@@ -5425,6 +5427,313 @@ if (homeNotionEl) {
   );
 }
 
+// 주간 업무현황: 회사 자료. 화면 메모리에만 두고, 나가기·잠금·로그아웃·계정 변경·401/403 때 지운다. 저장 경로 없음.
+const WEEKLY_BOARD_REFRESH_MS = 300_000;
+const WEEKLY_BOARD_AUTO_GAP_MS = 10_000;
+const WEEKLY_BOARD_MANUAL_GAP_MS = 3_000;
+const WEEKLY_BOARD_TIMEOUT_MS = 13_000;
+const WEEKLY_BOARD_GROUPS = [['🔴 급한 건', 'red'], ['🟡 진행 중', 'yellow'], ['🔵 신규 리드', 'blue'], ['⚪ 고객 외 업무', 'gray'], ['미확인', 'gray']];
+const WEEKLY_BOARD_TONES = { '🟠 처리 필요': 'orange', '🟣 승인 대기': 'purple', '🔍 확인 필요': 'pink', '💰 입금 대기': 'yellow', '🔵 진행 중': 'blue' };
+let weeklyBoardDeniedOwner = '';
+let weeklyBoardRetryUntil = 0;
+let weeklyBoardTimer = 0;
+let weeklyBoardRuntime = weeklyBoardFresh();
+
+function weeklyBoardFresh() {
+  return { owner: '', request: null, data: null, shown: '', notice: '', checkedAt: '', lastAttemptAt: 0 };
+}
+
+function weeklyBoardIsOpen() {
+  return document.body.dataset.view === 'weeklyBoard' && loginGateUnlocked;
+}
+
+function weeklyBoardStopTimer() {
+  clearTimeout(weeklyBoardTimer);
+  weeklyBoardTimer = 0;
+}
+
+function weeklyBoardOffline() {
+  return (typeof offlineEntry !== 'undefined' && offlineEntry.active) || navigator.onLine === false;
+}
+
+function weeklyBoardSchedule() {
+  weeklyBoardStopTimer();
+  const owner = cloudUser?.id || '';
+  if (!weeklyBoardIsOpen() || !owner || owner === weeklyBoardDeniedOwner || document.hidden || weeklyBoardOffline()) return;
+  weeklyBoardTimer = setTimeout(() => {
+    weeklyBoardTimer = 0;
+    void weeklyBoardLoad();
+  }, WEEKLY_BOARD_REFRESH_MS);
+}
+
+// 메모리·화면·진행 중인 요청·타이머를 한 번에 비운다. 늦게 온 응답은 runtime이 달라져서 버려진다.
+function weeklyBoardWipe(notice = '') {
+  weeklyBoardStopTimer();
+  weeklyBoardRuntime.request?.abort();
+  weeklyBoardRuntime = weeklyBoardFresh();
+  weeklyBoardRuntime.notice = notice;
+  weeklyBoardRender();
+}
+
+// 잠금·로그아웃·계정 변경: 403 기억까지 지운다.
+function weeklyBoardInvalidate() {
+  weeklyBoardDeniedOwner = '';
+  weeklyBoardWipe();
+}
+
+function weeklyBoardLeave() {
+  if (document.body.dataset.view === 'weeklyBoard') weeklyBoardWipe();
+}
+
+function weeklyBoardNode(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function weeklyBoardPeriod(start, end) {
+  const day = (value) => {
+    const m = String(value || '').match(/^\d{4}-(\d{2})-(\d{2})/);
+    return m ? `${Number(m[1])}/${Number(m[2])}` : '';
+  };
+  const a = day(start);
+  const b = day(end);
+  return a && b && a !== b ? `${a} ~ ${b}` : a || '기간 미확인';
+}
+
+function weeklyBoardChip(status) {
+  const chip = weeklyBoardNode('span', 'wb-chip', status);
+  chip.dataset.tone = WEEKLY_BOARD_TONES[status] || 'gray';
+  return chip;
+}
+
+function weeklyBoardFill(data) {
+  const report = document.getElementById('weeklyBoardReport');
+  const todos = document.getElementById('weeklyBoardTodos');
+  const customers = document.getElementById('weeklyBoardCustomers');
+  const past = document.getElementById('weeklyBoardPastList');
+  if (!report || !todos || !customers || !past) return;
+  for (const host of [report, todos, customers, past]) host.replaceChildren();
+  document.getElementById('weeklyBoardPastCount').textContent = '';
+  document.getElementById('weeklyBoardTodoCount').textContent = '';
+  if (!data) {
+    document.getElementById('weeklyBoardPast').open = false;
+    return;
+  }
+
+  if (data.report) {
+    const meta = weeklyBoardNode('p', 'wb-meta', weeklyBoardPeriod(data.report.start, data.report.end));
+    const badge = weeklyBoardNode('span', 'wb-badge', data.report.status);
+    badge.dataset.done = String(data.report.status === '보고 완료');
+    meta.append(badge);
+    const next = weeklyBoardNode('p', 'wb-focus');
+    next.append(weeklyBoardNode('b', '', '다음 주 핵심'), weeklyBoardNode('span', '', data.report.nextFocus || '미확인'));
+    report.append(meta, weeklyBoardNode('h3', 'wb-summary', data.report.summary || '한 줄 요약이 비어 있어요.'), next);
+  } else {
+    report.append(weeklyBoardNode('p', 'wb-empty', '기간이 적힌 주간 보고가 아직 없어요.'));
+  }
+
+  const todoTotal = Number(data.todoTotal) || 0;
+  document.getElementById('weeklyBoardTodoCount').textContent = `${todoTotal}${data.customersTruncated ? '+' : ''}`;
+  if (data.todos.length) {
+    const list = weeklyBoardNode('ol', 'wb-todo-list');
+    for (const item of data.todos) {
+      const row = weeklyBoardNode('li', 'wb-todo');
+      const main = weeklyBoardNode('div', 'wb-todo-main');
+      main.append(weeklyBoardNode('b', '', item.nextAction === '미확인' ? '다음 행동 미확인' : item.nextAction), weeklyBoardNode('span', '', item.customer));
+      row.append(main, weeklyBoardChip(item.status));
+      list.append(row);
+    }
+    todos.append(list);
+    if (todoTotal > data.todos.length) todos.append(weeklyBoardNode('p', 'wb-hint', `나머지 ${todoTotal - data.todos.length}개는 아래 고객별 현황에서 볼 수 있어요.`));
+  } else {
+    todos.append(weeklyBoardNode('p', 'wb-empty', data.customersTruncated ? '불러온 목록에는 주요 할 일이 없어요.' : '지금은 급한 건이나 처리 필요한 일이 없어요.'));
+  }
+
+  if (data.customers.length) {
+    for (const [name, tone] of WEEKLY_BOARD_GROUPS) {
+      const rows = data.customers.filter((row) => row.group === name);
+      if (!rows.length) continue;
+      const group = weeklyBoardNode('div', 'wb-group');
+      group.dataset.tone = tone;
+      const title = weeklyBoardNode('h4', '', `${name === '미확인' ? '❔ 구분 미확인' : name} `);
+      title.append(weeklyBoardNode('small', '', String(rows.length)));
+      const head = weeklyBoardNode('div', 'wb-row-head');
+      head.setAttribute('aria-hidden', 'true');
+      for (const label of ['고객', '상태', '진행 상황', '다음 행동']) head.append(weeklyBoardNode('span', '', label));
+      group.append(title, head);
+      for (const item of rows) {
+        const row = weeklyBoardNode('div', 'wb-row');
+        const status = weeklyBoardNode('span', 'wb-status');
+        status.append(weeklyBoardChip(item.status));
+        const next = weeklyBoardNode('span', 'wb-next');
+        next.append(weeklyBoardNode('i', '', '다음'), weeklyBoardNode('span', '', item.nextAction));
+        row.append(weeklyBoardNode('b', 'wb-customer', item.customer), status, weeklyBoardNode('span', 'wb-progress', item.progress), next);
+        group.append(row);
+      }
+      customers.append(group);
+    }
+  } else {
+    customers.append(weeklyBoardNode('p', 'wb-empty', '지금 보여드릴 고객 현황이 없어요.'));
+  }
+  if (data.customersTruncated) customers.append(weeklyBoardNode('p', 'wb-hint wb-warn', '목록이 많아서 일부만 보여요. 전체는 노션에서 확인해 주세요.'));
+
+  document.getElementById('weeklyBoardPastCount').textContent = `${data.pastReports.length}개`;
+  for (const item of data.pastReports) {
+    const href = homeNotionSafeUrl(item.url);
+    const row = weeklyBoardNode(href ? 'a' : 'span', 'wb-past-row');
+    if (href) {
+      row.href = href;
+      row.target = '_blank';
+      row.rel = 'noopener noreferrer';
+    }
+    row.append(weeklyBoardNode('span', '', weeklyBoardPeriod(item.start, item.end)), weeklyBoardNode('b', '', item.title));
+    const li = weeklyBoardNode('li', '');
+    li.append(row);
+    past.append(li);
+  }
+  if (!data.pastReports.length) past.append(weeklyBoardNode('li', 'wb-empty', '지난 보고가 아직 없어요.'));
+  if (data.morePastReports) past.append(weeklyBoardNode('li', 'wb-hint', '더 오래된 보고는 노션에서 보세요.'));
+}
+
+function weeklyBoardRender() {
+  const body = document.getElementById('weeklyBoardBody');
+  if (!body) return;
+  const rt = weeklyBoardRuntime;
+  // 같은 내용이면 다시 그리지 않아서 펼침 상태와 키보드 위치가 유지된다
+  const shown = rt.data ? JSON.stringify(rt.data) : '';
+  if (rt.shown !== shown || !rt.data) {
+    rt.shown = shown;
+    weeklyBoardFill(rt.data);
+  }
+  body.hidden = !rt.data;
+  const notice = document.getElementById('weeklyBoardNotice');
+  const text = rt.notice || (rt.request && !rt.data ? '노션에서 불러오고 있어요…' : '');
+  if (notice.textContent !== text) notice.textContent = text;
+  notice.hidden = !text;
+  document.getElementById('weeklyBoardChecked').textContent = rt.checkedAt ? `확인 ${homeNotionFormatTime(rt.checkedAt)}` : '';
+  const button = document.getElementById('weeklyBoardRefresh');
+  button.disabled = !!rt.request;
+  button.textContent = rt.request ? '확인 중…' : '새로고침';
+}
+
+function weeklyBoardMessage(status, code, waitSec) {
+  if (code === 'NOTION_NOT_SHARED') return '노션 표 연결을 확인해 주세요.';
+  if (code === 'NOTION_PERMISSION_ERROR') return '노션 읽기 권한을 확인해 주세요.';
+  if (status === 404 || code === 'NOTION_NOT_CONFIGURED' || code === 'OWNER_ACCESS_NOT_CONFIGURED') return '주간 업무현황 연결이 아직 준비되지 않았어요.';
+  if (status === 429) return `노션 요청이 잠시 많아요. 약 ${waitSec}초 뒤 새로고침해 주세요.`;
+  return '주간 업무현황을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.';
+}
+
+function weeklyBoardFail(rt, message) {
+  rt.notice = rt.data ? `${message} 지금 보이는 내용은 이전 내용이에요.` : message;
+}
+
+async function weeklyBoardLoad({ force = false } = {}) {
+  if (!weeklyBoardIsOpen()) return;
+  const owner = cloudUser?.id || '';
+  if (weeklyBoardRuntime.owner && weeklyBoardRuntime.owner !== owner) weeklyBoardWipe();
+  const rt = weeklyBoardRuntime;
+  if (!owner || !cloudClient) {
+    if (rt.data) return weeklyBoardWipe('로그인하면 볼 수 있어요.');
+    rt.notice = '로그인하면 볼 수 있어요.';
+    return weeklyBoardRender();
+  }
+  if (owner === weeklyBoardDeniedOwner) {
+    rt.notice = '회장님 계정에서만 볼 수 있어요.';
+    return weeklyBoardRender();
+  }
+  if (rt.request) return;
+  if (!force && document.hidden) return;
+  if (weeklyBoardOffline()) {
+    weeklyBoardStopTimer();
+    weeklyBoardFail(rt, '인터넷이 연결되어 있지 않아 불러오지 않았어요.');
+    return weeklyBoardRender();
+  }
+  const now = Date.now();
+  if (now < weeklyBoardRetryUntil) {
+    weeklyBoardFail(rt, weeklyBoardMessage(429, '', Math.ceil((weeklyBoardRetryUntil - now) / 1000)));
+    weeklyBoardRender();
+    return weeklyBoardSchedule();
+  }
+  if (rt.lastAttemptAt && now - rt.lastAttemptAt < (force ? WEEKLY_BOARD_MANUAL_GAP_MS : WEEKLY_BOARD_AUTO_GAP_MS)) return weeklyBoardSchedule();
+
+  const request = new AbortController();
+  const timeoutId = setTimeout(() => request.abort(), WEEKLY_BOARD_TIMEOUT_MS);
+  const stopped = new Promise((_, reject) => request.signal.addEventListener('abort', () => reject(new Error('STOPPED')), { once: true }));
+  stopped.catch(() => {});
+  weeklyBoardStopTimer();
+  rt.owner = owner;
+  rt.request = request;
+  rt.lastAttemptAt = now;
+  weeklyBoardRender();
+  const isCurrent = () => rt === weeklyBoardRuntime && rt.request === request && weeklyBoardIsOpen() && owner === cloudUser?.id;
+
+  try {
+    const cfg = cloudConfig();
+    const { data, error } = await Promise.race([cloudClient.auth.getSession(), stopped]);
+    if (!isCurrent()) return;
+    const session = data?.session;
+    if (error || !session?.access_token || session.user?.id !== owner) return weeklyBoardWipe('로그인을 다시 확인해 주세요.');
+    const res = await Promise.race([
+      cloudReadFetch(`${cfg.url}/functions/v1/hani-weekly-status`, {
+        method: 'POST',
+        cache: 'no-store',
+        signal: request.signal,
+        headers: { 'Content-Type': 'application/json', apikey: cfg.key, Authorization: `Bearer ${session.access_token}` },
+        body: JSON.stringify({ action: 'status' }),
+      }),
+      stopped,
+    ]);
+    if (!isCurrent()) return;
+    if (res.status === 403) {
+      weeklyBoardDeniedOwner = owner;
+      return weeklyBoardWipe('회장님 계정에서만 볼 수 있어요.');
+    }
+    if (res.status === 401) return weeklyBoardWipe('로그인을 다시 확인해 주세요.');
+    const result = await Promise.race([res.json().catch(() => null), stopped]);
+    if (!isCurrent()) return;
+    if (res.ok && result?.ok && Array.isArray(result.customers) && Array.isArray(result.todos) && Array.isArray(result.pastReports)) {
+      const { checkedAt, ok, ...content } = result;
+      rt.data = content;
+      rt.checkedAt = String(checkedAt || '');
+      rt.notice = '';
+      weeklyBoardRetryUntil = 0;
+    } else {
+      const waitSec = Math.min(Math.max(Number(result?.retryAfterSec) || 10, 1), 120);
+      if (res.status === 429) weeklyBoardRetryUntil = Date.now() + waitSec * 1000;
+      weeklyBoardFail(rt, weeklyBoardMessage(res.status, result?.code, waitSec));
+    }
+  } catch {
+    if (isCurrent()) weeklyBoardFail(rt, weeklyBoardMessage(0));
+  } finally {
+    clearTimeout(timeoutId);
+    if (rt.request === request) rt.request = null;
+    if (rt === weeklyBoardRuntime) {
+      if (owner !== cloudUser?.id && rt.data) weeklyBoardWipe();
+      else weeklyBoardRender();
+      weeklyBoardSchedule();
+    }
+  }
+}
+
+// showView와 unlockLoginGate가 함께 쓰는 입구. 이 화면이 아니면 아무 일도 하지 않는다.
+function weeklyBoardEnter() {
+  if (!weeklyBoardIsOpen()) return;
+  // 다른 화면처럼 이미 배포된 직원 사진을 쓴다 (배포 파일 수가 늘지 않음)
+  const faces = { sua: sidebarAgentImages.sua, taeo: './assets/profiles/thumb/hani-profile-taeo-256.webp' };
+  for (const image of document.querySelectorAll('#weeklyBoard img[data-wb-face]:not([src])')) image.src = faces[image.dataset.wbFace];
+  weeklyBoardRender();
+  void weeklyBoardLoad();
+}
+
+document.getElementById('weeklyBoardRefresh')?.addEventListener('click', () => void weeklyBoardLoad({ force: true }));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) weeklyBoardStopTimer();
+});
+window.addEventListener('pagehide', () => weeklyBoardWipe());
+
 // Google OAuth app return: consume once, then refresh only after the existing login gate opens.
 let googleOAuthReturnPending=false;
 function googleOAuthHandleReturn(){
@@ -6418,7 +6727,7 @@ function cloudBindAuthEvents(){
     dataHubInvalidate();
     if(typeof googleDriveInvalidate==="function"&&(event==="SIGNED_OUT"||googleDriveRuntime.owner!==session?.user?.id))googleDriveInvalidate();
     if(event==="SIGNED_OUT"||(annualReportState.owner&&annualReportState.owner!==session?.user?.id))annualReportInvalidate();
-    if(typeof homeNotionInvalidate==="function"&&(event==="SIGNED_OUT"||homeNotionRuntime.owner!==(session?.user?.id||"")))homeNotionInvalidate();
+    if(typeof homeNotionInvalidate==="function"&&(event==="SIGNED_OUT"||homeNotionRuntime.owner!==(session?.user?.id||"")))homeNotionInvalidate();if(typeof weeklyBoardInvalidate==="function"&&(event==="SIGNED_OUT"||(weeklyBoardRuntime.owner&&weeklyBoardRuntime.owner!==session?.user?.id)))weeklyBoardInvalidate();
     if($("cloudOwnerVerificationResult"))$("cloudOwnerVerificationResult").textContent="세션 변경: 소유권 검증을 다시 실행해 주세요.";
     if(event==="SIGNED_OUT"){
       clearLoginGateSession();cloudComparisonEpoch++;cloudStopAutoSync();cloudUser=null;cloudRecoveryMode=false;
@@ -7165,11 +7474,11 @@ async function cloudSyncCycle(reason="manual",checkedMeta=null){
 function cloudBindLifecycle(){
   if(cloudLifecycleBound)return;
   cloudLifecycleBound=true;
-  const resume=reason=>{if(cloudOutage.active){void cloudProbeOutage();return}if(cloudUser&&cloudAutoSyncReady)void cloudSyncCycle(reason);else cloudRetryAfterNetwork(reason)};
+  const resume=reason=>{if(typeof weeklyBoardEnter==="function")weeklyBoardEnter();if(cloudOutage.active){void cloudProbeOutage();return}if(cloudUser&&cloudAutoSyncReady)void cloudSyncCycle(reason);else cloudRetryAfterNetwork(reason)};
   window.addEventListener("focus",()=>resume("focus"));
   window.addEventListener("pageshow",()=>resume("pageshow"));
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")resume("visible")});
-  window.addEventListener("online",()=>{if(cloudOutage.active)void cloudProbeOutage();else cloudRetryAfterNetwork("online")});
+  window.addEventListener("online",()=>{if(typeof weeklyBoardEnter==="function")weeklyBoardEnter();if(cloudOutage.active)void cloudProbeOutage();else cloudRetryAfterNetwork("online")});
 }
 function cloudCreateOwnerBindingGate({getContext, getSource, verifyUser, readOwnedSource, comparable, onInvalidate = () => {}}) {
   const stable = value => {

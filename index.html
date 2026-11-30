@@ -223,6 +223,7 @@
         <button class="nav-btn" data-view="intake"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/><path d="M15 16.5h3M16.5 15v3"/></svg></span><span class="txt">인포데스크</span></button>
         <button class="nav-btn" data-view="agentReview"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6"/><path d="m9 16 2 2 4-4"/></svg></span><span class="txt">HANI GROUP</span></button>
         <button class="nav-btn" data-view="monthlyReport"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M8 16v-4M12 16V8M16 16v-6"/><path d="M8 6h8"/></svg></span><span class="txt">컨퍼런스 룸</span></button>
+        <button class="nav-btn" data-view="weeklyBoard" type="button"><span class="ico" aria-hidden="true">🗂️</span><span class="txt">주간 업무현황</span></button>
         <button class="nav-btn" data-view="organization" type="button"><span class="ico" aria-hidden="true">🏢</span><span class="txt">회사 소개</span></button>
         <button class="nav-btn" data-view="ilbo" type="button"><span class="ico" aria-hidden="true">📰</span><span class="txt">HANI 일보</span></button>
         <button class="nav-btn" data-view="hanitoon" type="button"><span class="ico" aria-hidden="true">📚</span><span class="txt">하니툰</span></button>
@@ -1068,6 +1069,37 @@
       <section id="characterArchive" class="organization-panel" role="tabpanel" aria-labelledby="organization-tab-archive" tabindex="0" hidden aria-label="M9 + MIR Character Archive"><div id="characterArchiveContent"></div></section>
     </section>
     <section id="aiWork" class="view"><div class="grid"><div class="card full"><div class="sh"><div><h3>팀별 업무</h3></div><span class="pill">개발 지원</span></div><p class="sub" id="aiTeamStatusSummary" role="status">현황을 불러오는 중이에요</p><div class="team ui26-team-grid" id="developmentTeamList"></div></div><div class="card full ai-team-profile-card"><div class="sh"><h3>담당자 상세</h3><span class="pill" id="developmentTeamProfileBadge">제미나이</span></div><div id="developmentTeamProfilePanel" class="ai-team-profile-shell"></div></div><div class="card full"><div class="sh"><h3>바로가기</h3></div><div class="quick-links"><a class="external" href="https://chatgpt.com" target="_blank" rel="noopener">💬 ChatGPT</a><a class="external" href="https://gemini.google.com" target="_blank" rel="noopener">✨ Gemini</a><a class="external" href="https://calendar.google.com" target="_blank" rel="noopener">📅 Google Calendar</a><a class="external" href="https://github.com" target="_blank" rel="noopener">🐙 GitHub</a><a class="external" href="https://drive.google.com" target="_blank" rel="noopener">📂 Google Drive</a></div></div></div></section>
+    <section id="weeklyBoard" class="view" aria-labelledby="weeklyBoardTitle">
+      <div class="wb-shell">
+        <div class="wb-hero">
+          <div><p class="wb-kicker">BUSINESS · 기업솔루션사업부</p><h2 id="weeklyBoardTitle">주간 업무현황</h2><span class="wb-owner">🔒 회장님 계정에서만 보여요</span></div>
+          <div class="wb-faces">
+            <figure><img data-wb-face="sua" alt="" width="74" height="74" loading="lazy" decoding="async"><figcaption>수아 과장</figcaption></figure>
+            <figure><img data-wb-face="taeo" alt="" width="74" height="74" loading="lazy" decoding="async"><figcaption>채원 매니저</figcaption></figure>
+          </div>
+        </div>
+        <p class="wb-notice" id="weeklyBoardNotice" role="status" hidden></p>
+        <div class="wb-body" id="weeklyBoardBody" hidden>
+          <div class="wb-panel" role="region" aria-label="이번 주 보고">
+            <p class="wb-say"><img data-wb-face="sua" alt="" width="34" height="34" loading="lazy" decoding="async"><span>회장님, 급한 건부터 보여드릴게요.</span></p>
+            <div id="weeklyBoardReport"></div>
+          </div>
+          <div class="wb-panel" role="region" aria-labelledby="weeklyBoardTodoTitle">
+            <h3 class="wb-title" id="weeklyBoardTodoTitle">📌 주요 할 일 <small id="weeklyBoardTodoCount"></small></h3>
+            <p class="wb-hint">급한 건과 처리 필요한 일만 노션에서 모아요. 노션에서 체크하면 다음에 불러올 때 여기서 빠져요.</p>
+            <div id="weeklyBoardTodos"></div>
+          </div>
+          <div class="wb-panel" role="region" aria-labelledby="weeklyBoardCustomerTitle">
+            <div class="wb-title-line"><h3 class="wb-title" id="weeklyBoardCustomerTitle">고객별 현황</h3><p class="wb-say"><img data-wb-face="taeo" alt="" width="34" height="34" loading="lazy" decoding="async"><span>다음 행동만 먼저 보셔도 돼요.</span></p></div>
+            <div id="weeklyBoardCustomers"></div>
+            <p class="wb-hint">해결했거나 담당이 아닌 일은 노션에서 체크해 주세요. 정리 때 빠진 일은 여기서도 숨겨요.</p>
+          </div>
+          <details class="wb-panel wb-past" id="weeklyBoardPast"><summary>📚 지난 보고 <small id="weeklyBoardPastCount"></small></summary><ul id="weeklyBoardPastList"></ul></details>
+        </div>
+        <div class="wb-foot"><span>노션에서 보기만 해요 · 업무 내용은 이 앱에 저장하지 않아요</span><span class="wb-foot-right"><span id="weeklyBoardChecked"></span><button type="button" id="weeklyBoardRefresh">새로고침</button></span></div>
+      </div>
+      <p class="wb-print">주간 업무현황은 인쇄하지 않아요.</p>
+    </section>
     <section id="ilbo" class="view" aria-label="HANI 일보">
       <div class="ilbo-toolbar"><button class="btn" type="button" data-ilbo-print>인쇄 / PDF</button></div>
       <div data-ilbo-content aria-live="polite"><p>신문을 준비하고 있어요.</p></div>
