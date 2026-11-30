@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.339",
+      "date": "2026-11-30",
+      "status": "released",
+      "title": "주간 업무현황 게시판",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.339 주간 업무현황 게시판"
+      }
+    },
+    {
       "id": "v2.9.338",
       "date": "2026-11-30",
       "status": "released",
@@ -33,8 +45,8 @@
       "category": "하니 그룹",
       "credits": [],
       "source": {
-        "commit": "",
-        "subject": "release: v2.9.338 홈 노션 카드 · 오늘의 회장님"
+        "commit": "1bb4031b95d183e4b16dbc6e2fb657e5c9e67164",
+        "subject": "release: v2.9.338 홈 노션 카드 · 오늘의 회장님 (#615)"
       }
     },
     {

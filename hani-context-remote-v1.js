@@ -13,6 +13,7 @@
     home:{primary:"오늘 할 일",action:{view:"tasks"},agent:"HANI",recent:"최근 활동",recentTarget:"#recentActivity",sections:[["시장","#lifeMarketGrid"],["자산",".home-dashboard-grid"],["AI 팀","#homeDialogueText"]]},
     intake:{primary:"새 기록 접수",focus:"#yunaInput,#intakeSourceText",agent:"YUNA",recent:"최근 접수",recentTarget:"#yunaConversation,#intakePreview",sections:[["빠른 접수","#yunaInput,#intakeSourceText"],["미리보기","#yunaConversation,#intakePreview"]]},
     agentReview:{primary:"새 안건 접수",focus:"#agentRequestInput",agent:"HANI",recent:"최근 결재안",recentTarget:"#agentCaseList",alert:"#agentCaseCount",alertLabel:"검토 안건",sections:[["안건","#agentCaseList"],["회의·검토","#agentCaseDetail"],["새 접수","#agentRequestInput"]]},
+    weeklyBoard:{primary:"현재 화면 보기",agent:"SUA",recent:"현재 화면",recentTarget:"#weeklyBoard",sections:[["현재 화면","#weeklyBoard"]]},
     monthlyReport:{primary:"보고 월 선택",focus:"#monthlyReportMonth",agent:"HANI",recent:"월간 보고 목록",recentTarget:"#monthlyReportArchive",sections:[["핵심 요약","#monthlyReportKpis"],["하니 인사이트","#monthlyReportInsight"],["영역별 보고","#monthlyReportDomains"]]},
     policy:{primary:"규정 새로고침",click:"#agentRefreshPolicies",agent:"SUA",recent:"현재 규정",recentTarget:"#agentPolicyRegistry",sections:[["규정 목록","#agentPolicyRegistry"],["상태","#agentPolicyRegistryState"]]},
     deployment:{primary:"배포 상태 확인",click:"#deployExecRefreshBtn",agent:"SEOYUN",recent:"배포 대기열",recentTarget:"#deployExecutiveCard",sections:[["현황","#deployExecutiveCard"],["수신함","#deployInboxRefreshBtn"],["히나 QA","#deployHinaQaBtn"]]},
