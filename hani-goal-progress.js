@@ -878,7 +878,7 @@ function syncGoalEditor(view=document.body.dataset.view){
  if(inGoals){if(editor.parentNode!==destination)destination.appendChild(editor)}else if(editor.previousSibling!==goalEditorHome)goalEditorHome.after(editor);
 }
 function selectQuarterReportTab(tab){
- quarterReportTab=tab==='goals'?'goals':'actual';
+ quarterReportTab=['goals','talk'].includes(tab)?tab:'actual';
  document.querySelectorAll('[data-quarter-tab]').forEach(button=>{const active=button.dataset.quarterTab===quarterReportTab;button.setAttribute('aria-selected',String(active));button.classList.toggle('primary',active);button.onclick=()=>selectQuarterReportTab(button.dataset.quarterTab)});
  document.querySelectorAll('[data-quarter-panel]').forEach(panel=>panel.hidden=panel.dataset.quarterPanel!==quarterReportTab);
  syncGoalEditor();
