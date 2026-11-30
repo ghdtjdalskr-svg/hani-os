@@ -6,11 +6,11 @@ import vm from 'node:vm';
 
 const source = fs.readFileSync(new URL('../hani-main.js', import.meta.url), 'utf8');
 const between = (a, b) => { const i = source.indexOf(a), j = source.indexOf(b, i); assert.ok(i >= 0 && j > i, a); return source.slice(i, j); };
-const core = between('// 컨퍼런스 콜: 담당자와 논의한 글.', '// Annual reports live only');
+const core = between('// 컨퍼런스 콜: 담당자와 논의한 글.', 'const CONFERENCE_CALL_PEOPLE=');
 const months = between('function earningsMonths(', 'function earningsAggregate(');
 
 function setup({ notes, ok = true, throws = false } = {}) {
-  const ctx = vm.createContext({ cloudUser: { id: 'owner-a' }, loginGateUnlocked: true, cloudSyncBusy: false, cloudApplyingRemote: false, verified: true, calls: 0, ok, throws, written: null });
+  const ctx = vm.createContext({ document: { querySelectorAll: () => [] }, cloudUser: { id: 'owner-a' }, loginGateUnlocked: true, cloudSyncBusy: false, cloudApplyingRemote: false, verified: true, calls: 0, ok, throws, written: null });
   vm.runInContext(`var state={books:[{id:'b1',title:'예시 책'}],meta:{}};function goalPeriodReadContext(){return verified?{}:null}
     function save(){calls++;if(throws)throw Error('boom');if(!ok)return {ok:false};written=JSON.stringify(state);return {ok:true}}
     ${months}\n${core}\nvar MAX=CONFERENCE_CALL_MAX;`, ctx);
@@ -113,15 +113,20 @@ test('an old preview cannot save after the text, account, lock or sync state cha
   const c = setup({ notes: [row('원래')] }), old = ticket(c);
   assert.equal(c.conferenceCallSave(ticket(c), '먼저 저장').code, 'SAVED');
   assert.equal(c.conferenceCallSave(old, '늦은 글').code, 'CHANGED'); assert.equal(c.conferenceCallRestore(old).code, 'CHANGED');
-  const blocked = (change, undo) => { const t = ticket(c); change(); assert.equal(c.conferenceCallSave(t, '막혀야 하는 글').code, 'NOT_READY'); assert.equal(c.conferenceCallRestore(t).code, 'NOT_READY'); undo(); };
+  const blocked = (change, undo, code = 'NOT_READY') => { const t = ticket(c); change(); assert.equal(c.conferenceCallSave(t, '막혀야 하는 글').code, code); assert.equal(c.conferenceCallRestore(t).code, code); undo(); };
   blocked(() => { c.cloudUser = { id: 'owner-b' }; }, () => { c.cloudUser = { id: 'owner-a' }; });
   blocked(() => { c.cloudUser = null; }, () => { c.cloudUser = { id: 'owner-a' }; });
   blocked(() => { c.loginGateUnlocked = false; }, () => { c.loginGateUnlocked = true; });
-  blocked(() => { c.verified = false; }, () => { c.verified = true; });
-  blocked(() => { c.cloudSyncBusy = true; }, () => { c.cloudSyncBusy = false; });
-  blocked(() => { c.cloudApplyingRemote = true; }, () => { c.cloudApplyingRemote = false; });
+  blocked(() => { c.cloudSyncBusy = true; }, () => { c.cloudSyncBusy = false; }, 'BUSY');
+  blocked(() => { c.cloudApplyingRemote = true; }, () => { c.cloudApplyingRemote = false; }, 'BUSY');
   blocked(() => c.conferenceCallInvalidate(), () => {});
   assert.equal(c.calls, 1); assert.equal(c.state.conferenceCallNotes[0].text, '먼저 저장');
+});
+
+test('the next person can be saved while the source is being checked again', () => {
+  const c = setup(); assert.equal(c.conferenceCallSave(ticket(c, 'hina'), '하나').code, 'SAVED');
+  c.verified = false; // what a real save does until Cloud catches up
+  assert.equal(c.conferenceCallSave(ticket(c, 'haru'), '둘').code, 'SAVED'); assert.ok(!core.includes('goalPeriodReadContext'));
 });
 
 test('unsaved texts are kept per account and cleared on lock, sign-out and account change', () => {
