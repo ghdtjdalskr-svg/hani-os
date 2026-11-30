@@ -5721,6 +5721,9 @@ async function weeklyBoardLoad({ force = false } = {}) {
 // showView와 unlockLoginGate가 함께 쓰는 입구. 이 화면이 아니면 아무 일도 하지 않는다.
 function weeklyBoardEnter() {
   if (!weeklyBoardIsOpen()) return;
+  // 다른 화면처럼 이미 배포된 직원 사진을 쓴다 (배포 파일 수가 늘지 않음)
+  const faces = { sua: sidebarAgentImages.sua, taeo: './assets/profiles/thumb/hani-profile-taeo-256.webp' };
+  for (const image of document.querySelectorAll('#weeklyBoard img[data-wb-face]:not([src])')) image.src = faces[image.dataset.wbFace];
   weeklyBoardRender();
   void weeklyBoardLoad();
 }

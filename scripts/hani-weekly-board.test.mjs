@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { stripTypeScriptTypes } from 'node:module';
+import { resolveRuntimeClosure } from './hani-runtime-closure.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = p => fs.readFileSync(new URL(p, root), 'utf8');
@@ -180,4 +181,11 @@ test('no database, logs, storage or HTML strings, and the hooks call real functi
   for (const name of ['NAVIGATION_VIEWS', 'MENU_SEEN_VIEWS']) assert.doesNotMatch(main.match(new RegExp(`const ${name}=new Set\\([^)]*\\)`))[0], /weeklyBoard/);
   const remote = read('hani-context-remote-v1.js').match(/weeklyBoard:\{.*/)[0]; assert.doesNotMatch(remote, /alert/);
   const html = read('index.html'); assert.equal((html.match(/id="weeklyBoard"/g) || []).length, 1); assert.equal((html.match(/data-view="weeklyBoard"/g) || []).length, 1);
+});
+
+test('the board adds nothing to the release file list, and its two photos exist', async () => {
+  const at = p => new URL(p, root), closure = await resolveRuntimeClosure({ read: p => fs.readFileSync(at(p)), exists: p => fs.existsSync(at(p)) });
+  assert.deepEqual(closure.missing, []); assert.ok(closure.files.length <= 200, String(closure.files.length));
+  assert.equal(closure.files.filter(p => /thumb\/hani-profile-(sua|taeo)/.test(typeof p === 'string' ? p : p.path)).length, 0);
+  for (const name of ['sua-id-256', 'taeo-256']) assert.ok(fs.existsSync(at(`assets/profiles/thumb/hani-profile-${name}.webp`)));
 });
