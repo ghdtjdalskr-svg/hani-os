@@ -9421,17 +9421,20 @@ function conferenceCallPrompt(r,staff){
     "회장님이 정리해 달라고 하시면 "+person.name+"이 회장님께 말하듯 3~6문장으로, 제목·표·목록 없이 정리해 주세요. 회장님이 말하지 않은 내용과 제공하지 않은 숫자는 만들지 마세요.");
   return lines.join("\n");
 }
-function conferenceCallJumpHtml(period){
-  return '<p class="cc-jump"><button type="button" data-cc-jump>🎤 담당자와 논의 · 5명 중 '+conferenceCallNotesIn("quarterly",period).length+'명 완료</button></p>';
-}
 function conferenceCallQuarterly(period,r,html){
-  const host=$("earningsQuarterly"),prep=$("conferenceCallQuarterly"),cards=prep?[...prep.querySelectorAll("[data-cc-staff]")]:[],
-    anchor=cards.find(card=>card.contains(document.activeElement))||cards.find(card=>card.getBoundingClientRect().bottom>80),
-    top=anchor?.getBoundingClientRect().top,keep=!!anchor&&anchor.offsetParent!==null&&top<innerHeight;
-  host.innerHTML=conferenceCallJumpHtml(period)+html;
-  host.querySelector("[data-cc-jump]").onclick=()=>prep?.scrollIntoView({block:"start",behavior:"instant"});
-  conferenceCallPrepRender(prep,"quarterly",period,r,()=>earningsRender("quarterly"));
-  if(keep)scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:"instant"});
+  $("earningsQuarterly").innerHTML=html;
+  conferenceCallPrepRender($("conferenceCallQuarterly"),"quarterly",period,r,()=>earningsRender("quarterly"));
+}
+function conferenceCallOptions(select,values,value,label){
+  const options=values.map(x=>'<option value="'+esc(x)+'">'+esc(label(x))+'</option>').join("");
+  if(select.dataset.ccOptions!==options){select.innerHTML=options;select.dataset.ccOptions=options}
+  if(select.value!==value)select.value=value;
+}
+// 연간은 탭이 없던 화면이라 이 안에서만 나눈다. 분기는 기존 실적·목표 탭을 그대로 쓴다.
+let conferenceCallAnnualTab="actual";
+function conferenceCallShow(kind,tab){
+  if(kind==="quarterly")window.HANI_GOAL_PROGRESS?.selectQuarterReportTab(tab);
+  else{conferenceCallAnnualTab=tab;conferenceCallAnnualRender()}
 }
 async function conferenceCallCopy(text){
   try{if(!navigator.clipboard?.writeText)throw Error("unavailable");await navigator.clipboard.writeText(text);return true}catch{return false}
@@ -9478,9 +9481,12 @@ function conferenceCallCardUpdate(card,context){
 }
 function conferenceCallPrepUpdate(host){
   const context=host.ccContext;if(!context)return;
-  const list=host.querySelector("[data-cc-list]"),{kind,period,r}=context,
+  const list=host.querySelector("[data-cc-list]"),{kind,period,r}=context,picker=host.querySelector("[data-cc-period]"),
     done=CONFERENCE_CALL_STAFF.filter(staff=>conferenceCallNote(kind,period,staff)),order=[...CONFERENCE_CALL_STAFF.filter(staff=>!done.includes(staff)),...done],
     focused=document.activeElement?.closest?.("[data-cc-staff]");
+  if(picker)conferenceCallOptions(picker,earningsPeriods("quarterly"),period,x=>x.replace("-Q","년 ")+"분기");
+  const tab=document.querySelector(kind==="annual"?'[data-cc-annual-tab="talk"]':'[data-quarter-tab="talk"]');
+  if(tab)tab.textContent="담당자와 논의 "+done.length+"/5";
   host.querySelector("[data-cc-title]").textContent=(kind==="annual"?period+"년 연간":period.replace("-Q","년 ")+"분기")+" 컨퍼런스 콜";
   host.querySelector("[data-cc-progress]").textContent=done.length===5?"5명 모두 완료":"5명 중 "+done.length+"명 완료";
   host.querySelector("[data-cc-bar]").style.width=done.length*20+"%";
@@ -9494,8 +9500,10 @@ function conferenceCallPrepUpdate(host){
 function conferenceCallPrepRender(host,kind,period,r,refresh){
   if(!host||!loginGateUnlocked)return;
   if(!host.querySelector("[data-cc-list]")){
-    host.innerHTML='<div class="cc-prep"><div class="cc-hero"><p>HANI GROUP · CONFERENCE CALL</p><h3 data-cc-title></h3><div class="cc-progress"><div class="cc-bar"><i data-cc-bar></i></div><b data-cc-progress></b></div><div class="cc-hani"><img src="./assets/profiles/hani-profile-hani.webp" alt="하니 전무" width="42" height="42" loading="lazy"><p data-cc-state role="status"></p></div></div><ol class="cc-steps"><li>자료 복사</li><li>GPT에서 대화</li><li>결과 붙여넣기</li></ol><div class="cc-list" data-cc-list></div><button type="button" class="cc-main cc-show" data-cc-show>🎬 지금 발표 보기</button><p class="cc-small cc-show-note">아직인 담당자는 기본 발표로 나와요. 논의한 것처럼 꾸미지 않아요.</p></div>';
+    host.innerHTML=(kind==="quarterly"?'<label class="cc-year">보고 기간 <select data-cc-period></select></label>':"")+'<div class="cc-prep"><div class="cc-hero"><p>HANI GROUP · CONFERENCE CALL</p><h3 data-cc-title></h3><div class="cc-progress"><div class="cc-bar"><i data-cc-bar></i></div><b data-cc-progress></b></div><div class="cc-hani"><img src="./assets/profiles/hani-profile-hani.webp" alt="하니 전무" width="42" height="42" loading="lazy"><p data-cc-state role="status"></p></div></div><ol class="cc-steps"><li>자료 복사</li><li>GPT에서 대화</li><li>결과 붙여넣기</li></ol><div class="cc-list" data-cc-list></div><button type="button" class="cc-main cc-show" data-cc-show>🎬 지금 발표 보기</button><p class="cc-small cc-show-note">아직인 담당자는 기본 발표로 나와요. 논의한 것처럼 꾸미지 않아요.</p></div>';
     host.querySelector("[data-cc-list]").append(...CONFERENCE_CALL_STAFF.map(conferenceCallCard));
+    const picker=host.querySelector("[data-cc-period]");
+    if(picker)picker.onchange=()=>earningsRender("quarterly",picker.value);
   }
   host.ccContext={kind,period,r,refresh};
   if(!host.dataset.ccBound){
@@ -9513,7 +9521,8 @@ function conferenceCallPrepRender(host,kind,period,r,refresh){
     host.addEventListener("input",edited);
     host.addEventListener("click",event=>{
       if(event.target.closest?.("[data-cc-show]")&&host.ccContext){
-        (host.ccContext.kind==="annual"?document.querySelector("#conferenceCallAnnual [data-cc-annual]"):$("earningsQuarterly"))?.scrollIntoView({block:"start",behavior:"instant"});return;
+        conferenceCallShow(host.ccContext.kind,"actual");
+        (host.ccContext.kind==="annual"?$("conferenceCallAnnual"):$("monthlyReportQuarterlyPanel"))?.scrollIntoView({block:"start",behavior:"instant"});return;
       }
       const button=event.target.closest?.("[data-cc-act]"),card=button?.closest("[data-cc-staff]");
       if(card&&host.ccContext&&loginGateUnlocked)void conferenceCallAct(host,card,button.dataset.ccAct);
@@ -9582,12 +9591,13 @@ function conferenceCallAnnualRender(){
   if(!years.includes(conferenceCallYear))conferenceCallYear=years.find(year=>year<now)||years[0];
   const year=conferenceCallYear,r=goalPeriodReadContext()?earningsAggregate("annual",year):null;
   if(!host.querySelector("[data-cc-year]")){
-    host.innerHTML='<label class="cc-year">컨퍼런스 콜 연도 <select data-cc-year></select></label><div data-cc-prep></div><section class="cc-section"><h3>올해의 네 장면</h3><div class="cc-quarters" data-cc-quarters></div><p class="cc-small">저장한 분기 글만 보여요. 없는 분기는 비워둬요.</p></section><section class="cc-section"><h3>연간 발표</h3><div data-cc-annual></div></section>';
+    host.innerHTML='<label class="cc-year">컨퍼런스 콜 연도 <select data-cc-year></select></label><div class="acts" role="tablist" aria-label="연간보고 내용"><button class="btn sm" type="button" role="tab" data-cc-annual-tab="actual">연간 발표</button><button class="btn sm" type="button" role="tab" data-cc-annual-tab="talk">담당자와 논의</button></div><div data-cc-annual-panel="talk"><div data-cc-prep></div></div><div data-cc-annual-panel="actual"><section class="cc-section"><h3>올해의 네 장면</h3><div class="cc-quarters" data-cc-quarters></div><p class="cc-small">저장한 분기 글만 보여요. 없는 분기는 비워둬요.</p></section><section class="cc-section"><h3>연간 발표</h3><div data-cc-annual></div></section></div>';
+    host.querySelectorAll("[data-cc-annual-tab]").forEach(button=>button.onclick=()=>conferenceCallShow("annual",button.dataset.ccAnnualTab));
     host.querySelector("[data-cc-year]").onchange=event=>{conferenceCallYear=event.target.value;conferenceCallAnnualRender()};
   }
-  const select=host.querySelector("[data-cc-year]"),options=years.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'년</option>').join("");
-  if(select.dataset.ccOptions!==options){select.innerHTML=options;select.dataset.ccOptions=options}
-  select.value=year;
+  conferenceCallOptions(host.querySelector("[data-cc-year]"),years,year,x=>x+"년");
+  host.querySelectorAll("[data-cc-annual-tab]").forEach(button=>{const active=button.dataset.ccAnnualTab===conferenceCallAnnualTab;button.setAttribute("aria-selected",String(active));button.classList.toggle("primary",active)});
+  host.querySelectorAll("[data-cc-annual-panel]").forEach(panel=>panel.hidden=panel.dataset.ccAnnualPanel!==conferenceCallAnnualTab);
   host.dataset.ccWaiting=r?"":"1";
   conferenceCallPrepRender(host.querySelector("[data-cc-prep]"),"annual",year,r,conferenceCallAnnualRender);
   const paint=(node,html)=>{if(node.ccHtml!==html){node.innerHTML=html;node.ccHtml=html}};
