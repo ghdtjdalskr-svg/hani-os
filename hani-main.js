@@ -2785,14 +2785,14 @@ async function loginGateResumeSession(){
   }
 }
 function clearLoginGateSession(){
-  if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();if(typeof weeklyBoardInvalidate==="function")weeklyBoardInvalidate();
+  if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();if(typeof weeklyBoardInvalidate==="function")weeklyBoardInvalidate();if(typeof conferenceCallInvalidate==="function")conferenceCallInvalidate();
   loginGateSession=false;loginGateAttempt++;
   document.cookie="hani_login_session=; Path="+loginGateCookiePath()+"; Max-Age=0; Secure; SameSite=Strict";
   try{localStorage.removeItem(HANI_GATE_SESSION_KEY);sessionStorage.removeItem(HANI_GATE_SESSION_KEY)}catch(e){console.warn("Gate session marker clear failed",e)}
 }
 function lockLoginGate(message="이메일과 비밀번호로 로그인해 주세요."){
   document.body.classList.add("login-scroll-locked");
-  loginGateUnlocked=false;if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();if(typeof weeklyBoardInvalidate==="function")weeklyBoardInvalidate();
+  loginGateUnlocked=false;if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();if(typeof weeklyBoardInvalidate==="function")weeklyBoardInvalidate();if(typeof conferenceCallInvalidate==="function")conferenceCallInvalidate();
   const gate=$("loginGate"),app=$("app");
   gate?.classList.remove("is-hidden","is-recovery");
   app?.classList.add("login-locked");
@@ -2807,7 +2807,7 @@ function lockLoginGate(message="이메일과 비밀번호로 로그인해 주세
 }
 function showLoginRecoveryGate(message="복구 링크를 확인하고 있습니다."){
   document.body.classList.add("login-scroll-locked");
-  loginGateUnlocked=false;if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();if(typeof weeklyBoardInvalidate==="function")weeklyBoardInvalidate();
+  loginGateUnlocked=false;if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();if(typeof weeklyBoardInvalidate==="function")weeklyBoardInvalidate();if(typeof conferenceCallInvalidate==="function")conferenceCallInvalidate();
   const gate=$("loginGate"),app=$("app");
   gate?.classList.remove("is-hidden");
   gate?.classList.add("is-recovery");
@@ -6727,7 +6727,7 @@ function cloudBindAuthEvents(){
     dataHubInvalidate();
     if(typeof googleDriveInvalidate==="function"&&(event==="SIGNED_OUT"||googleDriveRuntime.owner!==session?.user?.id))googleDriveInvalidate();
     if(event==="SIGNED_OUT"||(annualReportState.owner&&annualReportState.owner!==session?.user?.id))annualReportInvalidate();
-    if(typeof homeNotionInvalidate==="function"&&(event==="SIGNED_OUT"||homeNotionRuntime.owner!==(session?.user?.id||"")))homeNotionInvalidate();if(typeof weeklyBoardInvalidate==="function"&&(event==="SIGNED_OUT"||(weeklyBoardRuntime.owner&&weeklyBoardRuntime.owner!==session?.user?.id)))weeklyBoardInvalidate();
+    if(typeof homeNotionInvalidate==="function"&&(event==="SIGNED_OUT"||homeNotionRuntime.owner!==(session?.user?.id||"")))homeNotionInvalidate();if(typeof weeklyBoardInvalidate==="function"&&(event==="SIGNED_OUT"||(weeklyBoardRuntime.owner&&weeklyBoardRuntime.owner!==session?.user?.id)))weeklyBoardInvalidate();if(typeof conferenceCallInvalidate==="function"&&(event==="SIGNED_OUT"||(conferenceCallOwner&&conferenceCallOwner!==session?.user?.id)))conferenceCallInvalidate();
     if($("cloudOwnerVerificationResult"))$("cloudOwnerVerificationResult").textContent="세션 변경: 소유권 검증을 다시 실행해 주세요.";
     if(event==="SIGNED_OUT"){
       clearLoginGateSession();cloudComparisonEpoch++;cloudStopAutoSync();cloudUser=null;cloudRecoveryMode=false;
@@ -9254,6 +9254,92 @@ async function earningsAsk(r,draft,question){
   try{const {data:{session},error}=await cloudClient.auth.getSession();if(error||!session?.access_token||cloudUser?.id!==owner)throw Error("로그인 상태가 바뀌었습니다. 다시 로그인해 주세요.");const cfg=cloudConfig(),summary={...r};delete summary.rows;const response=await fetch(`${cfg.url}/functions/v1/hani-earnings-dialogue`,{method:"POST",headers:{"Content-Type":"application/json",apikey:cfg.key,Authorization:`Bearer ${session.access_token}`},body:JSON.stringify({summary,context:draft.context,messages:draft.messages.slice(-8),question}),signal:AbortSignal.timeout(45000)});if(!response.ok)throw Error(response.status===404?"보고 Q&A 서버가 아직 배포되지 않았습니다. 보고 열람과 PPT 다운로드는 사용할 수 있습니다.":"하니 연결에 실패했습니다. 입력은 유지되며 다시 시도할 수 있습니다.");const result=await response.json();if(cloudUser?.id!==owner||draft.owner!==owner)throw Error("사용자 변경으로 응답을 반영하지 않았습니다.");if(!result.ok||typeof result.answer!=="string"||!Array.isArray(result.guidance))throw Error("응답 형식을 확인하지 못했습니다.");draft.messages.push({role:"user",content:question},{role:"assistant",content:result.answer.slice(0,2400)});draft.messages=draft.messages.slice(-12);draft.guidance=result.guidance.filter(x=>typeof x==="string").slice(0,3).map(x=>x.slice(0,400));draft.answer=result.answer;
     draft.question="";
   }catch(e){draft.error=e?.message||"하니 연결에 실패했습니다."}finally{draft.busy=false}
+}
+// 컨퍼런스 콜: 담당자와 논의한 글. 11/30 승인된 저장 방식 A.
+// state.conferenceCallNotes는 처음 저장할 때만 만든다. 기본값을 만들면 모든 기기의 동기화 비교값이 바뀐다.
+var conferenceCallDrafts=new Map(),conferenceCallEpoch=0,conferenceCallOwner="";
+const CONFERENCE_CALL_STAFF=["jieun","naeun","hina","haru","minji"],CONFERENCE_CALL_MAX=1500;
+function conferenceCallKey(kind,period,staff){
+  return (kind==="quarterly"||kind==="annual")&&earningsMonths(kind,period).length>0&&CONFERENCE_CALL_STAFF.includes(staff);
+}
+function conferenceCallText(value){
+  return !!value&&typeof value.text==="string"&&!!value.text.trim()&&[...value.text].length<=CONFERENCE_CALL_MAX&&
+    typeof value.savedAt==="string"&&Number.isFinite(Date.parse(value.savedAt));
+}
+function conferenceCallIndex(kind,period,staff){
+  const rows=state.conferenceCallNotes;
+  return conferenceCallKey(kind,period,staff)&&Array.isArray(rows)?
+    rows.findLastIndex(row=>row?.kind===kind&&row.period===period&&row.staff===staff&&conferenceCallText(row)):-1;
+}
+function conferenceCallNote(kind,period,staff){
+  const index=conferenceCallIndex(kind,period,staff);
+  if(index<0)return null;
+  const {text,savedAt,previous}=state.conferenceCallNotes[index];
+  return {text,savedAt,...(conferenceCallText(previous)?{previous:{text:previous.text,savedAt:previous.savedAt}}:{})};
+}
+function conferenceCallNotesIn(kind,period){
+  return CONFERENCE_CALL_STAFF.flatMap(staff=>{
+    const note=conferenceCallNote(kind,period,staff);
+    return note?[{staff,text:note.text,savedAt:note.savedAt}]:[];
+  });
+}
+function conferenceCallDraft(kind,period,staff){
+  const owner=cloudUser?.id||"",key=[owner,kind,period,staff].join(":");
+  conferenceCallOwner=owner;
+  if(!conferenceCallDrafts.has(key))conferenceCallDrafts.set(key,{text:"",open:false,step:"",message:""});
+  return conferenceCallDrafts.get(key);
+}
+function conferenceCallStored(kind,period,staff){
+  const index=conferenceCallIndex(kind,period,staff);
+  return index<0?"":JSON.stringify(state.conferenceCallNotes[index]);
+}
+function conferenceCallTicket(kind,period,staff){
+  const owner=cloudUser?.id||"";
+  conferenceCallOwner=owner;
+  return Object.freeze({owner,epoch:conferenceCallEpoch,kind,period,staff,before:conferenceCallStored(kind,period,staff)});
+}
+// 잠금·로그아웃·계정 변경: 저장 전 글과 미리보기 표를 버린다. 저장된 글은 건드리지 않는다.
+function conferenceCallInvalidate(){
+  conferenceCallEpoch++;
+  conferenceCallOwner="";
+  conferenceCallDrafts?.clear();
+}
+function conferenceCallCommit(ticket,build){
+  const result=(code,message)=>({ok:code==="SAVED",code,message});
+  if(!ticket||!conferenceCallKey(ticket.kind,ticket.period,ticket.staff))return result("NOT_READY","화면을 다시 열어 주세요.");
+  if(!loginGateUnlocked||!ticket.owner||ticket.owner!==cloudUser?.id||ticket.epoch!==conferenceCallEpoch||!goalPeriodReadContext())
+    return result("NOT_READY","로그인과 원본 확인이 끝난 뒤 다시 눌러 주세요.");
+  if(cloudSyncBusy||cloudApplyingRemote)return result("NOT_READY","지금 동기화하고 있어요. 잠시 뒤 다시 눌러 주세요.");
+  const target=state,had=Object.hasOwn(target,"conferenceCallNotes"),before=target.conferenceCallNotes;
+  if(had&&!Array.isArray(before))return result("BAD_STORE","저장된 컨콜 글을 확인해야 해요. 원래 자료는 그대로 두었어요.");
+  const index=conferenceCallIndex(ticket.kind,ticket.period,ticket.staff);
+  if(conferenceCallStored(ticket.kind,ticket.period,ticket.staff)!==ticket.before)
+    return result("CHANGED","그 사이 저장된 글이 바뀌었어요. 다시 확인해 주세요.");
+  const current=index<0?null:before[index],next=build(current);
+  if(!next)return result("CHANGED","되돌릴 이전 글이 없어요.");
+  // 다른 줄은 모양이 달라도 그대로 둔다.
+  target.conferenceCallNotes=current?before.map((row,i)=>i===index?{...row,...next}:row):
+    [...(before||[]),{kind:ticket.kind,period:ticket.period,staff:ticket.staff,...next}];
+  let saved;
+  try{saved=save()}catch(error){saved={ok:false}}
+  if(saved?.ok)return result("SAVED","이 기기에 저장했어요. Cloud 반영은 Cloud 상태에서 확인해 주세요.");
+  if(had)target.conferenceCallNotes=before;else delete target.conferenceCallNotes;
+  return result("SAVE_FAILED","저장하지 못했어요. 쓰신 글은 그대로 있으니 잠시 뒤 다시 눌러 주세요.");
+}
+function conferenceCallSave(ticket,text){
+  if(typeof text!=="string"||!text.trim())return {ok:false,code:"EMPTY",message:"붙여넣은 글이 비어 있어요."};
+  const length=[...text].length;
+  if(length>CONFERENCE_CALL_MAX)return {ok:false,code:"TOO_LONG",message:`글이 너무 길어요. 1,500자 이내로 줄여 주세요. (지금 ${length.toLocaleString()}자)`};
+  const current=ticket&&conferenceCallNote(ticket.kind,ticket.period,ticket.staff);
+  // 같은 글을 다시 넣어 이전 글이 밀려나지 않게 한다.
+  if(current?.text===text&&conferenceCallStored(ticket.kind,ticket.period,ticket.staff)===ticket.before)
+    return {ok:false,code:"CHANGED",message:"이미 같은 글이 저장돼 있어요."};
+  return conferenceCallCommit(ticket,row=>({text,savedAt:new Date().toISOString(),
+    ...(row?{previous:{text:row.text,savedAt:row.savedAt}}:{})}));
+}
+function conferenceCallRestore(ticket){
+  return conferenceCallCommit(ticket,row=>row&&conferenceCallText(row.previous)?
+    {text:row.previous.text,savedAt:row.previous.savedAt,previous:{text:row.text,savedAt:row.savedAt}}:null);
 }
 // Annual reports live only in the approved private archive, never in life state.
 const annualReportState={owner:null,epoch:0,year:new Date().getFullYear(),rows:[],busy:false,validated:null,pdfTask:null,pdf:null,renderTask:null,viewEpoch:0,page:1,zoom:1};
