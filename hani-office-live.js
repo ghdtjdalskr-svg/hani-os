@@ -103,7 +103,10 @@
       canon:{...assets.canon,anchors:[...assets.canon.anchors,...extra],edges:[...assets.canon.edges,...edges]},
       art:{...assets.art,anchors:{...assets.art.anchors,...Object.fromEntries(extra.map(a=>[a.id,placeTable.art[a.id]]))}}};
   }
-  const places=Object.freeze(placeTable?.schemaVersion==='office-places-v1'?placeTable.places:[]);
+  // Places staff can visit on their own since 2.9.343; the chairman never takes up a new one. A card is used only when every one of its spots exists in this building, so another floor plan simply skips it.
+  const freshPlaces=[{"id":"studio-creative","floor":"creative","room":"studio","kind":"studio","name":"방송 스튜디오","slots":["studio_anchor_a","studio_anchor_b"],"go":"방송 스튜디오 가는 중","at":["방송석 앉아 보기","대본 읽어 보는 중","카메라 보는 중","진행 연습하는 중"],"pose":"sit","stay":[300,540],"affinity":{"minji":5,"hina":5,"arin":5,"taeo":3,"sua":3,"yuna":3},"draw":5,"evening":true},{"id":"library-creative","floor":"creative","room":"library_cinema","kind":"library","name":"도서관","slots":["lib_study_a","lib_study_b"],"go":"도서관 가는 중","at":["책 읽는 중","책갈피 끼우는 중","조용히 메모 중","다음 책 고르는 중"],"pose":"sit","stay":[480,840],"affinity":{"yoonseul":5,"haru":5,"ieum":5,"daon":3,"hina":3,"jieun":3,"gaeun":3,"serin":3},"draw":5,"evening":true},{"id":"cinema-creative","floor":"creative","room":"library_cinema","kind":"cinema","name":"시네마 소파","slots":["cinema_sofa_a","cinema_sofa_b"],"go":"시네마 가는 중","at":["예고편 보는 중","영화 고르는 중","소파에서 쉬는 중","화면 감상하는 중"],"pose":"sit","stay":[480,900],"affinity":{"minji":5,"sua":5,"yuna":5,"sooyeon":3,"hina":3,"hyejin":3,"dohyun":3},"draw":5,"evening":true},{"id":"treadmill-creative","floor":"creative","room":"fitness","kind":"fitness","name":"피트니스","slots":["fit_treadmill_a","fit_treadmill_b"],"go":"피트니스 가는 중","at":["가볍게 걷는 중","천천히 뛰는 중","리듬 맞추는 중","숨 고르며 걷기"],"pose":"stand","stay":[240,480],"affinity":{"naeun":5,"sooyeon":5,"seoyun":3,"dohyun":3,"yuri":3,"hani":3,"hyejin":3},"draw":5,"evening":true},{"id":"lounge-creative","floor":"creative","room":"kids_pet_lounge","kind":"playroom","name":"키즈·펫 라운지","slots":["lounge_parent_chair"],"go":"키즈·펫 라운지 가는 중","at":["폭신한 자리 쉬기","장난감 구경 중","쿠션 살펴보는 중","느긋하게 쉬는 중"],"pose":"sit","stay":[300,600],"affinity":{"hina":5,"naeun":5,"gaeun":3,"hani":3,"jieun":3,"arin":3},"draw":4,"evening":true},{"id":"sunset-roof","floor":"5f","room":"terrace","kind":"terrace","name":"저녁 옥상","slots":["rooftop_table_slot_1","rooftop_table_slot_2","rooftop_table_slot_3","rooftop_table_slot_4","rooftop_table_slot_5","rooftop_table_slot_6"],"go":"저녁 옥상으로 가는 중","at":["저녁 바람 쐬는 중","하늘 바라보는 중","하루 돌아보는 중","느긋하게 쉬는 중"],"pose":"sit","stay":[360,660],"affinity":{},"draw":4,"evening":true,"from":61200},{"id":"stretch-roof","floor":"5f","room":"event_roof","kind":"fitness","name":"옥상 산책로","slots":["hall_event_roof"],"go":"옥상 산책로 가는 중","at":["옥상 스트레칭 중","어깨 쭉 펴는 중","바람 맞으며 체조"],"pose":"stand","stay":[300,600],"affinity":{"naeun":5,"sooyeon":5,"yuri":3,"arin":3,"seoyun":3,"daon":3},"draw":2,"evening":true}];
+  const basePlaces=placeTable?.schemaVersion==='office-places-v1'?placeTable.places:[],spotFloors=new Map((assets?.canon?.anchors||[]).map(a=>[a.id,a.floor]));
+  const places=Object.freeze([...basePlaces,...(basePlaces.length&&assets?.art?.artVersion==="office-217"?freshPlaces.filter(c=>!basePlaces.some(p=>p.id===c.id)&&c.slots.every(id=>spotFloors.get(id)===c.floor&&!!assets.art.anchors[id])):[])]);
   // Tap speech shares the scene clock (KST). Its catalog and cursors live in memory.
   function koreaTime(now=new Date()){return new Date(new Date(now).getTime()+32400000)}
   function tapBucket(now=new Date()){
@@ -380,7 +383,9 @@
     });
   }
   function monitorOpacity(now,reduced=false,visible=true){return (!visible||reduced) ? .42 : .42+.08*Math.sin(Number(now)*Math.PI/6000)}
-  function visualPoint(anchor){const point=art?.anchors[anchor.id];return point?[point.x,point.y]:[anchor.x/10,anchor.y/6.4]}
+  // Walking points moved onto the drawn gate lane and the terrace and garden openings (art percent, current floor art only).
+  const hubPoints=art?.artVersion==="office-217"?Object.freeze({door_lobby:[44.856,49.947],approach_arrival_gate:[44.856,62.699],hall_terrace:[53.529,21.254],door_terrace:[58.911,20.935],junction_terrace:[63.876,21.785],door_garden:[43.959,34.538]}):{};
+  function visualPoint(anchor){if(hubPoints[anchor.id])return hubPoints[anchor.id];const point=art?.anchors[anchor.id];return point?[point.x,point.y]:[anchor.x/10,anchor.y/6.4]}
   function easeRun(u,durationSec){
     u=Math.max(0,Math.min(1,u));
     if(u<=0)return 0;if(u>=1)return 1;
@@ -493,14 +498,21 @@
     for(const run of runs){run.duration=run.end-run.start;run.curve=compileCurve(detourRun(run.floor,run.waypoints),w,h)}
     return runs;
   }
-  // Dijkstra over explicit canon edges. Intermediate chairs and stairs are forbidden.
+  // Extra walking links inside one room or the corridor. Each was checked around furniture and the marked walls; rooms are still entered through their doors.
+  const aisleLinks=Object.freeze(["door_kids_pet_lounge|lounge_parent_chair","elevator_1f|hall_convenience","elevator_1f|hall_consult","elevator_1f|hall_lobby","elevator_1f|hall_cafe","hall_convenience|hall_lobby","hall_convenience|hall_cafe","hall_consult|hall_lobby","hall_consult|hall_cafe","door_lobby|approach_reception","hall_lobby|hall_cafe","door_cafe|approach_coffee_pickup","approach_ilbo_board|approach_parcel_box","hall_1f|door_lobby","elevator_1f|door_convenience","elevator_1f|door_lobby","hall_convenience|door_lobby","hall_consult|door_lobby","hall_consult|door_cafe","hall_lobby|door_convenience","hall_lobby|door_cafe","hall_cafe|door_consult","hall_cafe|door_lobby","junction_consult|approach_parcel_box","hall_cafe|approach_parcel_box","elevator_2f|hall_finance","elevator_2f|hall_life","elevator_2f|hall_pantry","door_finance|approach_desk_jieun","door_finance|approach_desk_haru","door_finance|approach_desk_sua","door_finance|approach_desk_taeo","door_finance|approach_desk_daon","hall_finance|hall_life","hall_finance|hall_pantry","hall_finance|hall_team_meeting","door_life|approach_desk_yoonseul","hall_life|hall_pantry","hall_life|hall_team_meeting","door_pantry|approach_pantry_2f","approach_desk_haru|approach_desk_sua","approach_desk_haru|approach_desk_daon","approach_desk_naeun|approach_desk_hina","approach_desk_hina|approach_desk_minji","approach_desk_minji|approach_desk_sooyeon","approach_desk_taeo|approach_desk_daon","hall_2f|door_finance","hall_2f|door_life","hall_2f|door_pantry","elevator_2f|door_finance","elevator_2f|door_pantry","hall_finance|door_life","hall_finance|door_pantry","hall_finance|door_team_meeting","hall_life|door_finance","hall_life|door_team_meeting","hall_pantry|door_finance","hall_pantry|door_life","hall_team_meeting|door_finance","hall_team_meeting|door_life","elevator_3f|hall_platform","elevator_3f|hall_server","elevator_3f|hall_standup","elevator_3f|hall_release","door_platform|approach_desk_dohyun","door_platform|approach_desk_serin","door_platform|approach_desk_yuri","door_platform|approach_desk_arin","hall_platform|hall_standup","hall_platform|hall_release","door_server|approach_server_room","hall_server|hall_standup","hall_standup|hall_release","approach_desk_dohyun|approach_desk_serin","approach_desk_yuri|approach_desk_arin","hall_3f|door_platform","hall_3f|door_standup","hall_3f|door_release","elevator_3f|door_standup","hall_platform|door_standup","hall_platform|door_release","hall_server|door_platform","hall_server|door_standup","hall_standup|door_platform","hall_standup|door_release","hall_release|door_platform","hall_release|door_standup","elevator_4f|hall_ceo","elevator_4f|hall_secretariat","elevator_4f|hall_hani_office","elevator_4f|hall_exec","elevator_4f|hall_exec_lounge","door_ceo|approach_ceo_desk","hall_ceo|hall_secretariat","hall_ceo|hall_hani_office","hall_ceo|hall_exec","hall_ceo|hall_exec_lounge","door_secretariat|approach_desk_yuna","door_secretariat|approach_desk_yuna_east","hall_secretariat|hall_hani_office","hall_secretariat|hall_exec","hall_secretariat|hall_exec_lounge","door_hani_office|approach_desk_hani","door_hani_office|approach_desk_ieum","hall_hani_office|hall_exec","hall_hani_office|hall_exec_lounge","hall_exec|hall_exec_lounge","approach_desk_yuna|approach_desk_hyejin","approach_desk_yuna|approach_desk_yuna_east","approach_desk_hyejin|approach_secretary_desk","hall_4f|door_secretariat","hall_4f|door_hani_office","hall_4f|door_exec","hall_4f|door_exec_lounge","elevator_4f|door_hani_office","hall_ceo|door_hani_office","hall_ceo|door_exec","hall_ceo|door_exec_lounge","hall_secretariat|door_hani_office","hall_secretariat|door_exec","hall_secretariat|door_exec_lounge","hall_hani_office|door_secretariat","hall_hani_office|door_exec","hall_hani_office|door_exec_lounge","hall_exec|door_secretariat","hall_exec|door_hani_office","hall_exec|door_exec_lounge","hall_exec_lounge|door_secretariat","hall_exec_lounge|door_hani_office","hall_exec_lounge|door_exec","elevator_creative|corridor_creative_top","elevator_creative|corridor_creative_bottom","hall_creative|corridor_creative_bottom","elevator_creative|door_studio","elevator_creative|door_library_cinema","elevator_creative|door_fitness","elevator_creative|door_kids_pet_lounge","hall_creative|door_studio","hall_creative|door_library_cinema","hall_creative|door_fitness","hall_creative|door_kids_pet_lounge","corridor_creative_top|door_fitness","corridor_creative_top|door_kids_pet_lounge","corridor_creative_bottom|door_studio","corridor_creative_bottom|door_library_cinema","elevator_5f|hall_garden","elevator_5f|hall_terrace","elevator_5f|hall_event_roof","elevator_5f|hall_quiet_roof","door_garden|approach_rooftop_garden","hall_garden|hall_terrace","hall_garden|hall_event_roof","hall_garden|hall_quiet_roof","hall_terrace|hall_event_roof","hall_terrace|hall_quiet_roof","door_event_roof|approach_rooftop_event","hall_event_roof|hall_quiet_roof","hall_5f|door_garden","hall_5f|door_event_roof","hall_5f|door_quiet_roof","elevator_5f|door_garden","elevator_5f|door_event_roof","elevator_5f|door_quiet_roof","hall_garden|door_event_roof","hall_garden|door_quiet_roof","hall_terrace|door_garden","hall_terrace|door_event_roof","hall_terrace|door_quiet_roof","hall_event_roof|door_garden","hall_event_roof|door_quiet_roof","hall_quiet_roof|door_garden","hall_quiet_roof|door_event_roof"]);
+  // These two ran through the consult booth glass; the new links go around it.
+  const closedLinks=new Set(["junction_lobby|approach_ilbo_board","junction_lobby|approach_parcel_box"]);
+  const walkEdges=[...(canon?.edges||[]).filter(e=>!Object.keys(hubPoints).length||!closedLinks.has(e.from+"|"+e.to)&&!closedLinks.has(e.to+"|"+e.from)),...(Object.keys(hubPoints).length?aisleLinks.map(x=>x.split("|")).filter(([from,to])=>anchors.has(from)&&anchors.has(to)).map(([from,to])=>({from,to,bidirectional:true,kind:"walk"})):[])];
+  // Dijkstra over those edges. Intermediate chairs and stairs are forbidden.
   const routeTrees=new Map(),adjacent=new Map();
-  for(const e of canon?.edges||[]){if(e.kind==='stairs')continue;
+  for(const e of walkEdges){if(e.kind==='stairs')continue;
     if(!adjacent.has(e.from))adjacent.set(e.from,[]);adjacent.get(e.from).push(e.to);
     if(e.bidirectional){if(!adjacent.has(e.to))adjacent.set(e.to,[]);adjacent.get(e.to).push(e.from)}
   }
+  // Measured as drawn, so a short-looking link in the plan cannot win over a truly short walk.
+  function screenDistance(a,b){const p=visualPoint(a),q=visualPoint(b);return Math.max(1,Math.hypot((p[0]-q[0])*(art?.width||1672)/100,(p[1]-q[1])*(art?.height||941)/100))}
   // Edge geometry is immutable; reuse the identical weight in every source tree.
-  const weightedAdjacent=new Map([...adjacent].map(([from,next])=>{const a=anchors.get(from);return [from,next.filter(id=>anchors.has(id)).map(id=>{const b=anchors.get(id);return {id,weight:a.floor===b.floor?Math.hypot(a.x-b.x,a.y-b.y):180}})]}));
+  const weightedAdjacent=new Map([...adjacent].map(([from,next])=>{const a=anchors.get(from);return [from,next.filter(id=>anchors.has(id)).map(id=>{const b=anchors.get(id);return {id,weight:a.floor===b.floor?Object.keys(hubPoints).length?screenDistance(a,b):Math.hypot(a.x-b.x,a.y-b.y):180}})]}));
   const routeNodes=[...anchors.values()],routeIds=new Map(routeNodes.map((a,i)=>[a.id,i]));
   const routeEdges=routeNodes.map(a=>(weightedAdjacent.get(a.id)||[]).map(e=>({id:routeIds.get(e.id),weight:e.weight})));
   // Equal-distance nodes keep the original Set's insertion order, including
@@ -1024,21 +1036,27 @@
     const persons=table.people.filter(p=>p.registration==='registered'&&eligible.some(e=>e.id===p.id)||p.id==='seongmin');
     const personById=new Map(persons.map(p=>[p.id,p]));
     // Short work visits reuse existing art/graph nodes, never a colleague's chair.
+    // Prefer a spot far enough away that two people do not overlap; keep the closer one only when it is all there is.
+    const roomyFirst=(ids,h)=>{const far=ids.filter(id=>{const v=art.anchors[id];return Math.hypot((v.x-h.x)*(art.width||1672)/100,(v.y-h.y)*(art.height||941)/100)>=44});return far.length?far:ids};
     const errandPlaces=places.length?persons.filter(p=>!['mir','seongmin'].includes(p.id)).flatMap(p=>{
       const h=art.anchors[p.home.anchorId];
       const slots=[...new Set(['side_desk_'+p.id,'approach_desk_'+p.id,'side_'+p.home.anchorId,'approach_'+p.home.anchorId])].filter(id=>{
         const a=anchors.get(id),v=art.anchors[id];
         const distance=v&&Math.hypot((v.x-h.x)*(art.width||1672)/100,(v.y-h.y)*(art.height||941)/100);
-        return a?.type==='junction'&&a.room===p.home.room&&distance>=32&&distance<=200;
+        const nearerDesk=v&&persons.some(q=>{const d=q.id!==p.id&&q.home.floor===p.home.floor&&art.anchors[q.home.anchorId];return d&&Math.hypot((v.x-d.x)*(art.width||1672)/100,(v.y-d.y)*(art.height||941)/100)<Math.min(distance,60)});
+        return a?.type==='junction'&&a.room===p.home.room&&distance>=32&&distance<=200&&!nearerDesk;
       }).sort((a,b)=>Math.abs(art.anchors[a].y-h.y)-Math.abs(art.anchors[b].y-h.y)||Math.abs(art.anchors[b].x-h.x)-Math.abs(art.anchors[a].x-h.x));
-      return slots.length?[{id:'errand-colleague-'+p.id,kind:'errand',errandKind:'colleague',targetPerson:p.id,floor:p.home.floor,room:p.home.room,slots,pose:'stand',stay:[8,25],
+      return slots.length?[{id:'errand-colleague-'+p.id,kind:'errand',errandKind:'colleague',targetPerson:p.id,floor:p.home.floor,room:p.home.room,slots:roomyFirst(slots,h),pose:'stand',stay:[8,25],
         go:p.name+' 자리로 가는 중',at:[p.name+'에게 잠깐 물어보는 중',withJosa(p.name,['이랑','랑'])+' 화면 같이 보는 중']}]:[];
     }):[];
     // Existing public noticeboard is drawn in 1F. No invented printers/cabinets.
     if(places.length&&anchors.has('ilbo_board'))errandPlaces.push({id:'errand-notice',kind:'errand',errandKind:'notice',floor:'1f',room:'lobby',slots:['ilbo_board'],pose:'stand',stay:[8,25],go:'게시판으로 가는 중',at:['게시판 공지 확인 중']});
     for(const a of anchors.values())if(places.length&&a.type==='door'&&['secretariat','hani_office','finance','life','platform','business'].includes(a.room)){
       const room=floorRegistry.get(a.floor)?.rooms.find(r=>r.id===a.room),name=(room?.label||a.label).split(' · ')[0];
-      errandPlaces.push({id:'errand-deliver-'+a.room,kind:'errand',errandKind:'delivery',floor:a.floor,room:a.room,slots:[a.id],pose:'stand',stay:[8,25],go:name+' 가는 중',at:['서류 전달 중']});
+        // Step back to the hallway side when the door itself is right beside someone's desk.
+        const nearDesk=id=>persons.some(p=>{const d=art?.anchors?.[p.home.anchorId],v=art?.anchors?.[id];return d&&v&&p.home.floor===a.floor&&Math.hypot((v.x-d.x)*(art.width||1672)/100,(v.y-d.y)*(art.height||941)/100)<50}),aside='junction_'+a.room;
+        const handover=nearDesk(a.id)&&anchors.get(aside)?.floor===a.floor&&anchors.get(aside).type==='junction'&&!nearDesk(aside)?aside:a.id;
+      errandPlaces.push({id:'errand-deliver-'+a.room,kind:'errand',errandKind:'delivery',floor:a.floor,room:a.room,slots:[handover],pose:'stand',stay:[8,25],go:name+' 가는 중',at:['서류 전달 중']});
     }
     for(const card of placeTable?.errands||[])if(card.slots.every(id=>anchors.get(id)?.floor===card.floor&&anchors.get(id)?.room===card.room))errandPlaces.push(card.hostOnly?{...card,at:[...card.at,'상담 중','면접 진행 중']}:card);
     // The existing reception counter restores a short public work stop when
@@ -2009,7 +2027,15 @@
       // Keep one excursion unit available for staff during appointments.
       const publicSlots=s=>s>=36000&&s<61200?1:2;
       let capCache=new Map(),capLength=-1;
+      // A floor with a small drawing limit keeps half for single visits and half for its own programs,
+      // so nobody disappears halfway through a walk.
+      function drawnFits(e){return e.floors.every(f=>{
+        const max=floorRegistry.get(f)?.maxVisible??6;if(max>=6)return true;
+        const near=ledgerOverlaps(result,e.start,e.end).filter(q=>q!==e&&!q.visitor&&q.floors.includes(f));
+        return [e.start,...near.map(q=>q.start)].filter(s=>s>=e.start&&s<e.end).every(s=>near.reduce((n,q)=>n+(q.start<=s&&s<q.end?q.people.length:0),e.people.length)<=max/2);
+      })}
       function withinCap(e,includeVisitors=false){
+        if(!e.visitor&&!drawnFits(e))return false;
         if(capLength!==result.length){capCache=new Map();capLength=result.length}
         const floorKey=JSON.stringify([...new Set(e.floors)].sort()),key=e.start+'|'+e.end+'|'+e.people.length+'|'+floorKey+'|'+includeVisitors;
         if(!capCache.has(key))capCache.set(key,computeCap(e,includeVisitors));
@@ -2043,10 +2069,14 @@
         }
         if(at>=32400&&at<64800&&(card.id==='cafe-1f'||floorRegistry.get(card.floor)?.category==='rooftop')){
           const occupied=gatheringWindow.active.filter(e=>floorRegistry.get(card.floor)?.category==='rooftop'?floorRegistry.get(e.card.floor)?.category==='rooftop':e.card.id===card.id).reduce((n,e)=>n+e.people.length,0);
-          w*=card.id==='cafe-1f'?(occupied<2?1000:.01):1;
+          w*=card.id==='cafe-1f'?(occupied<1?1000:.05):1; // One person keeps the cafe alive; the rest go elsewhere.
         }
         let activeRhythms=rhythmsAt.get(at);if(!activeRhythms){activeRhythms=rhythms.filter(r=>at/3600>=r.hours[0]&&at/3600<r.hours[1]);rhythmsAt.set(at,activeRhythms)}
         for(const rhythm of activeRhythms)w*=rhythm.weights[card.kind]||1;
+        // 5F and the evening roof used to stay empty, while most walks were for coffee.
+        const roof=floorRegistry.get(card.floor)?.category==='rooftop',relaxed=card.stay[1]>=360;
+        if(at>=61200&&(roof||card.floor==='creative')){const there=gatheringWindow.active.filter(e=>e.card.floor===card.floor).reduce((n,e)=>n+e.people.length,0);w*=there===0?(roof?90:25)*(relaxed?1:.2):there<3?(relaxed?5:1):.3}
+        w*=(card.draw||1)*(card.kind==='coffee'&&card.id!=='cafe-1f'?.4:1);
         // Novel places get a modest boost; preferences still shape each day's mix.
         w*=people.some(p=>!visits.get(p.id)?.has(card.id))?3:1;
         if(gatheringPlace(card)){
@@ -2144,7 +2174,7 @@
           c.stay[0]*(people.length>1?rules.groupStayScale:1)<=deadline-at&&
           c.room!=='consult'&&!c.slots.includes('reception')&&
           (!(at>=25200&&at<32400)||c.kind==='coffee')&&
-          (at<70200||['coffee','sofa'].includes(c.kind))&&
+          (!c.from||at>=c.from)&&(!c.draw||!people.some(p=>p.id==='seongmin'))&&(at<70200||['coffee','sofa'].includes(c.kind)||at<85200&&(c.evening||floorRegistry.get(c.floor)?.category==='rooftop'))&&
           (people.length===1||people.every(p=>homeAt(p,at).floor===c.floor||(floorTrips.get(p.id)||0)<2))&&
           people.every(p=>fill?neighbours.filter(e=>e.people.some(t=>t.id===p.id)&&e.start<at).at(-1)?.card.id!==c.id&&neighbours.find(e=>e.people.some(t=>t.id===p.id)&&e.start>=at)?.card.id!==c.id:last.get(p.id)?.card!==c.id)&&(!isLate(at)||people.every(p=>homeAt(p,at).floor===c.floor))&&c.slots.length>=people.length));
         // Do not spend the strongest staff invitation on a 1F window that
@@ -2232,7 +2262,7 @@
             if(!visitor)for(const p of people){last.set(p.id,{end:e.end,card:card.id});if(!visits.has(p.id))visits.set(p.id,new Set());visits.get(p.id).add(card.id);
               if(people.length>1&&homeAt(p,at).floor!==card.floor)floorTrips.set(p.id,(floorTrips.get(p.id)||0)+1);
               const interval=rules.intervalByPerson?.[p.id]||rules.intervalSeconds;
-              due.set(p.id,at+interval[0]+seed(day+'|due|'+p.id+at)%(interval[1]-interval[0]+1));
+              const evening=at>=64800&&at<82800?.55:1;due.set(p.id,at+(interval[0]+seed(day+'|due|'+p.id+at)%(interval[1]-interval[0]+1))*evening);
               lastFloor.set(homeAt(p,at).floor,at);
             }
             if(!visitor&&!fill)extendGathering(e);
@@ -2511,7 +2541,7 @@
               arrivalKeys.add(arrivalKey(target,e.performStart));
               // Seeded cadence is shorter for collaborative personalities. Failed
               // bookings retry without shortening either a rest or a work stay.
-              errandDue.set(p.id,at+360+seed(day+'|errand-due|'+p.id+at)%(collaborative.has(p.id)?241:541));
+              errandDue.set(p.id,at+540+seed(day+'|errand-due|'+p.id+at)%(collaborative.has(p.id)?361:661));
               booked=true;break;
             }
             if(booked)break;
@@ -2552,6 +2582,10 @@
     function programCompatible(event,programs){
       if(event.creative||event.patrol||event.report||event.visitor||event.guestId)return true;
       // 대공사 4-1: a program now clears only 15 minutes around it (was 90), so rests and programs coexist.
+      if(programs.some(p=>event.start<p.end&&p.start<event.end&&event.people.some(t=>p.people.some(q=>q.seat?.anchor===t.seat.anchor))))return false;
+      const drawn=floorRegistry.get(event.card?.floor)?.maxVisible??6;
+      if(drawn<6&&!event.creativeGroup){const there=programs.filter(p=>p!==event&&p.card?.floor===event.card.floor&&p.start<event.end&&event.start<p.end);
+        if([event.start,...there.map(p=>p.start)].some(s=>there.reduce((n,p)=>n+(p.start<=s&&s<p.end?p.people.length:0),0)>drawn/2))return false}
       return !programs.some(p=>event.people.some(t=>p.people.some(q=>q.id===t.id))&&event.start<p.end+(event.card.kind==='errand'?0:900)&&p.start<event.end+(event.card.kind==='errand'?0:900));
     }
     function visitPlan(day,events,outings,options={}){
@@ -2745,10 +2779,12 @@
         // chair. Keep the long-rest words and reduced-motion seated pose intact.
         if(card?.id==='cafe-1f'&&performing&&!options.reducedMotion&&Math.floor(seconds+seed(p.id)%30)%30===0)state.seat=slot(t.seat.anchor,'stand');
         const groupPhase=event?.creativeGroup&&state.state==='AT_PLACE'?creativeGroupPhase(event,seconds):null;
+        // A standing scene booked on a sofa or chair is drawn sitting; Mir never sits.
+        const onSeat=p.id!=='mir'&&state.state==='AT_PLACE'&&anchors.get(state.seat.anchor)?.type==='seat';
         return {id:p.id,...state,visitor:!!p.visitor,...(p.visitor?event.visitor:{}),idle:!event||!!card,plain,stroll:!!card&&!p.visitor&&!options.reducedMotion,home:p.home?.floor||'1f',
           // Exercise programs (11/29): mats and rooftop stretch loop the two
           // exercise frames; treadmills run in place with the walk frames.
-          pose:state.walking?(Math.floor((seconds+seed(day+'|walk|'+p.id)%10/10)*5)%2?'walk-a':'walk-b'):event?.creative&&state.state==='AT_PLACE'&&/fit|stretch|pilates/.test(event.id.split('|')[1]||'')&&(!event.creativeGroup||groupPhase?.beat==='exercise')?(/treadmill/.test(state.seat.anchor||'')?(options.reducedMotion?'standing':Math.floor((groupPhase?seconds-groupPhase.gatherEnd:seconds)*3)%2?'walk-a':'walk-b'):options.reducedMotion?'exercise':Math.floor((groupPhase?(seconds-groupPhase.gatherEnd)/1.6:seconds/1.6+seed(p.id)%2))%2?'exercise-b':'exercise'):state.seat.posture,activity:p.visitor?'visit':event?.creative?(event.personalNonWork?'rest':'work'):event&&!card?(action.personalNonWork?'rest':action.layer===3?'meeting':'work'):lounge||card?.id==='cafe-1f'&&state.state==='AT_PLACE'?'rest':'work',
+          pose:state.walking?(Math.floor((seconds+seed(day+'|walk|'+p.id)%10/10)*5)%2?'walk-a':'walk-b'):card?.kind==='fitness'&&state.state==='AT_PLACE'?(options.reducedMotion?'standing':/treadmill/.test(state.seat.anchor||'')?(Math.floor(seconds*3)%2?'walk-a':'walk-b'):Math.floor(seconds/1.6)%2?'exercise-b':'exercise'):event?.creative&&state.state==='AT_PLACE'&&/fit|stretch|pilates/.test(event.id.split('|')[1]||'')&&(!event.creativeGroup||groupPhase?.beat==='exercise')?(/treadmill/.test(state.seat.anchor||'')?(options.reducedMotion?'standing':Math.floor((groupPhase?seconds-groupPhase.gatherEnd:seconds)*3)%2?'walk-a':'walk-b'):options.reducedMotion?'exercise':Math.floor((groupPhase?(seconds-groupPhase.gatherEnd)/1.6:seconds/1.6+seed(p.id)%2))%2?'exercise-b':'exercise'):onSeat?'sitting':state.seat.posture,activity:p.visitor?'visit':event?.creative?(event.personalNonWork?'rest':'work'):event&&!card?(action.personalNonWork?'rest':action.layer===3?'meeting':'work'):lounge||card?.id==='cafe-1f'&&state.state==='AT_PLACE'?'rest':'work',
           actionId:event&&!card&&(performing||state.state==='AT_PLACE')?action.id:'base-work',eventId:card?undefined:event?.id,outingId:card?event.id:undefined,groupIds:event?.group,placeId:card?.id,targetAnchor:t?.seat.anchor,line,...(event?.patrol?{patrol:event.patrol,patrolArrival:t.out.at(-1).end}:{}),
           emoji:performing&&!card?(action.actorOverrides?.[p.id]?.emoji||action.performance.emoji):'',personalNonWork:action?.personalNonWork};
       };
@@ -3130,7 +3166,8 @@
   function snapshot(now=new Date(),options={}){
     const scheduled=scheduler?.snapshot(now,options),date=new Date(new Date(now).getTime()+32400000),day=date.toISOString().slice(0,10),minutes=date.getUTCHours()*60+date.getUTCMinutes();
     const entries=scheduled?.entries||floors.flatMap(f=>f.residents.map(id=>({id,home:f.id,floor:f.id,activity:'work',seat:homeSeat(id),actionId:'base-work',line:'자료 확인 중'})));
-    return {day,minutes,...scheduled,onBreak:false,onMeeting:false,floors:floors.map(f=>{const people=entries.filter(p=>p.floor===f.id);return {...f,people,work:people.filter(p=>p.activity!=='rest').length,rest:people.filter(p=>p.activity==='rest').length,...projection(people,floorRegistry.get(f.id).maxVisible)}})};
+    return {day,minutes,...scheduled,onBreak:false,onMeeting:false,floors:floors.map(f=>{const people=entries.filter(p=>p.floor===f.id),homes=entries.filter(p=>p.home===f.id).length; // Everyone who works on a floor stays drawn, plus four visitors; the roof draws eight.
+      return {...f,people,work:people.filter(p=>p.activity!=='rest').length,rest:people.filter(p=>p.activity==='rest').length,...projection(people,floorRegistry.get(f.id).maxVisible<6?floorRegistry.get(f.id).maxVisible:Math.max(floorRegistry.get(f.id).maxVisible,homes+4,8))}})};
   }
 
   function profile(id){return ({daon:"./assets/profiles/thumb/hani-profile-daon-v2-256.webp",yoonseul:"./assets/profiles/thumb/hani-profile-yoonseul-v2-256.webp",sua:"./assets/profiles/thumb/hani-profile-sua-id-256.webp"})[id]||`./assets/profiles/thumb/hani-profile-${id}-256.webp`}
@@ -4074,12 +4111,16 @@
     }
     return states;
   }
+  // Every third and second round of the six beats swaps in other small actions drawn with the same approved frames.
+  const kidsExtraActions=Object.freeze({sister:[null,{2:'twirl',3:'draw',5:'hide'},{2:'dance',3:'count',5:'dance'}],brother:[null,{0:'lookout',3:'water',5:'guard'},{0:'hello',3:'lookout',5:'guard'}]});
+  const kidsExtraLines=Object.freeze({twirl:'빙글빙글! 아빠, 나 잘 돌지?',draw:'아빠 그려 줄 거야! 조금만 기다려!',hide:'오빠 옆에 숨었지롱!',dance:'아빠! 나 춤추는 거 봐 줘!',count:'하나, 둘, 셋! 아빠 찾았다!',lookout:'…괜찮은지 둘러보는 거야.',water:'아빠, 물 여기 뒀어. 그냥 보이길래.',guard:'천천히 해. 옆에 있을게.',hello:'…인사는 하고 갈게.'});
   function companionActivity(child,chair,people,states,day,seconds,reduced,now){
     const sister=child.id==='kid-suyeon',rhythm=residentRhythm(child.id,day,seconds),kind=(rhythm.beat%6+6)%6,home=child.position.slice(),center=chair.position||[chair.seat?.x,chair.seat?.y],floor=child.floor;
     const at=p=>p.position||[p.seat?.x,p.seat?.y],distance=(a,b)=>Math.hypot((a[0]-b[0])*art.width/100,(a[1]-b[1])*art.height/100);
     const safe=v=>companionSafe(floor,v,true)&&!people.concat(states).some(p=>p.id!==child.id&&p.floor===floor&&at(p).every(Number.isFinite)&&distance(v,at(p))<(p.id==='seongmin'?80:p.id==='pet-bori'?96:86));
     const clear=(a,b)=>{const steps=Math.max(1,Math.ceil(distance(a,b)/12));for(let i=0;i<=steps;i++)if(!safe([a[0]+(b[0]-a[0])*i/steps,a[1]+(b[1]-a[1])*i/steps]))return false;return true};
     let route=[home],partner,line,action=sister?['orbit','explore','bounce','wave','visit','wave'][kind]:['book','check','beside','book','check','beside'][kind];
+    const extra=!chair.walking&&!reduced&&kidsExtraActions[sister?'sister':'brother'][((Math.floor(rhythm.beat/6)%3)+3)%3]?.[kind];if(extra)action=extra;
     const offset=(x,y)=>[home[0]+x/art.width*100,home[1]+y/art.height*100];
     const excursion=target=>{if(target&&distance(home,target)>12&&clear(home,target)){route=[home,target,home];return true}return false};
     if(chair.walking){
@@ -4091,6 +4132,11 @@
         // then walk resumes. No travel or event handler is installed on him.
         if(rhythm.elapsed>rhythm.period*.72){child.facing=chair.facing==='left'?'right':'left';child.pose='standing';child.walking=false;}
       }
+    }else if(extra){
+      const near=(target,gap)=>{const d=target&&distance(home,target);return d>gap+12&&d<420&&clear(home,[target[0]+(home[0]-target[0])*gap/d,target[1]+(home[1]-target[1])*gap/d])?[target[0]+(home[0]-target[0])*gap/d,target[1]+(home[1]-target[1])*gap/d]:null};
+      const other=states.find(p=>p.kid&&p.id!==child.id&&p.floor===floor);
+      if(extra==='hide'||extra==='guard'){const target=other&&near(other.position,94);if(target)route=[home,target];else if(!other||distance(home,other.position)>130)action=sister?'dance':'lookout'}
+      else if(extra==='water'){const target=near(center,96);if(target)route=[home,target,home];else if(distance(home,center)>150)action='lookout'}
     }else if(sister&&kind===0){
       const angle=Math.atan2((home[1]-center[1])*art.height,(home[0]-center[0])*art.width),rx=Math.max(100,Math.abs((home[0]-center[0])*art.width/100)),ry=Math.max(100,Math.abs((home[1]-center[1])*art.height/100)),circle=[home];
       for(let i=1;i<=16;i++){const t=angle+i*Math.PI/8;circle.push([center[0]+Math.cos(t)*rx/art.width*100,center[1]+Math.sin(t)*ry/art.height*100]);}circle.push(home);
@@ -4125,9 +4171,10 @@
     if(safe(position))child.position=position;
     const moving=length>0&&progress<1&&!(chair.walking&&rhythm.elapsed>rhythm.period*.72),walkJitter=(residentSeed('walk-phase|'+child.id)%100)/100,walkWave=(seconds+walkJitter)*9,segDx=(to[0]-from[0])*art.width/100;
     if(moving){child.walking=!reduced;child.pose=reduced?'standing':Math.floor((seconds+walkJitter)*4)%2?'walk-a':'walk-b';if(Math.abs(segDx)>=6)child.facing=segDx<0?'left':'right';}
-    if(!chair.walking&&!moving){child.walking=false;child.pose=sister&&action==='wave'?'sitting':sister||action==='beside'?'standing':'sitting';}
+    if(!chair.walking&&!moving){child.walking=false;child.pose=['wave','draw'].includes(action)&&sister?'sitting':sister||['beside','lookout','water','guard','hello'].includes(action)?'standing':'sitting';
+      const turnEvery={twirl:.45,dance:1.1,lookout:3.2}[action];if(turnEvery&&!reduced)child.facing=Math.floor(rhythm.elapsed/turnEvery)%2?'left':'right';}
     if(!reduced){
-      if(sister)child.motion={bob:action==='bounce'||moving?-Math.abs(Math.sin(walkWave))*2.8:0,lean:moving?Math.sin(walkWave)*1.6:action==='wave'?Math.sin(walkWave*.7)*2.5:0,spin:0};
+      if(sister)child.motion={bob:['bounce','twirl','dance'].includes(action)||moving?-Math.abs(Math.sin(walkWave))*2.8:0,lean:moving?Math.sin(walkWave)*1.6:action==='wave'||action==='dance'?Math.sin(walkWave*.7)*2.5:action==='draw'?Math.sin(walkWave*.3)*1.4:0,spin:0};
       else child.motion={bob:moving?-Math.abs(Math.sin(walkWave))*1.8:0,lean:moving?Math.sin(walkWave)*1.1:0,spin:0};
     }
     if(reduced)delete child.motion;
@@ -4137,6 +4184,7 @@
     if(!chair.walking&&!moving){
       if(reduced)child.artPose='seat-b';
       else if(cling){child.artPose='cling';child.facing=child.position[0]<center[0]?'right':'left';delete child.motion;}
+      else if(extra&&action!=='bounce')child.artPose=action==='draw'?'seat-b':action==='count'?(rhythm.elapsed%2.4<1.2?'wave':undefined):action==='hide'?'cling':action==='hello'&&rhythm.elapsed<6?'wave':undefined;
       else if(sister)child.artPose=action==='wave'?(rhythm.beat%2?'wave':'seat-b'):action==='bounce'&&rhythm.elapsed>rhythm.period-2?'startled':undefined;
       else child.artPose=action==='book'?'seat-b':action==='check'&&rhythm.elapsed>rhythm.period-2?'startled':action==='beside'?'cling':undefined;
     }
@@ -4144,7 +4192,7 @@
     // pending bubble slot and tap cooldown for the children's short activities.
     if(!chair.patrol||!chair.walking&&seconds-chair.patrolArrival>=25){
       const animal={'companion-penguin':'펭귄','companion-frog':'개구리','companion-otter':'수달','companion-chick':'병아리','companion-fox':'여우','pet-cat':'치즈','pet-dog':'크림','pet-rabbit':'모찌','pet-bori':'보리'}[partner?.id];
-      line=line||(animal?animal+(/[가-힣]/.test(animal)&&((animal.charCodeAt(animal.length-1)-44032)%28)?'이다!!':'다!!'):sister?['아빠! 나 통통 뛰는 거 봐 봐!','저기까지 갔다가 꼭 돌아올게!','아빠 옆자리 찜! 내 자리야!','아빠! 손 흔드는 거 보여?','나 왔어! 같이 놀자!','아빠 오고 있지?'][kind]:['이쪽이 조용해. 너도 와.','…거기 위험해.','옆에 있어 줄게. 책 읽으러 온 거지만.'][kind%3]);
+      line=line||(extra?kidsExtraLines[action]:'')||(animal?animal+(/[가-힣]/.test(animal)&&((animal.charCodeAt(animal.length-1)-44032)%28)?'이다!!':'다!!'):sister?['아빠! 나 통통 뛰는 거 봐 봐!','저기까지 갔다가 꼭 돌아올게!','아빠 옆자리 찜! 내 자리야!','아빠! 손 흔드는 거 보여?','나 왔어! 같이 놀자!','아빠 오고 있지?'][kind]:['이쪽이 조용해. 너도 와.','…거기 위험해.','옆에 있어 줄게. 책 읽으러 온 거지만.'][kind%3]);
       child.scene={key:child.activity.key,line,patrol:true,notBefore:now.getTime()-rhythm.elapsed*1000+1000};
       const sibling=states.find(p=>p.kid&&p.id!==child.id),turn=Math.floor(seconds/180),elapsed=seconds%180;
       if(sibling&&sibling.floor===floor&&!chair.walking&&distance(home,sibling.position)<300&&elapsed>=150&&elapsed<174){
@@ -4460,6 +4508,8 @@
     if(shiftCurveCache.size>=64)shiftCurveCache.delete(shiftCurveCache.keys().next().value);
     shiftCurveCache.set(key,curve);return curve;
   }
+  // The waiting side is chosen once per post and kept while the handover plays, so a passer-by cannot move the waiting NPC back and forth.
+  const shiftSides=new Map();
   function residentShiftHandover(person,day,wallSeconds,clock,occupied=[]){
     if(!person.post)return null;
     const pair=shiftHandoverPairs.find(p=>p.post===person.post);if(!pair)return null;
@@ -4471,7 +4521,9 @@
       const at=q.position||(q.seat&&[q.seat.x,q.seat.y]);
       return at&&Number.isFinite(at[0])&&Number.isFinite(at[1])&&Math.hypot((pt[0]-at[0])*(art?.width||1672)/100,(pt[1]-at[1])*(art?.height||941)/100)<90;
     });
-    const useAlt=isOccupied(pair.wait)&&!isOccupied(pair.waitAlt);
+    const sideKey=day+'|'+shift.time,side=shiftSides.get(pair.post),same=side?.key===sideKey,prior=same&&wallSeconds===side.at?side.prior:same&&Math.abs(wallSeconds-side.at)<=3?side.useAlt:null;
+    const useAlt=prior??(isOccupied(pair.wait)&&!isOccupied(pair.waitAlt));
+    shiftSides.set(pair.post,{key:sideKey,at:wallSeconds,useAlt,prior});
     const wait=useAlt?pair.waitAlt:pair.wait;
     const enterClear=useAlt&&pair.altEnterClear?pair.altEnterClear:pair.enterClear;
     const postClear=useAlt&&pair.altPostClear?pair.altPostClear:pair.postClear;
@@ -4510,6 +4562,72 @@
     }
     return {id:person.id,name:person.name,sprite:person.sprite,pet:false,floor:'1f',anchor,position,point,walking,facing,pose,scene,handover:{key:day+'|'+shift.time+'|'+pair.post,role:isIn?'in':'out',phase}};
   }
+  // Short NPC rounds: rest, walk to a nearby clear spot, look around, walk back.
+  // Memory only. A blocked NPC waits where it is, so nobody jumps; after a short stall the walk continues, and after a minute away it starts again at the post.
+  const npcRounds=new Map(),npcTargets=new Map();
+  function npcReach(anchor,post,id){
+    const key=id+'|'+anchor.id+'|'+anchor.floor;if(npcTargets.has(key))return npcTargets.get(key);
+    const w=art.width/100,h=art.height/100,found=[];
+    // Leave room around every other NPC's own spots.
+    const homes=residentPeople.filter(p=>!p.pet&&p.id!==id).flatMap(p=>p.places[anchor.floor]||[]).map(residentSpot).filter(a=>a&&a.id!==anchor.id).map(a=>a.visual);
+    // Counter staff stay behind their counter and only take a few side steps.
+    if(post)found.push([-20,0],[20,0]);
+    else for(const r of [230,180,140,100,70])for(const [x,y]of [[0,-1],[0,1],[-1,0],[1,0],[-.7,-.7],[.7,-.7],[-.7,.7],[.7,.7]]){
+      const dx=x*r,dy=y*r;if(found.some(p=>Math.hypot(p[0]-dx,p[1]-dy)<60))continue;
+      let ok=true;for(let d=0;ok&&d<=r;d+=4)ok=residentSafe(anchor.floor,[anchor.x,anchor.y],[anchor.visual[0]+x*d/w,anchor.visual[1]+y*d/h],false);
+      if(ok&&homes.every(p=>Math.hypot((anchor.visual[0]-p[0])*w+dx,(anchor.visual[1]-p[1])*h+dy)>=130))found.push([dx,dy]);
+    }
+    npcTargets.set(key,found);return found;
+  }
+  function npcRound(person,day,nowMs,wallSeconds,floor,anchor,occupied){
+    // Stops, floors and shifts change on the quarter hour (a shift handover starts 3 minutes early), so be home before it and settle after it.
+    const hour=wallSeconds/3600,beatLeft=900-wallSeconds%900,goHome=beatLeft<(person.post?215:80),settle=beatLeft>860;
+    const key=day+'|'+floor+'|'+anchor.id,post=!!person.post,w=art.width/100,h=art.height/100,targets=npcReach(anchor,post,person.id);
+    if(!targets.length||hour>=1&&hour<7)return npcRounds.delete(person.id),null;
+    let s=npcRounds.get(person.id);
+    const pick=n=>residentSeed('npc-round|'+person.id+'|'+key+'|'+n);
+    if(!s||s.key!==key||nowMs<s.at-1000||nowMs-s.at>60000)npcRounds.set(person.id,s={key,at:nowMs,turn:pick(Math.floor(nowMs/60000))%1000,phase:'rest',until:nowMs+(6+pick('first')%25)*1000,x:0,y:0,dist:0,moving:false,facing:null});
+    const gap=Math.max(0,nowMs-s.at),dt=gap>3000?0:gap/1000;s.at=Math.max(s.at,nowMs);
+    if(dt>0){
+      s.moving=false;
+      if(goHome&&(s.phase==='go'||s.phase==='stay')){s.to=[0,0];s.phase='back'}
+      if(s.phase==='rest'&&nowMs>=s.until&&!goHome&&!settle){s.turn++;s.to=targets[pick(s.turn)%targets.length];s.phase='go'}
+      else if(s.phase==='stay'&&nowMs>=s.until){s.to=[0,0];s.phase='back'}
+      if(s.phase==='go'||s.phase==='back'){
+        const dx=s.to[0]-s.x,dy=s.to[1]-s.y,left=Math.hypot(dx,dy),step=Math.min(left,dt*(post?18:40)),nx=left?s.x+dx/left*step:s.x,ny=left?s.y+dy/left*step:s.y;
+        const at=[anchor.visual[0]+nx/w,anchor.visual[1]+ny/h],gap=(x,y,q)=>{const p=q.position||(q.seat&&[q.seat.x,q.seat.y]);return p&&q.floor===floor?Math.hypot((x-p[0])*w,(y-p[1])*h):Infinity};
+        const cur=[anchor.visual[0]+s.x/w,anchor.visual[1]+s.y/h];
+        // Moving away from someone is always allowed; moving closer inside the usual gap is not.
+        const clear=post||occupied.every(q=>{const d=gap(at[0],at[1],q);return d>=(q.resident?96:100)||d>=gap(cur[0],cur[1],q)});
+        if(left<.5){s.x=s.to[0];s.y=s.to[1];if(s.phase==='go'){s.phase='stay';s.until=nowMs+(post?4+pick(s.turn+'|s')%6:8+pick(s.turn+'|s')%13)*1000}else{s.phase='rest';s.until=nowMs+(post?100+pick(s.turn+'|r')%81:75+pick(s.turn+'|r')%76)*1000}}
+        else if(clear){s.x=nx;s.y=ny;s.dist+=step;s.moving=true;if(Math.abs(dx)>=4)s.facing=dx<0?'left':'right'}
+        // Someone is standing on the way out: give this walk up and go home later.
+        else if(s.phase==='go'){s.wait=(s.wait||0)+dt;if(s.wait>6){s.wait=0;s.phase='stay';s.until=nowMs+3000}}
+        if(s.moving)s.wait=0;
+      }
+    }
+    if(s.phase==='rest')return null;
+    return {position:[anchor.visual[0]+s.x/w,anchor.visual[1]+s.y/h],walking:s.moving,facing:s.facing,pose:s.moving?'walk-'+(Math.floor(s.dist/(post?14:30))%2?'b':'a'):'standing'};
+  }
+  // When an NPC gives way or is sent to another spot on the same floor, it walks there instead of jumping.
+  const npcShown=new Map();
+  function npcGlide(id,nowMs,floor,point,target){
+    const w=art.width/100,h=art.height/100,old=npcShown.get(id),size=(a,b)=>Math.hypot((a[0]-b[0])*w,(a[1]-b[1])*h);
+    // One page tick can ask twice, the second time with a clock that is a few milliseconds earlier.
+    const keep=old&&old.floor===floor&&nowMs>=old.at-1000&&nowMs-old.at<=3000,dt=keep?Math.max(0,nowMs-old.at)/1000:0;
+    const s=keep?old:{floor,at:nowMs,position:target,point,gliding:false,dist:0,facing:null,pose:'walk-a'};s.at=keep?Math.max(s.at,nowMs):nowMs;npcShown.set(id,s);
+    const left=size(s.position,target);
+    if(left<=(s.gliding?Math.max(1,90*dt):Math.max(12,60*dt))){s.gliding=false;s.position=target;s.point=point;return null}
+    const started=s.gliding;s.gliding=true;if(dt<=0)return {position:s.position,point:s.point,walking:started,facing:s.facing,pose:started?s.pose:'standing'};
+    const straight=Array.from({length:Math.ceil(left/8)},(_,i)=>(i+1)/Math.ceil(left/8)).every(k=>residentSafe(floor,point,[s.position[0]+(target[0]-s.position[0])*k,s.position[1]+(target[1]-s.position[1])*k],false));
+    const route=straight?[target]:companionPath(floor,s.position,target);
+    if(!route){s.gliding=false;s.position=target;s.point=point;return null}
+    let rest=90*dt,cur=s.position;
+    for(const p of route){const d=size(cur,p);if(d>rest){cur=[cur[0]+(p[0]-cur[0])*rest/d,cur[1]+(p[1]-cur[1])*rest/d];rest=0;break}rest-=d;cur=p}
+    const dx=(cur[0]-s.position[0])*w;s.dist+=size(s.position,cur);if(Math.abs(dx)>=1)s.facing=dx<0?'left':'right';s.position=cur;if(residentSafe(floor,point,cur,false))s.point=point;
+    s.pose='walk-'+(Math.floor(s.dist/30)%2?'b':'a');
+    return {position:cur,point:s.point,walking:true,facing:s.facing,pose:s.pose};
+  }
   function residentSnapshot(now=new Date(),staff=null,enabled=true,reduced=false,interactions=true){
     if(!enabled||!canon||!art)return [];
     const time=koreaTime(now),clock=residentClock(now),hour=clock.hour,nowMs=now.getTime();
@@ -4524,12 +4642,17 @@
       const seconds=person.pet?clock.seconds:clock.seconds%86400,day=person.pet?clock.day:time.toISOString().slice(0,10),stroll=person.id==='pet-bori'&&!reduced?boriStroll(day,seconds):null,sleeping=person.pet&&(clock.sleeping||person.id==='pet-bori'&&!stroll&&(reduced||clock.hour<9||clock.hour>=21||(seconds+residentSeed('bori-nap|'+day)%300)%900<360));
       const chairman=interactions&&person.id==='pet-dog'&&!sleeping&&occupied.find(p=>p.id==='seongmin'&&p.seat&&(p.walking||p.pose==='sitting'||p.seat.posture==='sitting'));
       const floor=chairman&&(!clock.night||chairman.floor==='1f')?chairman.floor:window[2];let spots=(person.pet&&clock.night?residentNightSpots[person.id]:person.places[floor]||[...residentStops.values()].filter(a=>a.floor===floor&&(person.id==='pet-rabbit'||!a.id.startsWith('resident_rabbit_'))).map(a=>a.id)).filter(residentSpot);
-      const yieldIds=floor!=='creative'||person.pet?null:person.id==='npc-librarian-seoah'&&occupied.some(q=>q.placeId==='group-evening-cinema'||['cinema_sofa_a','cinema_sofa_b','lib_study_a','lib_study_b'].includes(q.targetAnchor))?['resident_library_shelf','corridor_creative_top']:person.id==='npc-trainer-danbi'&&occupied.some(q=>q.placeId==='group-naeun-fitness'||['fit_mat_a','fit_mat_b','fit_treadmill_a','fit_treadmill_b'].includes(q.targetAnchor))?['corridor_creative_bottom','junction_fitness']:person.id==='npc-studio-yeonwoo'&&['studio_camera','studio_4cut'].every(id=>occupied.some(q=>q.targetAnchor===id))?['corridor_creative_top']:null;
-      if(yieldIds){const safeYield=yieldIds.filter(residentSpot);if(safeYield.length)spots=safeYield}
+      const yieldIds=floor!=='creative'||person.pet?null:person.id==='npc-librarian-seoah'&&occupied.some(q=>q.placeId==='group-evening-cinema'||['cinema_sofa_a','cinema_sofa_b','lib_study_a','lib_study_b'].includes(q.targetAnchor))?['resident_library_shelf','corridor_creative_top']:person.id==='npc-trainer-danbi'&&occupied.some(q=>q.placeId==='group-naeun-fitness'||['fit_mat_a','fit_mat_b'].includes(q.targetAnchor))?['corridor_creative_bottom','junction_fitness']:person.id==='npc-studio-yeonwoo'&&['studio_camera','studio_4cut'].every(id=>occupied.some(q=>q.targetAnchor===id))?['corridor_creative_top']:null;
+      // The camera side stays clear of the way to the studio seats, and the first mat clear of the way to the treadmills.
+    const keepOut=yieldIds||person.pet||floor!=='creative'?null:{'npc-studio-yeonwoo':[['studio_anchor_a','studio_anchor_b'],'studio_camera'],'npc-trainer-danbi':[['fit_treadmill_a','fit_treadmill_b'],'fit_mat_a']}[person.id];
+    if(keepOut&&residentSpot(keepOut[1])&&occupied.some(q=>keepOut[0].includes(q.targetAnchor))&&!occupied.some(q=>q.targetAnchor===keepOut[1]))spots=[keepOut[1]];
+    if(yieldIds){const safeYield=yieldIds.filter(residentSpot);if(safeYield.length)spots=safeYield}
       if(!spots.length)return [];
       const seed=residentSeed('office-residents|'+day+'|'+person.id),beat=Math.floor(seconds/900),rhythm=person.pet?residentRhythm(person.id,day,seconds):{beat,elapsed:seconds%900,rest:0},index=sleeping||reduced||stroll||yieldIds?0:(rhythm.beat+(person.pet?seed%spots.length:0))%spots.length;
       const free=p=>!occupied.some(q=>{const at=q.position||(q.seat&&[q.seat.x,q.seat.y]);return q.floor===floor&&at&&Math.hypot((p[0]-at[0])*art.width/100,(p[1]-at[1])*art.height/100)<(q.resident?96:100)});
       const residentFree=p=>!occupied.some(q=>{const at=q.position||(q.seat&&[q.seat.x,q.seat.y]);return q.resident&&q.floor===floor&&at&&Math.hypot((p[0]-at[0])*art.width/100,(p[1]-at[1])*art.height/100)<96});
+      // A person passing by no longer makes a standing NPC vanish; only someone almost on top of them does.
+      const npcCovered=p=>occupied.some(q=>{const at=q.position||(q.seat&&[q.seat.x,q.seat.y]);return q.floor===floor&&at&&Math.hypot((p[0]-at[0])*art.width/100,(p[1]-at[1])*art.height/100)<40});
       const prev=petPrev.get(person.id),validPrev=prev&&prev.day===day&&prev.floor===floor&&nowMs>prev.at&&nowMs-prev.at<=3000;
       const holdStart=validPrev&&!reduced&&!sleeping&&residentSafe(floor,prev.point,prev.position,!!person.pet)&&residentFree(prev.position)?(prev.holdStart??nowMs):null;
       const canHold=holdStart!==null&&nowMs-holdStart<=2500;
@@ -4563,15 +4686,19 @@
         elapsed-=duration;distance+=length;
       }
       const outing=stroll&&boriStrollSample(person,day,stroll,spots,free);
+      const round=!person.pet&&!reduced&&interactions&&!walking&&!yieldIds&&!(person.doze&&clock.sleeping)?npcRound(person,day,nowMs,wallSeconds,floor,anchor,occupied):null;
+      if(round){position=round.position;walking=round.walking;pose=round.pose;if(round.facing)facing=round.facing}
+      else if(!person.pet&&(reduced||walking||yieldIds))npcRounds.delete(person.id);
       if(stroll){if(outing)({position,point,walking,facing,pose,scene,motion}=outing);else {position=anchor.visual;point=[anchor.x,anchor.y];walking=false;pose='sleep';motion=undefined;scene=null}}
-      if(person.pet&&!stroll&&canHold&&!free(prev.position)||!anchor.post&&!free(position)){
+      if(person.pet&&!stroll&&canHold&&!free(prev.position)||!anchor.post&&!round&&(person.pet||walking||yieldIds?!free(position):npcCovered(position))){
         if(canHold){
           holdPrev();
         }else{
           const alternatives=sleeping?[...spots.map(residentSpot),...[...residentStops.values()].filter(a=>a.floor===floor&&(person.id==='pet-rabbit'||!a.id.startsWith('resident_rabbit_'))&&residentSpot(a.id))]:spots.map(residentSpot),fallback=alternatives.find(a=>free(a.visual));if(!fallback)return [];anchor=fallback;position=anchor.visual;point=[anchor.x,anchor.y];walking=false;pose=person.pet?(sleeping?'sleep':'sitting'):'standing';scene=null;motion=undefined;heldSince=null;
         }
       }
-      if(!prev||nowMs!==prev.at)petPrev.set(person.id,{at:nowMs,day,floor,anchor,position,point,facing,holdStart:heldSince});
+      if(!person.pet&&!person.post){const glide=reduced?(npcShown.delete(person.id),null):npcGlide(person.id,nowMs,floor,point,position);if(glide){({position,point,walking,pose}=glide);if(glide.facing)facing=glide.facing}}
+    if(!prev||nowMs!==prev.at)petPrev.set(person.id,{at:nowMs,day,floor,anchor,position,point,facing,holdStart:heldSince});
       occupied.push({floor,resident:true,seat:{x:position[0],y:position[1]}});
       if(walking)scene=null;
       return [{id:person.id,name:person.name,sprite:person.sprite,pet:!!person.pet,floor,anchor:anchor.id,position,point,walking,facing,pose,scene,...(motion?{motion}:{}),...(outing?{stroll:outing.stroll,...(outing.life?{life:outing.life}:{})}:{})}];
@@ -4640,6 +4767,125 @@
       return active;
     },reset(){active=null;queue=[]}};
   }
+  // Small shows: emotes and gestures beside people on the floor being watched.
+  // Display only. It never moves anyone, reserves a seat, saves or calls a server.
+  // Nothing here knows a floor number, so a new floor works as soon as it has people.
+  const showMoves=Object.freeze(['none','nod','hop','sway','shake','lean','stretch','shiver','puff']);
+  const showPaths=Object.freeze({'left-right':9000,'right-left':9000,rise:8000,fall:8000,float:6000});
+  const showStep=1700;
+  function validShows(table){
+    const text=(v,max)=>typeof v==='string'&&v.length>0&&v.length<=max;
+    const emote=v=>text(v,8)&&/^\p{Extended_Pictographic}️?$/u.test(v);
+    const list=v=>Array.isArray(v)&&v.length>0&&v.length<=30&&v.every(x=>text(x,40));
+    const move=v=>showMoves.includes(v);
+    const seen=new Set(),fresh=r=>text(r?.id,40)&&!seen.has(r.id)&&seen.add(r.id);
+    const steps=(v,ok)=>Array.isArray(v)&&v.length>=2&&v.length<=4&&v.every(ok);
+    const when=r=>(r.months===undefined||Array.isArray(r.months)&&r.months.length>0&&r.months.every(m=>Number.isInteger(m)&&m>=1&&m<=12))&&list(r.floors)&&list(r.time)&&r.time.every(x=>['morning','day','evening','night','any'].includes(x));
+    // One bad row is dropped on its own; the rest of the list still works.
+    const rows=(v,ok)=>(Array.isArray(v)?v:[]).filter(r=>r&&typeof r==='object'&&ok(r)&&fresh(r));
+    if(table?.schemaVersion!=='office-acts-v1')return null;
+    const solo=rows(table.solo,r=>list(r.who)&&list(r.state)&&r.state.every(x=>['desk','place','walk','any'].includes(x))&&when(r)&&steps(r.steps,s=>emote(s?.emote)&&move(s.move)));
+    const pair=rows(table.pair,r=>list(r.a)&&list(r.b)&&when(r)&&steps(r.steps,s=>s&&(s.a===''||emote(s.a))&&(s.b===''||emote(s.b))&&!!(s.a||s.b)&&move(s.moveA)&&move(s.moveB)));
+    const special=rows(table.special,r=>when(r)&&emote(r.prop)&&Object.hasOwn(showPaths,r.path)&&emote(r.react));
+    return solo.length?Object.freeze({solo,pair,special}):null;
+  }
+  function createShow(table){
+    let at=0,floor='',salt='',month=0,turn=0,next=0,nextSpecial=0,acts=[],special=null,reacts=[],order=0;
+    // Remembered only while the page is open: what was shown lately, and who was in it.
+    const used=new Map(),lastCast=new Map(),lastEmotes=[];
+    const roll=(name,size)=>size>0?residentSeed('office-show|'+salt+'|'+turn+'|'+name)%size:0;
+    const span=hour=>hour<7?'night':hour<9?'morning':hour<18?'day':'evening';
+    const fits=(list,a)=>list.includes(a.id)||list.includes(a.kind);
+    function begin(now,nextFloor){
+      floor=nextFloor;salt=nextFloor+'|'+Math.floor(now/60000);acts=[];special=null;reacts=[];
+      next=now+1200+roll('first',2400);nextSpecial=now+18000+roll('special',24000);
+    }
+    const open=(r,hour)=>(!r.months||r.months.includes(month))&&(r.floors.includes(floor)||r.floors.includes('any'))&&(r.time.includes(span(hour))||r.time.includes('any'));
+    // Never seen first, then the one shown longest ago. Personal and floor-only rows win over general ones.
+    function choose(rows,score,name){
+      if(!rows.length)return null;
+      const oldest=Math.min(...rows.map(r=>used.get(r.id)??-1)),cut=oldest<0?-1:oldest+Math.ceil(rows.length/3),pool=rows.filter(r=>(used.get(r.id)??-1)<=cut);
+      const total=pool.reduce((n,r)=>n+score(r),0);let pick=roll(name,1000000)/1000000*total;
+      for(const r of pool){pick-=score(r);if(pick<0)return r}return pool[pool.length-1];
+    }
+    // The clock decides which quarter of the list comes first, so the next visit looks different without saving anything.
+    const shelves=new Map(),shelf=r=>{if(!shelves.has(r.id))shelves.set(r.id,residentSeed('office-show-shelf|'+r.id)%4);return shelves.get(r.id)};
+    const local=r=>(r.floors.includes(floor)?2:1)*(shelf(r)===Math.floor(at/500000)%4?10:1);
+    function remember(row,cast,first,now,end){
+      used.set(row.id,order++);for(const a of cast)lastCast.set(a.id,end);
+      lastEmotes.push(first);if(lastEmotes.length>3)lastEmotes.shift();
+    }
+    function startPair(free,hour,now){
+      const still=free.filter(a=>!a.walking&&a.at),options=[];
+      for(let i=0;i<still.length;i++)for(let j=i+1;j<still.length;j++){
+        const x=still[i],y=still[j];if(Math.hypot(x.at[0]-y.at[0],x.at[1]-y.at[1])>300)continue;
+        for(const r of table.pair)if(open(r,hour)&&!lastEmotes.includes(r.steps[0].a||r.steps[0].b)){
+          if(fits(r.a,x)&&fits(r.b,y))options.push({id:r.id,r,cast:[x,y]});
+          else if(fits(r.a,y)&&fits(r.b,x))options.push({id:r.id,r,cast:[y,x]});
+        }
+      }
+      const pick=choose(options,o=>local(o.r)*(o.r.a.includes(o.cast[0].id)&&o.r.b.includes(o.cast[1].id)?6:o.r.a.includes(o.cast[0].id)||o.r.b.includes(o.cast[1].id)?3:1),'pair');
+      if(!pick)return false;
+      const end=now+pick.r.steps.length*showStep;
+      acts.push({key:pick.id+'|'+order,start:now,end,cast:pick.cast.map(a=>a.id),pair:true,steps:pick.r.steps});
+      remember(pick.r,pick.cast,pick.r.steps[0].a||pick.r.steps[0].b,now,end);return true;
+    }
+    function startSolo(free,hour,now){
+      // Whoever has waited longest goes first, so the same face is not picked again and again.
+      const people=[...free].sort((x,y)=>(lastCast.get(x.id)||0)-(lastCast.get(y.id)||0)||x.id.localeCompare(y.id)).slice(0,Math.max(3,Math.ceil(free.length/2)));
+      const from=roll('who',people.length);
+      for(let i=0;i<people.length;i++){
+        const a=people[(from+i)%people.length],state=a.walking?'walk':a.state;
+        const rows=table.solo.filter(r=>fits(r.who,a)&&open(r,hour)&&!lastEmotes.includes(r.steps[0].emote)&&(r.state.includes('any')||r.state.includes(state)||!a.walking&&a.state==='both'&&!r.state.every(x=>x==='walk')));
+        const r=choose(rows,x=>local(x)*(x.who.includes(a.id)?3:1)*(x.state.includes('any')?1:2)*(x.time.includes('any')?1:1.5),'solo');
+        if(!r)continue;
+        const end=now+r.steps.length*showStep;
+        acts.push({key:r.id+'|'+order,start:now,end,cast:[a.id],walk:a.walking,steps:r.steps});
+        remember(r,[a],r.steps[0].emote,now,end);return true;
+      }
+      return false;
+    }
+    // ctx: {floor, hour, month, blocked, actors:[{id,kind,at:[x,y] in art pixels,walking,state,busy}]}
+    function update(now,ctx){
+      if(now<at-1000||now-at>3000||ctx.floor!==floor){begin(now,ctx.floor);at=now}
+      else now=at=Math.max(at,now);month=ctx.month;
+      const byId=new Map(ctx.actors.map(a=>[a.id,a])),ready=id=>{const a=byId.get(id);return !!a&&!a.busy};
+      // A show ends early when someone leaves, gets busy, or a still scene starts walking.
+      acts=acts.filter(s=>now<s.end&&s.cast.every(id=>ready(id)&&(s.walk||!byId.get(id).walking))&&(!s.pair||!byId.get(s.cast[0]).at||!byId.get(s.cast[1]).at||Math.hypot(byId.get(s.cast[0]).at[0]-byId.get(s.cast[1]).at[0],byId.get(s.cast[0]).at[1]-byId.get(s.cast[1]).at[1])<=380));
+      if(special&&now>=special.end)special=null;
+      reacts=reacts.filter(r=>now<r.end&&ready(r.id));
+      const quiet=ctx.hour>=1&&ctx.hour<7;
+      if(!ctx.blocked&&now>=next){
+        turn++;
+        const inShow=new Set([...acts.flatMap(s=>s.cast),...reacts.map(r=>r.id)]);
+        const free=ctx.actors.filter(a=>!a.busy&&!inShow.has(a.id)&&now-(lastCast.get(a.id)??-Infinity)>=(ctx.actors.length>6?25000:12000));
+        let ok=false;
+        if(acts.length<3&&free.length){const first=roll('kind',100)<45;ok=first&&startPair(free,ctx.hour,now)||startSolo(free,ctx.hour,now)||!first&&startPair(free,ctx.hour,now)}
+        // 9-16s by day and evening, much calmer from 1am to 7am.
+        next=now+(ok?(quiet?45000+roll('gap',30000):9000+roll('gap',7000)):3000);
+      }
+      if(!ctx.blocked&&!quiet&&!special&&now>=nextSpecial){
+        turn++;
+        const r=choose(table.special.filter(x=>open(x,ctx.hour)),local,'special');
+        if(r){
+          const time=showPaths[r.path];special={key:r.id+'|'+order,prop:r.prop,path:r.path,top:18+roll('top',50),left:15+roll('left',70),start:now,end:now+time};used.set(r.id,order++);
+          const inShow=new Set(acts.flatMap(s=>s.cast)),near=ctx.actors.filter(a=>!a.busy&&!inShow.has(a.id)&&!a.walking&&a.at).sort((x,y)=>residentSeed(salt+turn+x.id)-residentSeed(salt+turn+y.id)).slice(0,3);
+          near.forEach((a,i)=>{const share=r.path==='left-right'?a.at[0]/1672:r.path==='right-left'?1-a.at[0]/1672:.35+i*.12,begins=now+Math.max(.1,Math.min(.85,share))*time;reacts.push({id:a.id,emote:r.react,start:begins,end:begins+1900,key:special.key+'|'+a.id})});
+        }
+        // With nobody around, passing props keep the floor alive.
+        nextSpecial=now+(ctx.actors.length<2?20000+roll('nextSpecial',14000):55000+roll('nextSpecial',40000));
+      }
+      const view=[];
+      for(const s of acts){
+        const i=Math.min(s.steps.length-1,Math.floor((now-s.start)/showStep)),step=s.steps[i];
+        if(s.pair){if(step.a)view.push({id:s.cast[0],emote:step.a,move:step.moveA,key:s.key+'|'+i+'a'});if(step.b)view.push({id:s.cast[1],emote:step.b,move:step.moveB,key:s.key+'|'+i+'b'})}
+        else view.push({id:s.cast[0],emote:step.emote,move:step.move,key:s.key+'|'+i});
+      }
+      for(const r of reacts)if(now>=r.start&&!view.some(v=>v.id===r.id))view.push({id:r.id,emote:r.emote,move:'nod',key:r.key});
+      return {acts:view,special};
+    }
+    return {update};
+  }
   // Stable geometry never samples the sprite's animated transform.
   function stableActorBox(actor){
     const r=actor.getBoundingClientRect();
@@ -4662,7 +4908,7 @@
     const left=floor.left+(parent?.clientLeft||0)+node.offsetLeft-width/2,top=floor.top+(parent?.clientTop||0)+node.offsetTop-height;
     return {left,right:left+width,top,bottom:top+height,width,height};
   }
-  globalThis.HaniBuildingScene=Object.freeze({floorRegistry,getFloor:id=>floorIndex.get(id),buildFloorRegistry,validateSpatial,floors,snapshot,projection,profile,spriteSource,residents,seatMaps,deskSurfaces,homeSeat,assignSeats,actionPool,bubble,canon,art,visualPoint,anchors,route,deskPropArt:DESK_PROP_ART,legacySeatMaps,legacySurfaces,scheduler,createScheduler,createPresence,motion:Object.freeze({detour:detourLeg,obstacles:floorObstacles,gait:distanceGait,sample:sampleMotion,ease:easeRun,curve:compileCurve,sampleCurve,createReactions,stableActorBox,stableSpriteBox,stableMascotBox,effectDurations}),atmosphere:Object.freeze({light:officeLight,background:officeBackground,monitors:workingMonitors,opacity:monitorOpacity}),labels:Object.freeze({priority:statusLabelPriority,place:placeStatusLabels,short:phoneStatusLine}),places:Object.freeze([...places,...(scheduler?.errandPlaces||[]),...(scheduler?.reportPlaces||[])]),tapLines:Object.freeze({bucket:tapBucket,validate:validTapBank,create:createTapLines,dramaDate,validateDrama:validDramaBank})});
+  globalThis.HaniBuildingScene=Object.freeze({show:Object.freeze({validate:validShows,create:createShow,moves:showMoves,paths:showPaths}),floorRegistry,getFloor:id=>floorIndex.get(id),buildFloorRegistry,validateSpatial,floors,snapshot,projection,profile,spriteSource,residents,seatMaps,deskSurfaces,homeSeat,assignSeats,actionPool,bubble,canon,art,visualPoint,anchors,route,deskPropArt:DESK_PROP_ART,legacySeatMaps,legacySurfaces,scheduler,createScheduler,createPresence,motion:Object.freeze({detour:detourLeg,obstacles:floorObstacles,gait:distanceGait,sample:sampleMotion,ease:easeRun,curve:compileCurve,sampleCurve,createReactions,stableActorBox,stableSpriteBox,stableMascotBox,effectDurations}),atmosphere:Object.freeze({light:officeLight,background:officeBackground,monitors:workingMonitors,opacity:monitorOpacity}),labels:Object.freeze({priority:statusLabelPriority,place:placeStatusLabels,short:phoneStatusLine}),places:Object.freeze([...places,...(scheduler?.errandPlaces||[]),...(scheduler?.reportPlaces||[])]),tapLines:Object.freeze({bucket:tapBucket,validate:validTapBank,create:createTapLines,dramaDate,validateDrama:validDramaBank})});
 })();
 /* Read-only Living Office. The Agent Case renderer remains the sole owner of requests, answers and decisions. */
 (() => {
@@ -4831,6 +5077,7 @@
     const actor=document.createElement("div");actor.className="hani-office-actor";actor.dataset.person=key;actor.dataset.name=name;actor.dataset.seat=residentSlots.some(p=>p.id===key)?'':(HaniBuildingScene.homeSeat(key)||buildingChairmanSlot()).id;actor.dataset.spot="seat";actor.officeReactions=HaniBuildingScene.motion.createReactions();
     const resident=residentSlots.find(p=>p.id===key);if(resident){actor.dataset.resident=resident.pet?'pet':resident.kid?'kid':'npc';if(resident.post){actor.dataset.post=resident.post;actor.style.setProperty('--post-cut',resident.postCut+'cqw')}if(resident.companion)actor.dataset.companion='true';actor.dataset.sprite=resident.sprite;actor.hidden=true}
     if(resident?.pet){const heart=document.createElement('span');heart.className='hani-office-pet-heart';heart.setAttribute('aria-hidden','true');heart.hidden=true;actor.append(heart);actor.officeHeart=heart}
+    const emote=document.createElement('span');emote.className='hani-office-emote';emote.setAttribute('aria-hidden','true');emote.hidden=true;actor.append(emote);actor.officeEmote=emote;
     const sprite=document.createElement('div');sprite.className='hani-office-sprite';sprite.dataset.row=String(row);actor.officeLegacy={group,row};
     const status=document.createElement('span');status.className='hani-office-status';const tag=document.createElement('small');tag.className='hani-office-name';
     const dot=document.createElement('span'),icon=document.createElement('span'),tagName=document.createElement('span'),compactLine=document.createElement('span');dot.className='hani-office-status-dot';dot.setAttribute('role','img');icon.className='hani-office-activity-icon';icon.setAttribute('aria-hidden','true');icon.hidden=true;compactLine.className='hani-office-compact-line';tagName.textContent=name.split(' · ').at(-1);tag.append(dot,icon,tagName,compactLine);actor.officeName=tagName;actor.officeCompact=compactLine;
@@ -5549,19 +5796,24 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       if(!state){delete actor.officePetFloor;delete actor.officeKidReaction;delete actor.officeCompanionAt;if(wasVisible){actor.hidden=true;clearMotion(actor);if(bubblePerson===person.id)closeBubble();changed=true}continue}
       const prior=actor.officeResidentState;
       let targetPos=state.position,effectiveWalking=state.walking,effectiveFacing=state.facing,effectivePose=state.artPose||state.pose,effectiveMotion=state.motion;
-      if(person.companion&&wasVisible&&!reduced&&actor.officePosition&&actor.officeCompanionAt!=null&&!state.artPose){
-        const dt=(nowMs-actor.officeCompanionAt)/1000;
-        if(dt>=0&&dt<=1){
+      // The kids also walk to where their next pose starts; the pose itself shows once they arrive.
+      if(person.companion&&wasVisible&&!reduced&&actor.officePosition&&actor.officeCompanionAt!=null&&(person.kid||!state.artPose)){
+        // One page tick can ask twice, the second time with a clock that is a few milliseconds earlier.
+        const elapsed=(nowMs-actor.officeCompanionAt)/1000,dt=Math.max(0,elapsed);
+        if(elapsed>=-1&&elapsed<=1){
           const slewed=building.residents.slew(activeFloor,actor.officePosition,state.position,dt,!!person.kid);
+          // No time has passed: someone on the way keeps the walk that is already showing.
+          const onTheWay=dt<=0&&actor.dataset.walking==='true'&&slewed.position!==state.position;
           if(slewed.blocked){actor.officeSlewBlocked??=nowMs;if(nowMs-actor.officeSlewBlocked<4000)targetPos=actor.officePosition;else{targetPos=state.position;delete actor.officeSlewBlocked}}else{delete actor.officeSlewBlocked;targetPos=slewed.position}
-          if(slewed.moved){
+          if(slewed.moved||onTheWay){
             if(!effectiveWalking){
               effectiveWalking=true;
               const jitter=(building.residents.seed('walk-phase|'+person.id)%100)/100,wave=(nowMs/1000+jitter)*9;
               effectivePose=Math.floor((nowMs/1000+jitter)*4)%2?'walk-a':'walk-b';
               effectiveMotion={bob:-Math.abs(Math.sin(wave))*(person.id==='kid-suyeon'?2.8:person.id==='kid-suhyeon'?1.8:2),lean:Math.sin(wave)*1.2,spin:0};
             }
-            if(Math.abs(slewed.dx)>=4)effectiveFacing=slewed.dx<0?'left':'right';
+            if(onTheWay)effectiveFacing=actor.dataset.facing||effectiveFacing;
+            else if(Math.abs(slewed.dx)>=4)effectiveFacing=slewed.dx<0?'left':'right';
           }
         }
       }
@@ -5576,7 +5828,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
         }else delete actor.officePetTarget;
       }
       if(person.pet)actor.officePetAt=nowMs;
-      if(person.companion)actor.officeCompanionAt=nowMs;
+      if(person.companion)actor.officeCompanionAt=nowMs<actor.officeCompanionAt&&actor.officeCompanionAt-nowMs<=1000?actor.officeCompanionAt:nowMs;
       const walking=String(effectiveWalking),moved=!actor.officePosition||actor.officePosition[0]!==targetPos[0]||actor.officePosition[1]!==targetPos[1],turned=!prior||actor.dataset.facing!==effectiveFacing,posed=!prior||actor.dataset.pose!==effectivePose;
       if(person.pet&&effectivePose==='sleep'&&(!wasVisible||prior?.pose!=='sleep'))clearMotion(actor);
       if(!wasVisible){actor.hidden=false;changed=true}
@@ -5725,6 +5977,48 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   window.haniOfficeLiveUpdate=detail=>{if(caseData?.case?.id!==detail?.case?.id){liveStage="";liveAgents=null;liveCross=null}caseData=detail?.case?detail:null;openButton.disabled=!caseData||meeting;caseState.textContent=caseData?stageText():"평상시 근무 중";if(meeting){if(caseData){renderMeeting();syncQuestions(true)}else void returnOffice()}};
   window.haniOfficeLiveStage=({stage,case:activeCase,selected_agents,reviews,cross_review}={})=>{if(activeCase){if(caseData?.case?.id!==activeCase.id){liveAgents=null;liveCross=null;caseData={case:activeCase,reviews:[]}}else caseData.case={...caseData.case,...activeCase}}if(Array.isArray(selected_agents)){liveAgents=["hani"];for(const member of selected_agents){const key=personKey(member?.agent_key);if(people.some(person=>person[0]===key)&&!liveAgents.includes(key))liveAgents.push(key)}liveAgents=liveAgents.slice(0,6)}if(Array.isArray(reviews)&&caseData)caseData.reviews=reviews;if(cross_review)liveCross=cross_review;if(stage)liveStage=stage;openButton.disabled=!caseData||meeting;caseState.textContent=stageText();if(stage==="SUMMONING"&&liveAgents?.length&&!meeting)void openMeeting();else if(meeting&&!meetingBox.hidden)renderMeeting()};
   if(typeof agentDetailCache!=="undefined"&&agentDetailCache?.case)window.haniOfficeLiveUpdate(agentDetailCache);
+  // Screen side of the small shows. One emote slot per person and one passing prop, created once and only updated.
+  const showProp=document.createElement('span');showProp.className='hani-office-show-prop';showProp.setAttribute('aria-hidden','true');showProp.hidden=true;map.append(showProp);
+  let show=null,showLoading=false,showAt=0;
+  // Asked for only after the office is on screen. If it cannot be read, the office simply has no shows.
+  async function loadShow(){
+    if(show||showLoading)return;showLoading=true;
+    try{const response=await fetch('./assets/data/office-acts-v1.json');const table=response.ok?building.show.validate(await response.json()):null;if(table)show=building.show.create(table)}catch(_){/* No shows this time. */}
+  }
+  function showKind(id,actor){
+    const kind=actor.dataset.resident;
+    return kind==='npc'?'npc':kind==='kid'?'kid':kind==='pet'?'pet':id==='mir'?'mir':'all';
+  }
+  function updateShow(now){
+    if(now-showAt<200&&now>=showAt)return;showAt=now;
+    if(!show){void loadShow();return}
+    const artWidth=building.art?.width||1672,artHeight=building.art?.height||941,cast=[];
+    for(const [id,actor]of actors){
+      if(actor.hidden||id==='seongmin'||id.startsWith('visitor'))continue;
+      const p=actor.officePosition,walking=actor.dataset.walking==='true'||!!actor.officeTravel;
+      cast.push({id,kind:showKind(id,actor),at:p?[p[0]*artWidth/100,p[1]*artHeight/100]:null,walking,
+        state:actor.dataset.resident||id==='mir'?'both':actor.dataset.behavior==='AT_HOME'?'desk':'place',
+        busy:actor.dataset.speaking==='true'||actor.dataset.pose==='sleep'||actor.dataset.called==='true'||!!actor.dataset.affection||eventPeople.has(id)});
+    }
+    const time=koreaTime(new Date(now)),view=show.update(now,{floor:activeFloor,hour:time.getUTCHours(),month:time.getUTCMonth()+1,blocked:!!meeting||!!activeEvent||!eventPanel.hidden||!!kidsVisits.current(),actors:cast});
+    const shown=new Map(view.acts.map(v=>[v.id,v]));
+    for(const [id,actor]of actors){
+      const slot=actor.officeEmote,v=shown.get(id);
+      if(!slot)continue;
+      if(!v){if(!slot.hidden){slot.hidden=true;delete actor.dataset.act;actor.officeShowKey=null}continue}
+      if(actor.officeShowKey===v.key)continue;
+      actor.officeShowKey=v.key;slot.hidden=false;
+      if(slot.textContent!==v.emote)slot.textContent=v.emote;
+      // Two names for one animation, so the same gesture can start again on the next step.
+      slot.dataset.turn=slot.dataset.turn==='a'?'b':'a';
+      if(v.move==='none')delete actor.dataset.act;else actor.dataset.act=v.move+(actor.dataset.act===v.move+'-a'?'-b':'-a');
+    }
+    const s=view.special;
+    if(!s){if(!showProp.hidden){showProp.hidden=true;delete showProp.dataset.path}}
+    else if(showProp.dataset.key!==s.key||showProp.hidden){
+      showProp.dataset.key=s.key;showProp.textContent=s.prop;showProp.style.setProperty('--show-top',s.top+'%');showProp.style.setProperty('--show-left',s.left+'%');showProp.dataset.path=s.path;showProp.hidden=false;
+    }
+  }
   // One existing 100ms movement clock. Sample the reserved route at wall time;
   // persistent actor left/top remain the canonical coordinates for all readers.
   setInterval(()=>{affinity.flush();const now=Date.now();if(!sceneActive||document.hidden)return;
@@ -5757,6 +6051,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       if(effect){if(actor.dataset.motion!==effect.kind)actor.dataset.motion=effect.kind}else delete actor.dataset.motion;
     }
     updateAtmosphere(now,true);
+    updateShow(now);
     map.officeMascotMotion?.({now,reduced,visible:true,actors});
   },100);
   setInterval(changeOne,4200);
