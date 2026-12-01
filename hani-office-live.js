@@ -4524,7 +4524,7 @@
     return {id:person.id,name:person.name,sprite:person.sprite,pet:false,floor:'1f',anchor,position,point,walking,facing,pose,scene,handover:{key:day+'|'+shift.time+'|'+pair.post,role:isIn?'in':'out',phase}};
   }
   // Short NPC rounds: rest, walk to a nearby clear spot, look around, walk back.
-  // Memory only. A blocked NPC waits where it is, so nobody jumps; a gap over 3s (a hidden page) starts again at the post.
+  // Memory only. A blocked NPC waits where it is, so nobody jumps; after a short stall the walk continues, and after a minute away it starts again at the post.
   const npcRounds=new Map(),npcTargets=new Map();
   function npcReach(anchor,post,id){
     const key=id+'|'+anchor.id+'|'+anchor.floor;if(npcTargets.has(key))return npcTargets.get(key);
@@ -4547,8 +4547,8 @@
     if(!targets.length||hour>=1&&hour<7)return npcRounds.delete(person.id),null;
     let s=npcRounds.get(person.id);
     const pick=n=>residentSeed('npc-round|'+person.id+'|'+key+'|'+n);
-    if(!s||s.key!==key||nowMs<s.at||nowMs-s.at>3000)npcRounds.set(person.id,s={key,at:nowMs,turn:pick(Math.floor(nowMs/60000))%1000,phase:'rest',until:nowMs+(6+pick('first')%25)*1000,x:0,y:0,dist:0,moving:false,facing:null});
-    const dt=(nowMs-s.at)/1000;s.at=nowMs;
+    if(!s||s.key!==key||nowMs<s.at||nowMs-s.at>60000)npcRounds.set(person.id,s={key,at:nowMs,turn:pick(Math.floor(nowMs/60000))%1000,phase:'rest',until:nowMs+(6+pick('first')%25)*1000,x:0,y:0,dist:0,moving:false,facing:null});
+    const gap=nowMs-s.at,dt=gap>3000?0:gap/1000;s.at=nowMs;
     if(dt>0){
       s.moving=false;
       if(goHome&&(s.phase==='go'||s.phase==='stay')){s.to=[0,0];s.phase='back'}
@@ -4705,6 +4705,122 @@
       return active;
     },reset(){active=null;queue=[]}};
   }
+  // Small shows: emotes and gestures beside people on the floor being watched.
+  // Display only. It never moves anyone, reserves a seat, saves or calls a server.
+  // Nothing here knows a floor number, so a new floor works as soon as it has people.
+  const showMoves=Object.freeze(['none','nod','hop','sway','shake','lean','stretch','shiver','puff']);
+  const showPaths=Object.freeze({'left-right':9000,'right-left':9000,rise:8000,fall:8000,float:6000});
+  const showStep=1700;
+  function validShows(table){
+    const text=(v,max)=>typeof v==='string'&&v.length>0&&v.length<=max;
+    const emote=v=>text(v,8)&&/^\p{Extended_Pictographic}️?$/u.test(v);
+    const list=v=>Array.isArray(v)&&v.length>0&&v.length<=30&&v.every(x=>text(x,40));
+    const move=v=>showMoves.includes(v);
+    const seen=new Set(),fresh=r=>text(r?.id,40)&&!seen.has(r.id)&&seen.add(r.id);
+    const steps=(v,ok)=>Array.isArray(v)&&v.length>=2&&v.length<=4&&v.every(ok);
+    const when=r=>(r.months===undefined||Array.isArray(r.months)&&r.months.length>0&&r.months.every(m=>Number.isInteger(m)&&m>=1&&m<=12))&&list(r.floors)&&list(r.time)&&r.time.every(x=>['morning','day','evening','night','any'].includes(x));
+    // One bad row is dropped on its own; the rest of the list still works.
+    const rows=(v,ok)=>(Array.isArray(v)?v:[]).filter(r=>r&&typeof r==='object'&&ok(r)&&fresh(r));
+    if(table?.schemaVersion!=='office-acts-v1')return null;
+    const solo=rows(table.solo,r=>list(r.who)&&list(r.state)&&r.state.every(x=>['desk','place','walk','any'].includes(x))&&when(r)&&steps(r.steps,s=>emote(s?.emote)&&move(s.move)));
+    const pair=rows(table.pair,r=>list(r.a)&&list(r.b)&&when(r)&&steps(r.steps,s=>s&&(s.a===''||emote(s.a))&&(s.b===''||emote(s.b))&&!!(s.a||s.b)&&move(s.moveA)&&move(s.moveB)));
+    const special=rows(table.special,r=>when(r)&&emote(r.prop)&&Object.hasOwn(showPaths,r.path)&&emote(r.react));
+    return solo.length?Object.freeze({solo,pair,special}):null;
+  }
+  function createShow(table){
+    let at=0,floor='',salt='',month=0,turn=0,next=0,nextSpecial=0,acts=[],special=null,reacts=[],order=0;
+    // Remembered only while the page is open: what was shown lately, and who was in it.
+    const used=new Map(),lastCast=new Map(),lastEmotes=[];
+    const roll=(name,size)=>size>0?residentSeed('office-show|'+salt+'|'+turn+'|'+name)%size:0;
+    const span=hour=>hour<7?'night':hour<9?'morning':hour<18?'day':'evening';
+    const fits=(list,a)=>list.includes(a.id)||list.includes(a.kind);
+    function begin(now,nextFloor){
+      floor=nextFloor;salt=nextFloor+'|'+Math.floor(now/60000);acts=[];special=null;reacts=[];
+      next=now+1200+roll('first',2400);nextSpecial=now+18000+roll('special',24000);
+    }
+    const open=(r,hour)=>(!r.months||r.months.includes(month))&&(r.floors.includes(floor)||r.floors.includes('any'))&&(r.time.includes(span(hour))||r.time.includes('any'));
+    // Never seen first, then the one shown longest ago. Personal and floor-only rows win over general ones.
+    function choose(rows,score,name){
+      if(!rows.length)return null;
+      const oldest=Math.min(...rows.map(r=>used.get(r.id)??-1)),cut=oldest<0?-1:oldest+Math.ceil(rows.length/3),pool=rows.filter(r=>(used.get(r.id)??-1)<=cut);
+      const total=pool.reduce((n,r)=>n+score(r),0);let pick=roll(name,1000000)/1000000*total;
+      for(const r of pool){pick-=score(r);if(pick<0)return r}return pool[pool.length-1];
+    }
+    const local=r=>r.floors.includes(floor)?2:1;
+    function remember(row,cast,first,now,end){
+      used.set(row.id,order++);for(const a of cast)lastCast.set(a.id,end);
+      lastEmotes.push(first);if(lastEmotes.length>3)lastEmotes.shift();
+    }
+    function startPair(free,hour,now){
+      const still=free.filter(a=>!a.walking&&a.at),options=[];
+      for(let i=0;i<still.length;i++)for(let j=i+1;j<still.length;j++){
+        const x=still[i],y=still[j];if(Math.hypot(x.at[0]-y.at[0],x.at[1]-y.at[1])>300)continue;
+        for(const r of table.pair)if(open(r,hour)&&!lastEmotes.includes(r.steps[0].a||r.steps[0].b)){
+          if(fits(r.a,x)&&fits(r.b,y))options.push({id:r.id,r,cast:[x,y]});
+          else if(fits(r.a,y)&&fits(r.b,x))options.push({id:r.id,r,cast:[y,x]});
+        }
+      }
+      const pick=choose(options,o=>local(o.r)*(o.r.a.includes(o.cast[0].id)&&o.r.b.includes(o.cast[1].id)?6:o.r.a.includes(o.cast[0].id)||o.r.b.includes(o.cast[1].id)?3:1),'pair');
+      if(!pick)return false;
+      const end=now+pick.r.steps.length*showStep;
+      acts.push({key:pick.id+'|'+order,start:now,end,cast:pick.cast.map(a=>a.id),pair:true,steps:pick.r.steps});
+      remember(pick.r,pick.cast,pick.r.steps[0].a||pick.r.steps[0].b,now,end);return true;
+    }
+    function startSolo(free,hour,now){
+      // Whoever has waited longest goes first, so the same face is not picked again and again.
+      const people=[...free].sort((x,y)=>(lastCast.get(x.id)||0)-(lastCast.get(y.id)||0)||x.id.localeCompare(y.id)).slice(0,Math.max(3,Math.ceil(free.length/2)));
+      const from=roll('who',people.length);
+      for(let i=0;i<people.length;i++){
+        const a=people[(from+i)%people.length],state=a.walking?'walk':a.state;
+        const rows=table.solo.filter(r=>fits(r.who,a)&&open(r,hour)&&!lastEmotes.includes(r.steps[0].emote)&&(r.state.includes('any')||r.state.includes(state)||!a.walking&&a.state==='both'&&!r.state.every(x=>x==='walk')));
+        const r=choose(rows,x=>local(x)*(x.who.includes(a.id)?5:1)*(x.state.includes('any')?1:2)*(x.time.includes('any')?1:1.5),'solo');
+        if(!r)continue;
+        const end=now+r.steps.length*showStep;
+        acts.push({key:r.id+'|'+order,start:now,end,cast:[a.id],walk:a.walking,steps:r.steps});
+        remember(r,[a],r.steps[0].emote,now,end);return true;
+      }
+      return false;
+    }
+    // ctx: {floor, hour, month, blocked, actors:[{id,kind,at:[x,y] in art pixels,walking,state,busy}]}
+    function update(now,ctx){
+      if(now<at||now-at>3000||ctx.floor!==floor)begin(now,ctx.floor);
+      at=now;month=ctx.month;
+      const byId=new Map(ctx.actors.map(a=>[a.id,a])),ready=id=>{const a=byId.get(id);return !!a&&!a.busy};
+      // A show ends early when someone leaves, gets busy, or a still scene starts walking.
+      acts=acts.filter(s=>now<s.end&&s.cast.every(id=>ready(id)&&(s.walk||!byId.get(id).walking))&&(!s.pair||!byId.get(s.cast[0]).at||!byId.get(s.cast[1]).at||Math.hypot(byId.get(s.cast[0]).at[0]-byId.get(s.cast[1]).at[0],byId.get(s.cast[0]).at[1]-byId.get(s.cast[1]).at[1])<=380));
+      if(special&&now>=special.end)special=null;
+      reacts=reacts.filter(r=>now<r.end&&ready(r.id));
+      const quiet=ctx.hour>=1&&ctx.hour<7;
+      if(!ctx.blocked&&now>=next){
+        turn++;
+        const inShow=new Set([...acts.flatMap(s=>s.cast),...reacts.map(r=>r.id)]);
+        const free=ctx.actors.filter(a=>!a.busy&&!inShow.has(a.id)&&now-(lastCast.get(a.id)??-Infinity)>=(ctx.actors.length>6?25000:12000));
+        let ok=false;
+        if(acts.length<3&&free.length){const first=roll('kind',100)<45;ok=first&&startPair(free,ctx.hour,now)||startSolo(free,ctx.hour,now)||!first&&startPair(free,ctx.hour,now)}
+        // 9-16s by day and evening, much calmer from 1am to 7am.
+        next=now+(ok?(quiet?45000+roll('gap',30000):9000+roll('gap',7000)):3000);
+      }
+      if(!ctx.blocked&&!quiet&&!special&&now>=nextSpecial){
+        turn++;
+        const r=choose(table.special.filter(x=>open(x,ctx.hour)),local,'special');
+        if(r){
+          const time=showPaths[r.path];special={key:r.id+'|'+order,prop:r.prop,path:r.path,top:18+roll('top',50),left:15+roll('left',70),start:now,end:now+time};used.set(r.id,order++);
+          const inShow=new Set(acts.flatMap(s=>s.cast)),near=ctx.actors.filter(a=>!a.busy&&!inShow.has(a.id)&&!a.walking&&a.at).sort((x,y)=>residentSeed(salt+turn+x.id)-residentSeed(salt+turn+y.id)).slice(0,3);
+          near.forEach((a,i)=>{const share=r.path==='left-right'?a.at[0]/1672:r.path==='right-left'?1-a.at[0]/1672:.35+i*.12,begins=now+Math.max(.1,Math.min(.85,share))*time;reacts.push({id:a.id,emote:r.react,start:begins,end:begins+1900,key:special.key+'|'+a.id})});
+        }
+        nextSpecial=now+55000+roll('nextSpecial',40000);
+      }
+      const view=[];
+      for(const s of acts){
+        const i=Math.min(s.steps.length-1,Math.floor((now-s.start)/showStep)),step=s.steps[i];
+        if(s.pair){if(step.a)view.push({id:s.cast[0],emote:step.a,move:step.moveA,key:s.key+'|'+i+'a'});if(step.b)view.push({id:s.cast[1],emote:step.b,move:step.moveB,key:s.key+'|'+i+'b'})}
+        else view.push({id:s.cast[0],emote:step.emote,move:step.move,key:s.key+'|'+i});
+      }
+      for(const r of reacts)if(now>=r.start&&!view.some(v=>v.id===r.id))view.push({id:r.id,emote:r.emote,move:'nod',key:r.key});
+      return {acts:view,special};
+    }
+    return {update};
+  }
   // Stable geometry never samples the sprite's animated transform.
   function stableActorBox(actor){
     const r=actor.getBoundingClientRect();
@@ -4727,7 +4843,7 @@
     const left=floor.left+(parent?.clientLeft||0)+node.offsetLeft-width/2,top=floor.top+(parent?.clientTop||0)+node.offsetTop-height;
     return {left,right:left+width,top,bottom:top+height,width,height};
   }
-  globalThis.HaniBuildingScene=Object.freeze({floorRegistry,getFloor:id=>floorIndex.get(id),buildFloorRegistry,validateSpatial,floors,snapshot,projection,profile,spriteSource,residents,seatMaps,deskSurfaces,homeSeat,assignSeats,actionPool,bubble,canon,art,visualPoint,anchors,route,deskPropArt:DESK_PROP_ART,legacySeatMaps,legacySurfaces,scheduler,createScheduler,createPresence,motion:Object.freeze({detour:detourLeg,obstacles:floorObstacles,gait:distanceGait,sample:sampleMotion,ease:easeRun,curve:compileCurve,sampleCurve,createReactions,stableActorBox,stableSpriteBox,stableMascotBox,effectDurations}),atmosphere:Object.freeze({light:officeLight,background:officeBackground,monitors:workingMonitors,opacity:monitorOpacity}),labels:Object.freeze({priority:statusLabelPriority,place:placeStatusLabels,short:phoneStatusLine}),places:Object.freeze([...places,...(scheduler?.errandPlaces||[]),...(scheduler?.reportPlaces||[])]),tapLines:Object.freeze({bucket:tapBucket,validate:validTapBank,create:createTapLines,dramaDate,validateDrama:validDramaBank})});
+  globalThis.HaniBuildingScene=Object.freeze({show:Object.freeze({validate:validShows,create:createShow,moves:showMoves,paths:showPaths}),floorRegistry,getFloor:id=>floorIndex.get(id),buildFloorRegistry,validateSpatial,floors,snapshot,projection,profile,spriteSource,residents,seatMaps,deskSurfaces,homeSeat,assignSeats,actionPool,bubble,canon,art,visualPoint,anchors,route,deskPropArt:DESK_PROP_ART,legacySeatMaps,legacySurfaces,scheduler,createScheduler,createPresence,motion:Object.freeze({detour:detourLeg,obstacles:floorObstacles,gait:distanceGait,sample:sampleMotion,ease:easeRun,curve:compileCurve,sampleCurve,createReactions,stableActorBox,stableSpriteBox,stableMascotBox,effectDurations}),atmosphere:Object.freeze({light:officeLight,background:officeBackground,monitors:workingMonitors,opacity:monitorOpacity}),labels:Object.freeze({priority:statusLabelPriority,place:placeStatusLabels,short:phoneStatusLine}),places:Object.freeze([...places,...(scheduler?.errandPlaces||[]),...(scheduler?.reportPlaces||[])]),tapLines:Object.freeze({bucket:tapBucket,validate:validTapBank,create:createTapLines,dramaDate,validateDrama:validDramaBank})});
 })();
 /* Read-only Living Office. The Agent Case renderer remains the sole owner of requests, answers and decisions. */
 (() => {
@@ -4896,6 +5012,7 @@
     const actor=document.createElement("div");actor.className="hani-office-actor";actor.dataset.person=key;actor.dataset.name=name;actor.dataset.seat=residentSlots.some(p=>p.id===key)?'':(HaniBuildingScene.homeSeat(key)||buildingChairmanSlot()).id;actor.dataset.spot="seat";actor.officeReactions=HaniBuildingScene.motion.createReactions();
     const resident=residentSlots.find(p=>p.id===key);if(resident){actor.dataset.resident=resident.pet?'pet':resident.kid?'kid':'npc';if(resident.post){actor.dataset.post=resident.post;actor.style.setProperty('--post-cut',resident.postCut+'cqw')}if(resident.companion)actor.dataset.companion='true';actor.dataset.sprite=resident.sprite;actor.hidden=true}
     if(resident?.pet){const heart=document.createElement('span');heart.className='hani-office-pet-heart';heart.setAttribute('aria-hidden','true');heart.hidden=true;actor.append(heart);actor.officeHeart=heart}
+    const emote=document.createElement('span');emote.className='hani-office-emote';emote.setAttribute('aria-hidden','true');emote.hidden=true;actor.append(emote);actor.officeEmote=emote;
     const sprite=document.createElement('div');sprite.className='hani-office-sprite';sprite.dataset.row=String(row);actor.officeLegacy={group,row};
     const status=document.createElement('span');status.className='hani-office-status';const tag=document.createElement('small');tag.className='hani-office-name';
     const dot=document.createElement('span'),icon=document.createElement('span'),tagName=document.createElement('span'),compactLine=document.createElement('span');dot.className='hani-office-status-dot';dot.setAttribute('role','img');icon.className='hani-office-activity-icon';icon.setAttribute('aria-hidden','true');icon.hidden=true;compactLine.className='hani-office-compact-line';tagName.textContent=name.split(' · ').at(-1);tag.append(dot,icon,tagName,compactLine);actor.officeName=tagName;actor.officeCompact=compactLine;
@@ -5790,6 +5907,48 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   window.haniOfficeLiveUpdate=detail=>{if(caseData?.case?.id!==detail?.case?.id){liveStage="";liveAgents=null;liveCross=null}caseData=detail?.case?detail:null;openButton.disabled=!caseData||meeting;caseState.textContent=caseData?stageText():"평상시 근무 중";if(meeting){if(caseData){renderMeeting();syncQuestions(true)}else void returnOffice()}};
   window.haniOfficeLiveStage=({stage,case:activeCase,selected_agents,reviews,cross_review}={})=>{if(activeCase){if(caseData?.case?.id!==activeCase.id){liveAgents=null;liveCross=null;caseData={case:activeCase,reviews:[]}}else caseData.case={...caseData.case,...activeCase}}if(Array.isArray(selected_agents)){liveAgents=["hani"];for(const member of selected_agents){const key=personKey(member?.agent_key);if(people.some(person=>person[0]===key)&&!liveAgents.includes(key))liveAgents.push(key)}liveAgents=liveAgents.slice(0,6)}if(Array.isArray(reviews)&&caseData)caseData.reviews=reviews;if(cross_review)liveCross=cross_review;if(stage)liveStage=stage;openButton.disabled=!caseData||meeting;caseState.textContent=stageText();if(stage==="SUMMONING"&&liveAgents?.length&&!meeting)void openMeeting();else if(meeting&&!meetingBox.hidden)renderMeeting()};
   if(typeof agentDetailCache!=="undefined"&&agentDetailCache?.case)window.haniOfficeLiveUpdate(agentDetailCache);
+  // Screen side of the small shows. One emote slot per person and one passing prop, created once and only updated.
+  const showProp=document.createElement('span');showProp.className='hani-office-show-prop';showProp.setAttribute('aria-hidden','true');showProp.hidden=true;map.append(showProp);
+  let show=null,showLoading=false,showAt=0;
+  // Asked for only after the office is on screen. If it cannot be read, the office simply has no shows.
+  async function loadShow(){
+    if(show||showLoading)return;showLoading=true;
+    try{const response=await fetch('./assets/data/office-acts-v1.json');const table=response.ok?building.show.validate(await response.json()):null;if(table)show=building.show.create(table)}catch(_){/* No shows this time. */}
+  }
+  function showKind(id,actor){
+    const kind=actor.dataset.resident;
+    return kind==='npc'?'npc':kind==='kid'?'kid':kind==='pet'?'pet':id==='mir'?'mir':'all';
+  }
+  function updateShow(now){
+    if(now-showAt<200&&now>=showAt)return;showAt=now;
+    if(!show){void loadShow();return}
+    const artWidth=building.art?.width||1672,artHeight=building.art?.height||941,cast=[];
+    for(const [id,actor]of actors){
+      if(actor.hidden||id==='seongmin'||id.startsWith('visitor'))continue;
+      const p=actor.officePosition,walking=actor.dataset.walking==='true'||!!actor.officeTravel;
+      cast.push({id,kind:showKind(id,actor),at:p?[p[0]*artWidth/100,p[1]*artHeight/100]:null,walking,
+        state:actor.dataset.resident||id==='mir'?'both':actor.dataset.behavior==='AT_HOME'?'desk':'place',
+        busy:actor.dataset.speaking==='true'||actor.dataset.pose==='sleep'||actor.dataset.called==='true'||!!actor.dataset.affection||eventPeople.has(id)});
+    }
+    const time=koreaTime(new Date(now)),view=show.update(now,{floor:activeFloor,hour:time.getUTCHours(),month:time.getUTCMonth()+1,blocked:!!meeting||!!activeEvent||!eventPanel.hidden||!!kidsVisits.current(),actors:cast});
+    const shown=new Map(view.acts.map(v=>[v.id,v]));
+    for(const [id,actor]of actors){
+      const slot=actor.officeEmote,v=shown.get(id);
+      if(!slot)continue;
+      if(!v){if(!slot.hidden){slot.hidden=true;delete actor.dataset.act;actor.officeShowKey=null}continue}
+      if(actor.officeShowKey===v.key)continue;
+      actor.officeShowKey=v.key;slot.hidden=false;
+      if(slot.textContent!==v.emote)slot.textContent=v.emote;
+      // Two names for one animation, so the same gesture can start again on the next step.
+      slot.dataset.turn=slot.dataset.turn==='a'?'b':'a';
+      if(v.move==='none')delete actor.dataset.act;else actor.dataset.act=v.move+(actor.dataset.act===v.move+'-a'?'-b':'-a');
+    }
+    const s=view.special;
+    if(!s){if(!showProp.hidden){showProp.hidden=true;delete showProp.dataset.path}}
+    else if(showProp.dataset.key!==s.key||showProp.hidden){
+      showProp.dataset.key=s.key;showProp.textContent=s.prop;showProp.style.setProperty('--show-top',s.top+'%');showProp.style.setProperty('--show-left',s.left+'%');showProp.dataset.path=s.path;showProp.hidden=false;
+    }
+  }
   // One existing 100ms movement clock. Sample the reserved route at wall time;
   // persistent actor left/top remain the canonical coordinates for all readers.
   setInterval(()=>{affinity.flush();const now=Date.now();if(!sceneActive||document.hidden)return;
@@ -5822,6 +5981,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       if(effect){if(actor.dataset.motion!==effect.kind)actor.dataset.motion=effect.kind}else delete actor.dataset.motion;
     }
     updateAtmosphere(now,true);
+    updateShow(now);
     map.officeMascotMotion?.({now,reduced,visible:true,actors});
   },100);
   setInterval(changeOne,4200);
