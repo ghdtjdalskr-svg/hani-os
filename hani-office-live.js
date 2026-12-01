@@ -4595,6 +4595,23 @@
     if(s.phase==='rest')return null;
     return {position:[anchor.visual[0]+s.x/w,anchor.visual[1]+s.y/h],walking:s.moving,facing:s.facing,pose:s.moving?'walk-'+(Math.floor(s.dist/(post?14:30))%2?'b':'a'):'standing'};
   }
+  // When an NPC gives way or is sent to another spot on the same floor, it walks there instead of jumping.
+  const npcShown=new Map();
+  function npcGlide(id,nowMs,floor,point,target){
+    const w=art.width/100,h=art.height/100,old=npcShown.get(id),size=(a,b)=>Math.hypot((a[0]-b[0])*w,(a[1]-b[1])*h);
+    const keep=old&&old.floor===floor&&nowMs>=old.at&&nowMs-old.at<=60000,dt=keep&&nowMs-old.at<=3000?(nowMs-old.at)/1000:0;
+    const s=keep?old:{floor,at:nowMs,position:target,gliding:false,dist:0,facing:null};s.at=nowMs;npcShown.set(id,s);
+    const left=size(s.position,target);
+    if(left<=(s.gliding?Math.max(1,90*dt):Math.max(12,60*dt))){s.gliding=false;s.position=target;return null}
+    s.gliding=true;if(dt<=0)return {position:s.position,walking:false,facing:s.facing,pose:'standing'};
+    const straight=Array.from({length:Math.ceil(left/8)},(_,i)=>(i+1)/Math.ceil(left/8)).every(k=>residentSafe(floor,point,[s.position[0]+(target[0]-s.position[0])*k,s.position[1]+(target[1]-s.position[1])*k],false));
+    const route=straight?[target]:companionPath(floor,s.position,target);
+    if(!route){s.gliding=false;s.position=target;return null}
+    let rest=90*dt,cur=s.position;
+    for(const p of route){const d=size(cur,p);if(d>rest){cur=[cur[0]+(p[0]-cur[0])*rest/d,cur[1]+(p[1]-cur[1])*rest/d];rest=0;break}rest-=d;cur=p}
+    const dx=(cur[0]-s.position[0])*w;s.dist+=size(s.position,cur);if(Math.abs(dx)>=1)s.facing=dx<0?'left':'right';s.position=cur;
+    return {position:cur,walking:true,facing:s.facing,pose:'walk-'+(Math.floor(s.dist/30)%2?'b':'a')};
+  }
   function residentSnapshot(now=new Date(),staff=null,enabled=true,reduced=false,interactions=true){
     if(!enabled||!canon||!art)return [];
     const time=koreaTime(now),clock=residentClock(now),hour=clock.hour,nowMs=now.getTime();
@@ -4661,7 +4678,8 @@
           const alternatives=sleeping?[...spots.map(residentSpot),...[...residentStops.values()].filter(a=>a.floor===floor&&(person.id==='pet-rabbit'||!a.id.startsWith('resident_rabbit_'))&&residentSpot(a.id))]:spots.map(residentSpot),fallback=alternatives.find(a=>free(a.visual));if(!fallback)return [];anchor=fallback;position=anchor.visual;point=[anchor.x,anchor.y];walking=false;pose=person.pet?(sleeping?'sleep':'sitting'):'standing';scene=null;motion=undefined;heldSince=null;
         }
       }
-      if(!prev||nowMs!==prev.at)petPrev.set(person.id,{at:nowMs,day,floor,anchor,position,point,facing,holdStart:heldSince});
+      if(!person.pet&&!person.post){const glide=reduced?(npcShown.delete(person.id),null):npcGlide(person.id,nowMs,floor,point,position);if(glide){({position,walking,pose}=glide);if(glide.facing)facing=glide.facing}}
+    if(!prev||nowMs!==prev.at)petPrev.set(person.id,{at:nowMs,day,floor,anchor,position,point,facing,holdStart:heldSince});
       occupied.push({floor,resident:true,seat:{x:position[0],y:position[1]}});
       if(walking)scene=null;
       return [{id:person.id,name:person.name,sprite:person.sprite,pet:!!person.pet,floor,anchor:anchor.id,position,point,walking,facing,pose,scene,...(motion?{motion}:{}),...(outing?{stroll:outing.stroll,...(outing.life?{life:outing.life}:{})}:{})}];
