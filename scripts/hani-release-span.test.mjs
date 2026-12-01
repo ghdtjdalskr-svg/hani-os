@@ -40,6 +40,14 @@ test('old tests read 328-era files, and a test that asks for current files reads
  const users=fs.readdirSync(path.join(root,'scripts')).filter(f=>/\.test\.mjs$/.test(f)&&/^import '\.\/hani-test-current-files\.mjs';/m.test(raw('scripts/'+f).toString()));
  assert.deepEqual(users,['hani-npc-5f.test.mjs'],'only tests of newer features may opt out; review every addition');
 });
+test('an image read as text also gives its 328-era bytes, through all three read calls',current,()=>{
+ const f=Object.keys(layer.files).find(x=>x.endsWith('.webp'));assert.ok(f);
+ const want=hash(Buffer.from(span.readObject(layer.pins,f).toString('utf8')));
+ const code="require('./scripts/hani-release-span-preload.cjs');const fs=require('fs'),h=s=>require('crypto').createHash('sha256').update(s).digest('hex'),f="+JSON.stringify(f)+";"+
+  "fs.readFile(f,{encoding:'utf8'},async(e,c)=>{console.log([h(fs.readFileSync(f,'utf8')),h(c),h(await fs.promises.readFile(f,'utf8')),h(fs.readFileSync(f)),typeof fs.readFileSync('README.md','utf8')].join())})";
+ const out=spawnSync(process.execPath,['-e',code],{cwd:root,encoding:'utf8',timeout:60000});
+ assert.deepEqual(out.stdout.trim().split(','),[want,want,want,layer.files[f].beforeSha256,'string'],out.stderr.slice(0,300));
+});
 test('the helper block pins every layer file, and any change to one is refused',()=>{
  const helper=raw(layer.helper.file);assert.notEqual(span.projectHelper(helper),helper);assert.equal(hash(span.projectHelper(helper)),layer.helper.beforeSha256);
  for(const f of span.outerFiles){
