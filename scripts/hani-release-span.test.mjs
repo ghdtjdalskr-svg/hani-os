@@ -64,11 +64,11 @@ test('only listed additions with their exact bytes leave the old directory listi
 });
 test('only a file the owner asked to delete still reads its 328-era bytes; any other missing file is an error',()=>{
  const list=Object.keys(layer.removed||{});assert.deepEqual(list,['scripts/hani-asset-update-browser-smoke.js'],'review every deletion');
- for(const f of list){assert.equal(fs.existsSync(path.join(root,f)),false);assert.equal(hash(span.removedBytes(f)),old.owners[f]??old.files[f]?.afterSha256,f);assert.ok(span.directory(path.join(root,'scripts'),fs.readdirSync(path.join(root,'scripts'))).includes(path.basename(f)))}
+ for(const f of list){assert.equal(fs.existsSync(path.join(root,f)),false);assert.equal(hash(span.removedBytes(f)),old.owners[f]??old.files[f]?.afterSha256,f)}
  for(const f of ['index.html','scripts/no-such-file.js','toString',null])assert.equal(span.removedBytes(f),null);
- const f=list[0],code="require('./scripts/hani-release-span-preload.cjs');const fs=require('fs'),h=s=>require('crypto').createHash('sha256').update(s).digest('hex'),f="+JSON.stringify(f)+";let miss='';try{fs.readFileSync('scripts/no-such-file.js')}catch(e){miss=e.code}fs.readFile(f,async(e,c)=>{let m2='';try{await fs.promises.readFile('scripts/no-such-file.js')}catch(x){m2=x.code}console.log([h(fs.readFileSync(f)),h(c),h(await fs.promises.readFile(f)),typeof fs.readFileSync(f,'utf8'),miss,m2].join())})";
+ const f=list[0],code="require('./scripts/hani-release-span-preload.cjs');const fs=require('fs'),h=s=>require('crypto').createHash('sha256').update(s).digest('hex'),f="+JSON.stringify(f)+";let miss='';try{fs.readFileSync('scripts/no-such-file.js')}catch(e){miss=e.code}try{fs.statSync('scripts/no-such-file.js');miss='found'}catch(e){miss+=e.code}if(!fs.statSync(f).isFile())miss='no stat';fs.readFile(f,async(e,c)=>{let m2='';try{await fs.promises.readFile('scripts/no-such-file.js')}catch(x){m2=x.code}console.log([h(fs.readFileSync(f)),h(c),h(await fs.promises.readFile(f)),typeof fs.readFileSync(f,'utf8'),miss,m2].join())})";
  const out=spawnSync(process.execPath,['-e',code],{cwd:root,encoding:'utf8',timeout:60000});
- assert.deepEqual(out.stdout.trim().split(','),[layer.removed[f],layer.removed[f],layer.removed[f],'string','ENOENT','ENOENT'],out.stderr.slice(0,300));
+ assert.deepEqual(out.stdout.trim().split(','),[layer.removed[f],layer.removed[f],layer.removed[f],'string','ENOENTENOENT','ENOENT'],out.stderr.slice(0,300));
 });
 test('the 328 base is used only for the exact files and real release history',current,()=>{
  const good=layer.release;

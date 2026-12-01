@@ -46,13 +46,10 @@ function directory(file,entries,read=readRawFileSync){
  if(!['scripts','scripts/fixtures'].includes(dir))return entries;
  const helper=read(path.join(root,layer.helper.file));
  if(projectHelper(helper)===helper)return entries;
- const kept=entries.filter(entry=>{
+ return entries.filter(entry=>{
   const owner=dir+'/'+(typeof entry==='string'?entry:entry.name);
   if(outerFiles.includes(owner))return false;
   return !Object.hasOwn(layer.added,owner)||hash(read(path.join(root,owner)))!==layer.added[owner];
  });
- if(kept.some(entry=>typeof entry!=='string'))return kept;
- const back=Object.keys(layer.removed||{}).filter(f=>path.posix.dirname(f)===dir&&removedBytes(f)!==null).map(f=>path.posix.basename(f)).filter(n=>!kept.includes(n));
- return back.length?[...kept,...back].sort():kept;
 }
 module.exports={removedBytes,readObject,layer,hash,restore,project,readRawFileSync,outerFiles,outerBlock,projectHelper,directory,relative,root};
