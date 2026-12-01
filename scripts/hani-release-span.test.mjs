@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url),span=require('./hani-release-span-source.cjs'),reviewed=require('./hani-release-span-reviewed-input.cjs');
 const {layer,hash,root,project,restore}=span,raw=f=>span.readRawFileSync(path.join(root,f));
@@ -31,6 +32,13 @@ test('unknown bytes and unknown files are never replaced',()=>{
   assert.equal(project(changed,f),changed);assert.throws(()=>restore(changed,f),/exact release-span input/);
  }
  assert.equal(project('x','toString'),'x');assert.throws(()=>restore('x','toString'),/known release-span file/);
+});
+test('old tests read 328-era files, and a test that asks for current files reads the disk',current,()=>{
+ const read=flag=>spawnSync(process.execPath,['-e',flag+"require('./scripts/hani-release-span-preload.cjs');process.stdout.write(require('crypto').createHash('sha256').update(require('fs').readFileSync('index.html')).digest('hex'))"],{cwd:root,encoding:'utf8',timeout:60000}).stdout;
+ assert.equal(read(''),layer.files['index.html'].beforeSha256);
+ assert.equal(read('globalThis.HANI_TEST_CURRENT_FILES=true;'),layer.files['index.html'].afterSha256);
+ const users=fs.readdirSync(path.join(root,'scripts')).filter(f=>/\.test\.mjs$/.test(f)&&/^import '\.\/hani-test-current-files\.mjs';/m.test(raw('scripts/'+f).toString()));
+ assert.deepEqual(users,['hani-npc-5f.test.mjs'],'only tests of newer features may opt out; review every addition');
 });
 test('the helper block pins every layer file, and any change to one is refused',()=>{
  const helper=raw(layer.helper.file);assert.notEqual(span.projectHelper(helper),helper);assert.equal(hash(span.projectHelper(helper)),layer.helper.beforeSha256);

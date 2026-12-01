@@ -1,4 +1,6 @@
 // Node tests only: releases after 328 -> release-328 -> the older layers.
+// A test that imports hani-test-current-files.mjs first reads the files as they are on disk.
+if(!globalThis.HANI_TEST_CURRENT_FILES){
 const fs=require('node:fs'),path=require('node:path');
 const {project,projectHelper,directory,relative,layer}=require('./hani-release-span-source.cjs');
 const reviewed=require('./hani-release-span-reviewed-input.cjs');
@@ -16,3 +18,4 @@ if(['hani-helper-bubble-layer.test.mjs','hani-release-306.test.mjs'].includes(pa
 }
 reviewed.installHistoricalInputs();
 require('node:module').syncBuiltinESMExports();
+}
