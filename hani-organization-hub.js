@@ -96,7 +96,7 @@
     return historyReleasesPromise=read.then(value=>{
       if(value?.schema!==1||!Array.isArray(value.entries))throw Error('release metadata');
       const validEntries=value.entries.filter(r=>/^v\d+\.\d+\.\d+$/.test(r?.id)&&typeof r.title==='string'&&/[가-힣]/.test(r.title)&&[...r.title].length<=24&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(Date.parse(r.date+'T00:00:00Z'))&&new Date(r.date+'T00:00:00Z').toISOString().slice(0,10)===r.date&&['released','pages'].includes(r.status)&&Array.isArray(r.credits));
-      historyReleases=validEntries;renderOverview();return historyReleases;
+      if(!validEntries.length)throw Error('no usable release');historyReleases=validEntries;renderOverview();return historyReleases;
     }).catch(()=>{historyReleasesFailed=true;renderOverview();return null});
   }
   // The literal catalog fetch above is the only release loader (also traced by closure).
