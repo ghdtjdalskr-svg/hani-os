@@ -7641,10 +7641,10 @@ function dataHubRenderDashboard(){
       dataHubSelectedMonth=value;dataHubRuntime?.invalidate();await dataHubRefresh();
     };
   }
-  if($("dataHubPeriod"))$("dataHubPeriod").textContent=`조회 월 ${view.month||month} · 투자·소비는 최근 확정 기록 기준`;
+  if($("dataHubPeriod"))$("dataHubPeriod").textContent=`조회 월 ${view.month||month} · 투자·소비는 최근 확정 기록 기준${view.status==="VERIFIED"?` · Data Hub · ${view.cache==="MEMORY_ONLY"?"메모리 계산 (캐시 사용 불가)":"검증된 파생 캐시"} · 원본 변경 없음`:""}`;
   if($("dataHubPeriodHelp"))$("dataHubPeriodHelp").textContent=view.status==="VERIFIED"?
     "투자는 조회 월까지의 최근 확정 자산, 소비는 종료된 결산기간(전월 18일~당월 17일)의 최근 입력 기록을 표시합니다. 각 카드에 실제 기준월·기간을 명시하며 미확인 범위는 그대로 표시합니다. 다른 지표는 선택한 월 기준입니다. 기록 없음은 데이터 삭제를 뜻하지 않으며, 없는 비교값은 추정하지 않습니다. 할 일·캘린더는 이번 달 기준입니다.":
-    "원본 검증을 통과하기 전에는 수치를 표시하지 않습니다. 로그인·연결을 확인한 뒤 지표 검증·갱신을 눌러 주세요. 불일치가 계속되면 설정의 읽기 전용 원본 확인 결과를 확인하세요. 자동 덮어쓰기나 복구는 실행하지 않습니다.";
+    "원본 검증을 통과하기 전에는 수치를 표시하지 않습니다. 로그인·연결을 확인한 뒤 확인·갱신을 눌러 주세요. 불일치가 계속되면 설정의 읽기 전용 원본 확인 결과를 확인하세요. 자동 덮어쓰기나 복구는 실행하지 않습니다.";
   if($("dataHubLatestRecord")){
     const latest=view.status==="VERIFIED"?dataHubLatestRecordMonth(state,today().slice(0,7)):null;
     $("dataHubLatestRecord").textContent=view.status!=="VERIFIED"?"최근 기록 안내도 원본 검증 후 표시합니다.":
@@ -7682,8 +7682,8 @@ function dataHubRenderDashboard(){
         mini.innerHTML=homeMiniLine(values,{hasdaq:'#7658f6',ne100:'#25bca5',hinaJones:'#ff973f',harukei:'#4285f4'}[key])}}
   }
   const status=$("dataHubStatus");if(status)status.textContent=view.status==="VERIFIED"?
-    `원본 검증 완료 · ${view.month} · Data Hub · ${view.cache==="MEMORY_ONLY"?"메모리 계산 (캐시 사용 불가)":"검증된 파생 캐시"} · 원본 변경 없음`:
-    "로그인·원본 확인이 필요해요 · 지표 검증·갱신을 눌러 주세요";
+    "✓ 원본 확인 완료":
+    "로그인·원본 확인이 필요해요 · 확인 전에는 숫자를 보여주지 않아요";
   if(status)status.title=[view.status,view.reason].filter(Boolean).join(" · ");
   const selected=view.metrics.find(m=>m.key===activeLifeIndex),display=text(selected);
   const slot=slots.find(s=>s[0]===activeLifeIndex)||slots[0];
