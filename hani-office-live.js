@@ -103,7 +103,10 @@
       canon:{...assets.canon,anchors:[...assets.canon.anchors,...extra],edges:[...assets.canon.edges,...edges]},
       art:{...assets.art,anchors:{...assets.art.anchors,...Object.fromEntries(extra.map(a=>[a.id,placeTable.art[a.id]]))}}};
   }
-  const places=Object.freeze(placeTable?.schemaVersion==='office-places-v1'?placeTable.places:[]);
+  // Places people can visit on their own since 2.9.343. A card is used only when every one of its spots exists in this building, so another floor plan simply skips it.
+  const freshPlaces=[{"id":"studio-creative","floor":"creative","room":"studio","kind":"studio","name":"방송 스튜디오","slots":["studio_anchor_a","studio_anchor_b"],"go":"방송 스튜디오 가는 중","at":["방송석 앉아 보기","대본 읽어 보는 중","카메라 보는 중","진행 연습하는 중"],"pose":"sit","stay":[300,540],"affinity":{"minji":5,"hina":5,"arin":5,"taeo":3,"sua":3,"yuna":3},"draw":5,"evening":true},{"id":"library-creative","floor":"creative","room":"library_cinema","kind":"library","name":"도서관","slots":["lib_study_a","lib_study_b"],"go":"도서관 가는 중","at":["책 읽는 중","책갈피 끼우는 중","조용히 메모 중","다음 책 고르는 중"],"pose":"sit","stay":[480,840],"affinity":{"yoonseul":5,"haru":5,"ieum":5,"daon":3,"hina":3,"jieun":3,"gaeun":3,"serin":3},"draw":5,"evening":true},{"id":"cinema-creative","floor":"creative","room":"library_cinema","kind":"cinema","name":"시네마 소파","slots":["cinema_sofa_a","cinema_sofa_b"],"go":"시네마 가는 중","at":["예고편 보는 중","영화 고르는 중","소파에서 쉬는 중","화면 감상하는 중"],"pose":"sit","stay":[480,900],"affinity":{"minji":5,"sua":5,"yuna":5,"sooyeon":3,"hina":3,"hyejin":3,"dohyun":3},"draw":5,"evening":true},{"id":"treadmill-creative","floor":"creative","room":"fitness","kind":"fitness","name":"피트니스","slots":["fit_treadmill_a","fit_treadmill_b"],"go":"피트니스 가는 중","at":["가볍게 걷는 중","천천히 뛰는 중","리듬 맞추는 중","숨 고르며 걷기"],"pose":"stand","stay":[240,480],"affinity":{"naeun":5,"sooyeon":5,"seoyun":3,"dohyun":3,"yuri":3,"hani":3,"hyejin":3},"draw":5,"evening":true},{"id":"lounge-creative","floor":"creative","room":"kids_pet_lounge","kind":"playroom","name":"키즈·펫 라운지","slots":["lounge_parent_chair"],"go":"키즈·펫 라운지 가는 중","at":["폭신한 자리 쉬기","장난감 구경 중","쿠션 살펴보는 중","느긋하게 쉬는 중"],"pose":"sit","stay":[300,600],"affinity":{"hina":5,"naeun":5,"gaeun":3,"hani":3,"jieun":3,"arin":3},"draw":4,"evening":true},{"id":"window-creative","floor":"creative","room":null,"kind":"window","name":"5층 창가로","slots":["window_creative_1"],"go":"5층 창가로 가는 중","at":["창밖 바라보는 중","잠깐 숨 고르는 중","구름 구경하는 중"],"pose":"stand","stay":[150,330],"affinity":{},"draw":1,"evening":true},{"id":"sunset-roof","floor":"5f","room":"terrace","kind":"terrace","name":"저녁 옥상","slots":["rooftop_table_slot_1","rooftop_table_slot_2","rooftop_table_slot_3","rooftop_table_slot_4","rooftop_table_slot_5","rooftop_table_slot_6"],"go":"저녁 옥상으로 가는 중","at":["저녁 바람 쐬는 중","하늘 바라보는 중","하루 돌아보는 중","느긋하게 쉬는 중"],"pose":"sit","stay":[360,660],"affinity":{},"draw":4,"evening":true,"from":61200},{"id":"stretch-roof","floor":"5f","room":"event_roof","kind":"fitness","name":"옥상 이벤트존","slots":["rooftop_event"],"go":"옥상 이벤트존 가는 중","at":["옥상 스트레칭 중","어깨 쭉 펴는 중","바람 맞으며 체조"],"pose":"stand","stay":[300,600],"affinity":{"naeun":5,"sooyeon":5,"yuri":3,"arin":3,"seoyun":3,"daon":3},"draw":2,"evening":true}];
+  const basePlaces=placeTable?.schemaVersion==='office-places-v1'?placeTable.places:[],spotFloors=new Map((assets?.canon?.anchors||[]).map(a=>[a.id,a.floor]));
+  const places=Object.freeze([...basePlaces,...(basePlaces.length&&assets?.art?.artVersion==="office-217"?freshPlaces.filter(c=>!basePlaces.some(p=>p.id===c.id)&&c.slots.every(id=>spotFloors.get(id)===c.floor&&!!assets.art.anchors[id])):[])]);
   // Tap speech shares the scene clock (KST). Its catalog and cursors live in memory.
   function koreaTime(now=new Date()){return new Date(new Date(now).getTime()+32400000)}
   function tapBucket(now=new Date()){
@@ -1033,21 +1036,27 @@
     const persons=table.people.filter(p=>p.registration==='registered'&&eligible.some(e=>e.id===p.id)||p.id==='seongmin');
     const personById=new Map(persons.map(p=>[p.id,p]));
     // Short work visits reuse existing art/graph nodes, never a colleague's chair.
+    // Prefer a spot far enough away that two people do not overlap; keep the closer one only when it is all there is.
+    const roomyFirst=(ids,h)=>{const far=ids.filter(id=>{const v=art.anchors[id];return Math.hypot((v.x-h.x)*(art.width||1672)/100,(v.y-h.y)*(art.height||941)/100)>=44});return far.length?far:ids};
     const errandPlaces=places.length?persons.filter(p=>!['mir','seongmin'].includes(p.id)).flatMap(p=>{
       const h=art.anchors[p.home.anchorId];
       const slots=[...new Set(['side_desk_'+p.id,'approach_desk_'+p.id,'side_'+p.home.anchorId,'approach_'+p.home.anchorId])].filter(id=>{
         const a=anchors.get(id),v=art.anchors[id];
         const distance=v&&Math.hypot((v.x-h.x)*(art.width||1672)/100,(v.y-h.y)*(art.height||941)/100);
-        return a?.type==='junction'&&a.room===p.home.room&&distance>=32&&distance<=200;
+        const nearerDesk=v&&persons.some(q=>{const d=q.id!==p.id&&q.home.floor===p.home.floor&&art.anchors[q.home.anchorId];return d&&Math.hypot((v.x-d.x)*(art.width||1672)/100,(v.y-d.y)*(art.height||941)/100)<Math.min(distance,60)});
+        return a?.type==='junction'&&a.room===p.home.room&&distance>=32&&distance<=200&&!nearerDesk;
       }).sort((a,b)=>Math.abs(art.anchors[a].y-h.y)-Math.abs(art.anchors[b].y-h.y)||Math.abs(art.anchors[b].x-h.x)-Math.abs(art.anchors[a].x-h.x));
-      return slots.length?[{id:'errand-colleague-'+p.id,kind:'errand',errandKind:'colleague',targetPerson:p.id,floor:p.home.floor,room:p.home.room,slots,pose:'stand',stay:[8,25],
+      return slots.length?[{id:'errand-colleague-'+p.id,kind:'errand',errandKind:'colleague',targetPerson:p.id,floor:p.home.floor,room:p.home.room,slots:roomyFirst(slots,h),pose:'stand',stay:[8,25],
         go:p.name+' 자리로 가는 중',at:[p.name+'에게 잠깐 물어보는 중',withJosa(p.name,['이랑','랑'])+' 화면 같이 보는 중']}]:[];
     }):[];
     // Existing public noticeboard is drawn in 1F. No invented printers/cabinets.
     if(places.length&&anchors.has('ilbo_board'))errandPlaces.push({id:'errand-notice',kind:'errand',errandKind:'notice',floor:'1f',room:'lobby',slots:['ilbo_board'],pose:'stand',stay:[8,25],go:'게시판으로 가는 중',at:['게시판 공지 확인 중']});
     for(const a of anchors.values())if(places.length&&a.type==='door'&&['secretariat','hani_office','finance','life','platform','business'].includes(a.room)){
       const room=floorRegistry.get(a.floor)?.rooms.find(r=>r.id===a.room),name=(room?.label||a.label).split(' · ')[0];
-      errandPlaces.push({id:'errand-deliver-'+a.room,kind:'errand',errandKind:'delivery',floor:a.floor,room:a.room,slots:[a.id],pose:'stand',stay:[8,25],go:name+' 가는 중',at:['서류 전달 중']});
+        // Step back to the hallway side when the door itself is right beside someone's desk.
+        const nearDesk=id=>persons.some(p=>{const d=art?.anchors?.[p.home.anchorId],v=art?.anchors?.[id];return d&&v&&p.home.floor===a.floor&&Math.hypot((v.x-d.x)*(art.width||1672)/100,(v.y-d.y)*(art.height||941)/100)<50}),aside='junction_'+a.room;
+        const handover=nearDesk(a.id)&&anchors.get(aside)?.floor===a.floor&&anchors.get(aside).type==='junction'&&!nearDesk(aside)?aside:a.id;
+      errandPlaces.push({id:'errand-deliver-'+a.room,kind:'errand',errandKind:'delivery',floor:a.floor,room:a.room,slots:[handover],pose:'stand',stay:[8,25],go:name+' 가는 중',at:['서류 전달 중']});
     }
     for(const card of placeTable?.errands||[])if(card.slots.every(id=>anchors.get(id)?.floor===card.floor&&anchors.get(id)?.room===card.room))errandPlaces.push(card.hostOnly?{...card,at:[...card.at,'상담 중','면접 진행 중']}:card);
     // The existing reception counter restores a short public work stop when
@@ -2018,7 +2027,15 @@
       // Keep one excursion unit available for staff during appointments.
       const publicSlots=s=>s>=36000&&s<61200?1:2;
       let capCache=new Map(),capLength=-1;
+      // A floor with a small drawing limit keeps half for single visits and half for its own programs,
+      // so nobody disappears halfway through a walk.
+      function drawnFits(e){return e.floors.every(f=>{
+        const max=floorRegistry.get(f)?.maxVisible??6;if(max>=6)return true;
+        const near=ledgerOverlaps(result,e.start,e.end).filter(q=>q!==e&&!q.visitor&&q.floors.includes(f));
+        return [e.start,...near.map(q=>q.start)].filter(s=>s>=e.start&&s<e.end).every(s=>near.reduce((n,q)=>n+(q.start<=s&&s<q.end?q.people.length:0),e.people.length)<=max/2);
+      })}
       function withinCap(e,includeVisitors=false){
+        if(!e.visitor&&!drawnFits(e))return false;
         if(capLength!==result.length){capCache=new Map();capLength=result.length}
         const floorKey=JSON.stringify([...new Set(e.floors)].sort()),key=e.start+'|'+e.end+'|'+e.people.length+'|'+floorKey+'|'+includeVisitors;
         if(!capCache.has(key))capCache.set(key,computeCap(e,includeVisitors));
@@ -2052,10 +2069,14 @@
         }
         if(at>=32400&&at<64800&&(card.id==='cafe-1f'||floorRegistry.get(card.floor)?.category==='rooftop')){
           const occupied=gatheringWindow.active.filter(e=>floorRegistry.get(card.floor)?.category==='rooftop'?floorRegistry.get(e.card.floor)?.category==='rooftop':e.card.id===card.id).reduce((n,e)=>n+e.people.length,0);
-          w*=card.id==='cafe-1f'?(occupied<2?1000:.01):1;
+          w*=card.id==='cafe-1f'?(occupied<1?1000:.05):1; // One person keeps the cafe alive; the rest go elsewhere.
         }
         let activeRhythms=rhythmsAt.get(at);if(!activeRhythms){activeRhythms=rhythms.filter(r=>at/3600>=r.hours[0]&&at/3600<r.hours[1]);rhythmsAt.set(at,activeRhythms)}
         for(const rhythm of activeRhythms)w*=rhythm.weights[card.kind]||1;
+        // 5F and the evening roof used to stay empty, while most walks were for coffee.
+        const roof=floorRegistry.get(card.floor)?.category==='rooftop',relaxed=card.stay[1]>=360;
+        if(at>=61200&&(roof||card.floor==='creative')){const there=gatheringWindow.active.filter(e=>e.card.floor===card.floor).reduce((n,e)=>n+e.people.length,0);w*=there===0?(roof?90:25)*(relaxed?1:.2):there<3?(relaxed?5:1):.3}
+        w*=(card.draw||1)*(card.kind==='coffee'&&card.id!=='cafe-1f'?.4:1);
         // Novel places get a modest boost; preferences still shape each day's mix.
         w*=people.some(p=>!visits.get(p.id)?.has(card.id))?3:1;
         if(gatheringPlace(card)){
@@ -2153,7 +2174,7 @@
           c.stay[0]*(people.length>1?rules.groupStayScale:1)<=deadline-at&&
           c.room!=='consult'&&!c.slots.includes('reception')&&
           (!(at>=25200&&at<32400)||c.kind==='coffee')&&
-          (at<70200||['coffee','sofa'].includes(c.kind))&&
+          (!c.from||at>=c.from)&&(at<70200||['coffee','sofa'].includes(c.kind)||at<85200&&(c.evening||floorRegistry.get(c.floor)?.category==='rooftop'))&&
           (people.length===1||people.every(p=>homeAt(p,at).floor===c.floor||(floorTrips.get(p.id)||0)<2))&&
           people.every(p=>fill?neighbours.filter(e=>e.people.some(t=>t.id===p.id)&&e.start<at).at(-1)?.card.id!==c.id&&neighbours.find(e=>e.people.some(t=>t.id===p.id)&&e.start>=at)?.card.id!==c.id:last.get(p.id)?.card!==c.id)&&(!isLate(at)||people.every(p=>homeAt(p,at).floor===c.floor))&&c.slots.length>=people.length));
         // Do not spend the strongest staff invitation on a 1F window that
@@ -2241,7 +2262,7 @@
             if(!visitor)for(const p of people){last.set(p.id,{end:e.end,card:card.id});if(!visits.has(p.id))visits.set(p.id,new Set());visits.get(p.id).add(card.id);
               if(people.length>1&&homeAt(p,at).floor!==card.floor)floorTrips.set(p.id,(floorTrips.get(p.id)||0)+1);
               const interval=rules.intervalByPerson?.[p.id]||rules.intervalSeconds;
-              due.set(p.id,at+interval[0]+seed(day+'|due|'+p.id+at)%(interval[1]-interval[0]+1));
+              const evening=at>=64800&&at<82800?.55:1;due.set(p.id,at+(interval[0]+seed(day+'|due|'+p.id+at)%(interval[1]-interval[0]+1))*evening);
               lastFloor.set(homeAt(p,at).floor,at);
             }
             if(!visitor&&!fill)extendGathering(e);
@@ -2520,7 +2541,7 @@
               arrivalKeys.add(arrivalKey(target,e.performStart));
               // Seeded cadence is shorter for collaborative personalities. Failed
               // bookings retry without shortening either a rest or a work stay.
-              errandDue.set(p.id,at+360+seed(day+'|errand-due|'+p.id+at)%(collaborative.has(p.id)?241:541));
+              errandDue.set(p.id,at+540+seed(day+'|errand-due|'+p.id+at)%(collaborative.has(p.id)?361:661));
               booked=true;break;
             }
             if(booked)break;
@@ -2561,6 +2582,10 @@
     function programCompatible(event,programs){
       if(event.creative||event.patrol||event.report||event.visitor||event.guestId)return true;
       // 대공사 4-1: a program now clears only 15 minutes around it (was 90), so rests and programs coexist.
+      if(programs.some(p=>event.start<p.end&&p.start<event.end&&event.people.some(t=>p.people.some(q=>q.seat?.anchor===t.seat.anchor))))return false;
+      const drawn=floorRegistry.get(event.card?.floor)?.maxVisible??6;
+      if(drawn<6&&!event.creativeGroup){const there=programs.filter(p=>p!==event&&p.card?.floor===event.card.floor&&p.start<event.end&&event.start<p.end);
+        if([event.start,...there.map(p=>p.start)].some(s=>there.reduce((n,p)=>n+(p.start<=s&&s<p.end?p.people.length:0),0)>drawn/2))return false}
       return !programs.some(p=>event.people.some(t=>p.people.some(q=>q.id===t.id))&&event.start<p.end+(event.card.kind==='errand'?0:900)&&p.start<event.end+(event.card.kind==='errand'?0:900));
     }
     function visitPlan(day,events,outings,options={}){
@@ -2757,7 +2782,7 @@
         return {id:p.id,...state,visitor:!!p.visitor,...(p.visitor?event.visitor:{}),idle:!event||!!card,plain,stroll:!!card&&!p.visitor&&!options.reducedMotion,home:p.home?.floor||'1f',
           // Exercise programs (11/29): mats and rooftop stretch loop the two
           // exercise frames; treadmills run in place with the walk frames.
-          pose:state.walking?(Math.floor((seconds+seed(day+'|walk|'+p.id)%10/10)*5)%2?'walk-a':'walk-b'):event?.creative&&state.state==='AT_PLACE'&&/fit|stretch|pilates/.test(event.id.split('|')[1]||'')&&(!event.creativeGroup||groupPhase?.beat==='exercise')?(/treadmill/.test(state.seat.anchor||'')?(options.reducedMotion?'standing':Math.floor((groupPhase?seconds-groupPhase.gatherEnd:seconds)*3)%2?'walk-a':'walk-b'):options.reducedMotion?'exercise':Math.floor((groupPhase?(seconds-groupPhase.gatherEnd)/1.6:seconds/1.6+seed(p.id)%2))%2?'exercise-b':'exercise'):state.seat.posture,activity:p.visitor?'visit':event?.creative?(event.personalNonWork?'rest':'work'):event&&!card?(action.personalNonWork?'rest':action.layer===3?'meeting':'work'):lounge||card?.id==='cafe-1f'&&state.state==='AT_PLACE'?'rest':'work',
+          pose:state.walking?(Math.floor((seconds+seed(day+'|walk|'+p.id)%10/10)*5)%2?'walk-a':'walk-b'):card?.kind==='fitness'&&state.state==='AT_PLACE'?(options.reducedMotion?'standing':/treadmill/.test(state.seat.anchor||'')?(Math.floor(seconds*3)%2?'walk-a':'walk-b'):Math.floor(seconds/1.6)%2?'exercise-b':'exercise'):event?.creative&&state.state==='AT_PLACE'&&/fit|stretch|pilates/.test(event.id.split('|')[1]||'')&&(!event.creativeGroup||groupPhase?.beat==='exercise')?(/treadmill/.test(state.seat.anchor||'')?(options.reducedMotion?'standing':Math.floor((groupPhase?seconds-groupPhase.gatherEnd:seconds)*3)%2?'walk-a':'walk-b'):options.reducedMotion?'exercise':Math.floor((groupPhase?(seconds-groupPhase.gatherEnd)/1.6:seconds/1.6+seed(p.id)%2))%2?'exercise-b':'exercise'):state.seat.posture,activity:p.visitor?'visit':event?.creative?(event.personalNonWork?'rest':'work'):event&&!card?(action.personalNonWork?'rest':action.layer===3?'meeting':'work'):lounge||card?.id==='cafe-1f'&&state.state==='AT_PLACE'?'rest':'work',
           actionId:event&&!card&&(performing||state.state==='AT_PLACE')?action.id:'base-work',eventId:card?undefined:event?.id,outingId:card?event.id:undefined,groupIds:event?.group,placeId:card?.id,targetAnchor:t?.seat.anchor,line,...(event?.patrol?{patrol:event.patrol,patrolArrival:t.out.at(-1).end}:{}),
           emoji:performing&&!card?(action.actorOverrides?.[p.id]?.emoji||action.performance.emoji):'',personalNonWork:action?.personalNonWork};
       };
@@ -4746,7 +4771,9 @@
       const total=pool.reduce((n,r)=>n+score(r),0);let pick=roll(name,1000000)/1000000*total;
       for(const r of pool){pick-=score(r);if(pick<0)return r}return pool[pool.length-1];
     }
-    const local=r=>r.floors.includes(floor)?2:1;
+    // The clock decides which quarter of the list comes first, so the next visit looks different without saving anything.
+    const shelves=new Map(),shelf=r=>{if(!shelves.has(r.id))shelves.set(r.id,residentSeed('office-show-shelf|'+r.id)%4);return shelves.get(r.id)};
+    const local=r=>(r.floors.includes(floor)?2:1)*(shelf(r)===Math.floor(at/500000)%4?10:1);
     function remember(row,cast,first,now,end){
       used.set(row.id,order++);for(const a of cast)lastCast.set(a.id,end);
       lastEmotes.push(first);if(lastEmotes.length>3)lastEmotes.shift();
@@ -4773,7 +4800,7 @@
       for(let i=0;i<people.length;i++){
         const a=people[(from+i)%people.length],state=a.walking?'walk':a.state;
         const rows=table.solo.filter(r=>fits(r.who,a)&&open(r,hour)&&!lastEmotes.includes(r.steps[0].emote)&&(r.state.includes('any')||r.state.includes(state)||!a.walking&&a.state==='both'&&!r.state.every(x=>x==='walk')));
-        const r=choose(rows,x=>local(x)*(x.who.includes(a.id)?5:1)*(x.state.includes('any')?1:2)*(x.time.includes('any')?1:1.5),'solo');
+        const r=choose(rows,x=>local(x)*(x.who.includes(a.id)?3:1)*(x.state.includes('any')?1:2)*(x.time.includes('any')?1:1.5),'solo');
         if(!r)continue;
         const end=now+r.steps.length*showStep;
         acts.push({key:r.id+'|'+order,start:now,end,cast:[a.id],walk:a.walking,steps:r.steps});
@@ -4808,7 +4835,8 @@
           const inShow=new Set(acts.flatMap(s=>s.cast)),near=ctx.actors.filter(a=>!a.busy&&!inShow.has(a.id)&&!a.walking&&a.at).sort((x,y)=>residentSeed(salt+turn+x.id)-residentSeed(salt+turn+y.id)).slice(0,3);
           near.forEach((a,i)=>{const share=r.path==='left-right'?a.at[0]/1672:r.path==='right-left'?1-a.at[0]/1672:.35+i*.12,begins=now+Math.max(.1,Math.min(.85,share))*time;reacts.push({id:a.id,emote:r.react,start:begins,end:begins+1900,key:special.key+'|'+a.id})});
         }
-        nextSpecial=now+55000+roll('nextSpecial',40000);
+        // With nobody around, passing props keep the floor alive.
+        nextSpecial=now+(ctx.actors.length<2?20000+roll('nextSpecial',14000):55000+roll('nextSpecial',40000));
       }
       const view=[];
       for(const s of acts){
