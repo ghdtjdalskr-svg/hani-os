@@ -43,8 +43,8 @@
 일반 Node/Playwright 환경에서 위 명령을 실행한다. 이 기기에서는 PATH에 도구가 없어 다음 환경을 사용했다.
 
 ```powershell
-$env:HANI_GIT_PATH='C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/git/cmd/git.exe'
-& 'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe' scripts/hani-newsroom-4cut-230.test.mjs
+$env:HANI_GIT_PATH='~/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/git/cmd/git.exe'
+& '~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe' scripts/hani-newsroom-4cut-230.test.mjs
 ```
 
 `--node` / `--browser`로 분리 가능. F/U smoke에는 `NODE_PATH=<동일 runtime>/dependencies/node/node_modules`, `HANI_BROWSER_PATH=C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`, `HANI_PREVIEW_OUTPUT_DIR=artifacts/newsroom-4cut-230/followup`, 로컬 서버8774 사용. 운영 catalog는 원화 경로를 보존하고 브라우저 route에서만 SVG를 제공한다.
@@ -107,7 +107,7 @@ $env:HANI_GIT_PATH='C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runti
 ### 테스트 전용 후속 종료
 
 - 변경 scripts 11파일 `node --check` 및 `git diff --check` PASS. 런타임5파일은 `git diff --exit-code HEAD -- index.html hani-main.js hani-design-system.css hani-newsroom-4cut.js assets/data/newsroom-4cut/issues.json` exit0으로 원문 불변 확인.
-- 지정 12경로(테스트/helper11+이 인수인계)만 `git add -- ...` 시도했으나 worktree metadata `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/train231/index.lock` 생성 Permission denied. 이어 같은 경로로 `git commit --only -m "test: preserve approved newsroom additions in train 231" -- ...` 시도는 신규 helper가 stage에 등록되지 않아 pathspec 미등록 오류. **미커밋·미push**, HEAD `3c48f33a21fa3e3aa6d60305d2612b06d14d93e2` 유지. stage 비어 있음. 외부 Git metadata 권한을 우회하거나 타 worktree를 수정하지 않음.
+- 지정 12경로(테스트/helper11+이 인수인계)만 `git add -- ...` 시도했으나 worktree metadata `~/Documents/HANI_OS_DEV/.git/worktrees/train231/index.lock` 생성 Permission denied. 이어 같은 경로로 `git commit --only -m "test: preserve approved newsroom additions in train 231" -- ...` 시도는 신규 helper가 stage에 등록되지 않아 pathspec 미등록 오류. **미커밋·미push**, HEAD `3c48f33a21fa3e3aa6d60305d2612b06d14d93e2` 유지. stage 비어 있음. 외부 Git metadata 권한을 우회하거나 타 worktree를 수정하지 않음.
 - 서윤: 허용된 Git 환경에서 위 12경로만 stage/commit. 기존 dirty artifact·untracked 원화 제외. 그 뒤 browser5종을 재실행하고 실제 결과로 열차 인수 여부 판단.
 - Notion은 읽기만 확인됐으며 이번 후속 계획/결과 쓰기는 자동 승인 검토의 approval policy never 거절로 미반영. 위 결과와 blocker를 현황판에 반영할 내용으로 보존.
 

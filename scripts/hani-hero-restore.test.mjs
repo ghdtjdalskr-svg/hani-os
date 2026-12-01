@@ -10,7 +10,7 @@ import {remote217Oracle} from './hani-remote-217-oracle.mjs';
 import {heroRestoreDelta,withoutHeroRestore} from './hani-hero-restore-preservation.mjs';
 import {readReviewedCurrentSource} from './hani-stale39-reviewed-source.mjs';
 const read=readReviewedCurrentSource;
-const sharp=createRequire(process.env.HANI_PLAYWRIGHT||'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs')('sharp');
+const sharp=createRequire(process.env.HANI_PLAYWRIGHT||`${process.env.USERPROFILE}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`)('sharp');
 const ui=read('hani-ui-v02992.js'),remote=read('hani-context-remote-v1.js'),css=read('hani-design-system.css');
 const ctx=vm.createContext({});
 vm.runInContext(ui.slice(ui.indexOf('  const mainCharacterBannerVariants='),ui.indexOf('  const mainCharacterInternalViewExists='))+';this.resolve=mainCharacterBannerConfig;this.menus=mainCharacterSidebarMenuConfig;',ctx);

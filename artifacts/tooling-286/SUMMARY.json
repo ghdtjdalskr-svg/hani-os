@@ -6,7 +6,7 @@
     "completedAt": "2026-11-10T14:26:49.064Z",
     "inputFiles": 1047,
     "allFrozenInputsUnchanged": true,
-    "log": "C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tool286-codex-20261110\\final-rerun.log"
+    "log": "~\\AppData\\Local\\Temp\\hani-tool286-codex-20261110\\final-rerun.log"
   },
   "owner": "Codex",
   "status": "서윤 검토·Git 재검증·커밋 인계",
@@ -293,7 +293,7 @@
         "failures": [
           {
             "name": "deployment closure includes every new static reference and the updated manifest",
-            "detail": "  ---\n  duration_ms: 122.793\n  type: 'test'\n  location: 'C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\tool286\\\\scripts\\\\hani-m9-link.test.mjs:113:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Package inclusion is required; resolver missing=[] alone cannot certify it. Report this failure without changing gate/server contracts.\n    + actual - expected\n    \n    + [\n    +   'data/hani-ilbo/issues.json',\n    +   'data/hani-ilbo/extra-m9.json',\n    +   'assets/hani-ilbo/extra-m9-comic.webp',\n    +   'assets/character-archive/seoyun-m9-special-cut.webp'\n    + ]\n    - []\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n  actual:\n    0: 'data/hani-ilbo/issues.json'\n    1: 'data/hani-ilbo/extra-m9.json'\n    2: 'assets/hani-ilbo/extra-m9-comic.webp'\n    3: 'assets/character-archive/seoyun-m9-special-cut.webp'\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/tool286/scripts/hani-m9-link.test.mjs:121:10)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)\n  ...\n"
+            "detail": "  ---\n  duration_ms: 122.793\n  type: 'test'\n  location: '~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\tool286\\\\scripts\\\\hani-m9-link.test.mjs:113:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Package inclusion is required; resolver missing=[] alone cannot certify it. Report this failure without changing gate/server contracts.\n    + actual - expected\n    \n    + [\n    +   'data/hani-ilbo/issues.json',\n    +   'data/hani-ilbo/extra-m9.json',\n    +   'assets/hani-ilbo/extra-m9-comic.webp',\n    +   'assets/character-archive/seoyun-m9-special-cut.webp'\n    + ]\n    - []\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n  actual:\n    0: 'data/hani-ilbo/issues.json'\n    1: 'data/hani-ilbo/extra-m9.json'\n    2: 'assets/hani-ilbo/extra-m9-comic.webp'\n    3: 'assets/character-archive/seoyun-m9-special-cut.webp'\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///~/Documents/HANI_OS_DEV_CLAUDE/tool286/scripts/hani-m9-link.test.mjs:121:10)\n    async Test.run (node:internal/test_runner/test:1409:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)\n  ...\n"
           }
         ]
       },
@@ -370,7 +370,7 @@
     "ui": [
       {
         "file": "hani-navlogin-ui.test.mjs",
-        "command": "node scripts/hani-navlogin-ui.test.mjs C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "command": "node scripts/hani-navlogin-ui.test.mjs ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
         "exit": 0,
         "signal": null,
         "seconds": 9.9,
@@ -383,7 +383,7 @@
       },
       {
         "file": "hani-navigation-state-ui.test.mjs",
-        "command": "node scripts/hani-navigation-state-ui.test.mjs C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "command": "node scripts/hani-navigation-state-ui.test.mjs ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
         "exit": 0,
         "signal": null,
         "seconds": 17,
@@ -396,7 +396,7 @@
       },
       {
         "file": "hani-dashboard-period-ui.test.mjs",
-        "command": "node scripts/hani-dashboard-period-ui.test.mjs C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "command": "node scripts/hani-dashboard-period-ui.test.mjs ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
         "exit": 0,
         "signal": null,
         "seconds": 4.3,
@@ -462,7 +462,7 @@
         "failures": [
           {
             "name": "existing assets resolve for all staff; per-floor art config has fallback",
-            "detail": "  ---\n  duration_ms: 2.1628\n  type: 'test'\n  location: 'C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\tool286\\\\scripts\\\\hani-building-206.test.mjs:37:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + './assets/building/floor-3f-218.webp'\n    - './assets/building/floor-3f-215.webp'\n                                    ^\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: './assets/building/floor-3f-215.webp'\n  actual: './assets/building/floor-3f-218.webp'\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/tool286/scripts/hani-building-206.test.mjs:39:36)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1402:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n    Test.postRun (node:internal/test_runner/test:1542:19)\n    Test.run (node:internal/test_runner/test:1467:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)\n  ...\n"
+            "detail": "  ---\n  duration_ms: 2.1628\n  type: 'test'\n  location: '~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\tool286\\\\scripts\\\\hani-building-206.test.mjs:37:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + './assets/building/floor-3f-218.webp'\n    - './assets/building/floor-3f-215.webp'\n                                    ^\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: './assets/building/floor-3f-215.webp'\n  actual: './assets/building/floor-3f-218.webp'\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///~/Documents/HANI_OS_DEV_CLAUDE/tool286/scripts/hani-building-206.test.mjs:39:36)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1402:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n    Test.postRun (node:internal/test_runner/test:1542:19)\n    Test.run (node:internal/test_runner/test:1467:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)\n  ...\n"
           }
         ]
       },
@@ -2021,7 +2021,7 @@
     ],
     "mainFilesDeleted": 0,
     "retainedArtifactsByteIdentical": true,
-    "tempLocation": "C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tool286-codex-20261110"
+    "tempLocation": "~\\AppData\\Local\\Temp\\hani-tool286-codex-20261110"
   },
   "preservation": {
     "runtimeByteChanges": 0,

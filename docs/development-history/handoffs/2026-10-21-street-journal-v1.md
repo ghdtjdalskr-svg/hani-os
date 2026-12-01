@@ -32,7 +32,7 @@
 
 ### 실행한 검증
 
-환경: Codex bundled Node v24.19.0, dependencies/node/node_modules/playwright/index.mjs, headless Edge C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe. Node 및 Git은 C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies 아래 실행파일 사용.
+환경: Codex bundled Node v24.19.0, dependencies/node/node_modules/playwright/index.mjs, headless Edge C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe. Node 및 Git은 ~/.cache/codex-runtimes/codex-primary-runtime/dependencies 아래 실행파일 사용.
 
 1. node --test scripts/hani-street-journal.test.cjs scripts/hani-street-journal-closure.test.mjs scripts/hani-investment-research.test.cjs scripts/hani-investment-committee.test.cjs → 최종 34/34 PASS, 실패0. targeted-tests.log.
 2. node scripts/hani-street-journal.browser.mjs <playwright/index.mjs> <msedge.exe> → 390×900 / 1440×900 PASS. browser.log / browser-results.json. console error 각각0, page error0, resource error0. 실제 card 폭358/430px, 내부 및 페이지 가로 넘침0. 실제 PNG 다운로드 후 390:716px, 1440:860px 출력 폭 확인. 앱 Remote는 fixture CSS로 숨겨 저널 검사 간섭만 제외하며 운영 파일 변경 없음.

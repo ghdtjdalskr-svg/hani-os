@@ -14,7 +14,7 @@
 - PC·모바일 기본 테크 캡처 시각 확인. 타이포 선택별 전 기기 실제 font fallback 검증은 미실행.
 - export-organization.mjs: 외부 네트워크 차단 단일 HTML v3 PASS, 45,400,342 bytes.
 - 실제 로그인 앱 QA/독립 아린/배포 최적화/HINA/운영 배포 미실행. 로컬 Preview 승인 대기.
-- HTML v3: C:/Users/홍성민/.codex/visualizations/2026/09/19/01a0b6f6-f7aa-7850-b645-3f48ff321900/HANI-GROUP-Organization-Hub-v3.html
+- HTML v3: ~/.codex/visualizations/2026/09/19/01a0b6f6-f7aa-7850-b645-3f48ff321900/HANI-GROUP-Organization-Hub-v3.html
 
 ## 이미지 생성
 내장 image_gen 사용. 참조: assets/team/hani-team-office.webp.

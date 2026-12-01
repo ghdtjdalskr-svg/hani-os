@@ -4,7 +4,7 @@
 
 - 갱신: 2026-11-01 KST / 담당 Codex 단독 / 검토·commit 담당 서윤.
 - 상태: 구현 일부 완료, 검증 실패·배치 결정 대기. 전체 완료/배포 가능 아님.
-- worktree: C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/office-cafe, branch hani/office-cafe-rest.
+- worktree: ~/Documents/HANI_OS_DEV_CLAUDE/office-cafe, branch hani/office-cafe-rest.
 - HEAD 194354b6f184da0a62da9e84c720c5c7f49a102d, merge-base 9e441b99b21e64d028218ef846800f9a37af7314, 로컬 origin/main 6085beb3726e10bc23aaaa3f24d962391645bda0. 원격 조회 연결 실패, merge/rebase 없음.
 - 승인 근거: 성민 대표님의 이번 cafe/breaks 마무리 요청. commit/push/merge/버전/Notion/이미지/obr21 편집 금지 유지.
 - 수정 범위: hani-office-live.js, art-map 감사 SHA 1개, 요청된 office 검사 7개와 개발 fixture 2개, 해당 작업 artifacts·이 인수인계. 다른 담당 파일 미편집.

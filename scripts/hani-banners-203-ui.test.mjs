@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-const runtime=process.argv[2]||'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+const runtime=process.argv[2]||`${process.env.USERPROFILE}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`;
 if(process.argv.includes('--node-only')){await import('./hani-banners-203.test.mjs');console.log('PASS banners203 Node config/assets; browser layout NOT RUN');process.exit(0)}
 const {chromium}=await import(pathToFileURL(runtime).href);
 const root=path.resolve(fileURLToPath(new URL('../', import.meta.url))),out=path.join(root,'.ai-budget-private/integration-203-banners');

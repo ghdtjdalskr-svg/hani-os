@@ -28,7 +28,7 @@
 - 차단: Boardroom cross-review/voice-contract는 node/git 자식 spawn EPERM. 기존 main 실패 hani-boardroom-routing, hani-proactive-care-ui, hani-protected-gate-integration은 수정·재실행하지 않음.
 - PASS: 임시 Node/VM로 실제 unlockLoginGate 실행, login-locked 제거·aria-hidden false·inert false·gate 숨김 확인. 수정 5개 파일 모든 줄의 EOL 순서가 수정 전과 정확히 동일. 근거 `.ai-budget-private/integration-203/verification.json` (gitignored).
 - Notion 현황판 읽기 성공. 착수 append 자동 승인 검토 거절: `MCP tool call requires approval, but approval policy is never`. 갱신 대기.
-- 실제 Edge 실행: `node scripts/hani-ui-203b-ui.test.mjs "C:\Users\홍성민\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs" "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"` → `spawn EPERM`. PC1440/모바일390 실제 화면·키보드·접근성·보호 데이터 read-back은 PASS로 보고하지 않음. 코드 원인과 VM/renderer 검증만 완료.
+- 실제 Edge 실행: `node scripts/hani-ui-203b-ui.test.mjs "~\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs" "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"` → `spawn EPERM`. PC1440/모바일390 실제 화면·키보드·접근성·보호 데이터 read-back은 PASS로 보고하지 않음. 코드 원인과 VM/renderer 검증만 완료.
 - Notion 최종 갱신 대기 내용: 네 회귀 수정, 위 PASS/EPERM 구분, 미커밋·v202 유지·기존 실패 무수정, 다음 담당의 Edge/직접 Git 검사 재실행. 착수에서 자동 승인 거절된 연결은 반복 요청하지 않음.
 - 보호 데이터·Cloud·schema 변경 없음. main 병합/Pages/Production read-back 수행하지 않음.
 

@@ -1,8 +1,8 @@
 # HANI 빌딩 사무실 장면 대본 v1 (`office-scene-scripts-v1`)
 
 > **작성**: 세린 연구원 (Gemini · AI플랫폼개발실)  
-> **관련 데이터 초안**: [office-scenes-v1.json](file:///C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/p4b/docs/drafts/office-scenes-v1.json)  
-> **기반 규칙**: [AGENTS.md](file:///C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/p4b/AGENTS.md) · [office-behavior-engine-v2.md](file:///C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/p4b/docs/design/office-behavior-engine-v2.md) · [character-bible-v1.md](file:///C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/p4b/docs/drafts/character-bible-v1.md) · [character-bible-m9-mir.md](file:///C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/p4b/docs/character-bible-m9-mir.md) · [kids-character-guide-v1.md](file:///C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/p4b/docs/drafts/kids-character-guide-v1.md)  
+> **관련 데이터 초안**: [office-scenes-v1.json](file:///~/Documents/HANI_OS_DEV_CLAUDE/p4b/docs/drafts/office-scenes-v1.json)  
+> **기반 규칙**: [AGENTS.md](file:///~/Documents/HANI_OS_DEV_CLAUDE/p4b/AGENTS.md) · [office-behavior-engine-v2.md](file:///~/Documents/HANI_OS_DEV_CLAUDE/p4b/docs/design/office-behavior-engine-v2.md) · [character-bible-v1.md](file:///~/Documents/HANI_OS_DEV_CLAUDE/p4b/docs/drafts/character-bible-v1.md) · [character-bible-m9-mir.md](file:///~/Documents/HANI_OS_DEV_CLAUDE/p4b/docs/character-bible-m9-mir.md) · [kids-character-guide-v1.md](file:///~/Documents/HANI_OS_DEV_CLAUDE/p4b/docs/drafts/kids-character-guide-v1.md)  
 > **운영 제약**: `localStorage` 저장 변경 없음(0회) · AI 실시간 호출 없음(0회) · 순간이동 퇴장 없음 · 기존 포즈/장소 데이터 기준
 
 ---
@@ -585,5 +585,5 @@ flowchart LR
 ## 작업 요약 (3줄)
 
 - 방문객 5종, 직원 일상 7종, 1F 카운터 NPC 6명 교대 3종, 회장님 출근/부재 2종, 가족·동물 2종, 희귀 장면 `R01~R15` 15종까지 총 **34개 장면**을 `trigger·roles·beats(5단계)·fallback·exit` 5요소로 설계했습니다.
-- 사람용 설계서 [office-scene-scripts-v1.md](file:///C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/p4b/docs/design/office-scene-scripts-v1.md)와 구조화 초안 [office-scenes-v1.json](file:///C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/p4b/docs/drafts/office-scenes-v1.json)을 1:1로 맞추고, 기존 `spatial-contract-v3.json`에 없는 6개 지점(`NEW:...`)과 12개 소품(`[그림 필요]`)을 분리 표시했습니다.
+- 사람용 설계서 [office-scene-scripts-v1.md](file:///~/Documents/HANI_OS_DEV_CLAUDE/p4b/docs/design/office-scene-scripts-v1.md)와 구조화 초안 [office-scenes-v1.json](file:///~/Documents/HANI_OS_DEV_CLAUDE/p4b/docs/drafts/office-scenes-v1.json)을 1:1로 맞추고, 기존 `spatial-contract-v3.json`에 없는 6개 지점(`NEW:...`)과 12개 소품(`[그림 필요]`)을 분리 표시했습니다.
 - 운영 코드(`hani-*.js`, `data/`, `assets/`)는 수정하지 않았으며, `localStorage` 쓰기 0회·AI 호출 0회·순간이동 0원칙·수현/수연 무경쟁·미르 상시 기립 규칙을 모두 준수했습니다.

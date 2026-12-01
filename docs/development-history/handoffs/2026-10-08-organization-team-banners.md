@@ -23,7 +23,7 @@
 ## 산출물
 
 - Preview: http://127.0.0.1:8791/docs/organization-hub-preview.html#ogh-teams
-- 단일 HTML: C:/Users/홍성민/.codex/visualizations/2026/09/19/01a0b6f6-f7aa-7850-b645-3f48ff321900/HANI-GROUP-Organization-Hub-v2.html
+- 단일 HTML: ~/.codex/visualizations/2026/09/19/01a0b6f6-f7aa-7850-b645-3f48ff321900/HANI-GROUP-Organization-Hub-v2.html
 - assets/team/hani-org-strategy-v1.png
 - assets/team/hani-org-platform-v1.png
 - assets/team/hani-org-finance-v1.png

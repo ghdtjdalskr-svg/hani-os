@@ -6,7 +6,7 @@
         "command":  "node --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-nav-groups.test.mjs",
         "summary":  [
                         "not ok 1 - scripts\\\\hani-nav-groups.test.mjs",
-                        "  error: \"ENOENT: no such file or directory, open \u0027C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\life-bundle\\\\artifacts\\\\life-bundle\\\\283\\\\main-282\\\\hani-launch-greeting.js\u0027\"",
+                        "  error: \"ENOENT: no such file or directory, open \u0027~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\life-bundle\\\\artifacts\\\\life-bundle\\\\283\\\\main-282\\\\hani-launch-greeting.js\u0027\"",
                         "# tests 1",
                         "# pass 0",
                         "# fail 1",

@@ -5,7 +5,7 @@ import http from 'node:http';
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'artifacts/m9-link');
-const modulePath=process.argv[2]||'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+const modulePath=process.argv[2]||`${process.env.USERPROFILE}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`;
 const {chromium}=await import(pathToFileURL(modulePath).href);
 const server=http.createServer((req,res)=>{
   const uri=decodeURIComponent(new URL(req.url,'http://fixture').pathname),f=path.resolve(root,'.'+(uri==='/'?'/index.html':uri));

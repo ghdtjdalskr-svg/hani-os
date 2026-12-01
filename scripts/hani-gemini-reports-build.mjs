@@ -10,6 +10,8 @@ const LEGACY_TITLES = Object.freeze({
   '2026-10-04-v2.9.164-data-hub': '데이터 허브 기반과 월간 카드 6개',
 });
 
+const LOCAL_ADDRESS = /file:\/\/|[A-Za-z](?::|%3A)(?:[\\/]|%5C|%2F)+Users(?:[\\/]|%5C|%2F)|(?<![\w.])(?:\/[a-z])?\/(?:Users|home)\/[^\s/]+\//i;
+
 function locateBundle(bytes) {
   const start = bytes.indexOf(START), end = bytes.indexOf(END);
   if (start < 0 || end <= start || bytes.indexOf(START, start + 1) !== -1 || bytes.indexOf(END, end + 1) !== -1) {
@@ -35,6 +37,8 @@ function reportFromFile(directory, file) {
   const id = file.slice(0, -3);
   const date = /^\d{4}-\d{2}-\d{2}/.exec(file)?.[0];
   const body = readFileSync(join(directory, file), 'utf8').replace(/\r\n/g, '\n');
+  // Reports are public: stop on a personal computer address. Name the file only, never the address.
+  if (LOCAL_ADDRESS.test(body)) throw new Error(`Local computer address in report: ${file}`);
   const heading = /^# HANI OS (.+?) 개발노트(?:[^\S\n]+[—–-][^\n]*)?\s*$/m.exec(body);
   if (!date || !heading) throw new Error(`Missing report date or HANI OS heading: ${file}`);
   const summary = /^## 이번 업데이트 한줄 요약[^\S\n]*\n([\s\S]*?)(?=^#{1,6}\s|$(?![\s\S]))/m.exec(body)?.[1];

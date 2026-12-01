@@ -99,6 +99,17 @@ try {
   assert.equal(monthly.release_version,'v2.9.149~v2.9.217');assert.equal(monthly.title,'월간 요약입니다.');assert.equal(monthly.body,monthlyBody);
   assert.equal(runCli(['--check'],temp).exitCode,0);
   console.log('PASS report subtitle/monthly heading; release range excludes subtitle; exact Markdown preserved');
+
+  // A personal computer address stops the build: nothing is written and the address isn't repeated.
+  const beforeAddress=readFileSync(mainPath);
+  for(const address of ['C:/Users/someone/x.js','C:\\Users\\someone\\x.js','C:\\\\Users\\\\someone\\\\x.js','[x](file:///D:/work/x.js)','C%3A%5CUsers%5Csomeone','/Users/someone/x.js','/home/someone/x.js','/c/Users/someone/x.js']){
+    writeFileSync(join(reportDir,monthlyFile),monthlyBody+`\n위치: ${address}\n`);
+    for(const args of [[],['--check']])assert.throws(()=>runCli(args,temp),error=>error.message===`Local computer address in report: ${monthlyFile}`,address);
+    assert.deepEqual(readFileSync(mainPath),beforeAddress);
+  }
+  writeFileSync(join(reportDir,monthlyFile),monthlyBody+'\n[x](hani-main.js) ~/Documents/x https://example.com/users/list https://example.com/home/a/b assets/home/x.png\n');
+  assert.equal(build(temp).exitCode,0);
+  console.log('PASS computer addresses stop the build without writing or repeating them; repo paths and web links still work');
 } finally {
   rmSync(temp, { recursive: true, force: true });
 }

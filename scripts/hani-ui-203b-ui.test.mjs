@@ -9,7 +9,7 @@ if(process.argv.includes('--static')){
   await import('./hani-ui-203b.test.mjs');
   console.log('PASS Node overview/history model; browser not run');
 }else{
-const runtime=process.argv[2]||'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+const runtime=process.argv[2]||`${process.env.USERPROFILE}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`;
 const {chromium}=await import(pathToFileURL(runtime).href);
 const root=path.resolve(fileURLToPath(new URL('../', import.meta.url))),out=path.join(root,'.ai-budget-private/ui-203b');fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{

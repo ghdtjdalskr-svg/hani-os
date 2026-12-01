@@ -57,7 +57,7 @@
 
 - 먼저 읽기: `renderOverview()`, `selectHubTab()` 및 신규 browser 검사.
 - 다음 행동: 서윤의 허용 환경에서 아래 두 browser 명령 재실행 후 PNG 확인. 기존 checker는 별도 서버를 `HANI_PREVIEW_URL`(기본 http://127.0.0.1:8791)로 제공해야 함. 신규 스크립트는 서버 자체 생성/종료. commit/push/PR는 이번 요청대로 하지 않음.
-- 실행 인자: Playwright `C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`, Edge `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`.
+- 실행 인자: Playwright `~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`, Edge `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`.
 - blocker: Edge spawn EPERM, Notion write 자동 승인 never 거절, 원격 최신성 미확인. 성민 대표님 추가 결정 없이 허용 환경에서 검증 재개 가능.
 - CURRENT: 구현/Node PASS·browser 미검증·Notion 미반영을 요약. DECISIONS: 새 결정 없음(option B 승인 범위만 이 문서에 기록).
 - 다른 작업: 연혁·shared banner/event·저장 경로·버전/cache 변경 없음. 서버 설정/Edge Function 동반 배포·순서 없음. 배포 담당 열차 통합 및 Candidate 절차는 이후 별도 진행.

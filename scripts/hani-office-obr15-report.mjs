@@ -74,7 +74,7 @@ ${perfRows}
 - Node 재현: 제한 환경은 \`powershell -NoProfile -File scripts/hani-office-234-export-git.ps1\` 후 \`$env:NODE_OPTIONS='--require ./scripts/hani-office-234-git-preload.cjs'\`. 전체는 \`powershell -NoProfile -File scripts/hani-office-behavior-run-tests.ps1\`, 전용은 \`node --test --test-isolation=none scripts/hani-office-obr15.test.mjs\`. 감사는 기존 \`docs/drafts/office-behavior-redesign/audit.mjs <repo>\`와 \`--chairman\`을 각각 실행한다. 검사는 파일별 실행이다.
 - 시작/종료 origin/main 캐시 \`${identity.originMainCached}\`, 표시 상수 2.9.234·마지막 script hani-launch-greeting.js 확인. 원격 HTTPS는 프록시 연결 실패로 최신성 미확인. 이 캐시의 office runtime/CSS/places/spatial/art는 fixed234와 동일했다. 자동 merge/rebase 없음. 현재 worktree 표시는 **2.9.233 유지**이며 2.9.235 표시는 배포 담당 범위다. 운영 화면·실제 최신 JS 로딩 확인으로 간주하지 않는다.
 - Risk NORMAL 기능 개발이다. Candidate Freeze/package/One-Pass/HINA/Preview 승인·main/Pages/Production read-back은 이번 요청 범위에서 N/A/미실행. 최종 Preview 판단과 배포는 서윤/배포 담당에게 인계한다. Notion은 이번 명세의 명시적 금지로 미반영이며 갱신을 시도하지 않았다.
-- 요청한 로컬 커밋을 위해 작업별 명시 경로만 git add했으나 \`C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/o235/index.lock: Permission denied\`로 실패했다. staged 0, commit 미실행, HEAD는 obr14 \`bebcf2c\` 유지다. 권한 변경·대체 index·우회·push를 하지 않았다. 서윤의 쓰기 가능한 Git 환경에서 이 보고서 범위의 파일만 로컬 커밋하는 단계가 남았다. 기존 타 작업 untracked는 보존했다.
+- 요청한 로컬 커밋을 위해 작업별 명시 경로만 git add했으나 \`~/Documents/HANI_OS_DEV/.git/worktrees/o235/index.lock: Permission denied\`로 실패했다. staged 0, commit 미실행, HEAD는 obr14 \`bebcf2c\` 유지다. 권한 변경·대체 index·우회·push를 하지 않았다. 서윤의 쓰기 가능한 Git 환경에서 이 보고서 범위의 파일만 로컬 커밋하는 단계가 남았다. 기존 타 작업 untracked는 보존했다.
 - Runtime SHA-256: \`${runtimeSha256}\`. [전체 identity/검증 원표](obr15-results.json), [인수인계](../../docs/development-history/handoffs/2026-10-29-office-obr15.md).
 `;
 fs.writeFileSync(dir+'report-obr15.md',report);

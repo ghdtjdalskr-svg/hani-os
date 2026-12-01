@@ -18,7 +18,7 @@
 - 기존 성능 테스트 단독3회: first 267.7203/288.7471/284.1318ms, warm 0.4810819/0.5377006/0.5191843ms, 각8 PASS/0 FAIL. 증거 obr6-standalone-v3-1~3.txt.
 - 전체 회귀: 124개/121 PASS/0 FAIL/3 browser SKIP, 122.21초. 증거 obr6-all-tests-final-v3.txt. Node Git EPERM에 기존 읽기 전용 export 공급기 사용, native Git 객체78/78 재검증. 직접 Git spawn·browser 통과로 보고하지 않음.
 - 감사: 54,000 snapshot의 frozen/mismatch/stuckSeconds/near30/near24 = 0/0/0/0/0. 공유 engine6 PASS. 증거 obr6-audit-final.txt.
-- git add가 C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/obr/index.lock Permission denied. 신규 commit/staged 변경 없음, 미커밋 인계. 권한 우회·push/PR 없음.
+- git add가 ~/Documents/HANI_OS_DEV/.git/worktrees/obr/index.lock Permission denied. 신규 commit/staged 변경 없음, 미커밋 인계. 권한 우회·push/PR 없음.
 - storage/Cloud/schema/migration 변경 없음. main/Pages/Production 미실행.
 
 ## 다음 담당에게

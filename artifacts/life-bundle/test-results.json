@@ -1013,7 +1013,7 @@
         "seconds":  1.89,
         "command":  "node --test-reporter=tap --import ./scripts/hani-life-bundle-preload.mjs scripts/hani-qa-1st-safety.mjs",
         "summary":  [
-                        "Error: ENOENT: no such file or directory, open \u0027C:\\Users\\홍성민\\Documents\\HANI_OS_DEV_CLAUDE\\life-bundle\\artifacts\\qa-1st\\eol-map.diff\u0027"
+                        "Error: ENOENT: no such file or directory, open \u0027~\\Documents\\HANI_OS_DEV_CLAUDE\\life-bundle\\artifacts\\qa-1st\\eol-map.diff\u0027"
                     ]
     },
     {
@@ -1058,7 +1058,7 @@
         "file":  "hani-navlogin-ui.test.mjs",
         "exit":  1,
         "seconds":  0.33,
-        "command":  "node --test-reporter=tap --import ./scripts/hani-life-bundle-preload.mjs scripts/hani-navlogin-ui.test.mjs C:\\Users\\홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "command":  "node --test-reporter=tap --import ./scripts/hani-life-bundle-preload.mjs scripts/hani-navlogin-ui.test.mjs ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
         "summary":  [
 
                     ]
@@ -1067,7 +1067,7 @@
         "file":  "hani-navigation-state-ui.test.mjs",
         "exit":  1,
         "seconds":  0.32,
-        "command":  "node --test-reporter=tap --import ./scripts/hani-life-bundle-preload.mjs scripts/hani-navigation-state-ui.test.mjs C:\\Users\\홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "command":  "node --test-reporter=tap --import ./scripts/hani-life-bundle-preload.mjs scripts/hani-navigation-state-ui.test.mjs ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
         "summary":  [
 
                     ]
@@ -1076,7 +1076,7 @@
         "file":  "hani-dashboard-period-ui.test.mjs",
         "exit":  1,
         "seconds":  0.33,
-        "command":  "node --test-reporter=tap --import ./scripts/hani-life-bundle-preload.mjs scripts/hani-dashboard-period-ui.test.mjs C:\\Users\\홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "command":  "node --test-reporter=tap --import ./scripts/hani-life-bundle-preload.mjs scripts/hani-dashboard-period-ui.test.mjs ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
         "summary":  [
 
                     ]
@@ -1085,7 +1085,7 @@
         "file":  "hani-qa-1st-ui.test.mjs",
         "exit":  1,
         "seconds":  0.35,
-        "command":  "node --test-reporter=tap --import ./scripts/hani-life-bundle-preload.mjs scripts/hani-qa-1st-ui.test.mjs C:\\Users\\홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "command":  "node --test-reporter=tap --import ./scripts/hani-life-bundle-preload.mjs scripts/hani-qa-1st-ui.test.mjs ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
         "summary":  [
 
                     ]

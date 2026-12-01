@@ -158,7 +158,7 @@
 | 여행 | SOOYEON의 지도·티켓 기반 동선 설계 | `assets/banner-preview-v1/travel-route-planning-v1.webp` | `exec-3a1b3754-2e7a-4567-9781-216f984122c8.png` |
 | 자산 | JIEUN 단독 장기 자산 아카이브 | `assets/banner-preview-v1/long-term-asset-archive-v1.webp` | `exec-ffd5ba7f-d6b8-4d49-bdb3-36dde6b49bb5.png` |
 
-원본 PNG는 모두 `C:/Users/홍성민/.codex/generated_images/01a08730-46bb-75a1-938d-848ffe42c081/`에 보존한다. 생성 공통 제약은 canonical profile identity 유지, 약 3:1 구도, 왼쪽 UI 안전영역, 얼굴과 정수리 비절단, 담당자 외 인물 및 남성 금지, 이미지 내부 텍스트·숫자·로고·watermark 금지다.
+원본 PNG는 모두 `~/.codex/generated_images/01a08730-46bb-75a1-938d-848ffe42c081/`에 보존한다. 생성 공통 제약은 canonical profile identity 유지, 약 3:1 구도, 왼쪽 UI 안전영역, 얼굴과 정수리 비절단, 담당자 외 인물 및 남성 금지, 이미지 내부 텍스트·숫자·로고·watermark 금지다.
 
 ## Scene 중복·공백 Audit — Resolved
 

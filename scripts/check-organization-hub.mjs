@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const runtime=process.argv[2]||process.env.HANI_PLAYWRIGHT_MODULE||'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+const runtime=process.argv[2]||process.env.HANI_PLAYWRIGHT_MODULE||`${process.env.USERPROFILE}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`;
 const {chromium}=await import(pathToFileURL(runtime).href);
 const browser=await chromium.launch({executablePath:process.argv[3]||process.env.HANI_CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
 const base=process.env.HANI_PREVIEW_URL||'http://127.0.0.1:8791';

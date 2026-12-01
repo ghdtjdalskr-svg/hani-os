@@ -21,7 +21,7 @@ const settingsDelta={...originalDelta,files:Object.fromEntries(Object.entries(or
  return [file,{...entry,afterHash:hash(source),beforeHash:hash(withoutSettings225(file,source))}];
 }))};
 const args=process.argv.slice(2).filter(arg=>!arg.startsWith('--'));
-const pw=args[0]||'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+const pw=args[0]||`${process.env.USERPROFILE}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`;
 const executablePath=args[1]||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'artifacts/settings-225'),origin='http://hani-settings-225.local';
 const read=readReviewedCurrentSource,hash=s=>crypto.createHash('sha256').update(s).digest('hex');

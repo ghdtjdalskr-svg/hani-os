@@ -24,7 +24,7 @@
 - 초기 prototype/후속 labels/폭 문제의 화면 실패와 중단 회귀는 preliminary-*로 분리; 최종 증거로 재사용하지 않음.
 - Candidate/package/HINA/운영 검증 N/A(기능 개발). 독립 Arin 리뷰나 운영 확인으로 보고하지 않음.
 - 최종 runtime SHA256 `f3797ab8a7fdefdee7b475b604cc9aa8f60c9e15ade6089e517e735eb9efd1ff`, 278 contract `85944363691aca122e946bc2635682def7bc88e8cee03a7baac209b19e3339ae`. 본 identity의 회귀/화면/validation만 최종 근거로 사용.
-- 검사 명령: bundled Node `C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe`로 `artifacts/bubble-place/regression.mjs`, `browser-check.mjs`(원본 폰 비교용 `--phone-baseline` 추가), `verify-phone.mjs`, `--experimental-vm-modules --no-warnings artifacts/bubble-place/verify.mjs`. 전용은 `--test --test-isolation=none scripts/hani-office-floor-bubble.test.mjs`.
+- 검사 명령: bundled Node `~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe`로 `artifacts/bubble-place/regression.mjs`, `browser-check.mjs`(원본 폰 비교용 `--phone-baseline` 추가), `verify-phone.mjs`, `--experimental-vm-modules --no-warnings artifacts/bubble-place/verify.mjs`. 전용은 `--test --test-isolation=none scripts/hani-office-floor-bubble.test.mjs`.
 
 ## 다음 담당에게
 

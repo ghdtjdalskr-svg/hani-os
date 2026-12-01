@@ -17,7 +17,7 @@
 - `node artifacts/helper-drag/verify-scope.mjs` → **PASS**. 실제 base Git object와 비교: 도움봇 밖 JS·다른 CSS·index/main/office/조직도 원문 보존, 보호 저장·Cloud·schema 경로 미변경, 버전/cache **2.9.272 유지**, runtime closure **158→158/160, 누락 0**. main의 159개와 지정 branch의 158개를 구분함. [근거](scope-results.json).
 
 ## 다음 담당에게
-- **commit 미실행**: Git이 PATH에 없고 GitHubDesktop 경로 접근 거부. 이 worktree의 Git metadata는 쓰기 허용 범위 밖 `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/helper-drag`에 있으며 읽기만 허용됨. 경계를 우회하지 않고 모든 변경·증거를 현재 worktree에 보존.
+- **commit 미실행**: Git이 PATH에 없고 GitHubDesktop 경로 접근 거부. 이 worktree의 Git metadata는 쓰기 허용 범위 밖 `~/Documents/HANI_OS_DEV/.git/worktrees/helper-drag`에 있으며 읽기만 허용됨. 경계를 우회하지 않고 모든 변경·증거를 현재 worktree에 보존.
 - 다음 행동: Git 쓰기가 허용된 환경의 담당자가 위 2개 런타임·기존 시험 2파일·`artifacts/helper-drag/`를 검토해 `feat: enlarge and drag helper with remembered position`로 로컬 commit. push·merge·버전 변경 없음.
 - Notion 읽기는 성공했으나 착수 append는 자동 승인 검토가 `approval policy is never`로 거절. 최종 요약도 **갱신 대기**: 이 보고서의 구현·32 PASS·Edge 2조건·commit 차단·배포 미실행 내용을 현황판에 반영해야 함. CURRENT/DECISIONS 변경 없음.
 - 최종 열차 Candidate/HINA·독립 Arin·실제 로그인/Android·Production read-back은 미실행. main/Pages/운영 완료 아님. 다음 배포 담당 검증·대표님 승인 경계 유지.

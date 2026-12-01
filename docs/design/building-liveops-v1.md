@@ -3,8 +3,8 @@
 - **문서 구분**: 마스터 플랜 v2 보완 장 — 장기 유지·업데이트형 운영 콘텐츠 설계안 (코드/데이터/아트 미수정, 설계 전용)
 - **작성**: 세린 연구원 (Gemini)
 - **보고 대상**: 성민 대표님(회장님) / 하니 전무님(기획) / 서윤(개발 리드) / 도연 선임님(개발·아트) / 유리 책임(QA) / 아린 선임(UI/UX)
-- **연계 문서**: [building-master-plan-v2.md](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/design/building-master-plan-v2.md) (원본 보존), [building-creative-floor-v1.md](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/design/building-creative-floor-v1.md)
-- **기준선**: 저장소 `floor5` / 기준 `main` `v2.9.306` / runtime closure `174 / 200` 파일 ([one-pass-gate-contract.json](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/dev-center/one-pass-gate-contract.json))
+- **연계 문서**: [building-master-plan-v2.md](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/design/building-master-plan-v2.md) (원본 보존), [building-creative-floor-v1.md](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/design/building-creative-floor-v1.md)
+- **기준선**: 저장소 `floor5` / 기준 `main` `v2.9.306` / runtime closure `174 / 200` 파일 ([one-pass-gate-contract.json](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/dev-center/one-pass-gate-contract.json))
 
 ---
 
@@ -24,18 +24,18 @@
 
 | 주기 | 콘텐츠 명칭 | 실제 코드 위치 (확인된 소유자) | 무엇이 쌓이고 무엇이 바뀌나 | 저장 방식 · 데이터 경로 | 현재 코드 상태 / 비고 |
 | --- | --- | --- | --- | --- | --- |
-| **매일** | **사무실 친밀도 (`HaniOfficeAffinity`)** | [hani-office-live.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L90-L166), [hani-ui-v02992.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-ui-v02992.js#L1778-L1780) | 직원 20명 + 펫 4종 + 바리스타 2명(총 26명) 탭 시 **1인당 하루 최대 2점**, 누적 상한 `9999`. `[0, 5, 15, 35, 70]`점 기준 **5단계(`처음 만남`→`최애 콤비`)** 성장 및 Lv3+ 비밀 대사 해금. 큰 도움봇 패널에서도 오늘 당번 친밀도 표시. | 로컬 전용 키 `hani_office_affinity_v1` (`v:2`, `counts`, `day`, `today`) | **운영 중**. 회장님 개입 시 반드시 이 기존 경로만 사용. |
-| **매일** | **라운지 출석 버튼 (`HaniBoard.attendance`)** | [hani-board.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-board.js#L1330-L1334), [L1988](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-board.js#L1988) | 라운지 내 `📅 오늘 출석 도장` 클릭 시 KST 날짜 키(`attendance[YYYY-MM-DD]=true`)가 누적. | `state.boardPosts` 내 `boardMeta` row (기존 `save()` 경로) | **운영 중** (단순 날짜 불린 체크, 연속 보상 없음). |
+| **매일** | **사무실 친밀도 (`HaniOfficeAffinity`)** | [hani-office-live.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L90-L166), [hani-ui-v02992.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-ui-v02992.js#L1778-L1780) | 직원 20명 + 펫 4종 + 바리스타 2명(총 26명) 탭 시 **1인당 하루 최대 2점**, 누적 상한 `9999`. `[0, 5, 15, 35, 70]`점 기준 **5단계(`처음 만남`→`최애 콤비`)** 성장 및 Lv3+ 비밀 대사 해금. 큰 도움봇 패널에서도 오늘 당번 친밀도 표시. | 로컬 전용 키 `hani_office_affinity_v1` (`v:2`, `counts`, `day`, `today`) | **운영 중**. 회장님 개입 시 반드시 이 기존 경로만 사용. |
+| **매일** | **라운지 출석 버튼 (`HaniBoard.attendance`)** | [hani-board.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-board.js#L1330-L1334), [L1988](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-board.js#L1988) | 라운지 내 `📅 오늘 출석 도장` 클릭 시 KST 날짜 키(`attendance[YYYY-MM-DD]=true`)가 누적. | `state.boardPosts` 내 `boardMeta` row (기존 `save()` 경로) | **운영 중** (단순 날짜 불린 체크, 연속 보상 없음). |
 | **매일** | **출석 도장판 (`hani_attendance_v1`)** | *(현재 `v2.9.306` 코드 미탑재)* | 주간 도장판 + 7일 보상 친밀도 +2 (`window.HaniOfficeAffinity` 연동 예정). | 별도 로컬 키 `hani_attendance_v1` 예정 | **`v2.9.310` 예정 (미탑재)**. 본 설계안의 장기 콘텐츠와 1순위 연계 대상. |
-| **매일** | **사내 연속 드라마 (`office-drama-v1`)** | [hani-office-live.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L73-L88,L190-L204), [office-drama-v1.json](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/data/office-drama-v1.json) | 2026-11-02 기준 **4주 × 평일 5일(총 20화)** 루프. 매일 다른 줄거리(`dramaCaption`)와 직원 5명의 대사(숨은 대사 1개 포함)가 탭 시 우선 출력. | **무저장** (정적 JSON + KST 날짜 계산) | **운영 중**. 현재 4주분(`weeks: 4`)이 고정 순환. |
-| **매일** | **오늘의 당번 · 단톡방 · 운세 · 출근 인사** | [hani-ui-v02992.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-ui-v02992.js#L1636-L1672), [hani-launch-greeting.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-launch-greeting.js) | 직원 19명+펫 4종(23일 순환) 오늘의 당번, 단톡방 엿보기·운세, 하루 1회 낮/밤 출근 인사. | `launchLastSeen`은 `hani_theme_settings_v1`, 당번/운세는 **무저장** | **운영 중**. |
-| **매일~상시** | **치비툰 1~3탄 · 미룬 일 보드 · 스트리트 저널** | [hani-procrastination-board.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-procrastination-board.js), [hani-street-journal.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-street-journal.js), `hani-main.js` | ① **미룬 일 보드**: 7개 생활 기록 경과일에 따라 0~4단계(`괜찮아요`→`대삐짐`) 치비 반응 변화<br>② **치비 1~3탄**: 빈 화면·생일 카드·퀴즈 정답/오답 치비<br>③ **스트리트 저널**: 일일 시황 카드 최대 400호 로컬 아카이브 | ①② **무저장** (읽기 전용 투영)<br>③ 별도 로컬 키 `hani_street_journal_v1` | **운영 중**. 미룬 일 보드는 생활 기록 주기와 직결되는 최고 모범 사례. |
-| **매주** | **HANI 일보 (`HaniIlbo`)** | [hani-ilbo.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-ilbo.js), [issues.json](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/data/hani-ilbo/issues.json) | 매주 정식 호(현재 1~5호 + 호외 1호) 발행. 6컷 만화·인터뷰·사내 소식 + **회장님 최근 7일 실제 기록**(걸음·완독·퀴즈·지출·근력·할 일) 자동 집계. | **무저장** (정적 JSON + `state` 읽기 전용 투영) | **운영 중**. 매주 JSON+만화 1세트 추가로 누적. |
-| **매주** | **뉴스룸 시황 4컷 (`HaniNewsroom4cut`)** | [hani-newsroom-4cut.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-newsroom-4cut.js), [issues.json](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/data/newsroom-4cut/issues.json) | 매주 금~일 기준 주간 시황 4컷 만화(현재 1~3호). `publishDate` 도래 시 자동 공개, 지난 호 최대 8개 보관함 열람. | **무저장** (정적 JSON + WebP) | **운영 중**. 주간 단위 아카이브가 쌓임. |
-| **매월** | **이달의 퀸 투표 & 실시간 레이스 중계** | [hani-board.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-board.js#L1338-L1908) | 매월 `queen-YYYY-MM` 투표. 익명 40명+실명 직원 투표+회장님 1표(동률 시 회장님 표 우선). TOP 3 시상대, `세린·민지 주간 중계`, 일별 신경전, 월말 결과·우승자 배너 게시. | `state.boardPosts` 투표(기존 `save()` 경로), 중계·신경전은 **무저장** | **운영 중** (`2026-10` 서윤 우승 액자 고정, 11월~ 진행형). |
-| **매월** | **이달의 직원 (`이달의 직원`)** | [hani-organization-hub.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-organization-hub.js#L68-L82) | KST 해당 월 라운지 게시글+공개 댓글 수 1위 직원을 조직 소개·라운지 배너에 자동 노출. | **무저장** (읽기 전용 집계) | **운영 중**. |
-| **분기/계절** | **계절 테마 컬렉션 (`THAW · 해빙의 정원`)** | [collections.json](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/theme-collections/collections.json) | `teaserStart`(2027-01-08) → `launch`(2027-02-08) → `promoEnd`(2027-02-15) 일정으로 홈 티저·시즌 스튜디오 테마 잠금/해제. | 정적 JSON (`hani_theme_settings_v1`은 선택 테마 UI 설정만) | **운영 중** (`v2.9.294` 탑재, 1월 티저 대기). |
-| **연간/상시** | **직원 생일 · MBTI · 마일스톤** | [hani-office-live.js:4326](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L4326), [hani-character-archive-data.js:865](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-character-archive-data.js#L865), [hani-milestones.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-milestones.js) | ① **생일**: `staffBirthdays`에 **20명 전원** 등록, 당일 `🎂 생일 축하` 이벤트 + 도우미 알림 + 홈 생일 카드<br>② **MBTI**: 현재 코드상 **`ieum`(`INFJ`) 1명만** 프로필 데이터에 수록(나머지 19명 미수록)<br>③ **마일스톤**: 삶의 큰 변화(RARE/EPIC/LEGENDARY) 아카이브 | 생일·MBTI **무저장** / 마일스톤 `state.milestones` | **운영 중**. 나머지 19명 MBTI는 향후 콘텐츠로 순차 해금 가능! |
+| **매일** | **사내 연속 드라마 (`office-drama-v1`)** | [hani-office-live.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L73-L88,L190-L204), [office-drama-v1.json](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/data/office-drama-v1.json) | 2026-11-02 기준 **4주 × 평일 5일(총 20화)** 루프. 매일 다른 줄거리(`dramaCaption`)와 직원 5명의 대사(숨은 대사 1개 포함)가 탭 시 우선 출력. | **무저장** (정적 JSON + KST 날짜 계산) | **운영 중**. 현재 4주분(`weeks: 4`)이 고정 순환. |
+| **매일** | **오늘의 당번 · 단톡방 · 운세 · 출근 인사** | [hani-ui-v02992.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-ui-v02992.js#L1636-L1672), [hani-launch-greeting.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-launch-greeting.js) | 직원 19명+펫 4종(23일 순환) 오늘의 당번, 단톡방 엿보기·운세, 하루 1회 낮/밤 출근 인사. | `launchLastSeen`은 `hani_theme_settings_v1`, 당번/운세는 **무저장** | **운영 중**. |
+| **매일~상시** | **치비툰 1~3탄 · 미룬 일 보드 · 스트리트 저널** | [hani-procrastination-board.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-procrastination-board.js), [hani-street-journal.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-street-journal.js), `hani-main.js` | ① **미룬 일 보드**: 7개 생활 기록 경과일에 따라 0~4단계(`괜찮아요`→`대삐짐`) 치비 반응 변화<br>② **치비 1~3탄**: 빈 화면·생일 카드·퀴즈 정답/오답 치비<br>③ **스트리트 저널**: 일일 시황 카드 최대 400호 로컬 아카이브 | ①② **무저장** (읽기 전용 투영)<br>③ 별도 로컬 키 `hani_street_journal_v1` | **운영 중**. 미룬 일 보드는 생활 기록 주기와 직결되는 최고 모범 사례. |
+| **매주** | **HANI 일보 (`HaniIlbo`)** | [hani-ilbo.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-ilbo.js), [issues.json](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/data/hani-ilbo/issues.json) | 매주 정식 호(현재 1~5호 + 호외 1호) 발행. 6컷 만화·인터뷰·사내 소식 + **회장님 최근 7일 실제 기록**(걸음·완독·퀴즈·지출·근력·할 일) 자동 집계. | **무저장** (정적 JSON + `state` 읽기 전용 투영) | **운영 중**. 매주 JSON+만화 1세트 추가로 누적. |
+| **매주** | **뉴스룸 시황 4컷 (`HaniNewsroom4cut`)** | [hani-newsroom-4cut.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-newsroom-4cut.js), [issues.json](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/data/newsroom-4cut/issues.json) | 매주 금~일 기준 주간 시황 4컷 만화(현재 1~3호). `publishDate` 도래 시 자동 공개, 지난 호 최대 8개 보관함 열람. | **무저장** (정적 JSON + WebP) | **운영 중**. 주간 단위 아카이브가 쌓임. |
+| **매월** | **이달의 퀸 투표 & 실시간 레이스 중계** | [hani-board.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-board.js#L1338-L1908) | 매월 `queen-YYYY-MM` 투표. 익명 40명+실명 직원 투표+회장님 1표(동률 시 회장님 표 우선). TOP 3 시상대, `세린·민지 주간 중계`, 일별 신경전, 월말 결과·우승자 배너 게시. | `state.boardPosts` 투표(기존 `save()` 경로), 중계·신경전은 **무저장** | **운영 중** (`2026-10` 서윤 우승 액자 고정, 11월~ 진행형). |
+| **매월** | **이달의 직원 (`이달의 직원`)** | [hani-organization-hub.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-organization-hub.js#L68-L82) | KST 해당 월 라운지 게시글+공개 댓글 수 1위 직원을 조직 소개·라운지 배너에 자동 노출. | **무저장** (읽기 전용 집계) | **운영 중**. |
+| **분기/계절** | **계절 테마 컬렉션 (`THAW · 해빙의 정원`)** | [collections.json](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/theme-collections/collections.json) | `teaserStart`(2027-01-08) → `launch`(2027-02-08) → `promoEnd`(2027-02-15) 일정으로 홈 티저·시즌 스튜디오 테마 잠금/해제. | 정적 JSON (`hani_theme_settings_v1`은 선택 테마 UI 설정만) | **운영 중** (`v2.9.294` 탑재, 1월 티저 대기). |
+| **연간/상시** | **직원 생일 · MBTI · 마일스톤** | [hani-office-live.js:4326](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L4326), [hani-character-archive-data.js:865](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-character-archive-data.js#L865), [hani-milestones.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-milestones.js) | ① **생일**: `staffBirthdays`에 **20명 전원** 등록, 당일 `🎂 생일 축하` 이벤트 + 도우미 알림 + 홈 생일 카드<br>② **MBTI**: 현재 코드상 **`ieum`(`INFJ`) 1명만** 프로필 데이터에 수록(나머지 19명 미수록)<br>③ **마일스톤**: 삶의 큰 변화(RARE/EPIC/LEGENDARY) 아카이브 | 생일·MBTI **무저장** / 마일스톤 `state.milestones` | **운영 중**. 나머지 19명 MBTI는 향후 콘텐츠로 순차 해금 가능! |
 
 > **지도 핵심 인사이트**: 현재 **"매주(일보·4컷) · 매월(퀸)"**은 정적 콘텐츠가 잘 공급되고 있으나, **"매일~매주 쌓여서 회사가 눈에 띄게 자라나는 감각"**은 아직 `친밀도(5단계)`와 `2.9.310 예정 출석 도장판`에만 의존하고 있습니다. 건물 대공사(1F 편의점·5F 크리에이티브·6F 옥상)를 무대로 **"생활 기록(갓생) + 출석/호감 + 데이터 기반 시즌 업데이트"**를 엮으면 유지력이 몇 배로 커집니다.
 
@@ -43,7 +43,7 @@
 
 ## 2. 오래 즐기는 장기 운영 콘텐츠 후보 10선 (건물 대공사 연계)
 
-모든 후보는 [building-master-plan-v2.md](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/design/building-master-plan-v2.md)의 공간(1F `HANI 24` 편의점·카페·로비 / 2~4F 업무·경영 / 5F 스튜디오·도서관·시네마·피트니스·키즈펫 / 6F 옥상)을 무대로 설계했습니다.
+모든 후보는 [building-master-plan-v2.md](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/design/building-master-plan-v2.md)의 공간(1F `HANI 24` 편의점·카페·로비 / 2~4F 업무·경영 / 5F 스튜디오·도서관·시네마·피트니스·키즈펫 / 6F 옥상)을 무대로 설계했습니다.
 
 > **★ 저장 안전 절대 원칙 (`AGENTS.md` §2·§5 준수)**
 > 1. **`hani_os_life_v23` 및 Cloud `hani_state` 스키마·쓰기 경로에는 일절 손대지 않습니다.**
@@ -131,7 +131,7 @@
 - **회장님이 매일/매주 하는 행동**: 계절 테마(기존 `collections.json`의 **THAW · 해빙의 정원** 등) 기간에 건물 구경, 시즌 한정 소품 조사(`data-inspect`), 시즌 이벤트 버튼 누르기
 - **쌓이는 것**: 분기별 시즌 테마(봄 벚꽃, 여름 야간 옥상 축제, 가을 단풍·야구 포스트시즌, 겨울 크리스마스 & 1월 THAW) 아카이브와 시즌 한정 직원 대사
 - **보상 · 해금**: 시즌 기간 동안 1F 로비·6F 옥상 장식 변화(예: 기존 5F `xmas-lights` 패턴 확장), 시즌 한정 회장님 이벤트 버튼(예: 12월 `🎄 핫초코 돌리기`, 1월 `❄️ 새해 떡국 타임`)
-- **업데이트로 계속 추가하는 방법**: 기존 [assets/theme-collections/collections.json](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/theme-collections/collections.json)과 연동되는 `assets/data/office-seasons-v1.json`에 새 시즌 기간·소품·대사만 추가
+- **업데이트로 계속 추가하는 방법**: 기존 [assets/theme-collections/collections.json](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/theme-collections/collections.json)과 연동되는 `assets/data/office-seasons-v1.json`에 새 시즌 기간·소품·대사만 추가
 - **오래 가는 이유**: 현실 달력(크리스마스·설날·THAW 출시·벚꽃·장마·추석)과 건물 분위기가 같이 호흡하므로 1년 내내 살아있는 느낌
 - **저장 필요 여부**: **무저장 가능 (승인 불필요)** — KST 날짜 범위 기반 자동 활성화. *(시즌 배지 영구 보관 원할 시 `hani_season_badges_v1`, `< 1KB` → ★ 회장님 승인 필요)*
 - **데이터 소모**: `0 ~ 1KB`
@@ -260,7 +260,7 @@
 
 ### 3.2 마스터 플랜 v2 대공사 Phase와 맞춘 도입 순서 (1차 / 2차)
 
-[building-master-plan-v2.md](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/design/building-master-plan-v2.md) §12의 5단계 공사와 충돌 없이 자연스럽게 올라타는 도입 순서입니다.
+[building-master-plan-v2.md](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/design/building-master-plan-v2.md) §12의 5단계 공사와 충돌 없이 자연스럽게 올라타는 도입 순서입니다.
 
 | 도입 단계 | 연동되는 대공사 Phase | 도입할 장기 운영 콘텐츠 | 선행 조건 · 승인 사항 |
 | --- | --- | --- | --- |
@@ -271,7 +271,7 @@
 
 ## 4. 운영 달력 예시: 12월 ~ 2월 (3개월 업데이트 플랜)
 
-실제 저장소 코드에 등록된 직원 생일([hani-office-live.js:4326](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L4326))과 `THAW · 해빙의 정원` 공식 일정([collections.json](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/theme-collections/collections.json#L6-L8))을 반영한 **실전 3개월 운영 달력**입니다.
+실제 저장소 코드에 등록된 직원 생일([hani-office-live.js:4326](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L4326))과 `THAW · 해빙의 정원` 공식 일정([collections.json](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/theme-collections/collections.json#L6-L8))을 반영한 **실전 3개월 운영 달력**입니다.
 
 | 월 | 상시 / 주간 반복 루프 (매주) | 월간 · 시즌 특별 업데이트 (Data-Driven) | 해당 월 실제 생일 · 기념일 (코드 기준) |
 | --- | --- | --- | --- |

@@ -9,7 +9,7 @@ Status: implemented on an isolated branch and applied to Supabase after the repr
 - Latest UI bundle loaded by `index.html`: `hani-ui-v02992.js?v=2.9.121`
 - GitHub: no open pull requests at the start of this batch.
 - Supabase: project healthy, no development branches, no active non-idle database session observed.
-- This work uses isolated branch `hani/sports-background-sync-v2` and worktree `C:\Users\홍성민\Documents\HANI_OS_DEV\.audit\sports-background-sync-v2`.
+- This work uses isolated branch `hani/sports-background-sync-v2` and worktree `~\Documents\HANI_OS_DEV\.audit\sports-background-sync-v2`.
 
 ## Batch 0 — verified Newsroom contract
 

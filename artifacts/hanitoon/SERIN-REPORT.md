@@ -1,13 +1,13 @@
 # 하니툰(HaniToons) 구현 보고 — 세린
 
 ## 만든 것
-- [hani-toons.js](file:///C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/hanitoon/hani-toons.js)
+- [hani-toons.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/hanitoon/hani-toons.js)
   - `hani-ilbo.js` 패턴(IIFE, `'use strict'`, `esc()` 이스케이프, 무저장)을 따른 `window.HaniToons = Object.freeze({ enter, latestDate })` 구현.
   - `enter()` 최초 1회 `fetch('./assets/data/hani-toons-v1.json')` 호출(주소 리터럴 직접 사용), 성공 시 메모리 캐시 재사용, 실패·형식 오류 시 `"웹툰을 불러오지 못했어요"` 안내 표시.
   - 항목 검증: `id` (`/^[a-z0-9-]{1,40}$/`), `parts`·`thumb` (`assets/toons/` 시작 및 `.webp` 끝, `..`/쿼리/프로토콜 차단) 불합격 항목 제거, `episode`·`date`의 `null` 허용.
   - 목록 화면: 제목/부제(`총 N화`) 및 태그라인(`📚 오늘도 회사는 시끌벅적`), 목록 순서 기반 `[전체] + 시리즈` 필터 칩, 64px lazy 썸네일·제목·시리즈/회차·날짜·최근 7일 `NEW` 배지가 포함된 버튼형 행(`aria-label` 및 Enter/Space 키보드 동작 지원).
   - 보기 화면: `‹ 목록` 버튼, 시리즈·회차·제목, `parts` 세로 연속 배치(최대 800px 가운데, 간격 0, `width`/`height` 속성 지정 + `loading="lazy" decoding="async"`), 현재 필터 기준 `‹ 이전 화 / 목록 / 다음 화 ›` 하단 내비게이션(최신순 목록 기준으로 이전 화는 더 오래된 화, 다음 화는 더 최신 화로 연결, 없으면 `disabled`), 펼침·이동 시 맨 위 스크롤.
-- [hani-toons.css](file:///C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/hanitoon/hani-toons.css)
+- [hani-toons.css](file:///~/Documents/HANI_OS_DEV_CLAUDE/hanitoon/hani-toons.css)
   - 모든 클래스를 `toon-` 접두어로 작성하고 `#hanitoon` 하위로 스코프 제한.
   - `hani-design-system.css` 토큰(`--surface-panel`, `--surface-raised`, `--text-primary`, `--text-secondary`, `--border-subtle`, `--structure-accent`, `--structure-on-accent` 등)과 fallback을 사용해 밝은/어두운 테마(Finish) 모두 대응.
   - 360px 모바일 폭에서 가로 스크롤 없이 동작하도록 `min-width: 0`, 말줄임(`text-overflow: ellipsis`), 3단 하단 버튼 그리드 적용.

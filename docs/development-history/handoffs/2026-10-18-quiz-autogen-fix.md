@@ -63,7 +63,7 @@ Windows PowerShell / Node v24.20.0 / base 위 최종 작업 파일, NORMAL targe
 - [Notion 개발 카드](https://app.notion.com/p/3fcc527570748180b7a8d5f6b26f766d): 초기 계획 생성·fetch 확인 완료. **최종 결과 반영 대기.** 진행 insert_content 요청은 자동 승인 검토가 `MCP tool call requires approval, but approval policy is never`로 거절했다. 재조회에도 최종 결과는 없음. 현재 진행 중 표시는 초기 계획 상태다.
 - 다음 담당은 카드에 위 결과·미검증·영속 cooldown 승인 경계와 Git 상태를 반영하고, 인계가 수락되면 `탑승 대기`로 갱신 후 읽기 확인할 것.
 - PR 생성·main merge·Edge 배포·Pages 반영·Production read-back **모두 미실행**. 운영 수정 완료로 보고하지 않는다.
-- 커밋 시도: 지정한 6파일의 `git add -- ...`에서 `Unable to create 'C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/qf216/index.lock': Permission denied`. 실제 Git 관리 경로가 이 세션의 writable root 밖이라 staging부터 차단됐다. commit 명령은 add 성공 조건에 도달하지 못했다. 우회·권한 변경 없이 요청대로 **6파일 미커밋**, HEAD `5dd6beb` 유지. push도 미실행. Git 쓰기가 가능한 동일 branch 환경에서 이 6파일만 검토·commit·push 필요.
+- 커밋 시도: 지정한 6파일의 `git add -- ...`에서 `Unable to create '~/Documents/HANI_OS_DEV/.git/worktrees/qf216/index.lock': Permission denied`. 실제 Git 관리 경로가 이 세션의 writable root 밖이라 staging부터 차단됐다. commit 명령은 add 성공 조건에 도달하지 못했다. 우회·권한 변경 없이 요청대로 **6파일 미커밋**, HEAD `5dd6beb` 유지. push도 미실행. Git 쓰기가 가능한 동일 branch 환경에서 이 6파일만 검토·commit·push 필요.
 
 ## 다음 담당에게
 

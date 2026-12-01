@@ -47,7 +47,7 @@
 
 ## 종료 / Git / 공유
 
-- 작업 6파일만 지정하여 `git add -- …` 시도: 공용 gitdir `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/kiwoom/index.lock` 생성 Permission denied(exit128).
+- 작업 6파일만 지정하여 `git add -- …` 시도: 공용 gitdir `~/Documents/HANI_OS_DEV/.git/worktrees/kiwoom/index.lock` 생성 Permission denied(exit128).
 - 이어 같은 목록으로 `git commit --only -m 'fix: normalize Kiwoom KRX codes and pair balance rows' -- …` 시도: 신규 test/handoff pathspec 미등록으로 실패(exit1). **부분 커밋 없음, HEAD/base 331291eb 유지·미커밋·미push**. 권한 우회/원격 대체 commit·PR·merge·배포 없음.
 - CURRENT에는 이 작업의 확인된 구현·검증·미완료를 앞에 추가하고 다른 담당 기록 전체를 보존. 사용자 승인 결정을 새로 추가하지 않아 DECISIONS 변경 없음.
 - Notion 미반영: 자동 승인 검토가 현황판 `insert_content`를 `approval policy is never`로 거절. 갱신 대기 내용은 날짜·도연·branch/base·위 구현/테스트/미검증·Git 차단·배포 담당 인계를 포함. 읽기 성공을 갱신 완료로 보고하지 않음.
@@ -118,7 +118,7 @@
 
 ### 토스 후속 종료 / Git
 
-- 이 후속의 5파일만 지정해 git add 시도: 공용 gitdir `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/kiwoom/index.lock` 생성 Permission denied(exit128). 이어 같은 목록으로 git commit --only 시도: 신규 `scripts/hani-toss-intake-224.test.mjs` pathspec 미등록으로 실패(exit1).
+- 이 후속의 5파일만 지정해 git add 시도: 공용 gitdir `~/Documents/HANI_OS_DEV/.git/worktrees/kiwoom/index.lock` 생성 Permission denied(exit128). 이어 같은 목록으로 git commit --only 시도: 신규 `scripts/hani-toss-intake-224.test.mjs` pathspec 미등록으로 실패(exit1).
 - 부분 커밋 없음, HEAD b86ca4a 유지. 대표님 지시대로 **미커밋·미push 보존**, 권한 우회 없음. 기존 kiwoomcode/kiwoomreset commit 보존. main/PR/배포 진행 없음.
 
 
@@ -161,6 +161,6 @@
 
 ### 하나증권 후속 종료 / Git
 
-- 위 7파일만 지정해 `git add -- …` 시도: 공용 gitdir `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/kiwoom/index.lock` 생성 Permission denied로 실패했다.
+- 위 7파일만 지정해 `git add -- …` 시도: 공용 gitdir `~/Documents/HANI_OS_DEV/.git/worktrees/kiwoom/index.lock` 생성 Permission denied로 실패했다.
 - 이어 같은 목록으로 `git commit --only -m "fix: hana intake and editable preview (Codex)" -- …` 시도: 신규 `scripts/hani-hana-intake-224.test.mjs`가 index에 등록되지 않아 pathspec 오류로 실패했다. 부분 커밋·push 없음. 대표님 지시대로 **미커밋 보존**, 권한 우회 없음.
 - 최종 HEAD `fce2fdcf670fd7dcce9f75997833cbab4522dbc9`, branch `hani/kiwoom-code-fix` 유지. 기존 `16821c9 kiwoomcode`, `b86ca4a kiwoomreset`, `fce2fdc tossprice` 보존. main/PR/Pages/Production 진행 없음. 최종 브라우저 재검증과 커밋 가능한 환경에서의 열차 인계가 남았다.

@@ -24,6 +24,11 @@ function restore(source,file){
  return Buffer.isBuffer(source)?Buffer.from(before):before.toString('utf8');
 }
 function project(source,file){return Object.hasOwn(layer.files,file)&&hash(source)===layer.files[file].afterSha256?restore(source,file):source;}
+// Only a listed deletion that is really gone from the disk reads its exact 328-era bytes; anything else stays missing.
+function removedBytes(file){
+ if(file===null||!Object.hasOwn(layer.removed||{},file)||fs.existsSync(path.join(root,file)))return null;
+ const bytes=readObject(layer.pins,file);assert.equal(hash(bytes),layer.removed[file],'exact removed file '+file);return bytes;
+}
 function outerBlock(read=readRawFileSync){
  return ' // release-span outer boundaries\n'+outerFiles.map(file=>" ['"+file+"','"+hash(read(path.join(root,file)))+"'],\n").join('')+' // release-span outer boundaries end\n';
 }
@@ -47,4 +52,4 @@ function directory(file,entries,read=readRawFileSync){
   return !Object.hasOwn(layer.added,owner)||hash(read(path.join(root,owner)))!==layer.added[owner];
  });
 }
-module.exports={readObject,layer,hash,restore,project,readRawFileSync,outerFiles,outerBlock,projectHelper,directory,relative,root};
+module.exports={removedBytes,readObject,layer,hash,restore,project,readRawFileSync,outerFiles,outerBlock,projectHelper,directory,relative,root};

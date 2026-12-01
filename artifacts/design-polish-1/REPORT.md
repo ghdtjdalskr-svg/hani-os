@@ -36,7 +36,7 @@
 ```powershell
 powershell -NoProfile -File artifacts/design-polish-1/run-tests.ps1
 node scripts/hani-design-polish-1.test.mjs
-$polishPw = 'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+$polishPw = '~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
 $polishEdge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 node scripts/hani-design-polish-1.browser.mjs $polishPw $polishEdge
 git diff --check
@@ -80,7 +80,7 @@ node scripts/hani-design-polish-1-contrast.test.mjs
 node scripts/hani-design-polish-1.test.mjs
 node artifacts/design-polish-1/browser-fix/helper-setup-check.cjs
 powershell -NoProfile -File artifacts/design-polish-1/run-tests.ps1
-$polishPw = 'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+$polishPw = '~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
 $polishEdge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 node scripts/hani-design-polish-1.browser.mjs $polishPw $polishEdge
 ```
@@ -100,7 +100,7 @@ Notion 후속 착수 기록 추가도 자동 승인 검토가 `MCP tool call req
 서윤 브라우저 재실행 명령(이 작업에서는 실행하지 않음):
 
 ```powershell
-$polishPw = 'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+$polishPw = '~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
 $polishEdge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 node scripts/hani-design-polish-1.browser.mjs $polishPw $polishEdge
 ```

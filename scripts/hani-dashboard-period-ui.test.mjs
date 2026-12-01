@@ -43,6 +43,8 @@ try{
    console.log('startup diagnostic:',await page.evaluate(async()=>{const result=await dataHubRuntime?.refresh();return {status:result?.status,reason:result?.reason,month:result?.month}}));
   }
   await page.waitForFunction(()=>dataHubRuntime?.peek().status==='VERIFIED',{},{timeout:3000});
+  // The long texts start folded. This fixture keeps the app inert behind the login lock, so open them directly.
+  assert.equal(await page.locator('.home-source-detail').evaluate(d=>{const closed=!d.open;d.open=true;return closed}),true);
   assert((await page.locator('#dataHubPeriod').innerText()).includes('2026-09'));
   assert((await page.locator('#dataHubPeriodHelp').innerText()).includes('데이터 삭제'));
   assert.equal(await page.evaluate(()=>dataHubRuntime.peek().asOf),await page.evaluate(()=>today()));

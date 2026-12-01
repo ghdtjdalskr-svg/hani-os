@@ -284,7 +284,7 @@
     "failures": [],
     "positiveMarkers": [],
     "blocked": true,
-    "error": "Error: spawnSync C:\\Users\\홍성민\\AppData\\Local\\Programs\\nodejs\\node.exe EPERM"
+    "error": "Error: spawnSync ~\\AppData\\Local\\Programs\\nodejs\\node.exe EPERM"
   },
   {
     "file": "hani-boardroom-live-meeting.test.mjs",

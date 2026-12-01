@@ -97,7 +97,7 @@ assets/heroes/university-226w.webp
 
 - **요청한 `remote-*.png`는 0장으로 미생성**이다. 브라우저 명령은 시청(movie)·투자(investment)·학습(study) 3그룹 ×4계절 ×390/1440 ×밝음/어두움=48조건의 원본 선택/세로 비율/실제 cover/상단 무차광/AA 및 각 버튼 hover·focus를 검사하도록 갱신했다. 가을·밝음 조건의 요청 캡처 경로는 `artifacts/hero-restore/remote-{movie,investment,study}-{1440,390}.png`다. 실제 촬영 전까지 Preview 증거로 사용하지 않는다.
 - 데이터/버전/배포: 버전/cache 및 hero renderer 파일 변경0, Storage/Cloud/schema/migration/자산 변경0. 실제 계정/Android/서버 HINA/Production은 범위 밖이며 N/A, release version은 열차 담당 단계이므로 이번에는 증가하지 않는다. main merge/Pages/Production read-back 수행 없음.
-- Git: `git add -- <이번 owner/tests/fixture/handoff>`는 `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/herofix/index.lock: Permission denied`로 실패했다. 이어 `git commit --only -m "fix: restore remote 217 portrait artwork selection" -- <같은 경로>`를 실제 시도했지만 신규 oracle/fixture pathspec 미등록으로 실패했다. **미커밋 보존**, push 미시도. 다른 기존 untracked 아트/비교판을 덮어쓰거나 삭제하지 않았다.
+- Git: `git add -- <이번 owner/tests/fixture/handoff>`는 `~/Documents/HANI_OS_DEV/.git/worktrees/herofix/index.lock: Permission denied`로 실패했다. 이어 `git commit --only -m "fix: restore remote 217 portrait artwork selection" -- <같은 경로>`를 실제 시도했지만 신규 oracle/fixture pathspec 미등록으로 실패했다. **미커밋 보존**, push 미시도. 다른 기존 untracked 아트/비교판을 덮어쓰거나 삭제하지 않았다.
 - Notion: 현황판 읽기는 성공. 정정 결과·검증·차단 요약을 끝에 추가하려 했지만 자동 승인 검토가 `MCP tool call requires approval, but approval policy is never`로 거절했다. 갱신/read-back 완료 아님. 위 구현·검증·미검증·Git 실패·다음 행동을 Notion에 반영하는 일이 대기다.
 
 ### 다음 담당에게 · 정정 후속

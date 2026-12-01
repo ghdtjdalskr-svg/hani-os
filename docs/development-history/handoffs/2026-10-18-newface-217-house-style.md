@@ -42,6 +42,6 @@
 
 ## Git / Notion
 
-- **미커밋·미push**. 작업8이미지+이번 비교판/근거/문서만 지정한 `git add -- ...` 시도 → `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/newface217/index.lock: Permission denied`. stage 실패로 commit 실행 불가. 시작 HEAD `0b49e86` 유지, 권한 우회/다른 worktree 변경 없음. 대표님 지시대로 이번 수정과 이전 untracked artifacts 전부 현재 worktree에 보존. 이전 파일을 포함한 광범위 stage 없음.
+- **미커밋·미push**. 작업8이미지+이번 비교판/근거/문서만 지정한 `git add -- ...` 시도 → `~/Documents/HANI_OS_DEV/.git/worktrees/newface217/index.lock: Permission denied`. stage 실패로 commit 실행 불가. 시작 HEAD `0b49e86` 유지, 권한 우회/다른 worktree 변경 없음. 대표님 지시대로 이번 수정과 이전 untracked artifacts 전부 현재 worktree에 보존. 이전 파일을 포함한 광범위 stage 없음.
 - Notion 기존 작업 카드 https://app.notion.com/p/3fdc52757074816892f7f0adddd2ebe5 fetch 성공. 진행 append는 자동 승인 검토 `MCP tool call requires approval, but approval policy is never` 거절. 재시도·우회 없음, 갱신 완료 아님.
 - Notion 반영 대기: 2026-10-18 KST / 도연 / hani/newface-217·base0b49e86 / 기존4원본 화풍 참조로 다온·윤슬 재생성 및 흑발 보정 / 수아id 원본 비교 후 유지 / 새thumb6·기존8+신규3 2행 비교 완료 / 173파일 보존·5그룹/11자산 targeted PASS / 실제브라우저·미술승인·열차 gate·운영 미검증 / 버전·Storage·Cloud·runtime 보존 / 다음 compare-album.png 대표님 미술 확인 후 열차 인계. commit 결과는 아래 기록을 함께 반영.

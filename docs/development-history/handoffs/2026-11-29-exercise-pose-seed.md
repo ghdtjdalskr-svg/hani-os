@@ -18,7 +18,7 @@
 - CODEMAP: living-office owner·dependency·DOM/event·targeted test 확인. 이미지 seed 전용 anchor는 CODEMAP_MISS이며 기존 manifest·생성 검증 기록으로 fallback. 코드 owner 변경 없음.
 - 변경 결과: sheets-lossy 21장 원문 복사, 해당 manifest 21개 항목의 sizeBytes·sha256·alpha·quality 및 exercise/exercise-b 42개 프레임 추가. quality 20명88·아린94. 기존 84개 프레임과 키 순서 보존(혜진의 기존 sourceRect/contentRect 순서도 보존).
 - 용량: spriteBytes 1,241,356 → 1,629,878 bytes. maxSpriteBytes 1,475,000 → 1,650,000 bytes(50,000 단위 올림). 전체 36개 합계 및 21장 각각100,000bytes 이하 확인.
-- 실행한 검증: PowerShell UTF-8 Python stdin 실행, Python3.14.7/Pillow13.0.0. 복사 전 file 경로·기존 전체36장 metadata·기존 bbox/alpha 규칙 확인 → in-memory manifest 변경·원문 비교 → 복사·저장 → 실제 파일 재디코딩 및 manifest read-back. 최종 PASS. 실행 Python은 C:/Users/홍성민/AppData/Roaming/uv/python/cpython-3.14.7-windows-x86_64-none/python.exe, Pillow는 ../kidstoon/tmp/pylibs를 읽기 전용 사용.
+- 실행한 검증: PowerShell UTF-8 Python stdin 실행, Python3.14.7/Pillow13.0.0. 복사 전 file 경로·기존 전체36장 metadata·기존 bbox/alpha 규칙 확인 → in-memory manifest 변경·원문 비교 → 복사·저장 → 실제 파일 재디코딩 및 manifest read-back. 최종 PASS. 실행 Python은 ~/AppData/Roaming/uv/python/cpython-3.14.7-windows-x86_64-none/python.exe, Pillow는 ../kidstoon/tmp/pylibs를 읽기 전용 사용.
 - 보존 증거: 미대상 manifest 15개 JSON 원문 각각 바이트 동일·15개 WebP 동일·비대상 보호 파일145개 SHA-256 보존. 원문15블록을 원래 순서로 LF 하나로 연결한 SHA-256 전후 동일: 2d3d0c7447c8fa27060e915813db95969cebfa6241d00ed13e6b5236e41e4fe5.
 - manifest SHA-256: 전 2b4b7dd0d6f0e3a565cea8535ca80bba7c07cec64056fae9a0601253501fe5bc → 후 14534dcc5bf6ea21ce905e08df29946c28d640d056106f691e0775387d9f781d. UTF-8 BOM 없음·2칸·LF·마지막 개행 유지.
 - 최종 읽기 검증: 변경된21개 블록과 최상위3값을 baseline-2.json의 기존 원문 값으로 역치환하면 변경 전 manifest 전체 SHA-256과 정확히 일치. 나머지 항목·키 순서·형식의 바이트 보존을 재확인. 보고서·인수인계 UTF-8 한글 정상 및 깨진 문자 없음 확인(초기 Python stdin 보고서 인코딩 손실은 직접 UTF-8 패치로 교정).

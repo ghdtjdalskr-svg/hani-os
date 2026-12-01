@@ -28,7 +28,7 @@
 
 ## 다음 담당에게
 
-- 다음 행동: Edge 실행이 가능한 환경에서 `node scripts/hani-banners-203-ui.test.mjs C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"` 전체 실행. 게시판 390px 및 다섯 화면 1440/390 결과를 확인하고 남는 overflow 요소는 새 진단으로 판단.
+- 다음 행동: Edge 실행이 가능한 환경에서 `node scripts/hani-banners-203-ui.test.mjs ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"` 전체 실행. 게시판 390px 및 다섯 화면 1440/390 결과를 확인하고 남는 overflow 요소는 새 진단으로 판단.
 - 승인 경계: 이번 요청은 개발 수정이며 commit·열차 후보·merge·배포 승인이 아님.
 - Notion: 현황판 읽기 성공. 배너 작업 카드 `3f6c527570748130bf81c3507fc84e5f`에 착수 요약 추가 시 자동 승인 검토가 `MCP tool call requires approval, but approval policy is never`로 거절. 갱신 대기: 위 원인/CSS/진단 변경, Node 회귀 PASS, 실제 Edge EPERM·UI 미검증, 미커밋·v202 유지, 다음 Edge 전체 재실행 및 이 인수인계 링크.
 - CURRENT/DECISIONS 및 다른 담당 기록은 수정하지 않음.

@@ -53,7 +53,7 @@
   - hani-navigation-state-ui.test.mjs: BLOCKED — 동일, UI assertion 미도달.
   - hani-goal-progress-ui.test.mjs: BLOCKED — 동일, 선행 closure/allowlist 검사는 실행됐으나 UI assertion 미도달.
   - hani-nav-groups.test.mjs: PASS — nav groups, speaker coverage/rotation/bridge, collapse aria and layout contract.
-- 실행 명령: `& 'C:\Users\홍성민\AppData\Local\Programs\nodejs\node.exe' scripts/<위 UI 파일> 'C:\Users\홍성민\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs' 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'`. nav-groups는 같은 Node로 인자 없이 실행.
+- 실행 명령: `& '~\AppData\Local\Programs\nodejs\node.exe' scripts/<위 UI 파일> '~\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs' 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'`. nav-groups는 같은 Node로 인자 없이 실행.
 - 추가 검증 PASS: 수정 mjs 2파일 node --check, git diff --check, hani-navlogin.test.mjs 35건(Cloud-before-entry/retry/guards/logout races/memory auth/lifecycle/aliases/design picker).
 - 추가 실행 증거: Node vm으로 **실제 unlockLoginGate 및 monthlyReportRenderBoard 원문**을 synthetic DOM에 실행. 구형 setup의 inert 잔류 → canonical unlock의 inert/class/ARIA/body 잠금 해제 및 quarterly/annual/monthly onclick의 panel/ARIA/navigation persistence 전환 PASS. 브라우저 렌더링/실제 클릭 검증 대체로 주장하지 않음.
 - Notion: 현황판 읽기 성공. 계획 append는 자동 승인 검토가 **MCP tool call requires approval, but approval policy is never**로 거절. 저장/read-back 미완료; 최종 요약도 로컬에 갱신 대기로 보존. 반복 쓰기/권한 우회 없음.

@@ -144,7 +144,7 @@ if (!browserOnly) {
 if (!nodeOnly) test('actual browser: route lazy loading, dates, archive, modal, themes, AA, storage, layouts and screenshots', async () => {
   fs.mkdirSync(out,{recursive:true});
   const args=process.argv.slice(2).filter(a=>!a.startsWith('--'));
-  const pw=args[0]||process.env.HANI_PLAYWRIGHT||'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+  const pw=args[0]||process.env.HANI_PLAYWRIGHT||`${process.env.USERPROFILE}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`;
   const {chromium}=await import(pathToFileURL(pw).href);
   const browser=await chromium.launch({headless:true,executablePath:args[1]||process.env.HANI_BROWSER_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
   const server=http.createServer((req,res)=>{

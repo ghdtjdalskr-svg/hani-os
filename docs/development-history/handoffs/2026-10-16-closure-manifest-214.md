@@ -80,7 +80,7 @@ supabase functions deploy hani-deploy-bridge --project-ref qmgikfdwjzmhkwadycxk 
 - 실제 branch/worktree: `hani/closure-manifest-214` / `cl214`. 시작·종료 HEAD 모두 `b449d48ed6cf15b8ba53ce9a3eac3177a915ee1b`.
 - 대표님 승인: origin/main 병합, main 계약 2.0.9/25MB 파일 보존, manifest/PWA 경로 및 기존 실패 2건 수정, 지정 검사와 PWA 임시 병합/build/원복. **새 커밋·버전 증가 금지 유지.** push·PR·서버 배포·main 반영 없음.
 - 확인 main: `ed65047c0bac75de37634f72b60955bff7978920`(PR #275). GitHub `GET git/ref/heads/main`과 local origin/main 일치 확인. main index/JS는 v2.9.213, 원래 cl214의 v2.9.212를 임의 증가시키지 않음. 운영 화면 read-back은 미실행.
-- **원래 cl214의 main 병합은 환경 차단으로 미완료.** `git fetch origin`은 외부 Git 관리 경로의 `FETCH_HEAD`, `git merge --no-commit origin/main`은 `ORIG_HEAD.lock` 쓰기 권한 거부. Git 관리 경로는 `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/cl214`, 허용 쓰기 범위는 cl214 내부뿐이다. 승인 요청/우회·원래 `.git` 포인터 변경 없음.
+- **원래 cl214의 main 병합은 환경 차단으로 미완료.** `git fetch origin`은 외부 Git 관리 경로의 `FETCH_HEAD`, `git merge --no-commit origin/main`은 `ORIG_HEAD.lock` 쓰기 권한 거부. Git 관리 경로는 `~/Documents/HANI_OS_DEV/.git/worktrees/cl214`, 허용 쓰기 범위는 cl214 내부뿐이다. 승인 요청/우회·원래 `.git` 포인터 변경 없음.
 - 원본을 훼손하지 않고 허용 범위 안의 `artifacts/closure-manifest-214/followup-work`에 shared clone을 만들고, 원본의 **refs/remotes/origin/main**을 명시적으로 가져와 최신 main을 실제 `git merge --no-commit --no-ff origin/main`로 검증했다. 충돌 없음, main 결합 index tree `6608bea0f57f2ca56ced7bae829c49dc06edc099`. 임시 clone의 병합 성공을 원래 worktree의 병합 완료로 보고하지 않는다.
 - CODEMAP release-center owner/의존 경로 확인, 세부 허용 경로·테스트 anchor는 실제 함수에서 확인. 다른 담당 파일을 root에 병합/덮어쓰지 않고 요청 범위 패치만 남김.
 

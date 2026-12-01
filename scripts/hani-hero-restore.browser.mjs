@@ -11,7 +11,7 @@ const files=['hani-ui-v02992.js','hani-design-system.css','hani-context-remote-v
 const report={phase,base:'925d9e181564770594d2e1a98fa5bc1d59433914',sourceHashes:Object.fromEntries(files.map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')])),status:'running',views:[],screenshots:[],errors:[]};
 let env;
 try{
- env=await localBrowser(process.env.HANI_PLAYWRIGHT||'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs',process.env.HANI_BROWSER||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe');
+ env=await localBrowser(process.env.HANI_PLAYWRIGHT||`${process.env.USERPROFILE}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`,process.env.HANI_BROWSER||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe');
  const {page,origin}=env;page.on('pageerror',e=>report.errors.push(e.message));
  if(!before)await remote217BrowserEntropy(page);
  if(before)for(const file of files)await page.route('**/'+file+'?*',r=>r.fulfill({status:200,body:withoutHeroRestore(file,fs.readFileSync(file,'utf8')),contentType:file.endsWith('.css')?'text/css':'text/javascript'}));

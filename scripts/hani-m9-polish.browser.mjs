@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import inverse from './hani-m9-polish-source.cjs';
 const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'artifacts/m9-polish');
-const modulePath=process.argv[2]||'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+const modulePath=process.argv[2]||`${process.env.USERPROFILE}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`;
 const {chromium}=await import(pathToFileURL(modulePath).href);
 const server=http.createServer((req,res)=>{
   const uri=decodeURIComponent(new URL(req.url,'http://fixture').pathname),f=path.resolve(root,'.'+(uri==='/'?'/index.html':uri));

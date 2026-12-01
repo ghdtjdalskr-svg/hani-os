@@ -29,7 +29,7 @@
 - main/Pages/Production read-back·Candidate/build/One-Pass/HINA: 요청 범위 밖, 미실행. 로컬 표시/cache2.9.232·마지막 script `hani-launch-greeting.js` 보존.
 - 데이터·저장소·Cloud/schema 영향: runtime CSS 한 줄 외 운영 원문 불변, write 경로 변경0.
 - Notion: 대표님 명시 금지로 미갱신; 공유할 요약은 이 문서에 보존.
-- Git: `git -c core.autocrlf=false add -- <수정6+인수인계+선택한 보고서/증거>` 1회가 `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/t233b/index.lock: Permission denied`로 실패(exit128). commit 미실행, 시작 HEAD c026b63 유지. 재시도/우회/직접 index 조작 없음. 원문 snapshot/tar와 기존 미추적 browser 결과는 stage 대상으로 지정하지 않음. push/PR/main/배포 없음.
+- Git: `git -c core.autocrlf=false add -- <수정6+인수인계+선택한 보고서/증거>` 1회가 `~/Documents/HANI_OS_DEV/.git/worktrees/t233b/index.lock: Permission denied`로 실패(exit128). commit 미실행, 시작 HEAD c026b63 유지. 재시도/우회/직접 index 조작 없음. 원문 snapshot/tar와 기존 미추적 browser 결과는 stage 대상으로 지정하지 않음. push/PR/main/배포 없음.
 
 ## 다음 담당에게
 

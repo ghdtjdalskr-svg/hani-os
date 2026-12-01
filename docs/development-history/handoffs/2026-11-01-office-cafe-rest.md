@@ -4,7 +4,7 @@
 
 - 갱신: 2026-11-01 KST / 담당: Codex 단독 / 검토 및 실제 브라우저: 요청문에서 지정한 후속 검토자.
 - 상태: 미커밋 변경 검토 대기. 최종 수치와 전체 검사 목록은 `artifacts/office-cafe/REPORT.md` 참조.
-- worktree: `C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/office-cafe`
+- worktree: `~/Documents/HANI_OS_DEV_CLAUDE/office-cafe`
 - branch: `.git/HEAD` 직접 읽기로 `hani/office-cafe-rest` 확인. base: `c7b2c202eb9eed0d2ebc7449525c1d913ddf8ebf`.
 - 승인 근거: 성민 대표님 이번 요청의 카페 배경·동선·휴식 스케줄 변경 범위. Git subprocess와 브라우저 금지, commit/push/merge/버전/Notion/저장소·Cloud 변경 금지.
 - 기준선: 로컬 index 2.9.245. 원격 main 최신성과 운영 실제 JS 로딩은 요청 제한으로 미확인. Git·브라우저 우회 없음.

@@ -13,7 +13,7 @@ import {localBrowser} from './hani-contrast-audit.mjs';
 const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'artifacts/remote-219');
 fs.mkdirSync(out,{recursive:true});
 if(process.argv.includes('--node-only')){await verifyRemoteCardNode();console.log('PASS remote-media219 Node; browser controls/AA/overflow NOT RUN');process.exit(0)}
-const deps=process.argv[2]||'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+const deps=process.argv[2]||`${process.env.USERPROFILE}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`;
 const exe=process.argv[3]||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const before=process.argv.includes('--before'),phase=before?'before':'after';
 const report={phase,status:'RUNNING',cases:[],contrast:[],actions:[],errors:[],consoleErrors:[],externalStubs:[]};

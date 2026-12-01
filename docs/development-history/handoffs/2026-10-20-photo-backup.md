@@ -24,7 +24,7 @@
 
 ### 실행한 검증
 
-명령의 Node/Playwright는 `C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies` 아래 `node/bin/node.exe`, `node/node_modules/playwright/index.mjs`. 브라우저는 `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`. 가상 데이터/폴더이며 실사용 계정·폴더에 접근하지 않음.
+명령의 Node/Playwright는 `~/.cache/codex-runtimes/codex-primary-runtime/dependencies` 아래 `node/bin/node.exe`, `node/node_modules/playwright/index.mjs`. 브라우저는 `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`. 가상 데이터/폴더이며 실사용 계정·폴더에 접근하지 않음.
 
 | 명령 | 결과 |
 |---|---|

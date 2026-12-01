@@ -15,7 +15,7 @@
       "fail": 1,
       "skipped": 0,
       "failures": [
-        "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-219.test.mjs"
+        "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-219.test.mjs"
       ],
       "classification": "pre-existing: identical .hani-office-name AA text contrast failure on fixed HEAD"
     },
@@ -583,7 +583,7 @@
       "fail": 1,
       "skipped": 0,
       "failures": [
-        "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-219.test.mjs"
+        "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-219.test.mjs"
       ]
     }
   ],

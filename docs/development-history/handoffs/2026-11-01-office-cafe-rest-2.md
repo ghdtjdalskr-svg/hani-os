@@ -3,7 +3,7 @@
 ## 작업 식별
 
 - 갱신: 2026-11-01 KST / 담당: Codex 단독 / 상태: 진행 중.
-- worktree: `C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/office-cafe`, branch `hani/office-cafe-rest`.
+- worktree: `~/Documents/HANI_OS_DEV_CLAUDE/office-cafe`, branch `hani/office-cafe-rest`.
 - 시작 SHA: `9f2eb8ea2a9ad5e64594f5afac27f7db3bb4d123`. 로컬 origin/main: `9e441b99b21e64d028218ef846800f9a37af7314`, 시작 HEAD에 병합됨. 원격 최신성은 GitHub 연결 실패로 미확인.
 - 승인 근거: 대표님 Task finish cafe and breaks. cold full daily plan <400ms, 로비 4석 점유 개선, 옥상 유지, 전체 office 실패 a/b/c 분석·실제 회귀 수정·엄격한 기대값 교정.
 - 범위: 기존 `hani-office-live.js`, places 데이터, 관련 테스트, `artifacts/office-cafe/REPORT-2.md`와 재현 증거. CODEMAP living-office 확인, 세부 스케줄 anchor CODEMAP_MISS이므로 실제 owner 검색.

@@ -15,8 +15,8 @@ const restore217=process.argv.includes('--restore-217');
 const root=path.resolve(import.meta.dirname,'..'),out=path.resolve(root,process.env.HANI_REMOTE_CARD_OUTPUT||(restore217?'artifacts/hero-restore':'artifacts/remote-card-224'));
 const lum=c=>c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
 if(process.argv.includes('--node-only')){await verifyRemoteCardNode();process.exit(0)}
-const deps=process.env.HANI_PLAYWRIGHT||'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
-const git=process.env.HANI_GIT_PATH||'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/git/cmd/git.exe';
+const deps=process.env.HANI_PLAYWRIGHT||`${process.env.USERPROFILE}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`;
+const git=process.env.HANI_GIT_PATH||`${process.env.USERPROFILE}/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/git/cmd/git.exe`;
 const sharp=createRequire(pathToFileURL(deps))('sharp');
 const geometryOnly=process.argv.includes('--geometry-only');
 const selected=restore217?['movie','investment','study']:['reading','investment','exercise','geminiReports'];

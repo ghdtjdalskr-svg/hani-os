@@ -46,7 +46,7 @@
 
 ### Git / 공유 상태
 
-- `git add -- <지정 12개 파일>` 시도: 실제 Git 관리 경로 `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/join/index.lock`에 Permission denied. 현 writable root 밖이며 .git은 읽기 전용이다. 권한 우회·main 수정·reset·merge/rebase 없음.
+- `git add -- <지정 12개 파일>` 시도: 실제 Git 관리 경로 `~/Documents/HANI_OS_DEV/.git/worktrees/join/index.lock`에 Permission denied. 현 writable root 밖이며 .git은 읽기 전용이다. 권한 우회·main 수정·reset·merge/rebase 없음.
 - `git commit --only -m "fix(staff): register Daon and Yoonseul as joined staff" -- <지정 12개 파일>`도 시도했으나 add가 불가능해 새 인수인계 파일이 Git 미등록 pathspec으로 실패. 커밋 성공으로 기록하지 않음. 최종 `git diff --check` PASS.
 - 커밋·push 완료 아님. 변경 파일은 이 worktree에 보존. 서윤/허용 환경에서 지정 파일만 add/commit 후 push 필요. PR 없음.
 - Notion: 개발 게시판 착수 카드 생성 후 읽기 확인 완료. https://app.notion.com/p/401c527570748146b04ee257ee296597 . 최종 결과 insert_content는 자동 승인 검토가 `MCP tool call requires approval, but approval policy is never`로 거절. 완료 결과·blocker·검증 근거 및 카드 상태 변경은 미반영이며, 위 결과와 원문 링크를 서윤이 갱신해야 한다. 탑승 대기/완료로 표시하지 않음.
@@ -56,7 +56,7 @@
 
 - 먼저 읽을 파일·관련 함수: 본 문서, organization rows/people/renderOverview, archive 신규 두 사람 정의와 page header, main team/teamMeta/teamCard. board의 personaMap/selectAuthors는 변경 없이 사용.
 - 다음 한 가지 행동: 서윤이 이 worktree의 지정 파일을 커밋·push하고 허용 환경에서 아래 브라우저·기존 보존 검사를 재실행한 뒤 열차에 탑승. 본사 redesign 변경과 기능 충돌은 담당 세션에서 확인.
-- 브라우저 재실행 공통 인자: `"C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs" "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"`.
+- 브라우저 재실행 공통 인자: `"~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs" "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"`.
 - 재실행: `node scripts/hani-newstaff-215.test.mjs <공통 인자>`, `node scripts/hani-character-archive-integration.test.cjs <공통 인자>`, `node scripts/hani-staff-floors-214.test.mjs <공통 인자>`, organization preview server 기동 후 `node scripts/check-organization-hub.mjs <공통 인자>`. archive-ui는 기존 runner가 argv를 읽지 않으므로 `NODE_PATH=<runtime node_modules>`와 `HANI_QA_CHROME=<Edge exe>`로 기존 테스트를 실행. office219는 `OFFICE_SOFT=1`로 원본 그대로 재실행하고 기존 v230/v231 충돌을 먼저 확인.
 - 함께 배포할 Edge Function·설정·순서: 없음.
 - blocker: Git 관리 경로 쓰기 권한 없음, 원격 main 최신성 네트워크 확인 불가, Edge/Git child process 제한, 기존 office219 v230/v231 oracle 충돌. 새 데이터·배포 승인 요청 없음.
@@ -107,7 +107,7 @@
 
 - desk fixture 2개는 `hani/train-231:artifacts/desk-mascots/{runtime-plan,placements}.json` Git 객체와 각각 전체 bytes 동일(2/2).
 - 실제 브라우저 시도: desk 기본 실행, history·ocr·settings·theme 및 newsroom에 `<playwright index.mjs> <Edge exe>`, office에 `--browser <playwright index.mjs> <Edge exe>` 전달. 전부 `browserType.launch: spawn EPERM`. ocr/settings/theme/office/newsroom는 고정 Git 입력으로 선행 검사를 통과시킨 뒤에도 같은 Edge 차단을 확인. 실화면·스크린샷·클릭·AA/layout는 미검증.
-- 공통 브라우저 인자: `"C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs" "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"`.
+- 공통 브라우저 인자: `"~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs" "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"`.
 - 직접 명령 로그: `artifacts/join-daon-yoonseul/test-maintenance/direct-*.log`; 보조 Node/브라우저 로그: `frozen-*.log`; 객체 검증: `git-object-verification.json`.
 - 데이터·Storage·Cloud·schema·운영 코드·버전/cache·본사 장면 소유 파일: 이번 수정 없음. 기존 입사 runtime 5개는 작업 시작 SHA-256 그대로이며 index는 HEAD 원문과 전체 bytes 동일. 실제 운영 데이터는 사용하지 않음.
 - 버전 증가, package build, One-Pass, 독립 HINA, main 병합·Pages·운영 read-back: 테스트/fixture 전용 변경으로 N/A. 실제 Edge 검사는 차단으로 미검증이며 N/A나 PASS로 취급하지 않음.
@@ -122,7 +122,7 @@
 ### Git·공유 최종 상태
 
 - 최종 syntax 7/7, fixture JSON 3/3, 변경 전 runtime 5개 SHA-256 및 index 전체 bytes, `git diff --check` PASS. 본사 scene 파일과 office 테스트는 office219 중앙 baseline wiring 외 변경 없음. building206의 변경도 조직 명부 보존 입력 wiring뿐이며 17명 장면 계약은 유지.
-- 지정 11파일(테스트/중앙 helper 7개 + fixture 3개 + 본 문서)만 `git add -- ...` 실행했으나 `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/join/index.lock: Permission denied`로 실패.
+- 지정 11파일(테스트/중앙 helper 7개 + fixture 3개 + 본 문서)만 `git add -- ...` 실행했으나 `~/Documents/HANI_OS_DEV/.git/worktrees/join/index.lock: Permission denied`로 실패.
 - `git commit --only -m "test: refresh v231 preservation and approved staff join fixtures" -- <같은 11파일>` 시도도 신규 fixture 3개가 미등록 pathspec이어서 실패. 실제 HEAD `55556fd95a2915efffb8608fbeb7a964d676a1ca` 유지. **이번 보수는 미커밋·미push**, 다른 담당 산출물은 staging하지 않음. 권한 우회·별도 Git 관리 경로 생성·merge/rebase 없음.
 - Notion 최종 결과 insert_content도 자동 승인 검토가 `MCP tool call requires approval, but approval policy is never`로 거절. 착수/완료 요약·본 절 링크·상태 변경은 미반영이며 read-back 완료가 아님. 허용 환경에서 HANI-74 카드 갱신 필요.
 - blocker: Git 관리 경로 쓰기 제한, Node Git/Edge spawn EPERM, 원격 main 네트워크 조회 실패, Notion 자동 승인 거절. 대표님께 새 데이터/배포 승인을 요청할 사안은 없음.

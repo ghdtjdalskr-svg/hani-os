@@ -19,7 +19,7 @@
 - Edge: artifacts/theme-thaw/browser.mjs <runtime playwright index.mjs> <Edge exe>. 1280×900/390×900 ×4시점 8조건 PASS, PNG20장. 실제 6×4 computed 토큰·protected storage/state·수동 적용·ESC/포커스 확인. browser-status.json·closure.json에 파일/identity.
 - 티저/갱신/발표 write0, 직접 적용2기존키. 화면 이동/스크롤은 기존 navigation key 저장 유지·별도 기록. hani_os_life_v23/internal version/Cloud/schema/migration 불변.
 - 이미지: image_gen에 승인 B참조 전달2회, 가로/정사각 WebP2개(276064B). 프롬프트 imagegen-prompts.md. 새 runtime JS/CSS/HTML0·JSON1·그림2.
-- Git add exit128: C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/theme-thaw/index.lock 쓰기 거절. commit 불가, push/PR/merge 없음.
+- Git add exit128: ~/Documents/HANI_OS_DEV/.git/worktrees/theme-thaw/index.lock 쓰기 거절. commit 불가, push/PR/merge 없음.
 - Notion 착수 저장/read-back 성공: https://app.notion.com/p/412c52757074819f874be81f1520ea5a. 후속 갱신은 자동 승인 검토 never 거절로 대기. 게시판 탑승 대기로 바꾸지 않음(push 금지·미커밋).
 - 표시/cache2.9.280 유지. main 병합/Pages/실제 운영 JS/기능 read-back은 수행 없음. Candidate package/One-Pass/HINA N/A.
 
