@@ -26,17 +26,19 @@ test("#attendanceBoard mounts before #homeActions and stylesheet loads after han
   assert.match(mainJs, /function renderHome\(\)\s*\{[\s\S]{0,200}window\.HaniAttendanceBoard\?\.render\(\)/);
 });
 
-test("#attendanceBoard desktop and mobile CSS order rules fit between summary cards and Life Market", () => {
+test("#attendanceBoard desktop and mobile CSS order rules put it after the dialogue card, above Life Market, with the calendar cards below (owner request 2026-12-01)", () => {
   // Read only the 2.9.304 dashboard order block; older order rules earlier in the file are superseded by it.
   const fullCss = readRepoFile("hani-design-system.css");
   const dsCss = fullCss.slice(fullCss.indexOf("UI Polish 1 (11/15, 11/17, 11/20)"));
   const attCss = readRepoFile("hani-attendance-board.css");
 
   const desktopLowerOrder = Number(dsCss.match(/#app #home>\.home-lower-grid\{order:(-?\d+)\}/)?.[1]);
+  const desktopDialogueOrder = Number(dsCss.match(/#app #home>\.home-dialogue-shell\{order:(-?\d+)\}/)?.[1]);
   const desktopControlsOrder = Number(dsCss.match(/#app #home>\.home-source-controls\{order:(-?\d+)\}/)?.[1]);
   const desktopMarketOrder = Number(dsCss.match(/#app #home>\.life-market-head\{order:(-?\d+)\}/)?.[1]);
 
-  assert.equal(desktopLowerOrder, -25);
+  assert.equal(desktopLowerOrder, -14);
+  assert.equal(desktopDialogueOrder, -27);
   assert.equal(desktopControlsOrder, -23);
   assert.equal(desktopMarketOrder, -20);
 
@@ -45,7 +47,9 @@ test("#attendanceBoard desktop and mobile CSS order rules fit between summary ca
   const mobileTodayTitleOrder = Number(mobileSection.match(/#app #home>\.home-today-title\{order:(-?\d+)\}/)?.[1]);
   const mobileMarketOrder = Number(mobileSection.match(/#app #home>\.life-market-head\{order:(-?\d+)\}/)?.[1]);
 
-  assert.equal(mobileMonthlyOrder, -26);
+  assert.equal(mobileMonthlyOrder, -14);
+  const mobileDialogueOrder = Number(mobileSection.match(/#app #home>\.home-dialogue-shell\{order:(-?\d+)\}/)?.[1]);
+  assert.equal(mobileDialogueOrder, -27);
   assert.equal(mobileTodayTitleOrder, -24);
   assert.equal(mobileMarketOrder, -20);
 
@@ -53,16 +57,16 @@ test("#attendanceBoard desktop and mobile CSS order rules fit between summary ca
   assert.ok(desktopAttMatch, "Desktop #app #home > #attendanceBoard order rule must exist");
   const desktopAttOrder = Number(desktopAttMatch[1]);
   assert.ok(
-    desktopAttOrder > desktopLowerOrder && desktopAttOrder < desktopControlsOrder && desktopAttOrder < desktopMarketOrder,
-    `Desktop #attendanceBoard order (${desktopAttOrder}) must sit below .home-lower-grid (${desktopLowerOrder}) and above .home-source-controls (${desktopControlsOrder}) / .life-market-head (${desktopMarketOrder})`
+    desktopAttOrder > desktopDialogueOrder && desktopAttOrder < desktopControlsOrder && desktopAttOrder < desktopMarketOrder && desktopMarketOrder < desktopLowerOrder,
+    `Desktop #attendanceBoard order (${desktopAttOrder}) must sit below .home-dialogue-shell (${desktopDialogueOrder}), with .home-lower-grid (${desktopLowerOrder}) below Life Market, and above .home-source-controls (${desktopControlsOrder}) / .life-market-head (${desktopMarketOrder})`
   );
 
   const mobileAttMatch = attCss.match(/@media \(max-width: 700px\) \{\s*#app #home > #attendanceBoard \{\s*order:\s*(-?\d+);/);
   assert.ok(mobileAttMatch, "Mobile @media (max-width: 700px) #app #home > #attendanceBoard order rule must exist");
   const mobileAttOrder = Number(mobileAttMatch[1]);
   assert.ok(
-    mobileAttOrder > mobileMonthlyOrder && mobileAttOrder < mobileTodayTitleOrder && mobileAttOrder < mobileMarketOrder,
-    `Mobile #attendanceBoard order (${mobileAttOrder}) must sit below .home-monthly-check-card (${mobileMonthlyOrder}) and above .home-today-title (${mobileTodayTitleOrder}) / .life-market-head (${mobileMarketOrder})`
+    mobileAttOrder > mobileDialogueOrder && mobileAttOrder < mobileTodayTitleOrder && mobileAttOrder < mobileMarketOrder && mobileMarketOrder < mobileMonthlyOrder,
+    `Mobile #attendanceBoard order (${mobileAttOrder}) must sit below .home-dialogue-shell (${mobileDialogueOrder}), with .home-monthly-check-card (${mobileMonthlyOrder}) below Life Market, and above .home-today-title (${mobileTodayTitleOrder}) / .life-market-head (${mobileMarketOrder})`
   );
 });
 
