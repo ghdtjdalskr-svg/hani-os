@@ -4960,25 +4960,31 @@
     if(bubbleSelection&&(bubbleSelection.drama||bubbleSelection.ownerEvent||!actionRunning(actor))){const speaker=actors.get(bubbleSelection.speaker);return (speaker?.dataset.name||actor.dataset.name)+' · '+actor.querySelector('.hani-office-status').dataset.full+' · '+bubbleSelection.line}
     return actor.dataset.name+' · '+statusNames[actor.dataset.status]+' · '+actor.querySelector('.hani-office-status').dataset.full;
   }
+  // A bubble without a staff owner (barista counter, queen frame) sits above this element.
+  let bubbleAnchor=null;
+  function baristaSpot(id){const npc=actors.get('npc-barista-'+id);return npc&&!npc.hidden?npc:baristaButton}
+  function anchorBubble(element){bubbleAnchor=element;actorBubble.hidden=false;fitBubble()}
+  // Keep the tail under the speaker when the bubble is pushed in from the map edge.
+  function tailBubble(center,width){actorBubble.style.setProperty('--bubble-tail',Math.round(Math.max(16,Math.min(width-34,center-8)))+'px')}
   function fitBubble(follow=false){
     const cached=actorBubble.officeFollow,personNow=actors.get(bubblePerson);
     if(follow){
       if(actorBubble.hidden||!cached||cached.person!==bubblePerson||!personNow?.officePosition)return;
       const [x,y]=personNow.officePosition,dy=(y-cached.position[1])*cached.height/100,left=Math.max(4,Math.min(cached.width-cached.bw-(cached.pcBox?6:4),cached.left+(x-cached.position[0])*cached.width/100)),above=(cached.pcBox?.top??0)+dy-cached.bh-6,top=cached.pcBox?(above>=4?above:cached.pcBox.bottom+dy+6):Math.max(4,Math.min(cached.height-cached.bh-4,cached.top+dy));
-      if(actorBubble.style.left!==left+'px')actorBubble.style.left=left+'px';if(actorBubble.style.top!==top+'px')actorBubble.style.top=top+'px';return;
+      if(actorBubble.style.left!==left+'px'){actorBubble.style.left=left+'px';tailBubble(cached.left+(x-cached.position[0])*cached.width/100+cached.bw/2-left,cached.bw)}if(actorBubble.style.top!==top+'px')actorBubble.style.top=top+'px';return;
     }
     if(actorBubble.hidden)return;
     // Fix PC shrink-to-fit width before the existing read batch; moving the slot must not rewrap its text.
     const compact=matchMedia('(max-width:600px)').matches;actorBubble.style.width=compact?'':'max-content';
-    const person=actors.get(bubblePerson),floor=map.getBoundingClientRect?.();
+    const person=bubblePerson===null?bubbleAnchor:actors.get(bubblePerson),floor=map.getBoundingClientRect?.();
     if(actorBubble.dataset.zoom==='true'&&floor?.height)actorBubble.style.setProperty('--bubble-max-height',Math.max(0,floor.height-8)+'px');
-    const bubble=actorBubble.getBoundingClientRect?.(),actor=person?.getBoundingClientRect?building.motion.stableActorBox(person):null;
+    const bubble=actorBubble.getBoundingClientRect?.(),actor=person?.getBoundingClientRect?person.dataset.person?building.motion.stableActorBox(person):person.getBoundingClientRect():null;
     if(!floor?.width||!bubble?.width||!actor)return;
     const left=Math.max(4,Math.min(floor.width-bubble.width-(compact?4:6),actor.left-floor.left+actor.width/2-bubble.width/2));
     const pcBox=compact?null:person.officeBubbleBox,above=(pcBox?.top??actor.top-floor.top)-bubble.height-6;
     const top=pcBox?(above>=4?above:pcBox.bottom+6):Math.max(4,Math.min(floor.height-bubble.height-4,actor.top-floor.top-bubble.height-6));
     actorBubble.officeFollow={person:bubblePerson,position:person.officePosition?.slice()||[0,0],left:actor.left-floor.left+actor.width/2-bubble.width/2,top:actor.top-floor.top-bubble.height-6,width:floor.width,height:floor.height,bw:bubble.width,bh:bubble.height,pcBox};
-    actorBubble.style.left=left+'px';actorBubble.style.top=top+'px';
+    actorBubble.style.left=left+'px';actorBubble.style.top=top+'px';tailBubble(actor.left-floor.left+actor.width/2-left,bubble.width);
   }
   function closeBubble(clearPending=true,explicit=false){
     if(explicit){
@@ -4988,7 +4994,7 @@
       // the next 100ms resident sample can immediately reopen the same bubble.
       const clock=building.residents.clock(new Date());root.officeTrioBeat=clock.day+'|'+Math.floor(clock.seconds/120);
     }
-    clearBubbleTimer();affinityRow.hidden=true;affinityFloat.hidden=true;bubbleSerial++;bubblePerson=null;bubbleSelection=null;if(clearPending)pendingTap=null;actorBubble.hidden=true;for(const actor of actors.values())actor.dataset.speaking='false';fitStatusLabels();
+    clearBubbleTimer();affinityRow.hidden=true;affinityFloat.hidden=true;bubbleSerial++;bubblePerson=null;bubbleAnchor=null;bubbleSelection=null;if(clearPending)pendingTap=null;actorBubble.hidden=true;for(const actor of actors.values())actor.dataset.speaking='false';fitStatusLabels();
     if(baristaAwake){baristaAwake=false;updateBarista()}
   }
   function updateBubbleSprite(actor,automatic){
@@ -5103,7 +5109,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     updateQueenFrame();if(queenFrame.hidden)return;
     closeBubble();lastBubbleTap=Date.now();autoBubbleEntry=false;
     bubbleSprite.hidden=true;actorBubble.dataset.zoom='false';actorBubble.officeFollow=null;
-    syncBubbleMeta(null);setBubbleText(queenFrame.title);profileLink.hidden=true;actorBubble.style.left='4px';actorBubble.style.top='4px';actorBubble.hidden=false;
+    syncBubbleMeta(null);setBubbleText(queenFrame.title);profileLink.hidden=true;anchorBubble(queenFrame);
     const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial){bubbleTimer=null;closeBubble()}},bubbleDuration());
   };
   queenFrame.onkeydown=event=>{if(event.key==='Escape')closeBubble()};
@@ -5130,7 +5136,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     syncBubbleMeta(null);setBubbleText(clock.night?'은하 · 야간 카페 · '+(waking?'앗, 회장님! 졸지 않았어요… 커피 드릴게요.':baristaNightLines[baristaNightTap++%baristaNightLines.length]):'바리스타 이슬 · '+(matchMedia('(max-width:600px)').matches?'카페운영':'카페 운영 중')+' · '+baristaLines[baristaTap++%baristaLines.length]);
     const id=clock.night?'eunha':'iseul',result=affinity.tap(id,event);
     showAffinity(id,result);if(result?.line)setBubbleText((clock.night?'은하 · 야간 카페':'바리스타 이슬 · 카페 운영 중')+' · '+result.line);
-    profileLink.hidden=true;actorBubble.style.left='4px';actorBubble.style.top='4px';actorBubble.hidden=false;
+    profileLink.hidden=true;anchorBubble(baristaSpot(id));
     const serial=++bubbleSerial,duration=bubbleDuration();queueBubbleTimer(()=>{
       if(serial!==bubbleSerial)return;
       bubbleTimer=null;
@@ -5628,7 +5634,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
         if(speaker&&!speaker.hidden||barista&&!baristaButton.hidden){
           root.officeKidsVisitLine=key;
           const selection={speaker:visit.line.id,name:visit.line.name,line:visit.line.text,kidsVisit:true,ownerEvent:true};
-          if(barista){closeBubble();bubbleSelection=selection;syncBubbleMeta(null);setBubbleText(visit.line.name+' · '+visit.line.text);bubbleSprite.hidden=true;actorBubble.dataset.zoom='false';actorBubble.officeFollow=null;profileLink.hidden=true;actorBubble.style.left='4px';actorBubble.style.top='4px';actorBubble.hidden=false;const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial)closeBubble()},2200)}
+          if(barista){closeBubble();bubbleSelection=selection;syncBubbleMeta(null);setBubbleText(visit.line.name+' · '+visit.line.text);bubbleSprite.hidden=true;actorBubble.dataset.zoom='false';actorBubble.officeFollow=null;profileLink.hidden=true;anchorBubble(baristaSpot(visit.line.id));const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial)closeBubble()},2200)}
           else showBubble(speaker,selection,2200,true);
         }
       }
@@ -5640,7 +5646,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
         const id=chat.staffChat[line.speaker+'Id'],speaker=actors.get(id),barista=['iseul','eunha'].includes(id);
         if(speaker&&!speaker.hidden||barista&&!baristaButton.hidden){
           root.officeStaffChatLine=key;const selection={speaker:id,name:chat.staffChat[line.speaker],line:line.text,staffChat:true,ownerEvent:true};
-          if(barista){closeBubble();bubbleSelection=selection;syncBubbleMeta(null);setBubbleText(selection.name+' · '+line.text);bubbleSprite.hidden=true;actorBubble.dataset.zoom='false';actorBubble.officeFollow=null;profileLink.hidden=true;actorBubble.style.left='4px';actorBubble.style.top='4px';actorBubble.hidden=false;const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial)closeBubble()},2200);fitStatusLabels()}
+          if(barista){closeBubble();bubbleSelection=selection;syncBubbleMeta(null);setBubbleText(selection.name+' · '+line.text);bubbleSprite.hidden=true;actorBubble.dataset.zoom='false';actorBubble.officeFollow=null;profileLink.hidden=true;anchorBubble(baristaSpot(id));const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial)closeBubble()},2200);fitStatusLabels()}
           else showBubble(speaker,selection,2200,true);
         }
       }
