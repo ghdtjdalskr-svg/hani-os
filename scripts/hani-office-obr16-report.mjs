@@ -96,7 +96,7 @@ powershell -NoProfile -File scripts/hani-office-obr16-metrics.ps1
 
 - 시작 원격 main 조회는 프록시 연결 실패로 최신성 미확인. 로컬 origin/main 캐시 \`d6a88bc\`와 base \`d4b3659\` 확인. 자동 merge/rebase 없음. 현재 표시 상수/캐시 \`2.9.234\`, 마지막 index JS \`hani-launch-greeting.js\`는 변경하지 않았다. 실제 운영 로딩 확인으로 간주하지 않는다.
 - Risk NORMAL 기능 개발이다. 버전 증가는 배포 담당 범위여서 미변경. Candidate Freeze/package/One-Pass/HINA/Preview 승인·main/Pages/Production read-back은 요청 범위 밖으로 N/A·미실행. 실제 Android/Cloud도 미검증.
-- **로컬 커밋 미완료:** 명시한 한 작업 파일만 \`git add -- hani-office-live.js\` 시도했으나 \`C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/o235/index.lock: Permission denied\`. staged0·commit 미실행·HEAD \`d4b3659\` 유지. 권한 변경/대체 index/우회/push 없음. [실제 오류](obr16-git-add.log).
+- **로컬 커밋 미완료:** 명시한 한 작업 파일만 \`git add -- hani-office-live.js\` 시도했으나 \`~/Documents/HANI_OS_DEV/.git/worktrees/o235/index.lock: Permission denied\`. staged0·commit 미실행·HEAD \`d4b3659\` 유지. 권한 변경/대체 index/우회/push 없음. [실제 오류](obr16-git-add.log).
 - push·PR·Notion은 이번 명세의 명시적 금지로 미실행. 타 작업 untracked는 보존했다. 다음 담당은 보고서/결과의 명시한 범위만 쓰기 가능한 Git 환경에서 로컬 커밋하고 browser 결과를 확인한다.
 - Runtime SHA256: \`${runtimeSha256}\`. [전체 identity/최종 파일별 검증](obr16-results.json), [한국어 -o](obr16-o.txt), [인수인계](../../docs/development-history/handoffs/2026-10-29-office-obr16.md).
 `);

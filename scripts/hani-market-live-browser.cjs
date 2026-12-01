@@ -80,7 +80,7 @@ let stage='private-input',browser;
     for(const el of document.querySelectorAll('body *'))if(!el.closest('#assetMarket')&&['fixed','sticky'].includes(getComputedStyle(el).position))el.style.visibility='hidden';
     const banner=document.createElement('p');banner.textContent='개발 검증 · 실제 수집 시세 · 수량 1주 가상 계좌 · 운영 미반영';banner.style.cssText='padding:12px;background:#fff2d5;color:#7c510b';document.getElementById('assetMarket').prepend(banner);
   });
-  const artifacts='C:/Users/홍성민/Documents/HANI_OS_DEV/artifacts';
+  const artifacts=`${process.env.USERPROFILE}/Documents/HANI_OS_DEV/artifacts`;
   await page.locator('#assetMarket').screenshot({path:path.join(artifacts,'toss-market-live-cache.png')});
   await page.setViewportSize({width:390,height:844});await page.waitForFunction(()=>document.querySelector('#marketChart svg')?.viewBox.baseVal.width<=400);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);

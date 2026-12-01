@@ -1,5 +1,5 @@
 // Overlays Korean text on the empty-balloon comic and writes assets/hani-ilbo/005-comic.webp + a PNG preview.
-const sharp = require('C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');
+const sharp = require(`${process.env.USERPROFILE}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp`);
 const fs = require('node:fs');
 const boxes = JSON.parse(fs.readFileSync('docs/drafts/comic-ilbo005-boxes.json', 'utf8'));
 const draft = JSON.parse(fs.readFileSync('docs/drafts/hani-ilbo-005-draft.json', 'utf8').replace(/^\uFEFF/, ''));

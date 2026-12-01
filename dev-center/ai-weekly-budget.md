@@ -10,7 +10,7 @@
 
 ## 로컬 도우미
 Node 설치 상태에서 프로젝트 폴더 기준 `node scripts/hani-ai-budget-bridge.mjs serve`.
-Codex CLI 진입점을 찾지 못하면 `HANI_CODEX_ENTRY`에 설치된 `@openai/codex/bin/codex.js` 절대 경로를 지정한다. 이 PC는 `C:/Users/홍성민/AppData/Local/Programs/nodejs/node_modules/@openai/codex/bin/codex.js`로 실제 조회 확인.
+Codex CLI 진입점을 찾지 못하면 `HANI_CODEX_ENTRY`에 설치된 `@openai/codex/bin/codex.js` 절대 경로를 지정한다. 이 PC는 `~/AppData/Local/Programs/nodejs/node_modules/@openai/codex/bin/codex.js`로 실제 조회 확인.
 현재 계정을 한 번 수집: `node scripts/hani-ai-budget-bridge.mjs collect`.
 Claude statusline JSON stdin 수집: `node scripts/hani-ai-budget-bridge.mjs claude-statusline`.
 검증된 요약 입력: `node scripts/hani-ai-budget-bridge.mjs import <summary.json>`.
