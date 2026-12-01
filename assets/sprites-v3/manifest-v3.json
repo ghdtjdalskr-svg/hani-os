@@ -3114,7 +3114,7 @@
       "sourceSha256": "3bb3d6ae85c88f08d96eb9169d7dd9999367c058aa26e55f9abf3b4d0cc21a06",
       "sourceRowSplit": 627,
       "sourceGapSamples": 0,
-      "identityReference": "C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/comic/assets/comic-trial/ceo-frog-sheet-v1.png",
+      "identityReference": "~/Documents/HANI_OS_DEV_CLAUDE/comic/assets/comic-trial/ceo-frog-sheet-v1.png",
       "atlas": [
         1152,
         1536
