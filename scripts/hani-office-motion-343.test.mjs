@@ -99,7 +99,7 @@ test('an empty floor still has passing props', () => {
 test('nobody shares a seat, seats are used sitting, and the drawing limit holds', () => {
   const places = new Map();
   for (const day of ['2026-12-02', '2026-12-05']) for (let s = 32400; s < 86400; s += 60) {
-    for (const floor of scene.snapshot(at(day, s), { chairmanPresent: false }).floors) {
+    for (const floor of scene.snapshot(at(day, s), { chairmanPresent: true }).floors) {
       assert.equal(floor.overflow, 0, day + ' ' + s + ' hides someone on ' + floor.id);
       const used = new Set();
       for (const p of floor.people) {
@@ -111,10 +111,11 @@ test('nobody shares a seat, seats are used sitting, and the drawing limit holds'
           if (p.id !== 'mir') assert.equal(p.pose, 'sitting', p.id + ' stands on ' + id);
         }
         if (p.placeId) places.set(p.placeId, (places.get(p.placeId) || 0) + 1);
+        if (p.id === 'seongmin') assert.doesNotMatch(p.placeId || '', /-creative$|^(stretch|sunset)-roof$/, 'the chairman takes up a new place');
       }
     }
   }
-  for (const id of ['studio-creative', 'library-creative', 'cinema-creative', 'treadmill-creative', 'lounge-creative', 'window-creative', 'stretch-roof', 'sunset-roof']) assert.ok(places.get(id), id + ' is never visited');
+  for (const id of ['studio-creative', 'library-creative', 'cinema-creative', 'treadmill-creative', 'lounge-creative', 'stretch-roof', 'sunset-roof']) assert.ok(places.get(id), id + ' is never visited');
 });
 
 test('people change floors only by elevator or stairs', () => {
@@ -123,6 +124,21 @@ test('people change floors only by elevator or stairs', () => {
     const a = anchors.get(leg.from), b = anchors.get(leg.to);
     if (a && b && a.floor !== b.floor) assert.ok(['elevator', 'stairs'].includes(a.type) && a.type === b.type, leg.from + ' > ' + leg.to);
   }
+});
+
+test('everyone can leave the desk, and every group scene still happens', () => {
+  // A route that passes too close to a colleague's desk is refused, which once kept seven people at their desks all day.
+  const left = new Set(), staff = new Set(), groups = new Set();
+  for (const day of ['2026-11-30', '2026-12-01', '2026-12-02']) for (let s = 32400; s < 86400; s += 60) {
+    for (const floor of scene.snapshot(at(day, s), { chairmanPresent: true }).floors) for (const p of floor.people) {
+      if (p.id === 'seongmin' || p.id === 'mir') continue; // Mir stays at the station by design.
+      staff.add(p.id);
+      if (p.home && floor.id !== p.home) left.add(p.id);
+      if (/^group-/.test(p.placeId || '') && p.state === 'AT_PLACE') groups.add(p.placeId);
+    }
+  }
+  assert.deepEqual([...staff].filter(id => !left.has(id)), [], 'never left their floor');
+  assert.deepEqual([...groups].sort(), ['group-evening-cinema', 'group-lounge-teatime', 'group-naeun-fitness', 'group-terrace-lunch']);
 });
 
 test('an NPC gives way by walking, never by jumping', () => {
