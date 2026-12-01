@@ -80,4 +80,15 @@ function readOnly(args){
  if(args[0]==='rev-parse'&&args.length===2)return reference(args[1]);
  throw Error('Unsupported read-only repository query: '+args[0]);
 }
+// Each release layer wraps the layer below and asks it several times, so answers multiply per release.
+// Refs and files are fixed while a test process runs: remember each layer's fixed ref answers once.
+function memoized(fn){
+ const saved=new Map();
+ return function(input){
+  const key=typeof input==='string'?input:Array.isArray(input)&&(input[0]==='merge-base'||input[0]==='rev-parse')?JSON.stringify(input):null;
+  if(key===null||arguments.length!==1)return fn.apply(this,arguments);
+  if(!saved.has(key))saved.set(key,fn.call(this,input));return saved.get(key);
+ };
+}
 module.exports={read,commit,resolve,reference,tree,object,history,changedFiles,readOnly,baseline:'49096deb9ca99790c48106bbff7ec275273b1b52'};
+for(const name of ['readOnly','reference']){let installed=memoized(module.exports[name]);Object.defineProperty(module.exports,name,{enumerable:true,configurable:true,get:()=>installed,set:fn=>{installed=memoized(fn)}});}
