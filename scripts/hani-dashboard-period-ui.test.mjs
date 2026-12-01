@@ -43,7 +43,8 @@ try{
    console.log('startup diagnostic:',await page.evaluate(async()=>{const result=await dataHubRuntime?.refresh();return {status:result?.status,reason:result?.reason,month:result?.month}}));
   }
   await page.waitForFunction(()=>dataHubRuntime?.peek().status==='VERIFIED',{},{timeout:3000});
-  assert((await page.locator('#dataHubPeriod').innerText()).includes('2026-09'));
+  await page.locator('.home-source-detail > summary').click(); // The long texts are folded; open them like a user.
+ assert((await page.locator('#dataHubPeriod').innerText()).includes('2026-09'));
   assert((await page.locator('#dataHubPeriodHelp').innerText()).includes('데이터 삭제'));
   assert.equal(await page.evaluate(()=>dataHubRuntime.peek().asOf),await page.evaluate(()=>today()));
   if(!process.argv.includes('--startup')){
