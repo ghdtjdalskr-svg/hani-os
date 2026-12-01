@@ -191,6 +191,34 @@ test('the children have varied actions and stay on safe spots', () => {
   assert.ok(kinds['kid-suyeon'].size >= 7, [...kinds['kid-suyeon']].join());
 });
 
+test('the children walk to their next pose, even when the clock steps back', () => {
+  // Runs the page's own display step for one child.
+  const start = source.indexOf('      let targetPos=state.position,effectiveWalking'), end = source.indexOf('      // Resident pets: a far target', start);
+  const stamp = source.split('\n').find(line => line.includes('if(person.companion)actor.officeCompanionAt='));
+  assert.ok(start > 0 && end > start && stamp);
+  const step = new Function('state', 'actor', 'person', 'nowMs', 'building', 'activeFloor', 'reduced', 'wasVisible',
+    source.slice(start, end) + stamp + ';return {position:targetPos,walking:effectiveWalking,pose:effectivePose,facing:effectiveFacing};');
+  const person = { id: 'kid-suyeon', companion: true, kid: true }, t0 = 1_000_000;
+  const from = [51, 40], target = [51, 80]; // Two open spots in the 4F corridor.
+  for (const v of [from, target]) assert.ok(scene.residents.companionSafe('4f', v, true));
+  for (const ticks of [[100, 100], [100, -3, 103]]) {
+    const actor = { officePosition: from, officeCompanionAt: t0, dataset: { walking: 'false', facing: 'left' } };
+    let now = t0, biggest = 0, shown = null;
+    for (let i = 0; i < 400 && (!shown || shown.walking); i++) {
+      now += ticks[i % ticks.length];
+      shown = step({ floor: '4f', position: target, walking: false, facing: 'left', pose: 'sitting', artPose: 'wave' }, actor, person, now, { residents: scene.residents }, '4f', false, true);
+      biggest = Math.max(biggest, px(actor.officePosition, shown.position));
+      if (shown.walking) assert.match(shown.pose, /^walk-/);
+      actor.officePosition = shown.position;
+      actor.dataset.walking = String(shown.walking);
+      actor.dataset.facing = shown.facing;
+    }
+    assert.ok(biggest > 5 && biggest <= 26, 'one step was ' + Math.round(biggest) + 'px');
+    assert.ok(px(actor.officePosition, target) < 1, 'the child did not arrive');
+    assert.equal(shown.pose, 'wave');
+  }
+});
+
 test('the scene director only displays things', () => {
   const start = source.indexOf('const showMoves='), end = source.indexOf('return {update};', start), part = source.slice(start, end);
   assert.ok(start > 0 && end > start);

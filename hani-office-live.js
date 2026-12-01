@@ -5796,19 +5796,24 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       if(!state){delete actor.officePetFloor;delete actor.officeKidReaction;delete actor.officeCompanionAt;if(wasVisible){actor.hidden=true;clearMotion(actor);if(bubblePerson===person.id)closeBubble();changed=true}continue}
       const prior=actor.officeResidentState;
       let targetPos=state.position,effectiveWalking=state.walking,effectiveFacing=state.facing,effectivePose=state.artPose||state.pose,effectiveMotion=state.motion;
-      if(person.companion&&wasVisible&&!reduced&&actor.officePosition&&actor.officeCompanionAt!=null&&!state.artPose){
-        const dt=(nowMs-actor.officeCompanionAt)/1000;
-        if(dt>=0&&dt<=1){
+      // The kids also walk to where their next pose starts; the pose itself shows once they arrive.
+      if(person.companion&&wasVisible&&!reduced&&actor.officePosition&&actor.officeCompanionAt!=null&&(person.kid||!state.artPose)){
+        // One page tick can ask twice, the second time with a clock that is a few milliseconds earlier.
+        const elapsed=(nowMs-actor.officeCompanionAt)/1000,dt=Math.max(0,elapsed);
+        if(elapsed>=-1&&elapsed<=1){
           const slewed=building.residents.slew(activeFloor,actor.officePosition,state.position,dt,!!person.kid);
+          // No time has passed: someone on the way keeps the walk that is already showing.
+          const onTheWay=dt<=0&&actor.dataset.walking==='true'&&slewed.position!==state.position;
           if(slewed.blocked){actor.officeSlewBlocked??=nowMs;if(nowMs-actor.officeSlewBlocked<4000)targetPos=actor.officePosition;else{targetPos=state.position;delete actor.officeSlewBlocked}}else{delete actor.officeSlewBlocked;targetPos=slewed.position}
-          if(slewed.moved){
+          if(slewed.moved||onTheWay){
             if(!effectiveWalking){
               effectiveWalking=true;
               const jitter=(building.residents.seed('walk-phase|'+person.id)%100)/100,wave=(nowMs/1000+jitter)*9;
               effectivePose=Math.floor((nowMs/1000+jitter)*4)%2?'walk-a':'walk-b';
               effectiveMotion={bob:-Math.abs(Math.sin(wave))*(person.id==='kid-suyeon'?2.8:person.id==='kid-suhyeon'?1.8:2),lean:Math.sin(wave)*1.2,spin:0};
             }
-            if(Math.abs(slewed.dx)>=4)effectiveFacing=slewed.dx<0?'left':'right';
+            if(onTheWay)effectiveFacing=actor.dataset.facing||effectiveFacing;
+            else if(Math.abs(slewed.dx)>=4)effectiveFacing=slewed.dx<0?'left':'right';
           }
         }
       }
@@ -5823,7 +5828,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
         }else delete actor.officePetTarget;
       }
       if(person.pet)actor.officePetAt=nowMs;
-      if(person.companion)actor.officeCompanionAt=nowMs;
+      if(person.companion)actor.officeCompanionAt=nowMs<actor.officeCompanionAt&&actor.officeCompanionAt-nowMs<=1000?actor.officeCompanionAt:nowMs;
       const walking=String(effectiveWalking),moved=!actor.officePosition||actor.officePosition[0]!==targetPos[0]||actor.officePosition[1]!==targetPos[1],turned=!prior||actor.dataset.facing!==effectiveFacing,posed=!prior||actor.dataset.pose!==effectivePose;
       if(person.pet&&effectivePose==='sleep'&&(!wasVisible||prior?.pose!=='sleep'))clearMotion(actor);
       if(!wasVisible){actor.hidden=false;changed=true}
