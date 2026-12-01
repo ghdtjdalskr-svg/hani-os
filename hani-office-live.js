@@ -4469,6 +4469,8 @@
     if(shiftCurveCache.size>=64)shiftCurveCache.delete(shiftCurveCache.keys().next().value);
     shiftCurveCache.set(key,curve);return curve;
   }
+  // The waiting side is chosen once per post and kept while the handover plays, so a passer-by cannot move the waiting NPC back and forth.
+  const shiftSides=new Map();
   function residentShiftHandover(person,day,wallSeconds,clock,occupied=[]){
     if(!person.post)return null;
     const pair=shiftHandoverPairs.find(p=>p.post===person.post);if(!pair)return null;
@@ -4480,7 +4482,9 @@
       const at=q.position||(q.seat&&[q.seat.x,q.seat.y]);
       return at&&Number.isFinite(at[0])&&Number.isFinite(at[1])&&Math.hypot((pt[0]-at[0])*(art?.width||1672)/100,(pt[1]-at[1])*(art?.height||941)/100)<90;
     });
-    const useAlt=isOccupied(pair.wait)&&!isOccupied(pair.waitAlt);
+    const sideKey=day+'|'+shift.time,side=shiftSides.get(pair.post),keep=side?.key===sideKey&&wallSeconds>=side.at&&wallSeconds-side.at<=3;
+    const useAlt=keep?side.useAlt:isOccupied(pair.wait)&&!isOccupied(pair.waitAlt);
+    shiftSides.set(pair.post,{key:sideKey,at:wallSeconds,useAlt});
     const wait=useAlt?pair.waitAlt:pair.wait;
     const enterClear=useAlt&&pair.altEnterClear?pair.altEnterClear:pair.enterClear;
     const postClear=useAlt&&pair.altPostClear?pair.altPostClear:pair.postClear;
@@ -4519,6 +4523,53 @@
     }
     return {id:person.id,name:person.name,sprite:person.sprite,pet:false,floor:'1f',anchor,position,point,walking,facing,pose,scene,handover:{key:day+'|'+shift.time+'|'+pair.post,role:isIn?'in':'out',phase}};
   }
+  // Short NPC rounds: rest, walk to a nearby clear spot, look around, walk back.
+  // Memory only. A blocked NPC waits where it is, so nobody jumps; a gap over 3s (a hidden page) starts again at the post.
+  const npcRounds=new Map(),npcTargets=new Map();
+  function npcReach(anchor,post,id){
+    const key=id+'|'+anchor.id+'|'+anchor.floor;if(npcTargets.has(key))return npcTargets.get(key);
+    const w=art.width/100,h=art.height/100,found=[];
+    // Leave room around every other NPC's own spots.
+    const homes=residentPeople.filter(p=>!p.pet&&p.id!==id).flatMap(p=>p.places[anchor.floor]||[]).map(residentSpot).filter(a=>a&&a.id!==anchor.id).map(a=>a.visual);
+    // Counter staff stay behind their counter and only take a few side steps.
+    if(post)found.push([-20,0],[20,0]);
+    else for(const r of [230,180,140,100,70])for(const [x,y]of [[0,-1],[0,1],[-1,0],[1,0],[-.7,-.7],[.7,-.7],[-.7,.7],[.7,.7]]){
+      const dx=x*r,dy=y*r;if(found.some(p=>Math.hypot(p[0]-dx,p[1]-dy)<60))continue;
+      let ok=true;for(let d=0;ok&&d<=r;d+=4)ok=residentSafe(anchor.floor,[anchor.x,anchor.y],[anchor.visual[0]+x*d/w,anchor.visual[1]+y*d/h],false);
+      if(ok&&homes.every(p=>Math.hypot((anchor.visual[0]-p[0])*w+dx,(anchor.visual[1]-p[1])*h+dy)>=130))found.push([dx,dy]);
+    }
+    npcTargets.set(key,found);return found;
+  }
+  function npcRound(person,day,nowMs,wallSeconds,floor,anchor,occupied){
+    // Stops, floors and shifts change on the quarter hour (a shift handover starts 3 minutes early), so be home before it and settle after it.
+    const hour=wallSeconds/3600,beatLeft=900-wallSeconds%900,goHome=beatLeft<(person.post?215:80),settle=beatLeft>860;
+    const key=day+'|'+floor+'|'+anchor.id,post=!!person.post,w=art.width/100,h=art.height/100,targets=npcReach(anchor,post,person.id);
+    if(!targets.length||hour>=1&&hour<7)return npcRounds.delete(person.id),null;
+    let s=npcRounds.get(person.id);
+    const pick=n=>residentSeed('npc-round|'+person.id+'|'+key+'|'+n);
+    if(!s||s.key!==key||nowMs<s.at||nowMs-s.at>3000)npcRounds.set(person.id,s={key,at:nowMs,turn:pick(Math.floor(nowMs/60000))%1000,phase:'rest',until:nowMs+(6+pick('first')%25)*1000,x:0,y:0,dist:0,moving:false,facing:null});
+    const dt=(nowMs-s.at)/1000;s.at=nowMs;
+    if(dt>0){
+      s.moving=false;
+      if(goHome&&(s.phase==='go'||s.phase==='stay')){s.to=[0,0];s.phase='back'}
+      if(s.phase==='rest'&&nowMs>=s.until&&!goHome&&!settle){s.turn++;s.to=targets[pick(s.turn)%targets.length];s.phase='go'}
+      else if(s.phase==='stay'&&nowMs>=s.until){s.to=[0,0];s.phase='back'}
+      if(s.phase==='go'||s.phase==='back'){
+        const dx=s.to[0]-s.x,dy=s.to[1]-s.y,left=Math.hypot(dx,dy),step=Math.min(left,dt*(post?18:40)),nx=left?s.x+dx/left*step:s.x,ny=left?s.y+dy/left*step:s.y;
+        const at=[anchor.visual[0]+nx/w,anchor.visual[1]+ny/h],gap=(x,y,q)=>{const p=q.position||(q.seat&&[q.seat.x,q.seat.y]);return p&&q.floor===floor?Math.hypot((x-p[0])*w,(y-p[1])*h):Infinity};
+        const cur=[anchor.visual[0]+s.x/w,anchor.visual[1]+s.y/h];
+        // Moving away from someone is always allowed; moving closer inside the usual gap is not.
+        const clear=post||occupied.every(q=>{const d=gap(at[0],at[1],q);return d>=(q.resident?96:100)||d>=gap(cur[0],cur[1],q)});
+        if(left<.5){s.x=s.to[0];s.y=s.to[1];if(s.phase==='go'){s.phase='stay';s.until=nowMs+(post?4+pick(s.turn+'|s')%6:8+pick(s.turn+'|s')%13)*1000}else{s.phase='rest';s.until=nowMs+(post?100+pick(s.turn+'|r')%81:75+pick(s.turn+'|r')%76)*1000}}
+        else if(clear){s.x=nx;s.y=ny;s.dist+=step;s.moving=true;if(Math.abs(dx)>=4)s.facing=dx<0?'left':'right'}
+        // Someone is standing on the way out: give this walk up and go home later.
+        else if(s.phase==='go'){s.wait=(s.wait||0)+dt;if(s.wait>6){s.wait=0;s.phase='stay';s.until=nowMs+3000}}
+        if(s.moving)s.wait=0;
+      }
+    }
+    if(s.phase==='rest')return null;
+    return {position:[anchor.visual[0]+s.x/w,anchor.visual[1]+s.y/h],walking:s.moving,facing:s.facing,pose:s.moving?'walk-'+(Math.floor(s.dist/(post?14:30))%2?'b':'a'):'standing'};
+  }
   function residentSnapshot(now=new Date(),staff=null,enabled=true,reduced=false,interactions=true){
     if(!enabled||!canon||!art)return [];
     const time=koreaTime(now),clock=residentClock(now),hour=clock.hour,nowMs=now.getTime();
@@ -4539,6 +4590,8 @@
       const seed=residentSeed('office-residents|'+day+'|'+person.id),beat=Math.floor(seconds/900),rhythm=person.pet?residentRhythm(person.id,day,seconds):{beat,elapsed:seconds%900,rest:0},index=sleeping||reduced||stroll||yieldIds?0:(rhythm.beat+(person.pet?seed%spots.length:0))%spots.length;
       const free=p=>!occupied.some(q=>{const at=q.position||(q.seat&&[q.seat.x,q.seat.y]);return q.floor===floor&&at&&Math.hypot((p[0]-at[0])*art.width/100,(p[1]-at[1])*art.height/100)<(q.resident?96:100)});
       const residentFree=p=>!occupied.some(q=>{const at=q.position||(q.seat&&[q.seat.x,q.seat.y]);return q.resident&&q.floor===floor&&at&&Math.hypot((p[0]-at[0])*art.width/100,(p[1]-at[1])*art.height/100)<96});
+      // A person passing by no longer makes a standing NPC vanish; only someone almost on top of them does.
+      const npcCovered=p=>occupied.some(q=>{const at=q.position||(q.seat&&[q.seat.x,q.seat.y]);return q.floor===floor&&at&&Math.hypot((p[0]-at[0])*art.width/100,(p[1]-at[1])*art.height/100)<40});
       const prev=petPrev.get(person.id),validPrev=prev&&prev.day===day&&prev.floor===floor&&nowMs>prev.at&&nowMs-prev.at<=3000;
       const holdStart=validPrev&&!reduced&&!sleeping&&residentSafe(floor,prev.point,prev.position,!!person.pet)&&residentFree(prev.position)?(prev.holdStart??nowMs):null;
       const canHold=holdStart!==null&&nowMs-holdStart<=2500;
@@ -4572,8 +4625,11 @@
         elapsed-=duration;distance+=length;
       }
       const outing=stroll&&boriStrollSample(person,day,stroll,spots,free);
+      const round=!person.pet&&!reduced&&interactions&&!walking&&!yieldIds&&!(person.doze&&clock.sleeping)?npcRound(person,day,nowMs,wallSeconds,floor,anchor,occupied):null;
+      if(round){position=round.position;walking=round.walking;pose=round.pose;if(round.facing)facing=round.facing}
+      else if(!person.pet&&(reduced||walking||yieldIds))npcRounds.delete(person.id);
       if(stroll){if(outing)({position,point,walking,facing,pose,scene,motion}=outing);else {position=anchor.visual;point=[anchor.x,anchor.y];walking=false;pose='sleep';motion=undefined;scene=null}}
-      if(person.pet&&!stroll&&canHold&&!free(prev.position)||!anchor.post&&!free(position)){
+      if(person.pet&&!stroll&&canHold&&!free(prev.position)||!anchor.post&&!round&&(person.pet||walking||yieldIds?!free(position):npcCovered(position))){
         if(canHold){
           holdPrev();
         }else{
