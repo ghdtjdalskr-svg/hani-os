@@ -4521,7 +4521,7 @@
       const at=q.position||(q.seat&&[q.seat.x,q.seat.y]);
       return at&&Number.isFinite(at[0])&&Number.isFinite(at[1])&&Math.hypot((pt[0]-at[0])*(art?.width||1672)/100,(pt[1]-at[1])*(art?.height||941)/100)<90;
     });
-    const sideKey=day+'|'+shift.time,side=shiftSides.get(pair.post),same=side?.key===sideKey,prior=same&&wallSeconds===side.at?side.prior:same&&wallSeconds>side.at&&wallSeconds-side.at<=3?side.useAlt:null;
+    const sideKey=day+'|'+shift.time,side=shiftSides.get(pair.post),same=side?.key===sideKey,prior=same&&wallSeconds===side.at?side.prior:same&&Math.abs(wallSeconds-side.at)<=3?side.useAlt:null;
     const useAlt=prior??(isOccupied(pair.wait)&&!isOccupied(pair.waitAlt));
     shiftSides.set(pair.post,{key:sideKey,at:wallSeconds,useAlt,prior});
     const wait=useAlt?pair.waitAlt:pair.wait;
@@ -4586,8 +4586,8 @@
     if(!targets.length||hour>=1&&hour<7)return npcRounds.delete(person.id),null;
     let s=npcRounds.get(person.id);
     const pick=n=>residentSeed('npc-round|'+person.id+'|'+key+'|'+n);
-    if(!s||s.key!==key||nowMs<s.at||nowMs-s.at>60000)npcRounds.set(person.id,s={key,at:nowMs,turn:pick(Math.floor(nowMs/60000))%1000,phase:'rest',until:nowMs+(6+pick('first')%25)*1000,x:0,y:0,dist:0,moving:false,facing:null});
-    const gap=nowMs-s.at,dt=gap>3000?0:gap/1000;s.at=nowMs;
+    if(!s||s.key!==key||nowMs<s.at-1000||nowMs-s.at>60000)npcRounds.set(person.id,s={key,at:nowMs,turn:pick(Math.floor(nowMs/60000))%1000,phase:'rest',until:nowMs+(6+pick('first')%25)*1000,x:0,y:0,dist:0,moving:false,facing:null});
+    const gap=Math.max(0,nowMs-s.at),dt=gap>3000?0:gap/1000;s.at=Math.max(s.at,nowMs);
     if(dt>0){
       s.moving=false;
       if(goHome&&(s.phase==='go'||s.phase==='stay')){s.to=[0,0];s.phase='back'}
@@ -4613,18 +4613,20 @@
   const npcShown=new Map();
   function npcGlide(id,nowMs,floor,point,target){
     const w=art.width/100,h=art.height/100,old=npcShown.get(id),size=(a,b)=>Math.hypot((a[0]-b[0])*w,(a[1]-b[1])*h);
-    const keep=old&&old.floor===floor&&nowMs>=old.at&&nowMs-old.at<=3000,dt=keep?(nowMs-old.at)/1000:0;
-    const s=keep?old:{floor,at:nowMs,position:target,point,gliding:false,dist:0,facing:null};s.at=nowMs;npcShown.set(id,s);
+    // One page tick can ask twice, the second time with a clock that is a few milliseconds earlier.
+    const keep=old&&old.floor===floor&&nowMs>=old.at-1000&&nowMs-old.at<=3000,dt=keep?Math.max(0,nowMs-old.at)/1000:0;
+    const s=keep?old:{floor,at:nowMs,position:target,point,gliding:false,dist:0,facing:null,pose:'walk-a'};s.at=keep?Math.max(s.at,nowMs):nowMs;npcShown.set(id,s);
     const left=size(s.position,target);
     if(left<=(s.gliding?Math.max(1,90*dt):Math.max(12,60*dt))){s.gliding=false;s.position=target;s.point=point;return null}
-    s.gliding=true;if(dt<=0)return {position:s.position,point:s.point,walking:false,facing:s.facing,pose:'standing'};
+    const started=s.gliding;s.gliding=true;if(dt<=0)return {position:s.position,point:s.point,walking:started,facing:s.facing,pose:started?s.pose:'standing'};
     const straight=Array.from({length:Math.ceil(left/8)},(_,i)=>(i+1)/Math.ceil(left/8)).every(k=>residentSafe(floor,point,[s.position[0]+(target[0]-s.position[0])*k,s.position[1]+(target[1]-s.position[1])*k],false));
     const route=straight?[target]:companionPath(floor,s.position,target);
     if(!route){s.gliding=false;s.position=target;s.point=point;return null}
     let rest=90*dt,cur=s.position;
     for(const p of route){const d=size(cur,p);if(d>rest){cur=[cur[0]+(p[0]-cur[0])*rest/d,cur[1]+(p[1]-cur[1])*rest/d];rest=0;break}rest-=d;cur=p}
     const dx=(cur[0]-s.position[0])*w;s.dist+=size(s.position,cur);if(Math.abs(dx)>=1)s.facing=dx<0?'left':'right';s.position=cur;if(residentSafe(floor,point,cur,false))s.point=point;
-    return {position:cur,point:s.point,walking:true,facing:s.facing,pose:'walk-'+(Math.floor(s.dist/30)%2?'b':'a')};
+    s.pose='walk-'+(Math.floor(s.dist/30)%2?'b':'a');
+    return {position:cur,point:s.point,walking:true,facing:s.facing,pose:s.pose};
   }
   function residentSnapshot(now=new Date(),staff=null,enabled=true,reduced=false,interactions=true){
     if(!enabled||!canon||!art)return [];
@@ -4845,8 +4847,8 @@
     }
     // ctx: {floor, hour, month, blocked, actors:[{id,kind,at:[x,y] in art pixels,walking,state,busy}]}
     function update(now,ctx){
-      if(now<at||now-at>3000||ctx.floor!==floor)begin(now,ctx.floor);
-      at=now;month=ctx.month;
+      if(now<at-1000||now-at>3000||ctx.floor!==floor){begin(now,ctx.floor);at=now}
+      else now=at=Math.max(at,now);month=ctx.month;
       const byId=new Map(ctx.actors.map(a=>[a.id,a])),ready=id=>{const a=byId.get(id);return !!a&&!a.busy};
       // A show ends early when someone leaves, gets busy, or a still scene starts walking.
       acts=acts.filter(s=>now<s.end&&s.cast.every(id=>ready(id)&&(s.walk||!byId.get(id).walking))&&(!s.pair||!byId.get(s.cast[0]).at||!byId.get(s.cast[1]).at||Math.hypot(byId.get(s.cast[0]).at[0]-byId.get(s.cast[1]).at[0],byId.get(s.cast[0]).at[1]-byId.get(s.cast[1]).at[1])<=380));

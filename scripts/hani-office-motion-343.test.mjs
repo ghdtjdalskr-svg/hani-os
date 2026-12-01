@@ -159,6 +159,25 @@ test('an NPC gives way by walking, never by jumping', () => {
   assert.ok(steps > 10000 && moved > 50, steps + ' steps, ' + moved + ' moved');
 });
 
+test('NPCs still walk when one page tick asks twice with slightly different clocks', () => {
+  // The page refreshes the whole floor and then draws the NPCs again with the time saved a moment earlier.
+  for (const [from, to] of [[14 * 3600 + 20 * 60 + 50, 14 * 3600 + 21 * 60 + 20], [18 * 3600 + 19 * 60 + 50, 18 * 3600 + 20 * 60 + 20]]) {
+    const last = new Map(), most = new Map();
+    for (let t = from * 10; t < to * 10; t++) {
+      for (const offset of [7, 0]) {
+        const now = new Date(at('2026-12-02', t / 10).getTime() + offset), staff = scene.snapshot(now, { chairmanPresent: true });
+        for (const p of scene.residents.snapshot(now, staff)) {
+          if (p.pet || p.handover) continue;
+          const before = last.get(p.id);
+          if (before?.floor === p.floor) { const d = px(before.position, p.position); most.set(p.id, Math.max(most.get(p.id) || 0, d)); assert.ok(d <= 20, p.id + ' jumped ' + Math.round(d) + 'px'); }
+          last.set(p.id, { floor: p.floor, position: [...p.position] });
+        }
+      }
+    }
+    assert.ok(most.get('npc-librarian-seoah') > 5, 'the librarian did not move');
+  }
+});
+
 test('the children have varied actions and stay on safe spots', () => {
   const kinds = { 'kid-suhyeon': new Set(), 'kid-suyeon': new Set() };
   for (let t = 36000 * 2; t < 39000 * 2; t++) {
