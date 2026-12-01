@@ -2911,7 +2911,10 @@ html[data-theme="dark"] #app #home .home-dialogue-shell .home-dialogue-speaker{
 #app :is(#investment,#investmentCommittee,#ledger,#newsroom,#monthlyReport,#diet,#exercise,#study,#university,#certificate,#tasks,#calendar,#drive,#work,#aiWork,#aiBudget,#geminiReports,#dev,#settings)>.ds-main-character-banner .ds-main-character-banner__copy{min-height:0!important;padding-top:14px!important;padding-bottom:14px!important;justify-content:center}
 #app :is(#investment,#investmentCommittee,#ledger,#newsroom,#monthlyReport,#diet,#exercise,#study,#university,#certificate,#tasks,#calendar,#drive,#work,#aiWork,#aiBudget,#geminiReports,#dev,#settings)>.ds-main-character-banner .ds-main-character-banner__eyebrow{display:none}
 #app :is(#investment,#investmentCommittee,#ledger,#newsroom,#monthlyReport,#diet,#exercise,#study,#university,#certificate,#tasks,#calendar,#drive,#work,#aiWork,#aiBudget,#geminiReports,#dev,#settings)>.ds-main-character-banner .ds-main-character-banner__scene{position:absolute;inset:0;height:100%}
-#app :is(#investment,#investmentCommittee,#ledger,#newsroom,#monthlyReport,#diet,#exercise,#study,#university,#certificate,#tasks,#calendar,#drive,#work,#aiWork,#aiBudget,#geminiReports,#dev,#settings)>.ds-main-character-banner .ds-main-character-banner__scene img{width:100%;height:100%;object-fit:cover}
+#app :is(#investment,#investmentCommittee,#ledger,#newsroom,#monthlyReport,#diet,#exercise,#study,#university,#certificate,#tasks,#calendar,#drive,#work,#aiWork,#aiBudget,#geminiReports,#dev,#settings)>.ds-main-character-banner .ds-main-character-banner__scene img{width:auto;height:100%;object-fit:cover}
+@media(max-width:700px){
+  #app :is(#investment,#investmentCommittee,#ledger,#newsroom,#monthlyReport,#diet,#exercise,#study,#university,#certificate,#tasks,#calendar,#drive,#work,#aiWork,#aiBudget,#geminiReports,#dev,#settings)>.ds-main-character-banner .ds-main-character-banner__scene img{width:100%}
+}
 
 /* Req 4: Primary button unification to Finish accent tokens (size/padding/radius untouched; protected views excluded) */
 body[data-finish-active] #app .view:not(#investmentIntake):not(#deployment) :is(.btn.primary,.btn.finance,.btn.health),
