@@ -6,11 +6,11 @@ const root=path.resolve(__dirname,'..'),authored='55f3fe64e2b88aa1b39ed503e31336
 const outerFiles=new Map([
  // release-span outer boundaries
  ['scripts/hani-release-span-source.cjs','9613719494f2c1fdff624a67a0c0a11080a7f3468f8d8f4142489b9a22c650c2'],
- ['scripts/hani-release-span-preload.cjs','f09d8d2599862a80166f08a001f2858893ac3dae8d2bac0d7eb26dc7896fc9b4'],
+ ['scripts/hani-release-span-preload.cjs','6c7c508d3c8a4edaa3b8df71bf187a81d99874e0eb3aa4e5a46a1f43bdfe5c0d'],
  ['scripts/hani-release-span-reviewed-input.cjs','ffac85bd77944136050888fdf2dc337ee61b236a302524506267e8aacb90ab19'],
  ['scripts/hani-release-span-update.cjs','e50acf7095cf86a49ce70fcf5f43c4a620229ac3c4fe5065b538e112accfb929'],
- ['scripts/hani-release-span.test.mjs','c0cab4c6cca127dc3eb1dd601ed6781d07ea17cbe2121d7cb24869a76012c3d5'],
- ['scripts/fixtures/release-span-layer.json','e029874253731260e8b988c17980211d3214339bc2bb7945519b753af6ea092a'],
+ ['scripts/hani-release-span.test.mjs','c78534c0f8923fe03d5d1fbcedcee93d682531af49c24967e1da46273261296a'],
+ ['scripts/fixtures/release-span-layer.json','649fcf618c2018792e055584ea65ac0242ba96eec7aba70bcb55e5c9bd68def0'],
  // release-span outer boundaries end
  // tooling328 outer boundaries
  ['scripts/hani-release-328-source.cjs','1850cc844d6e132f59e425549141201f97ac9a7c2c122ee197323ec6fb77c581'],

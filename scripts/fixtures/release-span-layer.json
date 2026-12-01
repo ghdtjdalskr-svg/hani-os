@@ -225,6 +225,10 @@
    "afterSha256": "47e638683ec140f54899b50e74736fc670ef2adf8d98e878381a201b2527a6b9",
    "beforeSha256": "8a4c2a3483f5f1c9ff2eb48f822867cffbf6fb740523bc386ba4a5b8410fa0e3"
   },
+  "scripts/hani-board.test.mjs": {
+   "afterSha256": "f64fc08847c3c812f2743004d69caf06c2e186be6e8f002fbab83ac0454cd292",
+   "beforeSha256": "a522e95f6e43651659d230f5742fdba028b66b048e644ec652c268351715c837"
+  },
   "scripts/hani-ci-scope.mjs": {
    "afterSha256": "b4ff6659e533650f9a8366645103dc7e8d0a6d4ca4a8a8426dddbef55ab7cf53",
    "beforeSha256": "9a94d709062015530425fa1b9dd100a1df5b5250c069a094e61dfa4b3d8bd45a"
