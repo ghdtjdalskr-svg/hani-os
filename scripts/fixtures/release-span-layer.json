@@ -3,14 +3,14 @@
  "layer": "release-span",
  "pins": "3505822d25ea6542a040a9f95ffd55b062876ec2",
  "base": "cb393fb03f5110e7c51e6f318c888719ed6a0b15",
- "release": "09e72f307b072b1895519bade02f9f7b246c84e9",
+ "release": "1dacea4f7538810d1d29d8a2c92413638a93f4d5",
  "files": {
   ".github/workflows/hani-dev-center-gate.yml": {
    "afterSha256": "e030af3ca69992ccda22aa15384c2e6c7cefb42df217e836cb03e910f1e4d261",
    "beforeSha256": "03bc58c7527d3d1754925269543f55b64e95e168bb1071d7d1f0f9d380c469b6"
   },
   "assets/data/hani-history-releases-v1.json": {
-   "afterSha256": "4353a98bb705088f03d782d62a965103785969e726220606e8da167d3c4baeab",
+   "afterSha256": "eea9f90217520a8f91036dcff35eacffa36516b2294a83b8be5d9427538fd727",
    "beforeSha256": "c717f5b6f185f498ac6087613fe9639e3f40ab12ac2f7090cfb74bb20d772853"
   },
   "assets/sprites-v2/arin.webp": {
@@ -46,7 +46,7 @@
    "beforeSha256": "dd0b5705eeb50cbc12172ccbda9f27ab4c6802e3312b8b772bba60d3f56017f1"
   },
   "assets/sprites-v2/manifest.json": {
-   "afterSha256": "14201e20254578abcf766057a42a280bccb90ea6f181155eaea325ad15a34c43",
+   "afterSha256": "113d7b09f5ada89b86f60917fe426b7eddbea52b383c8a6d0a8eca6a61408c03",
    "beforeSha256": "537795f933ac5e3e93d962a40a8ad35fe4c00f9f1789057479e2e5d55e3ce0f8"
   },
   "assets/sprites-v2/minji.webp": {
@@ -134,7 +134,7 @@
    "beforeSha256": "36fc6d41a54e6ed681e225c71aecc55cabad148cb1e3dc2848cda0d1fd95674d"
   },
   "assets/sprites-v3/manifest-v3.json": {
-   "afterSha256": "58d82886f63537aa2d4127cbc71092ea4bdaee62161c731515e02843a031867d",
+   "afterSha256": "3c66cc6a1fb92828e74fae28d9d74eb6a152f4c979112160dee70bef451379bb",
    "beforeSha256": "2b4b7dd0d6f0e3a565cea8535ca80bba7c07cec64056fae9a0601253501fe5bc"
   },
   "assets/sprites-v3/minji.webp": {
@@ -185,12 +185,24 @@
    "afterSha256": "b89f2da89430ca4adde1cde7b08583553e01f77e72a21c96d0e5dcd132e43a83",
    "beforeSha256": "a5f9ee021dbfd155ae4c8896d03d4c0c4a4235a1a72900a58b18edc5c0d6eea5"
   },
+  "dev-center/ai-weekly-budget.md": {
+   "afterSha256": "ef38696adf5eff47c735a3e6cb710838bc10b8f5f7181862b9cd064c4c764c3b",
+   "beforeSha256": "c63797c9eb6fac37af9ba65e2e17c796290480260db3826acae9d3a43398b236"
+  },
+  "dev-center/banner-art-direction-prompts.md": {
+   "afterSha256": "61c11209268e5bf34ef03145307c7a611a520ed63603c1cbfc16ff4957c2de5e",
+   "beforeSha256": "eea0c93adaab1dd34f93b92dd913ff30322ebac4abe00c37beb187819b6a6eaa"
+  },
+  "dev-center/codemap.json": {
+   "afterSha256": "c1210e3c384cf26823702d91cf6960b4ce2478c2a6c8ea39b0bbbd903379784e",
+   "beforeSha256": "c58fb2921f1331e1fa2a089864e52267d6c87546fed0eeabf133b82376af16af"
+  },
   "hani-context-remote-v1.js": {
    "afterSha256": "7f1265a124f1b70325c0f7767833e88cdb7c93e58e37906ea37b2178723f502c",
    "beforeSha256": "93790e91766e2395c718bf25c82211e35c866205104cd98053d99b812caa5741"
   },
   "hani-design-system.css": {
-   "afterSha256": "076ccf400e519a87ea1ba0e828bdba061bd7b226f2683cf6e38b21d4b517a3b0",
+   "afterSha256": "a27cd703efdc08bb9321315e6ce6ddc0e67fbe293efdfff228f352a1bc2a9822",
    "beforeSha256": "41d37e4605ec99c9b811603a577f08a34ee296e80ebcd5235b2a80f403e4d0ef"
   },
   "hani-development-history-v1.js": {
@@ -202,19 +214,19 @@
    "beforeSha256": "69c36af964e17ed3b1ddcd7351772b9cce5e47e0b66fae964b45ebcc47e792a8"
   },
   "hani-main.js": {
-   "afterSha256": "71f2d75f54760dc88bc3cf93fbf7c04de927e36be3f8b41617fe567be7a6ede7",
+   "afterSha256": "156c1bbfe781c6915eef7047982ba8b5cafe5ad6e22e9bc07c1dd0d84b8f2f2b",
    "beforeSha256": "9d4db7e6023199d8bd8859a3b17d3dba6fca9c952f5c4fb50ed029706f29f853"
   },
   "hani-office-live.css": {
-   "afterSha256": "7ca3c22708707c5708cdb32ef044fe2bee0aa1e2d7482509e9d8072860c0a818",
+   "afterSha256": "42955be2d6639245c02de30a4d463d8c4dcb74ac06fd06c32cf0eb90c43b0c07",
    "beforeSha256": "011726cf70e01f363b113185b774d230f35be760bb93ea0427ab52f9784f9cc9"
   },
   "hani-office-live.js": {
-   "afterSha256": "0fa58ffd25a1ccbef909277417122b677b55a24ba73ef9ca27f5ddec42cf4142",
+   "afterSha256": "583c486dcb686a5fb67a2a4d79e2f31266b986c5383b574df47893ac2ad4d180",
    "beforeSha256": "5199152c265f66000c020b99ae0c1db664b2929e8965238176540e631f57bdac"
   },
   "hani-organization-hub.js": {
-   "afterSha256": "05bcb220a28741e8ec4b32a166feb96a63ed41d6a264938812f825f0b74704ca",
+   "afterSha256": "df6555db6c5490a0239fde7c4a06bb1d0e48a55ab70618a428618d9070c57926",
    "beforeSha256": "fce2e2d1284a2511a286c393130f379214cb19c5ab741d96f7119fa1e8dc7fdf"
   },
   "hani-ui-v02992.js": {
@@ -222,20 +234,120 @@
    "beforeSha256": "cd11482ba9f08427ce1a23678f93f92d515db3bddc5a12798e76b311d311eb62"
   },
   "index.html": {
-   "afterSha256": "47e638683ec140f54899b50e74736fc670ef2adf8d98e878381a201b2527a6b9",
+   "afterSha256": "d2f32a1241c1d9ebdc92f06aa95371b24d3d4c0be083ad053992c4c1df428869",
    "beforeSha256": "8a4c2a3483f5f1c9ff2eb48f822867cffbf6fb740523bc386ba4a5b8410fa0e3"
+  },
+  "scripts/check-organization-hub.mjs": {
+   "afterSha256": "ac227e027603ebe0e17ea5d42fa7508df9acd9b5c2e24f1b30dab703949bff7f",
+   "beforeSha256": "bb90600f767e527a24f6a389e20a976e0178d75d59d3f878c9b30da3c689efc5"
+  },
+  "scripts/fixtures/life-282-baseline/hani-main.js": {
+   "afterSha256": "5b7829a95a4c2799c6d064ac59c4863bebb05c014f9a04568fadae9abdebf58d",
+   "beforeSha256": "ef067e9fa7eecd6c7f27c044aa3fd2a14e4e05833174491be2e4e77de40a8c4b"
+  },
+  "scripts/fixtures/life-bundle-layers.json": {
+   "afterSha256": "5b34cc8d47469505fc4bd0ee0e429569d6e09d8d0e71373e9efc541397abe54b",
+   "beforeSha256": "a89a80745f9f00b596b763a1c4c0e562e488260a81d45eeda097d8a6abbe0f98"
+  },
+  "scripts/fixtures/life-bundle-report-refresh.json": {
+   "afterSha256": "34e1b2ee5c854ffa214e43453fd7f2b209dd3558344356569aae05403cfc650c",
+   "beforeSha256": "e8a1432ef23cbffb23eb40db9aac4df6254ab6667a6fba95c1a473075e19c8ad"
+  },
+  "scripts/hani-app-216-audit-edge.mjs": {
+   "afterSha256": "930269e697ba806309859bec3d1db1e67d53359746ac19d64adc81cda82f598a",
+   "beforeSha256": "448460cfdd869fd38f1eb6caf7dac33908a5259772cde997ba989b4e306f999d"
+  },
+  "scripts/hani-app-216-practical-edge.mjs": {
+   "afterSha256": "4ae273e2ebd74b3b03d3547631ea0c7b94a9142e2d9ab976f08f3eb3ecd6eb82",
+   "beforeSha256": "3c1e5c7143953f828f76b2b992e770d63c7ffa63df6e12e1b0701b96b20097f6"
+  },
+  "scripts/hani-attendance-layout.test.mjs": {
+   "afterSha256": "675231c31a90bbf7f98696548f4634dc7f5b1af443f33070211b81ed067ea1bb",
+   "beforeSha256": "592d20545843b94fdba1475728936d44d47b5cb567dac1bdcf9d7298e815efa8"
+  },
+  "scripts/hani-banners-203-ui.test.mjs": {
+   "afterSha256": "fc2f201d0b6f1cfa4f342a37ad9b855b2bdba4ed66acc0a0b549b994029ce1e0",
+   "beforeSha256": "37fb0440d448da343e9b7a7cd0eb3d0a559f438406b191cd599099e130bb25cc"
   },
   "scripts/hani-board.test.mjs": {
    "afterSha256": "f64fc08847c3c812f2743004d69caf06c2e186be6e8f002fbab83ac0454cd292",
    "beforeSha256": "a522e95f6e43651659d230f5742fdba028b66b048e644ec652c268351715c837"
   },
+  "scripts/hani-character-archive-integration.test.cjs": {
+   "afterSha256": "d5bb67b00a3b24a4fb56e8b4394e369262f984a7e6c8ab3aaf07720335653bc6",
+   "beforeSha256": "b5b53d36526c133456b801fcdb6d409b6e9f08d001f8b4604164cdbc9b57e266"
+  },
   "scripts/hani-ci-scope.mjs": {
    "afterSha256": "b4ff6659e533650f9a8366645103dc7e8d0a6d4ca4a8a8426dddbef55ab7cf53",
    "beforeSha256": "9a94d709062015530425fa1b9dd100a1df5b5250c069a094e61dfa4b3d8bd45a"
   },
+  "scripts/hani-dashboard-period-ui.test.mjs": {
+   "afterSha256": "6d07782760670549fc465e7ba287f6492fe8fd171ab08af0974cdfaf023c18ac",
+   "beforeSha256": "73d3531d07e0de18bf9fef5d2477e25e9bb0c4e861e012f80fe7de8ddda13105"
+  },
+  "scripts/hani-earnings-stage-template-patch.mjs": {
+   "afterSha256": "26b8a55622e0d5d4bbe9abce7122688960f81f352a7931f0803ecaa9bb930691",
+   "beforeSha256": "e0e29af50f6694fa3445e8bd13e3c04e9ed52d4714ece81a107a529327053e32"
+  },
+  "scripts/hani-gemini-reports-build.mjs": {
+   "afterSha256": "0e1765d15c476c292a880d94c20a8146cac4b61b18bf178c08890fc4c8ad8d97",
+   "beforeSha256": "51b75f4ae729fb5f7164e8ab1884022e4d3d9d9947d38c570b0d3b91b4dbac90"
+  },
+  "scripts/hani-gemini-reports-build.test.mjs": {
+   "afterSha256": "25a33c9fb7acd032cda7b3a852670e358aba79c6fa7b6c4ddb1097329f8d0467",
+   "beforeSha256": "8bfd07b719b49ce587fbe74a37d0862b6f3a272e5719c6e56f690fa16b9f7792"
+  },
+  "scripts/hani-hero-restore.browser.mjs": {
+   "afterSha256": "19860ed76cbb642a13d3dd0706907d3fe96049507a76e6dd81ab71a7ebd12a21",
+   "beforeSha256": "e5cd91ae1463a2cac0d3597e27019f5bc53dc100d7849ba8f5573657adde8f61"
+  },
+  "scripts/hani-hero-restore.test.mjs": {
+   "afterSha256": "87adc498715b8f6fc65b96c1eefe724a8ff95384884d93a1cdd0972c7faa5b0f",
+   "beforeSha256": "6ecdc9f86622b2e619b11544de06ee3c5c59c763e809b4204fc1742b4da228cd"
+  },
+  "scripts/hani-m9-link.browser.mjs": {
+   "afterSha256": "4f347dd90230e5a8863142b14d7c396baa1f15492cc1604f87ce3911d0f7fa18",
+   "beforeSha256": "e856265f3c50a37a2d2a3936984d4d72dcbcb4f5d267ed5937d45d12c1d8f703"
+  },
+  "scripts/hani-m9-polish.browser.mjs": {
+   "afterSha256": "115d63337271316f03050c41b195fcbad799661479246eb3ba444aedc777c50f",
+   "beforeSha256": "b68a324630da85e3985b7d5ac28565981e6c850c9717970c72fd2e2884827683"
+  },
+  "scripts/hani-market-live-browser.cjs": {
+   "afterSha256": "2a0c0231d2dfc0d341dcb41f99e3024d98378ba0ec7b47a74d0574f3bc203100",
+   "beforeSha256": "85c7b941746ae980342ce94432164357957f4ea1d30c7d958bb7c1fe36f8c416"
+  },
+  "scripts/hani-newsroom-4cut-230.test.mjs": {
+   "afterSha256": "2c89d16ac31ee3b683025cdadb672affcf509e44a28fec42849b3e8e401be41b",
+   "beforeSha256": "8ad52e21d587e4c735eb0a95c1027ebd69a47500c08d93558c03f1d6faaf3832"
+  },
+  "scripts/hani-office-obr15-report.mjs": {
+   "afterSha256": "63c5c2fb2bdc65dfccd1462338086156c94c0275951ccbfeb234a843708ff249",
+   "beforeSha256": "726ccb7a0abfc7d428bd9adbb046808c73633f22b05762e13f92a0cae037d280"
+  },
+  "scripts/hani-office-obr16-report.mjs": {
+   "afterSha256": "e2cc7b7c663b6c29e2c28f1878cb607a95241c825c7325685520eb54bb40a674",
+   "beforeSha256": "975b818d427618e51d4cdcf8fb303b0fda7af977686b99a5fd9a14ba4d255f3f"
+  },
+  "scripts/hani-remote-card-224.test.mjs": {
+   "afterSha256": "501d9f7c53ba54a9a2360e42e5f5f442510a99bf3bdd990869b546bdeda329fb",
+   "beforeSha256": "1173dfb71edc4ff29aba045f4584d53e8c29e744afe94c58c2598d54a1bb2449"
+  },
+  "scripts/hani-remote-media-219.test.mjs": {
+   "afterSha256": "3cb1838e5ebd728628b58be169eedc52a0e1b54aa645ba586af3fb901fe9dd6a",
+   "beforeSha256": "6990534bd18a6b738f9cb13bc100434e2263f89f98ea13f844ccbbb0bbd5ff1e"
+  },
+  "scripts/hani-settings-225.test.mjs": {
+   "afterSha256": "46ba338302e5436c08f2f2586caf033cc40ce50ff8858644749b19a12dfba60a",
+   "beforeSha256": "58fee8a5565c0001f5c685c40bef8f302e4a613dc6de4c3a64538a766a6165d4"
+  },
   "scripts/hani-test-repository-evidence.cjs": {
    "afterSha256": "2178f6dea9e7d69c7b8675f8dafedea24838d24bfb0e2d186fd8ac316905bbc0",
    "beforeSha256": "307503906ef6437164ba9a25e89fdac9b148b8d1e48be48f82b2d0b493ce27e7"
+  },
+  "scripts/hani-ui-203b-ui.test.mjs": {
+   "afterSha256": "ab8e1f8ba9caf11a34c70103acd96f20ab9e4f1d29a68381f0cd148435a6c5be",
+   "beforeSha256": "c1df4d0a95b29469f60106d9aebc4fef66c7c12d9612ed71ffa6192f6bfee872"
   },
   "supabase/config.toml": {
    "afterSha256": "bbe5c3609583fb627d97f4d1d36d5490d254b988b1b4218aa1e78f93d1fa75f3",
@@ -258,6 +370,9 @@
   "scripts/hani-npc-5f.test.mjs": "7e3dd4e82e270c48c9993394863aa17bcd6a09ad36d1a81cc09aeb0e1e3f9a20",
   "scripts/hani-test-current-files.mjs": "809c87db6b86afbda2cb415f02dc7bee7f00a479b5c61b5be48eee67fbfc939a",
   "scripts/hani-weekly-board.test.mjs": "64a9d1ed19e0c4693d8c64a1612945932573aaadc9cd3f79122298b1b31932c5"
+ },
+ "removed": {
+  "scripts/hani-asset-update-browser-smoke.js": "d2f1802bddf7aa48cffe3f482ce9d8a2be951cd1156eb3289934271fb8ec5228"
  },
  "bootstrap": {
   "file": "scripts/hani-release-328-source.cjs",
