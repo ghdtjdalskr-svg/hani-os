@@ -1,0 +1,265 @@
+{
+ "schema": 1,
+ "layer": "release-span",
+ "pins": "3505822d25ea6542a040a9f95ffd55b062876ec2",
+ "base": "cb393fb03f5110e7c51e6f318c888719ed6a0b15",
+ "release": "09e72f307b072b1895519bade02f9f7b246c84e9",
+ "files": {
+  ".github/workflows/hani-dev-center-gate.yml": {
+   "afterSha256": "e030af3ca69992ccda22aa15384c2e6c7cefb42df217e836cb03e910f1e4d261",
+   "beforeSha256": "03bc58c7527d3d1754925269543f55b64e95e168bb1071d7d1f0f9d380c469b6"
+  },
+  "assets/data/hani-history-releases-v1.json": {
+   "afterSha256": "4353a98bb705088f03d782d62a965103785969e726220606e8da167d3c4baeab",
+   "beforeSha256": "c717f5b6f185f498ac6087613fe9639e3f40ab12ac2f7090cfb74bb20d772853"
+  },
+  "assets/sprites-v2/arin.webp": {
+   "afterSha256": "f917d8010d5c379e147929abe9b15fab2572da62c303c7a78697e3c7f353005e",
+   "beforeSha256": "e90899425f98f18224ece4905bd86ab014c84ab301d49328e8e2ca1ffdbbc94d"
+  },
+  "assets/sprites-v2/daon-v2.webp": {
+   "afterSha256": "8ee66b6c8fd2c65f02acc560d64840167d01b4c2c0b0d89e6be1484268ee5dfe",
+   "beforeSha256": "7f083c241a918dee77df8c696404674eac4095572f1ac90ba566ef840ca4cef8"
+  },
+  "assets/sprites-v2/dohyun.webp": {
+   "afterSha256": "062db214b23c7d0ccea51a12a377c57737ade4ad64de9a3de5ddcf96e1c39f3e",
+   "beforeSha256": "b520219ded8073dfc84627cb0c6fc2a56a3e4d57cc08013c1a2942a7a6fffa4b"
+  },
+  "assets/sprites-v2/gaeun.webp": {
+   "afterSha256": "22cf64dcbcec12c06c9c4c662aa6ecb1877f5e03790b71b2776c2de7ed7ff242",
+   "beforeSha256": "e873643590266f0d5e5b87326731232fcef04edc109f5e613165257492ecbbde"
+  },
+  "assets/sprites-v2/hani.webp": {
+   "afterSha256": "118e48790fe3dd7b890d07de5d854af2bbc5e4dd0d4becc3578f0b8f1f9660e1",
+   "beforeSha256": "632f5b94227aab6ed1e79bad01dd68c597860d8e27d45cfb65a64372e2b2e49f"
+  },
+  "assets/sprites-v2/haru.webp": {
+   "afterSha256": "3285656141eec6b06be0a93de7878cf4026b425b61e0908f9da7bc3fdf763e5a",
+   "beforeSha256": "bdaf80779bb980e077524de20bc0649da28e235316dfb91be3e146d660e0cad1"
+  },
+  "assets/sprites-v2/hina.webp": {
+   "afterSha256": "c54f6e8733575e565db797199431355270cefc05c8a73d75d908370aad73a511",
+   "beforeSha256": "d8eb5cea89a41ac962f1d132e696274d08130afd64c09d77e9641c13cc743b0f"
+  },
+  "assets/sprites-v2/jieun.webp": {
+   "afterSha256": "dd8a16fcf094e383ebc8a310b5782d508c286ab5c8fab6660863a133d5905391",
+   "beforeSha256": "dd0b5705eeb50cbc12172ccbda9f27ab4c6802e3312b8b772bba60d3f56017f1"
+  },
+  "assets/sprites-v2/manifest.json": {
+   "afterSha256": "14201e20254578abcf766057a42a280bccb90ea6f181155eaea325ad15a34c43",
+   "beforeSha256": "537795f933ac5e3e93d962a40a8ad35fe4c00f9f1789057479e2e5d55e3ce0f8"
+  },
+  "assets/sprites-v2/minji.webp": {
+   "afterSha256": "644cf824ab1d959e8458290d5f7370bb19c414c4994daeb90187d5a74448e6dc",
+   "beforeSha256": "02b006d01ff62d912d21c583cca098acda7f003852d938dedf1d21848f599bb3"
+  },
+  "assets/sprites-v2/mir.webp": {
+   "afterSha256": "806a256778458b1511e07b3fa820b69c1842ac06fe736f86a844f0ffb45437ea",
+   "beforeSha256": "3e9fcd9c6762288d27c7b851518cf22ce666ea01470d432288d4b53fb0f538b5"
+  },
+  "assets/sprites-v2/naeun.webp": {
+   "afterSha256": "2b408fe4266e071a3167171fe3562dbba649b9f142ab6bf8d6b5aa07b89771c8",
+   "beforeSha256": "915b06261f89366a7358d5fc57a70e3e1d9ae95c7c418e946d54ce8438b69757"
+  },
+  "assets/sprites-v2/seoyun.webp": {
+   "afterSha256": "7b3981e5affc92d76bc17ffee8b9f9aa9dfde049fcb92aad629eb84b25a77267",
+   "beforeSha256": "58f3cbd6884de89dc21575af133c27135ead1e7d4fb85bcbf414998193e3cdd2"
+  },
+  "assets/sprites-v2/serin.webp": {
+   "afterSha256": "9e8d6a93801b891536a9dfdc86c96d17499ee386c761d7e874779b116cd4b74f",
+   "beforeSha256": "4f105ff88ff882ac922215541736de19ec2a401d197cfdbd84da91855cf4d83f"
+  },
+  "assets/sprites-v2/sooyeon.webp": {
+   "afterSha256": "65cb8a0106810e65bf6b2519dd1bacd3f9f829f0c669a2f7de534f374b42d08b",
+   "beforeSha256": "bdb735c27daf03b783665e5b937013ebd7dae9870a4239be6a795c37cb5e247d"
+  },
+  "assets/sprites-v2/sua.webp": {
+   "afterSha256": "18702bbc3d0442a7337de3278d237fc670867d7e8b7c8f3abeb7cf654b84ded0",
+   "beforeSha256": "7b9dd182ccad4df7036fa63f75c3a91429598364e753f02e4e007ba42bb266ba"
+  },
+  "assets/sprites-v2/taeo.webp": {
+   "afterSha256": "6f81658290854ee1eae7b367cecd5970e7405feedabaadf875b7639edeb1f5c2",
+   "beforeSha256": "40cd32235c35fc3a7e72704901ab6853584b60cb75fb7e221a264d2da8347a19"
+  },
+  "assets/sprites-v2/yoonseul-v2.webp": {
+   "afterSha256": "c75dd10733e5882fd1772ac5d0446f6da98de932c6267039188a66e680207224",
+   "beforeSha256": "8303b4be219a140b1448d9a64658e30ae71b9e8e789191511cceaaebf3efe823"
+  },
+  "assets/sprites-v2/yuna.webp": {
+   "afterSha256": "f3fb380220ee62593ff07b812466bda3228bf88c29d08b3949671bd3140bb95f",
+   "beforeSha256": "fbb2cf78ab4eadf8c96ddc39166e4f5b9b7a7109ccbcb42c53aaef181ffb1bd9"
+  },
+  "assets/sprites-v2/yuri.webp": {
+   "afterSha256": "428c55e245d7398acdce19f0342ec2def6b7af6240ecaa58ff27f0bee15d36c4",
+   "beforeSha256": "9c1b131be2b3dbba0c07a00baa9c0479e24af991f6cc35eafd2362092374e7a0"
+  },
+  "assets/sprites-v3/arin.webp": {
+   "afterSha256": "d55e0d1eca65ace6405cf15a186da4e495bf5983f5c01c667006f10af1c507e5",
+   "beforeSha256": "4969d0e2865af14d0c64e4f843df7ed90b735e179c13076644fc4cba4572e94e"
+  },
+  "assets/sprites-v3/daon.webp": {
+   "afterSha256": "d1a2a1f2e296ad440e676b436b9a0e91b1d09669a219d30be080ec88d331131e",
+   "beforeSha256": "6b43681b488994c4ef90223a0c8c71307cc7e229adfb5c77fca858c2d45bf529"
+  },
+  "assets/sprites-v3/dohyun.webp": {
+   "afterSha256": "3ac913a67ef0484615c9b0bf22610cc311b9a3abf8b79868da789947c3a91c39",
+   "beforeSha256": "f81cdb55516009243d1d062309430a468f2413920808293e03875a2751412db7"
+  },
+  "assets/sprites-v3/gaeun.webp": {
+   "afterSha256": "00360f1b43e14da2e927e9d7e4be84c957d92a451e424e9ab05c781842d0601f",
+   "beforeSha256": "7e4674f26a68fcd5c732b9826e286954ab745b16222c47e68a82727b5a5037ed"
+  },
+  "assets/sprites-v3/hani.webp": {
+   "afterSha256": "7eb8d03cc6d6d46bdaa4d81dc396471b5e37cce42aad07d3e7d6bfb7b5a3f0b0",
+   "beforeSha256": "e77e37a56eb1f06c27ace961a2ffe7e169a195cd3e1bf861d185de49b694813f"
+  },
+  "assets/sprites-v3/haru.webp": {
+   "afterSha256": "8a07cc00487cb1bddeaa24df00cacbf35e740b791c0a9bdd669de1ac07cdb237",
+   "beforeSha256": "562c6aae5b3b86fbcd3d14d67a6911a359e25ee87ddbc12982962d028a041f20"
+  },
+  "assets/sprites-v3/hina.webp": {
+   "afterSha256": "97337f3e27d6624208d6c3cb83197cc47ef888881b774d0767beca97c8ad55f9",
+   "beforeSha256": "b97c2b71b5fa7f57c3076f3d85540d91006749bd52508413c1c10ca3daf670fa"
+  },
+  "assets/sprites-v3/hyejin.webp": {
+   "afterSha256": "1bb3d0e4475392af49d8de1ddb9665f99f76de3426cd044ce2fb85d9598d6fc6",
+   "beforeSha256": "005094cd3607ef7537e88a505ae6f1944ffb7522e05e46bf6f1167cbfa1c3f4d"
+  },
+  "assets/sprites-v3/ieum.webp": {
+   "afterSha256": "3000c0b7a3fc7e6b5b4187c595aae593d35a9a40cf35bd8d3f5199d5c1475ba5",
+   "beforeSha256": "c276dec44aeb2c022d32bddf6f3b66f514137dda90106dd54cc34a48e43a0ddf"
+  },
+  "assets/sprites-v3/jieun.webp": {
+   "afterSha256": "a56de4297dc9d902a8a6862d93e2dac3d9feb697cd32d15d93578a95520328b4",
+   "beforeSha256": "36fc6d41a54e6ed681e225c71aecc55cabad148cb1e3dc2848cda0d1fd95674d"
+  },
+  "assets/sprites-v3/manifest-v3.json": {
+   "afterSha256": "58d82886f63537aa2d4127cbc71092ea4bdaee62161c731515e02843a031867d",
+   "beforeSha256": "2b4b7dd0d6f0e3a565cea8535ca80bba7c07cec64056fae9a0601253501fe5bc"
+  },
+  "assets/sprites-v3/minji.webp": {
+   "afterSha256": "7a12bf38fef2a3dce2582ccda5a0191b25381bba8a86e5b178c38246641d3f88",
+   "beforeSha256": "8909fe5ce9bc88debcf4e72a1f257a4e6c8ee5e954d387e2e856dbf45759b96e"
+  },
+  "assets/sprites-v3/mir.webp": {
+   "afterSha256": "db611b47ab65b4e132f3d506a97889a8acfb8d642849dd6ac323f6ad552860c8",
+   "beforeSha256": "07af92d80ca55c5ea665fe8c34f044f05fdb6866ed8c22176df14dbd0414747c"
+  },
+  "assets/sprites-v3/naeun.webp": {
+   "afterSha256": "6b949d7c08506d99cb7cbf3ff9af2f9904d0754cc2758b5a7004611b2849ee92",
+   "beforeSha256": "0d1244531274b381a57320db53144a218640896ca65f5551c70c77b8658feaf9"
+  },
+  "assets/sprites-v3/seoyun.webp": {
+   "afterSha256": "7605eb1eb75ac643c17d2d4183131f5f91204d951c4ab5a97c70a76756f8af28",
+   "beforeSha256": "e5692026264fae69e138584d3be2aef2a93d106b038e79364dcb0868e6533922"
+  },
+  "assets/sprites-v3/serin.webp": {
+   "afterSha256": "af9f41f420e4955a44984787a85312e0f14cdd69ed9f2b6c47e1a5c3dd2b585b",
+   "beforeSha256": "7d4c4bc4b049cb0798722a57dad652c0a004e175b6b27a0adcb46edd6de7ae5a"
+  },
+  "assets/sprites-v3/sooyeon.webp": {
+   "afterSha256": "e31762022466203b88c61c988fadcaddbc0c7a74ea885a34c5f66d73e987edb6",
+   "beforeSha256": "ccea2fb72f74d6e15b2d6133553e7fa04560824c96d053388f64920725e79233"
+  },
+  "assets/sprites-v3/sua.webp": {
+   "afterSha256": "1adb5899d0ad62abfc5892c874badf3daa4d5620586a82288d24a6b8876d2fa8",
+   "beforeSha256": "9804e4ca07922bdf73b10634381b6bd01189444b2852c6d1a413bea1dd28275f"
+  },
+  "assets/sprites-v3/taeo.webp": {
+   "afterSha256": "b832c2ef2dd899bbfe4c76b3febff7bacc258c82780b5a9f8e45bb14f69dd90e",
+   "beforeSha256": "a899de7c97454a6fe5190baaaf1d2773e32f3e643a48d2f2322d29c5f8dac362"
+  },
+  "assets/sprites-v3/yoonseul.webp": {
+   "afterSha256": "b9feef6b7e67a7ce740d17f1a7844711fe4d0884c1c19b0ef0ea3921b018fed1",
+   "beforeSha256": "58af0f4267c1837413806d486cfbe082d9d24f667caeac13f97453b5cd9f7662"
+  },
+  "assets/sprites-v3/yuna.webp": {
+   "afterSha256": "f0f44ffbd30c209ca0ed086026e0ac2379be33686290224c98ab886f39ba57cf",
+   "beforeSha256": "de8883109f74e710746a320dd5587b95ab6564939b4f78cb9bc3b4ce5ae4b22a"
+  },
+  "assets/sprites-v3/yuri.webp": {
+   "afterSha256": "ada58008b27db5cc27ec633e3d3cbc1a01c847435ab8d6226a157f7fad9e58fa",
+   "beforeSha256": "b4bf86bb8321f21b3b9ca6c7503a6e9bbd4a77b4dd5eeaca3ea4fec14206b0c3"
+  },
+  "data/hani-building/spatial-contract-v4.json": {
+   "afterSha256": "b89f2da89430ca4adde1cde7b08583553e01f77e72a21c96d0e5dcd132e43a83",
+   "beforeSha256": "a5f9ee021dbfd155ae4c8896d03d4c0c4a4235a1a72900a58b18edc5c0d6eea5"
+  },
+  "hani-context-remote-v1.js": {
+   "afterSha256": "7f1265a124f1b70325c0f7767833e88cdb7c93e58e37906ea37b2178723f502c",
+   "beforeSha256": "93790e91766e2395c718bf25c82211e35c866205104cd98053d99b812caa5741"
+  },
+  "hani-design-system.css": {
+   "afterSha256": "076ccf400e519a87ea1ba0e828bdba061bd7b226f2683cf6e38b21d4b517a3b0",
+   "beforeSha256": "41d37e4605ec99c9b811603a577f08a34ee296e80ebcd5235b2a80f403e4d0ef"
+  },
+  "hani-development-history-v1.js": {
+   "afterSha256": "4c194aaa51a61bc343d0489aead26d5b5741c3b5d49bfc536bef364e849b3056",
+   "beforeSha256": "6fd081a6e9b23778520da8c1107ce8c9e92ae93908fbc9a3bb01ebc0bbb63550"
+  },
+  "hani-goal-progress.js": {
+   "afterSha256": "cbd5246bd569dd21a602afd8f133db377126964367a9b475aecfd25a8ba094fa",
+   "beforeSha256": "69c36af964e17ed3b1ddcd7351772b9cce5e47e0b66fae964b45ebcc47e792a8"
+  },
+  "hani-main.js": {
+   "afterSha256": "71f2d75f54760dc88bc3cf93fbf7c04de927e36be3f8b41617fe567be7a6ede7",
+   "beforeSha256": "9d4db7e6023199d8bd8859a3b17d3dba6fca9c952f5c4fb50ed029706f29f853"
+  },
+  "hani-office-live.css": {
+   "afterSha256": "7ca3c22708707c5708cdb32ef044fe2bee0aa1e2d7482509e9d8072860c0a818",
+   "beforeSha256": "011726cf70e01f363b113185b774d230f35be760bb93ea0427ab52f9784f9cc9"
+  },
+  "hani-office-live.js": {
+   "afterSha256": "0fa58ffd25a1ccbef909277417122b677b55a24ba73ef9ca27f5ddec42cf4142",
+   "beforeSha256": "5199152c265f66000c020b99ae0c1db664b2929e8965238176540e631f57bdac"
+  },
+  "hani-organization-hub.js": {
+   "afterSha256": "05bcb220a28741e8ec4b32a166feb96a63ed41d6a264938812f825f0b74704ca",
+   "beforeSha256": "fce2e2d1284a2511a286c393130f379214cb19c5ab741d96f7119fa1e8dc7fdf"
+  },
+  "hani-ui-v02992.js": {
+   "afterSha256": "4cd9537d65c4eff56c6db0bd35ea83083f900a2504a3325adf71209a3f07e6a7",
+   "beforeSha256": "cd11482ba9f08427ce1a23678f93f92d515db3bddc5a12798e76b311d311eb62"
+  },
+  "index.html": {
+   "afterSha256": "47e638683ec140f54899b50e74736fc670ef2adf8d98e878381a201b2527a6b9",
+   "beforeSha256": "8a4c2a3483f5f1c9ff2eb48f822867cffbf6fb740523bc386ba4a5b8410fa0e3"
+  },
+  "scripts/hani-ci-scope.mjs": {
+   "afterSha256": "b4ff6659e533650f9a8366645103dc7e8d0a6d4ca4a8a8426dddbef55ab7cf53",
+   "beforeSha256": "9a94d709062015530425fa1b9dd100a1df5b5250c069a094e61dfa4b3d8bd45a"
+  },
+  "scripts/hani-test-repository-evidence.cjs": {
+   "afterSha256": "2178f6dea9e7d69c7b8675f8dafedea24838d24bfb0e2d186fd8ac316905bbc0",
+   "beforeSha256": "307503906ef6437164ba9a25e89fdac9b148b8d1e48be48f82b2d0b493ce27e7"
+  },
+  "supabase/config.toml": {
+   "afterSha256": "bbe5c3609583fb627d97f4d1d36d5490d254b988b1b4218aa1e78f93d1fa75f3",
+   "beforeSha256": "38e04d953e6eece3a52848bf3972174340556f239fe038fdd9c4d0a4dbe2e297"
+  },
+  "scripts/hani-release-328-source.cjs": {
+   "afterSha256": "ec4659d99354a2c147411ed859dd2e4ff37ab5be0d18632317fe0f0a111398a4",
+   "beforeSha256": "1850cc844d6e132f59e425549141201f97ac9a7c2c122ee197323ec6fb77c581"
+  }
+ },
+ "added": {
+  "scripts/hani-boards-336.test.mjs": "97db162d3af13ea6fe0f94dd53ed92d429796bd8aa2cad7860bcbc86d3efdd8c",
+  "scripts/hani-conference-call-store.test.mjs": "adceeb6fd4a104397cf07f20982cc202711f86911491c91831944d22d0040dd9",
+  "scripts/hani-content-1a.test.mjs": "e97c977362b3984ab5735db7058a878245fffb2f353d07377d3acfb8338083f7",
+  "scripts/hani-content-1b.test.mjs": "b3c61a58deabe94ec498f8216b9b617e9bb86041861daafde044b0d5501d0fc8",
+  "scripts/hani-content-gate.mjs": "ca8ba2ad4af6da948a1450ace266da1768a843ef14ba7f5bb5132736a30399e8",
+  "scripts/hani-content-gate.test.mjs": "4904ea2193295244ed00084102e2e72df6b26ee182c8331e3d7023614690bd35",
+  "scripts/hani-content-loader.test.mjs": "8158648e7c54c3bf0f95e8e5116505b9f4106259db99027f3d252df4afa94b43",
+  "scripts/hani-notion-card.test.mjs": "64b4adb82f51b331eb292c3a275ab062b0f84ce963d6727c38ad16adac04f68a",
+  "scripts/hani-npc-5f.test.mjs": "064ec2330b98200f7fc7112a1f3b15ea66ad56efce586e9567d17532d358e579",
+  "scripts/hani-weekly-board.test.mjs": "64a9d1ed19e0c4693d8c64a1612945932573aaadc9cd3f79122298b1b31932c5"
+ },
+ "bootstrap": {
+  "file": "scripts/hani-release-328-source.cjs",
+  "line": "require('./hani-release-span-preload.cjs'); // Later releases are read as their 328-era bytes first.\n"
+ },
+ "helper": {
+  "file": "scripts/hani-menu-badges-historical-input.cjs",
+  "beforeSha256": "262e06e52924722bdd1f29bd26c1bb76e40ebd6fda50f872403f4371eec1051b"
+ }
+}

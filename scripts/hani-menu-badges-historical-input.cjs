@@ -4,6 +4,14 @@ const path=require('node:path'),{fileURLToPath}=require('node:url');
 const inverse=require('./hani-menu-badges-source.cjs'),repository=require('./hani-test-repository-evidence.cjs');
 const root=path.resolve(__dirname,'..'),authored='55f3fe64e2b88aa1b39ed503e3133614265e88d7';
 const outerFiles=new Map([
+ // release-span outer boundaries
+ ['scripts/hani-release-span-source.cjs','9613719494f2c1fdff624a67a0c0a11080a7f3468f8d8f4142489b9a22c650c2'],
+ ['scripts/hani-release-span-preload.cjs','bf4d4a372352c5a0c7b2cb7d54926b4b0191eafc4854c975502d2be3a3656d4e'],
+ ['scripts/hani-release-span-reviewed-input.cjs','ffac85bd77944136050888fdf2dc337ee61b236a302524506267e8aacb90ab19'],
+ ['scripts/hani-release-span-update.cjs','e50acf7095cf86a49ce70fcf5f43c4a620229ac3c4fe5065b538e112accfb929'],
+ ['scripts/hani-release-span.test.mjs','88770948b6c6ba3420bf5e18b7949247fff69009a443636965c6313b1bc5c2f2'],
+ ['scripts/fixtures/release-span-layer.json','2afba0186317d5fcf79226c7c0a2895610af8464e69e55a1fe55cb55b484d00c'],
+ // release-span outer boundaries end
  // tooling328 outer boundaries
  ['scripts/hani-release-328-source.cjs','1850cc844d6e132f59e425549141201f97ac9a7c2c122ee197323ec6fb77c581'],
  ['scripts/hani-release-328-preload.cjs','3ac48b14376880f711834b2157c6b26f1f6225c159e38821818583f4e3fc51b9'],
