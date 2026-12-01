@@ -47,7 +47,7 @@
       ],
       "dom": ["#investmentIntake", "#assetCaptureV1", "#assetCapturePreview", "#assetAccountManager"],
       "events": ["#assetCaptureAnalyze", "[data-asset-edit]", "[data-asset-delete]"],
-      "targetedTests": ["node scripts/hani-asset-update-smoke.js", "node scripts/hani-asset-update-browser-smoke.js"],
+      "targetedTests": ["node scripts/hani-asset-update-smoke.js"],
       "lastVerifiedSha": "6d1016a821de2dc750fb90303f24abbff3ee1e04"
     },
     {

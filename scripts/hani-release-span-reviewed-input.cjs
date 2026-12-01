@@ -10,6 +10,7 @@ function acceptsRemote(ref,commit=repository.commit){
 function selectBase(base,reader=read,remote=actualReference('origin/main')){
  if(!acceptsRemote(base)||!acceptsRemote(remote))return base;
  for(const [file,row]of Object.entries(layer.files))if(hash(reader(path.join(root,file)))!==row.afterSha256)return base;
+ for(const file of Object.keys(layer.removed||{}))if(span.removedBytes(file)===null)return base;
  const helper=reader(path.join(root,layer.helper.file)),before=span.projectHelper(helper,reader);
  return before!==helper&&hash(before)===layer.helper.beforeSha256?layer.base:base;
 }

@@ -5,6 +5,8 @@ const git=require('./hani-test-repository-evidence.cjs'),root=path.resolve(__dir
 const at=f=>path.join(root,f),disk=f=>fs.readFileSync(at(f)),P='scripts/',fixtureFile=P+'fixtures/release-span-layer.json',helperFile=P+'hani-menu-badges-historical-input.cjs';
 const old=JSON.parse(disk(P+'fixtures/release-328-layer.json')),pins=old.head,base=old.release;
 const outer=['source.cjs','preload.cjs','reviewed-input.cjs','update.cjs'].map(x=>P+'hani-release-span-'+x).concat(P+'hani-release-span.test.mjs',fixtureFile);
+// Files the owner asked to delete. Any other missing file still stops the update.
+const approvedRemovals=['scripts/hani-asset-update-browser-smoke.js'];
 const boot={file:P+'hani-release-328-source.cjs',line:"require('./hani-release-span-preload.cjs'); // Later releases are read as their 328-era bytes first.\n"};
 const merge=git.history('origin/main').find(c=>/^Merge pull request #\d+ from \S+\/hani\/release-\d+$/.test(c.subject));
 if(!merge)throw Error('no release merge on origin/main');
@@ -13,7 +15,7 @@ function files(ref){
 }
 const blob=sha=>{const o=git.object(sha);if(o.type!==3)throw Error('not a file '+sha);return o.data};
 const before=files(pins),now=files(git.reference('HEAD')),skip=f=>/^(docs|artifacts|qa-evidence|content|output)\//.test(f)||outer.includes(f)||f===helperFile||f===boot.file;
-const layer={schema:1,layer:'release-span',pins,base,release:merge.sha,files:{},added:{}};
+const layer={schema:1,layer:'release-span',pins,base,release:merge.sha,files:{},added:{},removed:{}};
 for(const [f,sha]of [...now].sort(([a],[b])=>a<b?-1:1)){
  if(skip(f)||before.get(f)===sha)continue;
  const bytes=blob(sha);
@@ -22,7 +24,10 @@ for(const [f,sha]of [...now].sort(([a],[b])=>a<b?-1:1)){
  if(before.has(f))layer.files[f]={afterSha256:hash(bytes),beforeSha256:hash(blob(before.get(f)))};
  else if(/^scripts\/(fixtures\/)?[^/]+$/.test(f)&&!/release-328/.test(f))layer.added[f]=hash(bytes);
 }
-for(const f of before.keys())if(!now.has(f)&&!skip(f))throw Error('a pinned file was removed, decide by hand: '+f);
+for(const f of before.keys())if(!now.has(f)&&!skip(f)){
+ if(!approvedRemovals.includes(f)||fs.existsSync(at(f)))throw Error('a pinned file was removed, decide by hand: '+f);
+ layer.removed[f]=hash(blob(before.get(f)));
+}
 let source=disk(boot.file).toString('utf8');if(source.startsWith(boot.line))source=source.slice(boot.line.length);
 layer.bootstrap=boot;layer.files[boot.file]={afterSha256:hash(boot.line+source),beforeSha256:hash(source)};
 const start=' // release-span outer boundaries\n',end=' // release-span outer boundaries end\n',anchor=' // tooling328 outer boundaries\n';
