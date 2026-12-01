@@ -384,7 +384,7 @@
 
 /* Bubble card v2 (11/29) */
 .hani-office-character-bubble{flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:0 8px;max-width:min(320px,calc(100% - 8px));padding:12px 14px 11px;border:1.5px solid #ecd9f1;border-radius:18px;background:linear-gradient(160deg,#fffdf8 0%,#fff6fb 100%);box-shadow:0 10px 24px #5a3a6e2e,0 2px 6px #5a3a6e1a;color:#493752;font-size:13px;overflow:visible}
-.hani-office-character-bubble::after{content:"";position:absolute;left:46px;bottom:-9px;width:16px;height:16px;background:#fff7fa;border-right:1.5px solid #ecd9f1;border-bottom:1.5px solid #ecd9f1;transform:rotate(45deg);border-radius:0 0 4px 0;pointer-events:none}
+.hani-office-character-bubble::after{content:"";position:absolute;left:var(--bubble-tail,46px);bottom:-9px;width:16px;height:16px;background:#fff7fa;border-right:1.5px solid #ecd9f1;border-bottom:1.5px solid #ecd9f1;transform:rotate(45deg);border-radius:0 0 4px 0;pointer-events:none}
 .hani-office-character-bubble[data-zoom="true"]{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;align-items:start;column-gap:10px;row-gap:0;max-width:min(420px,calc(100% - 8px));overflow:visible}
 .hani-office-character-bubble[data-zoom="true"] .hani-office-bubble-sprite{grid-column:1;grid-row:1 / span 3;align-self:center}
 .hani-office-character-bubble[data-zoom="true"] .hani-office-bubble-head{grid-column:2 / 4;grid-row:1}
