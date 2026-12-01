@@ -2522,7 +2522,7 @@ body[data-view="monthlyReport"] #app .ui26-top{position:relative;top:auto}
 :root[data-finish="titanium-graphite"] #app .home-dialogue-shell{background:var(--surface-raised)!important;border-color:var(--border-subtle)!important;color:var(--text-primary)!important}
 
 :root[data-finish="midnight-black"] #app .home-dialogue-avatar,
-:root[data-finish="titanium-graphite"] #app .home-dialogue-avatar{background:var(--surface-panel);border-color:var(--border-subtle)}
+:root[data-finish="titanium-graphite"] #app .home-dialogue-avatar{background-color:var(--surface-panel);border-color:var(--border-subtle)}
 
 :root[data-finish="midnight-black"] #app .home-dialogue-copy h3,
 :root[data-finish="titanium-graphite"] #app .home-dialogue-copy h3{color:var(--text-primary)!important}
@@ -2807,7 +2807,7 @@ body[data-view="monthlyReport"] #app .ui26-top{position:relative;top:auto}
 #app #home>.ds-main-character-banner .ds-main-character-banner__quote,
 #app #home>.ds-main-character-banner .ai-quote{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
 #app #home>.home-dialogue-shell{order:-27}
-#app #home>.home-lower-grid{order:-25}
+#app #home>.home-lower-grid{order:-14}
 #app #home>.home-today-title{order:-24;margin-bottom:0}
 #app #home>.home-source-controls{order:-23}
 #app #home>#dataHubPeriodHelp,
@@ -2865,7 +2865,7 @@ html[data-theme="dark"] #app #home .home-dialogue-shell .home-dialogue-speaker{
   #app #home>.home-lower-grid{display:contents!important}
   #app #home .home-planner-card{order:-28}
   #app #home>.home-dialogue-shell{order:-27}
-  #app #home .home-monthly-check-card{order:-26}
+  #app #home .home-monthly-check-card{order:-14}
   #app #home>.home-today-title{order:-24}
   #app #home>.home-source-controls{order:-23}
   #app #home>#dataHubPeriodHelp,
@@ -3911,7 +3911,8 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 :root:not([data-finish="midnight-black"]):not([data-finish="titanium-graphite"]) body[data-finish-active] #app .home-dialogue-copy h3{
   color:var(--text-primary)!important;
 }
-:root:not([data-finish="midnight-black"]):not([data-finish="titanium-graphite"]) body[data-finish-active] #app :is(#homeDialogueText,.home-dialogue-line,.home-dialogue-avatar){
+:root:not([data-finish="midnight-black"]):not([data-finish="titanium-graphite"]) body[data-finish-active] #app .home-dialogue-avatar{background-color:var(--surface-raised)!important;border-color:var(--border-subtle)!important}
+:root:not([data-finish="midnight-black"]):not([data-finish="titanium-graphite"]) body[data-finish-active] #app :is(#homeDialogueText,.home-dialogue-line){
   background:var(--surface-raised)!important;
   border-color:var(--border-subtle)!important;
   color:var(--text-primary)!important;
