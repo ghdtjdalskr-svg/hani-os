@@ -251,7 +251,8 @@
   "scripts/hani-content-gate.test.mjs": "4904ea2193295244ed00084102e2e72df6b26ee182c8331e3d7023614690bd35",
   "scripts/hani-content-loader.test.mjs": "8158648e7c54c3bf0f95e8e5116505b9f4106259db99027f3d252df4afa94b43",
   "scripts/hani-notion-card.test.mjs": "64b4adb82f51b331eb292c3a275ab062b0f84ce963d6727c38ad16adac04f68a",
-  "scripts/hani-npc-5f.test.mjs": "064ec2330b98200f7fc7112a1f3b15ea66ad56efce586e9567d17532d358e579",
+  "scripts/hani-npc-5f.test.mjs": "7e3dd4e82e270c48c9993394863aa17bcd6a09ad36d1a81cc09aeb0e1e3f9a20",
+  "scripts/hani-test-current-files.mjs": "809c87db6b86afbda2cb415f02dc7bee7f00a479b5c61b5be48eee67fbfc939a",
   "scripts/hani-weekly-board.test.mjs": "64a9d1ed19e0c4693d8c64a1612945932573aaadc9cd3f79122298b1b31932c5"
  },
  "bootstrap": {
