@@ -18,7 +18,7 @@ node scripts/hani-helper-toggle.test.mjs
 & ./artifacts/helper-toggle/run.ps1
 node artifacts/helper-toggle/summarize.cjs
 node artifacts/helper-toggle/audit.mjs
-$helperTogglePw = 'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+$helperTogglePw = '~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
 $helperToggleEdge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 node scripts/hani-helper-toggle.browser.mjs $helperTogglePw $helperToggleEdge
 ```

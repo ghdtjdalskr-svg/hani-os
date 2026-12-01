@@ -65,7 +65,7 @@
 - 위 One-Pass 결과는 **현재 미커밋 작업 트리의 closure 항목만 검증**한 결과이며, frozen HEAD package build·전체 One-Pass·HINA·배포 PASS가 아님. release 버전 검사는 기능 담당의 버전 유지 규칙으로 이번 작업 N/A; 열차 담당이 수행.
 - extra 203b 초기 부분 추출 fixture에 ready 등록이 포함되던 오류는 등록을 renderer 정의 뒤로 옮겨 해결. 이후 검증은 최종 소스 기준 PASS. 별도 Git subprocess EPERM은 기존 지원 baseline 입력으로 해결했으며 runner/정책 변경 없음.
 - 데이터·Storage·Cloud/schema·auth·운영 원본·버전/cache·보호 deploy bridge 변경 0. main/Pages/Production 단계 미수행. 별도 Edge Function/설정 배포 없음.
-- Git staging 및 `git commit --only -m "fix: reuse ilbo catalog and reveal owner diagnostic card" -- <인수 파일>` 시도 모두 `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/int225/index.lock: Permission denied`로 실패(exit1). HEAD `ad83ed38e103b8822c7753eb4548d3bb16b3e435` 유지. **후속 수정 미커밋·미push 보존**. 기존 타 작업 artifacts/PNG 및 미추적 파일은 덮어쓰거나 stage하지 않음. 브라우저 시도에 따른 history/settings 검사 결과 JSON만 해당 runner가 갱신.
+- Git staging 및 `git commit --only -m "fix: reuse ilbo catalog and reveal owner diagnostic card" -- <인수 파일>` 시도 모두 `~/Documents/HANI_OS_DEV/.git/worktrees/int225/index.lock: Permission denied`로 실패(exit1). HEAD `ad83ed38e103b8822c7753eb4548d3bb16b3e435` 유지. **후속 수정 미커밋·미push 보존**. 기존 타 작업 artifacts/PNG 및 미추적 파일은 덮어쓰거나 stage하지 않음. 브라우저 시도에 따른 history/settings 검사 결과 JSON만 해당 runner가 갱신.
 
 ### 다음 담당에게 / Notion 갱신 대기
 

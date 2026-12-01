@@ -91,7 +91,7 @@
         "file": "hani-office-219.test.mjs",
         "exit": 1,
         "seconds": 0.36,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-219.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-219.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 0,
@@ -112,7 +112,7 @@
         "file": "hani-office-actions-216.test.mjs",
         "exit": 1,
         "seconds": 51.16,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-actions-216.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-actions-216.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 14,
@@ -133,7 +133,7 @@
         "file": "hani-office-actions-221.test.mjs",
         "exit": 0,
         "seconds": 6.62,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-actions-221.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-actions-221.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 20,
@@ -148,7 +148,7 @@
         "file": "hani-office-affinity-274-pins.test.mjs",
         "exit": 1,
         "seconds": 0.88,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-affinity-274-pins.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-affinity-274-pins.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 2,
@@ -169,7 +169,7 @@
         "file": "hani-office-affinity-cap.test.mjs",
         "exit": 0,
         "seconds": 8.5,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-affinity-cap.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-affinity-cap.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 19,
@@ -184,7 +184,7 @@
         "file": "hani-office-affinity-storage.test.mjs",
         "exit": 0,
         "seconds": 0.22,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-affinity-storage.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-affinity-storage.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 3,
@@ -199,7 +199,7 @@
         "file": "hani-office-affinity.test.mjs",
         "exit": 0,
         "seconds": 13.38,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-affinity.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-affinity.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 21,
@@ -214,7 +214,7 @@
         "file": "hani-office-barista-night-273-pins.test.mjs",
         "exit": 1,
         "seconds": 0.92,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-barista-night-273-pins.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-barista-night-273-pins.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 4,
@@ -235,7 +235,7 @@
         "file": "hani-office-barista-night.test.mjs",
         "exit": 0,
         "seconds": 21.66,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-barista-night.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-barista-night.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 13,
@@ -250,7 +250,7 @@
         "file": "hani-office-barista.test.mjs",
         "exit": 0,
         "seconds": 9.54,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-barista.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-barista.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 10,
@@ -265,7 +265,7 @@
         "file": "hani-office-behavior.test.mjs",
         "exit": 0,
         "seconds": 61.63,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-behavior.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-behavior.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 10,
@@ -280,7 +280,7 @@
         "file": "hani-office-bori-m9.test.mjs",
         "exit": 0,
         "seconds": 85.44,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-bori-m9.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-bori-m9.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 2,
@@ -295,7 +295,7 @@
         "file": "hani-office-bori-stroll.test.mjs",
         "exit": 1,
         "seconds": 288.89,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-bori-stroll.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-bori-stroll.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 13,
@@ -316,7 +316,7 @@
         "file": "hani-office-bubble-close.test.mjs",
         "exit": 0,
         "seconds": 9.56,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-bubble-close.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-bubble-close.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 17,
@@ -331,7 +331,7 @@
         "file": "hani-office-cafe-rest.test.mjs",
         "exit": 1,
         "seconds": 3.3,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-cafe-rest.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-cafe-rest.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 3,
@@ -352,7 +352,7 @@
         "file": "hani-office-chairman-234.test.mjs",
         "exit": 0,
         "seconds": 1.26,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-chairman-234.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-chairman-234.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 6,
@@ -367,7 +367,7 @@
         "file": "hani-office-chairman-patrol-278-pins.test.mjs",
         "exit": 1,
         "seconds": 2.18,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-chairman-patrol-278-pins.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-chairman-patrol-278-pins.test.mjs",
         "counts": {
           "fail": 6,
           "pass": 6,
@@ -413,7 +413,7 @@
         "file": "hani-office-chairman-patrol.test.mjs",
         "exit": 0,
         "seconds": 12.71,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-chairman-patrol.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-chairman-patrol.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 15,
@@ -428,7 +428,7 @@
         "file": "hani-office-companion-homes.test.mjs",
         "exit": 1,
         "seconds": 92.13,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-companion-homes.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-companion-homes.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 15,
@@ -449,7 +449,7 @@
         "file": "hani-office-companions-276-pins.test.mjs",
         "exit": 1,
         "seconds": 0.88,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-companions-276-pins.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-companions-276-pins.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 2,
@@ -470,7 +470,7 @@
         "file": "hani-office-companions.test.mjs",
         "exit": 0,
         "seconds": 11.73,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-companions.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-companions.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 17,
@@ -485,7 +485,7 @@
         "file": "hani-office-consult.test.mjs",
         "exit": 1,
         "seconds": 33.4,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-consult.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-consult.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 19,
@@ -506,7 +506,7 @@
         "file": "hani-office-crowded-labels.test.mjs",
         "exit": 0,
         "seconds": 0.88,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-crowded-labels.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-crowded-labels.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 19,
@@ -521,7 +521,7 @@
         "file": "hani-office-drama.test.mjs",
         "exit": 0,
         "seconds": 22.57,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-drama.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-drama.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 20,
@@ -536,7 +536,7 @@
         "file": "hani-office-fix-218.test.mjs",
         "exit": 0,
         "seconds": 2.53,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-fix-218.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-fix-218.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 6,
@@ -551,7 +551,7 @@
         "file": "hani-office-floor-bubble.test.mjs",
         "exit": 0,
         "seconds": 1.62,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-floor-bubble.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-floor-bubble.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 21,
@@ -566,7 +566,7 @@
         "file": "hani-office-hd-224.test.mjs",
         "exit": 0,
         "seconds": 2.61,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-hd-224.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-hd-224.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 10,
@@ -581,7 +581,7 @@
         "file": "hani-office-icons.test.mjs",
         "exit": 1,
         "seconds": 11.77,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-icons.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-icons.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 14,
@@ -602,7 +602,7 @@
         "file": "hani-office-kids-286-source.test.mjs",
         "exit": 0,
         "seconds": 0.27,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-kids-286-source.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-kids-286-source.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 3,
@@ -617,7 +617,7 @@
         "file": "hani-office-kids-lively.test.mjs",
         "exit": 0,
         "seconds": 17.32,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-kids-lively.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-kids-lively.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 15,
@@ -632,7 +632,7 @@
         "file": "hani-office-kids-merge.test.mjs",
         "exit": 0,
         "seconds": 2.52,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-kids-merge.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-kids-merge.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 10,
@@ -647,7 +647,7 @@
         "file": "hani-office-kids-pose-b.test.mjs",
         "exit": 0,
         "seconds": 14.48,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-kids-pose-b.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-kids-pose-b.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 13,
@@ -662,7 +662,7 @@
         "file": "hani-office-kids-visit.test.mjs",
         "exit": 0,
         "seconds": 48.74,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-kids-visit.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-kids-visit.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 16,
@@ -677,7 +677,7 @@
         "file": "hani-office-kids-weekday.test.mjs",
         "exit": 0,
         "seconds": 108.81,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-kids-weekday.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-kids-weekday.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 19,
@@ -692,7 +692,7 @@
         "file": "hani-office-labels-qa.test.mjs",
         "exit": 0,
         "seconds": 7.48,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-labels-qa.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-labels-qa.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 17,
@@ -707,7 +707,7 @@
         "file": "hani-office-lively-v2.test.mjs",
         "exit": 1,
         "seconds": 20.09,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-lively-v2.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-lively-v2.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 7,
@@ -728,7 +728,7 @@
         "file": "hani-office-lively.test.mjs",
         "exit": 0,
         "seconds": 31.77,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-lively.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-lively.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 13,
@@ -743,7 +743,7 @@
         "file": "hani-office-mascot-label.test.mjs",
         "exit": 1,
         "seconds": 34.86,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-mascot-label.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-mascot-label.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 9,
@@ -764,7 +764,7 @@
         "file": "hani-office-motion-1.test.mjs",
         "exit": 0,
         "seconds": 3.94,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-motion-1.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-motion-1.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 16,
@@ -779,7 +779,7 @@
         "file": "hani-office-motion-2.test.mjs",
         "exit": 0,
         "seconds": 1.21,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-motion-2.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-motion-2.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 24,
@@ -794,7 +794,7 @@
         "file": "hani-office-obr10.test.mjs",
         "exit": 0,
         "seconds": 2.64,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr10.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr10.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 4,
@@ -809,7 +809,7 @@
         "file": "hani-office-obr12.test.mjs",
         "exit": 1,
         "seconds": 0.23,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr12.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr12.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 0,
@@ -830,7 +830,7 @@
         "file": "hani-office-obr14.test.mjs",
         "exit": 1,
         "seconds": 118.43,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr14.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr14.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 4,
@@ -851,7 +851,7 @@
         "file": "hani-office-obr15.test.mjs",
         "exit": 1,
         "seconds": 13.75,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr15.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr15.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 13,
@@ -872,7 +872,7 @@
         "file": "hani-office-obr16.test.mjs",
         "exit": 0,
         "seconds": 7.81,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr16.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr16.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 12,
@@ -887,7 +887,7 @@
         "file": "hani-office-obr17.test.mjs",
         "exit": 0,
         "seconds": 2.38,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr17.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr17.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 3,
@@ -902,7 +902,7 @@
         "file": "hani-office-obr18.test.mjs",
         "exit": 0,
         "seconds": 5.77,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr18.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr18.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 12,
@@ -917,7 +917,7 @@
         "file": "hani-office-obr19.test.mjs",
         "exit": 0,
         "seconds": 4.83,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr19.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr19.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 3,
@@ -932,7 +932,7 @@
         "file": "hani-office-obr21.test.mjs",
         "exit": 1,
         "seconds": 33.66,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr21.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr21.test.mjs",
         "counts": {
           "fail": 2,
           "pass": 4,
@@ -958,7 +958,7 @@
         "file": "hani-office-obr3.test.mjs",
         "exit": 0,
         "seconds": 2.84,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr3.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr3.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 5,
@@ -973,7 +973,7 @@
         "file": "hani-office-obr4.test.mjs",
         "exit": 1,
         "seconds": 0.55,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr4.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr4.test.mjs",
         "counts": {
           "fail": 2,
           "pass": 8,
@@ -999,7 +999,7 @@
         "file": "hani-office-obr6.test.mjs",
         "exit": 1,
         "seconds": 0.87,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr6.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr6.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 0,
@@ -1020,7 +1020,7 @@
         "file": "hani-office-obr7.test.mjs",
         "exit": 1,
         "seconds": 0.24,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr7.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr7.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 0,
@@ -1041,7 +1041,7 @@
         "file": "hani-office-obr8.test.mjs",
         "exit": 1,
         "seconds": 2.51,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr8.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr8.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 2,
@@ -1062,7 +1062,7 @@
         "file": "hani-office-obr9.test.mjs",
         "exit": 1,
         "seconds": 0.22,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr9.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-obr9.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 0,
@@ -1083,7 +1083,7 @@
         "file": "hani-office-pet-bori-272-pins.test.mjs",
         "exit": 1,
         "seconds": 1.19,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-pet-bori-272-pins.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-pet-bori-272-pins.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 3,
@@ -1104,7 +1104,7 @@
         "file": "hani-office-pet-bori.test.mjs",
         "exit": 0,
         "seconds": 58.06,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-pet-bori.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-pet-bori.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 14,
@@ -1119,7 +1119,7 @@
         "file": "hani-office-pets-268-pins.test.mjs",
         "exit": 1,
         "seconds": 0.55,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-pets-268-pins.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-pets-268-pins.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 0,
@@ -1140,7 +1140,7 @@
         "file": "hani-office-pets-bubble.test.mjs",
         "exit": 1,
         "seconds": 62.76,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-pets-bubble.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-pets-bubble.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 21,
@@ -1161,7 +1161,7 @@
         "file": "hani-office-props.test.mjs",
         "exit": 0,
         "seconds": 4.84,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-props.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-props.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 11,
@@ -1176,7 +1176,7 @@
         "file": "hani-office-release-projection.test.mjs",
         "exit": 0,
         "seconds": 0.22,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-release-projection.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-release-projection.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 2,
@@ -1191,7 +1191,7 @@
         "file": "hani-office-residents.test.mjs",
         "exit": 0,
         "seconds": 94.97,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-residents.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-residents.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 49,
@@ -1206,7 +1206,7 @@
         "file": "hani-office-seats-215.test.mjs",
         "exit": 0,
         "seconds": 0.86,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-seats-215.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-seats-215.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 12,
@@ -1221,7 +1221,7 @@
         "file": "hani-office-snack.test.mjs",
         "exit": 0,
         "seconds": 22.36,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-snack.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-snack.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 26,
@@ -1236,7 +1236,7 @@
         "file": "hani-office-staff-chat.test.mjs",
         "exit": 0,
         "seconds": 92.33,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-staff-chat.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-staff-chat.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 17,
@@ -1251,7 +1251,7 @@
         "file": "hani-office-tap-lines.test.mjs",
         "exit": 0,
         "seconds": 2.51,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-tap-lines.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-tap-lines.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 15,
@@ -1266,7 +1266,7 @@
         "file": "hani-office-tlayout.test.mjs",
         "exit": 0,
         "seconds": 18.33,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-tlayout.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-tlayout.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 13,
@@ -1281,7 +1281,7 @@
         "file": "hani-office-top-labels.test.mjs",
         "exit": 0,
         "seconds": 0.23,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-top-labels.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-top-labels.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 7,
@@ -1296,7 +1296,7 @@
         "file": "hani-office-v2-215.test.mjs",
         "exit": 1,
         "seconds": 0.88,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-v2-215.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-v2-215.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 17,
@@ -1317,7 +1317,7 @@
         "file": "hani-office-visitors-cafe.test.mjs",
         "exit": 0,
         "seconds": 4.89,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-visitors-cafe.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-visitors-cafe.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 5,
@@ -1332,7 +1332,7 @@
         "file": "hani-office-xmas-269-pins.test.mjs",
         "exit": 1,
         "seconds": 0.54,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-xmas-269-pins.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-xmas-269-pins.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 1,
@@ -1353,7 +1353,7 @@
         "file": "hani-office-xmas.test.mjs",
         "exit": 1,
         "seconds": 1.62,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-xmas.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-xmas.test.mjs",
         "counts": {
           "fail": 1,
           "pass": 12,
@@ -1374,7 +1374,7 @@
         "file": "hani-office-zoom.test.mjs",
         "exit": 0,
         "seconds": 16.32,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-zoom.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --import ./scripts/hani-life-bundle-preload.mjs --test --test-isolation=none --test-reporter=tap scripts/hani-office-zoom.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 12,
@@ -1391,7 +1391,7 @@
         "file": "hani-board.test.mjs",
         "exit": 0,
         "seconds": 0.11,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-board.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-board.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 1,
@@ -1406,7 +1406,7 @@
         "file": "hani-cloud-conflict-choice.test.mjs",
         "exit": 0,
         "seconds": 0.08,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-cloud-conflict-choice.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-cloud-conflict-choice.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 1,
@@ -1421,7 +1421,7 @@
         "file": "hani-cloud-egress-save-sim.test.mjs",
         "exit": 0,
         "seconds": 0.12,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-cloud-egress-save-sim.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-cloud-egress-save-sim.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 1,
@@ -1436,7 +1436,7 @@
         "file": "hani-cloud-first.test.mjs",
         "exit": 0,
         "seconds": 0.1,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-cloud-first.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-cloud-first.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 1,
@@ -1451,7 +1451,7 @@
         "file": "hani-dev-report-generate.test.mjs",
         "exit": 0,
         "seconds": 0.38,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-dev-report-generate.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-dev-report-generate.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 1,
@@ -1467,7 +1467,7 @@
         "file": "hani-egress-fix.test.mjs",
         "exit": 0,
         "seconds": 0.38,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-egress-fix.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-egress-fix.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 1,
@@ -1482,7 +1482,7 @@
         "file": "hani-investment-research.test.cjs",
         "exit": 0,
         "seconds": 0.1,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-investment-research.test.cjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-investment-research.test.cjs",
         "counts": {
           "fail": 0,
           "pass": 15,
@@ -1497,7 +1497,7 @@
         "file": "hani-life-bundle-source.test.mjs",
         "exit": 0,
         "seconds": 0.91,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-life-bundle-source.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-life-bundle-source.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 5,
@@ -1512,7 +1512,7 @@
         "file": "hani-newsroom-285-source.test.mjs",
         "exit": 0,
         "seconds": 0.16,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-newsroom-285-source.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-newsroom-285-source.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 2,
@@ -1527,7 +1527,7 @@
         "file": "hani-newsroom-4cut-230.test.mjs",
         "exit": 1,
         "seconds": 0.13,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-newsroom-4cut-230.test.mjs --node",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-newsroom-4cut-230.test.mjs --node",
         "counts": {
           "fail": 1,
           "pass": 7,
@@ -1548,7 +1548,7 @@
         "file": "hani-pb-chibitoon.test.mjs",
         "exit": 0,
         "seconds": 0.56,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-pb-chibitoon.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-pb-chibitoon.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 5,
@@ -1563,7 +1563,7 @@
         "file": "hani-procrastination-board.test.mjs",
         "exit": 0,
         "seconds": 0.59,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-procrastination-board.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-procrastination-board.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 6,
@@ -1578,7 +1578,7 @@
         "file": "hani-release-version-layers.test.mjs",
         "exit": 0,
         "seconds": 1.04,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-release-version-layers.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-release-version-layers.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 7,
@@ -1593,7 +1593,7 @@
         "file": "hani-save-guard.test.mjs",
         "exit": 0,
         "seconds": 0.17,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-save-guard.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-save-guard.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 10,
@@ -1608,7 +1608,7 @@
         "file": "hani-study-retry.test.mjs",
         "exit": 0,
         "seconds": 0.41,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-study-retry.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-study-retry.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 26,
@@ -1625,7 +1625,7 @@
         "file": "hani-seoyun-m9.test.mjs",
         "exit": 0,
         "seconds": 3.35,
-        "command": "node --require C:\\Users\\홍성민\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --require ./scripts/hani-m9-polish-preload.cjs --require ./scripts/hani-m9-link-preload.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-seoyun-m9.test.mjs",
+        "command": "node --require ~\\AppData\\Local\\Temp\\hani-tooling-287-JRr8oY/no-git.cjs --require ./scripts/hani-m9-polish-preload.cjs --require ./scripts/hani-m9-link-preload.cjs --test --test-isolation=none --test-reporter=tap scripts/hani-seoyun-m9.test.mjs",
         "counts": {
           "fail": 0,
           "pass": 15,

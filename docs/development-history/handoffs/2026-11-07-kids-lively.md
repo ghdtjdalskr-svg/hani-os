@@ -22,7 +22,7 @@
 ## 다음 담당에게
 - 데이터·저장소·Cloud·schema 변경 없음. PR/main/Pages/배포 미수행.
 - 먼저 읽을 파일: artifacts/kids-lively/REPORT.md, safety-results.json, git-base-read.json, browser-results.json, final-regression/summary.json(완료 후).
-- 실행 명령: bundled node --test --test-isolation=none scripts/hani-office-kids-lively.test.mjs; 같은 옵션의 patrol 및 278 pins; node artifacts/kids-lively/final-regression.mjs; node artifacts/kids-lively/browser-check.mjs; node artifacts/kids-lively/safety-evidence.mjs; node artifacts/kids-lively/read-base.mjs; 변경 runtime/test/helper 5파일 node --check. node 경로는 C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe.
+- 실행 명령: bundled node --test --test-isolation=none scripts/hani-office-kids-lively.test.mjs; 같은 옵션의 patrol 및 278 pins; node artifacts/kids-lively/final-regression.mjs; node artifacts/kids-lively/browser-check.mjs; node artifacts/kids-lively/safety-evidence.mjs; node artifacts/kids-lively/read-base.mjs; 변경 runtime/test/helper 5파일 node --check. node 경로는 ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe.
 - 다음 행동: 허용된 Git 환경에서 작업 소유 파일만 새 로컬 commit. 대표님의 push/merge/버전 변경 금지 유지. 배포 동반 Edge Function/서버·설정 없음, 배포 순서 N/A.
 - Notion 갱신 대기: 2026-11-07 Codex / 수현·수연 활발한 행동 / 위 branch·base·원격main / 구현·전용·Edge 완료 / 전체 회귀 결과·Git 차단 / 저장소 원문은 이 인수인계와 REPORT. 실제 저장·read-back 전까지 미반영.
 - 수정 파일: hani-office-live.js; scripts/hani-office-kids-lively.test.mjs; scripts/hani-office-chairman-patrol.test.mjs; scripts/hani-office-chairman-patrol-278-source.mjs / -pins.test.mjs; scripts/fixtures/office-chairman-patrol-278-delta.json; artifacts/kids-lively/; 본 인수인계; CURRENT 상단 작업 요약. 다른 담당/과거 파일 보존.

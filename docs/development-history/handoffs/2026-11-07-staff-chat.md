@@ -28,7 +28,7 @@
 
 - 먼저 읽기: artifacts/staff-chat/REPORT.md, 신규 scripts/hani-office-staff-chat.test.mjs.
 - 다음 행동: 허용된 Git 환경에서 본 작업 파일만 로컬 commit. push/merge/버전 변경 금지 유지.
-- 검사 명령: bundled Node `C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe` + `--test --test-isolation=none scripts/hani-office-staff-chat.test.mjs`; 전체 지정 파일은 `artifacts/staff-chat/regression.mjs`, Edge는 `artifacts/staff-chat/browser-check.mjs`. 전체 로그는 artifacts/staff-chat/regression/.
+- 검사 명령: bundled Node `~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe` + `--test --test-isolation=none scripts/hani-office-staff-chat.test.mjs`; 전체 지정 파일은 `artifacts/staff-chat/regression.mjs`, Edge는 `artifacts/staff-chat/browser-check.mjs`. 전체 로그는 artifacts/staff-chat/regression/.
 - Notion 갱신 대기 초안: 2026-11-07 KST / Codex / 직원끼리 잠깐 수다 / hani/office-companions·f836468 / 40세트·기존 owner 확장·검증 결과·PC 교차 잔존·Git 차단·push/merge/배포 금지 / 본 인수인계·REPORT 원문. 실제 저장 후 read-back 필요. 자동 동기화/배포 승인 아님.
 - CURRENT는 완료 후 확인된 요약만 추가, DECISIONS 변경 없음. 서버 Edge Function·설정 변경 N/A.
 

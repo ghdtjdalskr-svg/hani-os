@@ -13,7 +13,7 @@
   "failures": [
     {
       "file": "hani-office-219.test.mjs",
-      "name": "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-219.test.mjs",
+      "name": "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-219.test.mjs",
       "kind": "Git subprocess blocked",
       "baseReproduced": true,
       "log": "final-frozen-tests/hani-office-219.test.mjs.tap"
@@ -132,7 +132,7 @@
     },
     {
       "file": "hani-office-obr12.test.mjs",
-      "name": "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr12.test.mjs",
+      "name": "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr12.test.mjs",
       "kind": "Git subprocess blocked",
       "baseReproduced": false,
       "log": "final-tests/hani-office-obr12.test.mjs.tap"
@@ -181,14 +181,14 @@
     },
     {
       "file": "hani-office-obr6.test.mjs",
-      "name": "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr6.test.mjs",
+      "name": "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr6.test.mjs",
       "kind": "Git subprocess blocked",
       "baseReproduced": false,
       "log": "final-tests/hani-office-obr6.test.mjs.tap"
     },
     {
       "file": "hani-office-obr7.test.mjs",
-      "name": "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr7.test.mjs",
+      "name": "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr7.test.mjs",
       "kind": "Git subprocess blocked",
       "baseReproduced": false,
       "log": "final-tests/hani-office-obr7.test.mjs.tap"
@@ -202,7 +202,7 @@
     },
     {
       "file": "hani-office-obr9.test.mjs",
-      "name": "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr9.test.mjs",
+      "name": "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr9.test.mjs",
       "kind": "Git subprocess blocked",
       "baseReproduced": false,
       "log": "final-tests/hani-office-obr9.test.mjs.tap"
@@ -258,7 +258,7 @@
       "fail": 1,
       "skipped": 0,
       "failures": [
-        "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-219.test.mjs"
+        "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-219.test.mjs"
       ],
       "log": "final-frozen-tests/hani-office-219.test.mjs.tap"
     },
@@ -611,7 +611,7 @@
       "fail": 1,
       "skipped": 0,
       "failures": [
-        "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr12.test.mjs"
+        "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr12.test.mjs"
       ],
       "log": "final-tests/hani-office-obr12.test.mjs.tap"
     },
@@ -713,7 +713,7 @@
       "fail": 1,
       "skipped": 0,
       "failures": [
-        "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr6.test.mjs"
+        "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr6.test.mjs"
       ],
       "log": "final-tests/hani-office-obr6.test.mjs.tap"
     },
@@ -724,7 +724,7 @@
       "fail": 1,
       "skipped": 0,
       "failures": [
-        "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr7.test.mjs"
+        "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr7.test.mjs"
       ],
       "log": "final-tests/hani-office-obr7.test.mjs.tap"
     },
@@ -746,7 +746,7 @@
       "fail": 1,
       "skipped": 0,
       "failures": [
-        "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr9.test.mjs"
+        "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\kids-visit-b\\\\scripts\\\\hani-office-obr9.test.mjs"
       ],
       "log": "final-tests/hani-office-obr9.test.mjs.tap"
     },

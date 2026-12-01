@@ -34,7 +34,7 @@
 
 ## 다음 담당에게
 
-- commit 준비의 `git add -- <수정6파일> <handoff>`가 `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/ov215/index.lock: Permission denied`로 실패. 기존 staged13파일 원문/객체는 그대로, 추가6파일과 문서는 unstaged/untracked로 보존. 일부 staged 내용만 commit하지 않음. HEAD `f04079d` 유지.
+- commit 준비의 `git add -- <수정6파일> <handoff>`가 `~/Documents/HANI_OS_DEV/.git/worktrees/ov215/index.lock: Permission denied`로 실패. 기존 staged13파일 원문/객체는 그대로, 추가6파일과 문서는 unstaged/untracked로 보존. 일부 staged 내용만 commit하지 않음. HEAD `f04079d` 유지.
 - 다음 행동: Git 쓰기 허용 환경에서 기존 staged 변경과 추가6파일·본 handoff/CURRENT를 함께 commit하고 두 browser 검사를 실제 Edge로 재실행. 신규 `-215`4이미지가 main에 별도 seed됐는지 서윤 확인 후 승인된 배포 흐름 진행. 이번 조회 main에는 신규4파일 미포함.
 - 브라우저는 샌드박스 `spawn EPERM`으로 차단. 허용 환경의 실제 Edge UI read-back은 미검증.
 - Notion 계획 생성/read-back은 완료. 최종 결과 append는 자동 승인 검토가 `MCP tool call requires approval, but approval policy is never`로 거절하여 **미반영**. 위 원인·수정6파일·검증/브라우저 차단·commit 차단·다음 행동을 같은 Notion 페이지에 추가하는 일 대기.

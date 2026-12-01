@@ -5,7 +5,7 @@
 - 갱신일(KST): 2026-11-01
 - 담당: Codex / 미커밋 검토·브라우저 확인: 서윤
 - 상태: 구현·Node targeted 검증 완료, 서윤의 미커밋 검토·실화면 확인 대기 (Candidate/Release 작업 아님).
-- worktree: `C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/qa-b3`
+- worktree: `~/Documents/HANI_OS_DEV_CLAUDE/qa-b3`
 - branch: `.git` HEAD 직접 읽기로 `hani/qa-history-unify` 확인.
 - base SHA: `1ff9c9346b36a70fa90694618a7189523add52ec`. `hani/qa-easy-cleanup` ref와 동일. Git subprocess 없이 ref를 읽었으며 ancestry·원격 최신성은 미검증.
 - 승인 근거: 사용자 Task의 카탈로그 보완·공유 조회·Node 검사·인수인계 작성. commit/push/merge/배포·표시 버전·cache 변경 금지. 미커밋 보존.

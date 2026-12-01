@@ -22,9 +22,9 @@
 
 | 파일 | 역할 | 주요 선택자 / 내용 |
 |---|---|---|
-| [hani-design-system.css](file:///C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/uipolish1/hani-design-system.css) | canonical 디자인·마감 CSS (읽기 전용 UI 패치) | `#app #home.active` 2안 순서/역할색/세로 바(`.sh h3::before`), `#app #home>.ds-main-character-banner` 168px 유지, 숫자·Command 화면 `:is(#investment,#investmentCommittee,#asset,...)>.ds-main-character-banner` 120px 및 `__description` 숨김, `:not(#investmentIntake):not(#deployment) :is(.btn.primary,.btn.finance,.btn.health)` 토큰 통일, `#investment #brokerDashboardStats{display:none!important}` 및 어두운 마감 정리, `#organization>.ds-main-character-banner`·`#haniOrganizationHub .ogh-hero` 겹침 방지, `#haniContextRemote` CSS 보강, 모바일 어두운 `#home` 하단 카드 마감색 통일 |
-| [hani-ui-polish-1.test.mjs](file:///C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/uipolish1/scripts/hani-ui-polish-1.test.mjs) | 신규 정적 검증 테스트 (`node:test`) | 대시보드 168px/2안 순서/font-size 미포함, 120px 대상·제외 화면 검증, 마감 6종 버튼 AA 대비 수학 검증, `#investment`/`#organization`/`#haniContextRemote`/모바일 `#home`·무저장성 검증 |
-| [REPORT.md](file:///C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/uipolish1/artifacts/ui-polish-1/REPORT.md) | 작업 보고서 | 본 문서 |
+| [hani-design-system.css](file:///~/Documents/HANI_OS_DEV_CLAUDE/uipolish1/hani-design-system.css) | canonical 디자인·마감 CSS (읽기 전용 UI 패치) | `#app #home.active` 2안 순서/역할색/세로 바(`.sh h3::before`), `#app #home>.ds-main-character-banner` 168px 유지, 숫자·Command 화면 `:is(#investment,#investmentCommittee,#asset,...)>.ds-main-character-banner` 120px 및 `__description` 숨김, `:not(#investmentIntake):not(#deployment) :is(.btn.primary,.btn.finance,.btn.health)` 토큰 통일, `#investment #brokerDashboardStats{display:none!important}` 및 어두운 마감 정리, `#organization>.ds-main-character-banner`·`#haniOrganizationHub .ogh-hero` 겹침 방지, `#haniContextRemote` CSS 보강, 모바일 어두운 `#home` 하단 카드 마감색 통일 |
+| [hani-ui-polish-1.test.mjs](file:///~/Documents/HANI_OS_DEV_CLAUDE/uipolish1/scripts/hani-ui-polish-1.test.mjs) | 신규 정적 검증 테스트 (`node:test`) | 대시보드 168px/2안 순서/font-size 미포함, 120px 대상·제외 화면 검증, 마감 6종 버튼 AA 대비 수학 검증, `#investment`/`#organization`/`#haniContextRemote`/모바일 `#home`·무저장성 검증 |
+| [REPORT.md](file:///~/Documents/HANI_OS_DEV_CLAUDE/uipolish1/artifacts/ui-polish-1/REPORT.md) | 작업 보고서 | 본 문서 |
 
 > **참고**: `hani-context-remote.test.mjs`의 strict contract를 보호하기 위해 `hani-context-remote-v1.js`와 `hani-context-remote.css`는 수정하지 않았고, `index.html`/버전/`localStorage`/`#investmentIntake`/`#deployment`/`#loginGate` 역시 수정하지 않았습니다.
 

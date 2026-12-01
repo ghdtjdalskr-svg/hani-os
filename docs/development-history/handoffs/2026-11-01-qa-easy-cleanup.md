@@ -5,7 +5,7 @@
 - 갱신일(KST): 2026-11-01
 - 담당: Codex / 미커밋 코드 검토·실제 브라우저 담당: 서윤
 - 상태: 구현·Node targeted test 완료, 서윤 검토·실화면 검증 대기. Candidate/Release 작업 아님.
-- worktree: `C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/qa-b2`
+- worktree: `~/Documents/HANI_OS_DEV_CLAUDE/qa-b2`
 - branch(HEAD/ref 직접 읽기): `hani/qa-easy-cleanup`
 - base SHA(ref 직접 읽기): `930e0db6ab50dc812dc05b55c4f74205e029fdec`; 사용자 지정 `hani/qa-report-fixes` 기반.
 - 로컬 origin/main ref: `9e441b99b21e64d028218ef846800f9a37af7314`. 원격 최신성·두 ref의 ancestry는 Git subprocess 제한으로 미검증. merge/rebase 없음.

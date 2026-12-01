@@ -22,7 +22,7 @@
 - `node --check hani-main.js`, `node --check scripts/hani-investment-research.test.cjs`: PASS.
 - `git -c core.whitespace=cr-at-eol diff --check`: PASS. 기본 diff-check의 CR trailing-whitespace 표시는 원래 CRLF 보존 때문으로, 파일 EOL 변경 없이 검사 옵션만 사용.
 - 작업 직전 snapshot 대비 보호 owner 21개·VERSION/STORAGE_KEY/HANI_DISPLAY_VERSION·literal ID 목록·destructive-call 수 동일 PASS. 원래 줄별 mixed EOL 보존 PASS: main 원문 7,576줄, Research test 원문 212줄. snapshot 증거는 gitignored `artifacts/.codex-private/investment-legacy/`.
-- 수정 후 `node scripts/hani-access-ui.test.mjs "C:\Users\홍성민\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs" "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"`: browserType.launch `spawn EPERM`. 실제 390/1440 hint·수평 스크롤·스크린샷·console은 미검증이며 PASS 아님. 대표님 제공 `../access-fail.txt`의 기존 실 Edge 실패는 line11 false !== true.
+- 수정 후 `node scripts/hani-access-ui.test.mjs "~\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs" "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"`: browserType.launch `spawn EPERM`. 실제 390/1440 hint·수평 스크롤·스크린샷·console은 미검증이며 PASS 아님. 대표님 제공 `../access-fail.txt`의 기존 실 Edge 실패는 line11 false !== true.
 - 저장·Cloud·schema 영향: 없음; 저장 owner 수정 금지 유지.
 - 표시 버전: v2.9.202 유지. 운영 표시/최신 JS 실제 로딩 및 Production read-back은 이번 기능 개발에서 미검증.
 - PR/main/Pages/배포: 없음.

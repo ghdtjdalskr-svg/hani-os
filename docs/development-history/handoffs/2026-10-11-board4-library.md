@@ -27,10 +27,10 @@
 - 신규 파일 전체: hani-board-library.js, scripts/hani-board-library-build.mjs, scripts/hani-board-library-fixture.mjs, scripts/hani-board-library.test.mjs, scripts/fixtures/hani-board-library.json, 본 인수인계. fixture는 3스레드이며 운영 빌드에 포함되지 않음.
 - 실행 검증 환경: 지정 Node v24.20.0 / base 9f48074 + 현재 미커밋 board4 변경. board 6개 테스트(community/guard/library/living/relationship/base) 모두 PASS. 명령: 지정 node로 scripts/hani-board*.test.mjs 실행. community에서 living을 추가 import하는 기존 연결 유지.
 - 검사 범위: 라이브러리 merge/check·seed ids·잘못된 schema·reply link·freeze·빈 입력, 하루 한도/예약 분산/90일/season/weekday, afterMin 경계/다음날/중복 예약, 원문 echo·persona·호칭, 정확한 정리 필터/1회/1 save/rollback, escaped HTML·작성자 정보·readiness 12조건/빈 Local/미활성 보드, unknown fields·normalize·backup round-trip·Cloud count/hash/conflict 보존.
-- 회의실 와일드카드 5개 검사: live-meeting/recovery 직접 PASS, routing은 임시 재구성 Edge 소스 인자를 넣어 PASS. cross-review/voice-contract 원본 명령은 child_process spawnSync EPERM. PowerShell에서 기존 git baseline 및 기존 patch를 임시 폴더에 적용한 후, 두 검사에서 subprocess 재구성 부분만 해당 실제 소스 읽기로 대체한 임시 V8 wrapper로 기능 assertion PASS. 저장소 회의실 tests/서버 코드 수정 없음. 증거 임시 경로: C:/Users/홍성민/AppData/Local/Temp/hani-board4-edge-qa/.
+- 회의실 와일드카드 5개 검사: live-meeting/recovery 직접 PASS, routing은 임시 재구성 Edge 소스 인자를 넣어 PASS. cross-review/voice-contract 원본 명령은 child_process spawnSync EPERM. PowerShell에서 기존 git baseline 및 기존 patch를 임시 폴더에 적용한 후, 두 검사에서 subprocess 재구성 부분만 해당 실제 소스 읽기로 대체한 임시 V8 wrapper로 기능 assertion PASS. 저장소 회의실 tests/서버 코드 수정 없음. 증거 임시 경로: ~/AppData/Local/Temp/hani-board4-edge-qa/.
 - scripts/hani-cloud-egress-save-sim.test.mjs PASS(3 saves egress 412 bytes, full reads 0). 실패 주입 시나리오의 의도된 오류 로그 포함. hani-main.js 변경 없음.
 - node --check hani-board.js / hani-board-library.js, library builder build 및 --check, git diff --check PASS. 보호 키·내부 version·표시 v2.9.201·기존 cache tag 변경 없음. main/seed 데이터/roster/Cloud/Auth/write contract 변경 없음.
-- 보드 자동 검사 로그: C:/Users/홍성민/AppData/Local/Temp/hani-board4-qa/board-tests.log. 실제 사용자 데이터 접근/저장 없음.
+- 보드 자동 검사 로그: ~/AppData/Local/Temp/hani-board4-qa/board-tests.log. 실제 사용자 데이터 접근/저장 없음.
 - 미검증: Chrome headless screenshot은 sandbox IPC 권한(Access denied)으로 실행 실패. PC/모바일 실제 렌더 화면·Android·콘텐츠 완성본·운영 로그인 및 read-back 미검증. HTML renderer와 delegated events는 synthetic VM 검사만 PASS. Arin 독립 화면 리뷰 미실시.
 - Candidate freeze/package/One-Pass/HINA/main/Pages/Production: 이번 기능 담당 작업 범위 밖, 미실시. commit/push/PR/버전 증가/배포 없음.
 - Notion: 재조회 성공. 이번 진행 요약 insert_content도 자동 승인 검토가 approval policy never로 거절. 갱신 완료 아님. 계획·검증 완료·아래 다음 행동 요약 갱신 대기. 자동 승인 정책 거절이며 사용자 기록 지시를 배포 승인으로 바꾸지 않음.

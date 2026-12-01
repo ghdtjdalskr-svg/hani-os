@@ -24,7 +24,7 @@
 
 ## 재실행 검증
 
-Node **24.22.1**, Edge **157.0.4341.42**, 로컬 격리 화면. Node 실행 파일: `C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe`.
+Node **24.22.1**, Edge **157.0.4341.42**, 로컬 격리 화면. Node 실행 파일: `~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe`.
 
 | 실행 명령 | 결과·근거 |
 |---|---|

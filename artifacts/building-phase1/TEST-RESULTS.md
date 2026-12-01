@@ -33,7 +33,7 @@ Logs, initial attempts and captured original files: `local/` (ignored).
 | hani-board-living.test.mjs | FAIL | 0/0 | yes | ReferenceError: syncThemeCollections is not defined |
 | hani-board-november.test.mjs | FAIL | 0/0 | yes | ReferenceError: syncThemeCollections is not defined |
 | hani-board-relationship.test.mjs | FAIL | 0/0 | yes | ReferenceError: syncThemeCollections is not defined |
-| hani-boardroom-cross-review.test.mjs | UNVERIFIED | 0/0 | - | Error: spawnSync C:\Users\홍성민\AppData\Local\Programs\nodejs\node.exe EPERM |
+| hani-boardroom-cross-review.test.mjs | UNVERIFIED | 0/0 | - | Error: spawnSync ~\AppData\Local\Programs\nodejs\node.exe EPERM |
 | hani-boardroom-live-meeting.test.mjs | PASS | 0/0 | - |  |
 | hani-boardroom-recovery.test.mjs | PASS | 0/0 | - |  |
 | hani-boardroom-routing.test.mjs | PASS | 0/0 | - |  |
@@ -242,7 +242,7 @@ Logs, initial attempts and captured original files: `local/` (ignored).
 | hani-procrastination-board.test.mjs | PASS | 6/0 | - |  |
 | hani-protected-gate-integration.test.mjs | UNVERIFIED | 0/0 | - | Error: spawnSync git EPERM |
 | hani-protected-write-contract.test.mjs | PASS | 0/0 | - |  |
-| hani-pwa-213.test.mjs | UNVERIFIED | 0/0 | - | Cannot find package 'playwright' imported from C:\Users\홍성민\Documents\HANI_OS_DEV_CLAUDE\floor5\scripts\hani |
+| hani-pwa-213.test.mjs | UNVERIFIED | 0/0 | - | Cannot find package 'playwright' imported from ~\Documents\HANI_OS_DEV_CLAUDE\floor5\scripts\hani |
 | hani-pwa-release-paths.test.mjs | PASS | 0/0 | - |  |
 | hani-qa-1st-ui.test.mjs | UNVERIFIED | 0/0 | - | Error: Usage: node scripts/hani-qa-1st-ui.test.mjs <playwright index.mjs> <browser exe> |
 | hani-qa-210.test.mjs | FAIL | 0/0 | yes | ReferenceError: syncThemeCollections is not defined |

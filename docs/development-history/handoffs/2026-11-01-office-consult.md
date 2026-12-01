@@ -54,7 +54,7 @@
 ## 작업 식별
 
 - 갱신: 2026-11-01 KST / Codex 단독 / 상태: 구현·검사 보고 완료, 전체 Release Gate 미통과.
-- worktree: C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/office-consult / branch hani/office-consult.
+- worktree: ~/Documents/HANI_OS_DEV_CLAUDE/office-consult / branch hani/office-consult.
 - base/현재 HEAD: b653a173079323217bcd5e338e82c50d40d578e1 / 로컬 origin/main 일치. 원격 조회는 GitHub 연결 실패로 미확인. 표시/cache 2.9.247 유지, index의 마지막 UI 계열 참조는 hani-ui-v02992.js?v=2.9.247. 운영 실제 로딩은 미확인.
 - 승인 근거: 성민 대표님 Task sofa consultation and office line cleanup. commit/push/merge/버전/Notion/assets 및 worktree 밖 쓰기 금지 준수.
 - 인물명 깨짐은 수아·태오 / 회장님으로 해석했다. 유나의 낮 home은 4F여서 visitorHosts를 수아·태오로 조정했다. 선택 질의 응답은 미수신이며 이 가정을 승인으로 기록하지 않는다.

@@ -59,7 +59,7 @@ Node의 Git 하위 프로세스는 실제 `spawnSync git EPERM`으로 차단됨.
 
 ### Git 최종 결과
 
-- 작업7경로만 `git add -- ...` 시도: **exit128**, 외부 worktree 메타데이터 `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/int222/index.lock` 생성 Permission denied.
+- 작업7경로만 `git add -- ...` 시도: **exit128**, 외부 worktree 메타데이터 `~/Documents/HANI_OS_DEV/.git/worktrees/int222/index.lock` 생성 Permission denied.
 - 이어 같은7경로 `git commit --only -m 'fix: preserve integration EOL and exact approved UI deltas' -- ...` 실제 시도: **exit1**, add 실패로 신규 helper·인수인계 pathspec 미등록.
 - HEAD `22d41802ce7f42ee121e705bfa801f54997937c3` 유지, staged diff 없음. 대표님 지시대로 **모든 수정 미커밋 보존**, push/PR/merge/배포 없음. Git 로그는 증거 디렉터리의 `git-add.log`, `git-commit.log`.
 - CURRENT에는 이 결과를 추가. DECISIONS 정책 변경 없음. Notion은 자동 승인 검토가 거절한 상태이므로 우회 없이 갱신 대기 보존.

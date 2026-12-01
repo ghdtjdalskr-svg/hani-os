@@ -28,7 +28,7 @@
 - `node scripts/hani-ui-203b.test.mjs .ai-budget-private/206-regression/base` — PASS. 최초 Git subprocess EPERM은 native shell의 실제 `git diff --unified=0 -- hani-main.js hani-organization-hub.js index.html`을 기존 지원 diff.txt 입력으로 공급하여 해결. 원본 raw baseline 사용, 검사 코드는 수정하지 않음.
 - `node .ai-budget-private/206-regression/verify.cjs` — PASS. 시작 raw 7개 운영 파일 바이트 불변, UI 테스트 retained EOL·fixture/write/assert 보존·clear/id 추가 없음, 실제 badge owner를 실제 sidebar 그룹 DOM double에 실행(5개 메뉴/3개 부모/idempotency/expiry), 정확한 optional-art error 분류 확인. UI 실화면과 구분.
 - 변경 UI 테스트 3개의 `node --check`, `git -c core.whitespace=cr-at-eol diff --check` — PASS.
-- 실제 Edge 시도: `node scripts/hani-ui-203b-ui.test.mjs "C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs" "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"` — BLOCKED: browserType.launch spawn EPERM. 같은 환경의 earnings/Research 실 Edge 재시도는 실행하지 않음. 3개 모두 수정 후 실제 1440/390 UI 결과 미검증, PASS로 보고하지 않음.
+- 실제 Edge 시도: `node scripts/hani-ui-203b-ui.test.mjs "~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs" "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"` — BLOCKED: browserType.launch spawn EPERM. 같은 환경의 earnings/Research 실 Edge 재시도는 실행하지 않음. 3개 모두 수정 후 실제 1440/390 UI 결과 미검증, PASS로 보고하지 않음.
 - Full Package/Candidate/HINA/운영 read-back은 이번 기능 테스트 수정 범위에서 미실행.
 - PR / Preview / main / Pages / 운영 read-back: 이번 작업 미실행.
 

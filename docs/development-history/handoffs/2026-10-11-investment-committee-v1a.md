@@ -64,7 +64,7 @@ Node `--test` 기본 모드는 테스트 subprocess `spawn EPERM`이어서 실�
 
 ### 작성했으나 실행 차단 / N/A
 
-- UI 명령: `node scripts/hani-investment-research-ui.test.mjs "C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs" "C:/Program Files/Google/Chrome/Application/chrome.exe"`
+- UI 명령: `node scripts/hani-investment-research-ui.test.mjs "~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs" "C:/Program Files/Google/Chrome/Application/chrome.exe"`
 - 결과: browserType.launch `spawn EPERM`. QA 흐름 1/2/3/4/6/7, GPT 복사/fallback·검토·제외·선택반영·stale guard, 시세/수동 가격, 재로드·기존 DOM/상태·월간 no-save·runtime ic ID·콘솔/390 overflow를 검사하는 파일은 작성 완료. 실행 PASS로 보고하지 않음.
 - desktop1440/390 light/dark 스크린샷: 생성되지 않음. 테스트가 성공하면 `artifacts/investment-research/*-research.png`, `*-detail.png` 생성. 실화면 console errors 0: 미검증.
 - 실제 auth/Cloud/백업복원/Android·종목 검색 네트워크: 미검증. 원본 상태/운영 데이터로 검증하지 않음.
@@ -115,7 +115,7 @@ Remove-Item -LiteralPath '.ic-main-baseline.tmp','.ic-index-baseline.tmp'
 
 - 담당: 도연(Codex), 단일 개발 Agent / 갱신일: 2026-10-11 KST.
 - 상태: V1b 구현·Node targeted 검증 완료, 실화면 검증 대기. Release Candidate/배포 완료 아님.
-- branch/worktree: `hani/investment-committee-v1a` / `C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/ic1`.
+- branch/worktree: `hani/investment-committee-v1a` / `~/Documents/HANI_OS_DEV_CLAUDE/ic1`.
 - V1b 개발 base/HEAD: `d3999b4183bc23e6555557529a3b4d20f451badc` (V1a 커밋). 원래 main 기준: `b93925fe75f5e746a6101ed492e950516746fadc`.
 - 원격 최신성: Git shell은 네트워크 연결 실패. GitHub connector `git/ref/heads/main` 실제 조회 SHA가 b93925f로 원래 기준선과 일치. merge/rebase 없음.
 - candidate SHA: 없음. V1b는 미커밋 작업이며 아래 SHA-256은 파일 identity 참고값이다.
@@ -169,7 +169,7 @@ Remove-Item -LiteralPath '.ic-main-baseline.tmp','.ic-index-baseline.tmp'
 | `node scripts/hani-investment-research-safety.test.cjs .ic-main-baseline.tmp .ic-index-baseline.tmp` | PASS: b93925f 원문 기준 21개 storage/Cloud/계산 owner 동일, key/internal/display const 유지, main 기존7493줄·수정2줄 EOL 및 index 기존1750줄 EOL 보존 |
 | `node --check hani-main.js`, `node --check hani-investment-committee.js`, `node --check scripts/hani-investment-research-ui.test.mjs` | PASS |
 | CODEMAP JSON parse / `git -c core.whitespace=cr-at-eol diff --check` | PASS |
-| `node scripts/hani-investment-research-ui.test.mjs "C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs" "C:/Program Files/Google/Chrome/Application/chrome.exe"` | BLOCKED: browserType.launch `spawn EPERM`, 실화면/QA5 flow/390 overflow/콘솔 0은 PASS 아님 |
+| `node scripts/hani-investment-research-ui.test.mjs "~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs" "C:/Program Files/Google/Chrome/Application/chrome.exe"` | BLOCKED: browserType.launch `spawn EPERM`, 실화면/QA5 flow/390 overflow/콘솔 0은 PASS 아님 |
 
 - 브라우저 검사 작성 범위: QA1/2/3/4/5/6/7, GPT select/continuation/cancel/stale, KST/desktop header, 월간 draft 메모리·tab reentry·확정·수정본·readonly old values·실제 3카드 테마 overlap·카드 history·중복 guard·저장 reload·legacy state/DOM·actual runtime id uniqueness·app console errors. 실제 실행은 launch 전에 차단됐다.
 - JS syntax/기존 계산·DOM owner/저장 safety는 실행 증거 있음. 실제 렌더·이벤트·light/dark 색·sticky 겹침 제거·390px·console errors0는 미검증. 실제 로그인·Cloud 동기화·Android 및 운영 데이터 회귀도 미검증.

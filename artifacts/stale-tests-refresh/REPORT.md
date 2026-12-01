@@ -21,7 +21,7 @@
 
 - Node v24.20.0. 각 파일을 별도 Node process로 실행하고 종료 코드 및 뒤쪽 하위 시험까지 수집.
 - 하위 시험의 Git 실행도 preload로 거부. Git 제약은 기능 실패와 분리하며 PASS로 간주하지 않음.
-- Playwright: `C:\Users\홍성민\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs`.
+- Playwright: `~\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs`.
 - Chrome: `C:\Program Files\Google\Chrome\Application\chrome.exe`.
 - Chrome `spawn EPERM` 재현. 해당 시험은 실제 브라우저 부분 BLOCKED.
 
@@ -128,7 +128,7 @@
 권한이 있는 Windows PowerShell, 저장소 root에서 실행합니다. 이 환경의 Chrome EPERM을 PASS로 바꾸지 않았습니다. 특히 OCR의 원래 locator timeout과 실제 화면 결과는 이 명령으로 재확인해야 합니다.
 
 ```powershell
-$pw = 'C:\Users\홍성민\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs'
+$pw = '~\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs'
 $chrome = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
 $env:HANI_PLAYWRIGHT = $pw
 $env:HANI_PLAYWRIGHT_PATH = $pw
@@ -187,7 +187,7 @@ node scripts/hani-protected-gate-integration.test.mjs
 ## 인수인계 식별 보충
 
 - 작업 ID/상태: stale39 / 시험 정리·가능한 검증 완료, 서윤 인계 대기. 검토 담당: 서윤, 은퇴 결정: 성민 대표님.
-- worktree: `C:\Users\홍성민\Documents\HANI_OS_DEV_CLAUDE\stale39`. base는 위 `49096de`, candidate SHA는 미커밋이므로 없음.
+- worktree: `~\Documents\HANI_OS_DEV_CLAUDE\stale39`. base는 위 `49096de`, candidate SHA는 미커밋이므로 없음.
 - 먼저 읽을 파일: 이 보고서 → 변경 시험 → `hani-stale39-source.cjs`/고정 fixture → 읽기 전용 `hani-test-repository-evidence.cjs`.
 - 다른 담당 영향: 기존 release-layer pin/운영 owner/배포 열차는 유지. PR/Preview/merge/Pages/실제 JS/Production read-back은 모두 이 작업에서 미수행·N/A.
 - CURRENT/DECISIONS: 과제의 scripts/보고서 한정 범위 때문에 변경하지 않음. 공통 현황/Notion 반영 대기는 이 보고서로 인계.
@@ -264,7 +264,7 @@ node scripts/hani-ai-budget-plan.test.mjs
 - 권한 있는 환경에서 다음 명령을 실행해야 합니다. historical snapshot은 지정 commit의 읽기 전용 객체로 공급되며 Git 명령은 필요 없습니다.
 
 ```powershell
-$pw = 'C:\Users\홍성민\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs'
+$pw = '~\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs'
 $chrome = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
 node scripts/hani-office-219.test.mjs --browser $pw $chrome
 ```

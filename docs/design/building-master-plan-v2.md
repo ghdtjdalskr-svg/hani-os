@@ -2,9 +2,9 @@
 
 - **문서 구분**: 건물 종합 설계·아키텍처·위험 분석 v2 (코드/데이터/아트 미수정, 설계 전용)
 - **작성**: 세린 연구원 (Gemini)
-- **기반 문서**: [building-creative-floor-v1.md](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/design/building-creative-floor-v1.md) (기존 v1 보존)
+- **기반 문서**: [building-creative-floor-v1.md](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/design/building-creative-floor-v1.md) (기존 v1 보존)
 - **보고 대상**: 성민 대표님(회장님) / 하니 전무님(기획) / 서윤(개발 리드) / 도연 선임님(개발·아트) / 유리 책임(QA) / 아린 선임(UI/UX)
-- **기준선**: 저장소 `floor5` / 기준 `main` `v2.9.306` / runtime closure `174 / 200` 파일 ([CURRENT.md](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/development-history/CURRENT.md), [one-pass-gate-contract.json](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/dev-center/one-pass-gate-contract.json))
+- **기준선**: 저장소 `floor5` / 기준 `main` `v2.9.306` / runtime closure `174 / 200` 파일 ([CURRENT.md](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/development-history/CURRENT.md), [one-pass-gate-contract.json](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/dev-center/one-pass-gate-contract.json))
 
 ---
 
@@ -72,7 +72,7 @@
 
 ### 1.1 기업솔루션사업부 이전 대안 3종 비교
 
-현재 `1F` NW 구역(`business`)에는 수아(`business-west`)와 채원(`taeo`, `business-east`)이 근무 중이며, NE 구역(`consult`)은 고객 상담실입니다([spatial-contract.json](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/data/hani-building/spatial-contract.json#L1663-L1690)). 1F를 편의점·카페·로비 공용층으로 개편함에 따라 기업솔루션사업부를 어디로 옮길지 3안을 비교합니다.
+현재 `1F` NW 구역(`business`)에는 수아(`business-west`)와 채원(`taeo`, `business-east`)이 근무 중이며, NE 구역(`consult`)은 고객 상담실입니다([spatial-contract.json](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/data/hani-building/spatial-contract.json#L1663-L1690)). 1F를 편의점·카페·로비 공용층으로 개편함에 따라 기업솔루션사업부를 어디로 옮길지 3안을 비교합니다.
 
 | 비교 항목 | 안 1: 2F 기존 여유석 합류 (★ 추천 · 6층 체계) | 안 2: 라이프&엔터 5F 이주 + 2F 재무·비즈니스 (6층 체계) | 안 3: 2F 기업솔루션 전용층 신설 (7층 체계) |
 | --- | --- | --- | --- |
@@ -100,9 +100,9 @@
 
 ### 1.3 앱 사이드바 메뉴 ↔ 건물 층 매핑표
 
-[index.html](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/index.html#L218-L293)의 실제 사이드바 메뉴 그룹을 건물 6개 층과 1:1~1:N으로 연결합니다. (기존 메뉴 구조·사이드바 HTML은 변경하지 않고, 건물 맵 클릭 시 해당 화면으로 이동하는 READ-ONLY 연결만 추가)
+[index.html](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/index.html#L218-L293)의 실제 사이드바 메뉴 그룹을 건물 6개 층과 1:1~1:N으로 연결합니다. (기존 메뉴 구조·사이드바 HTML은 변경하지 않고, 건물 맵 클릭 시 해당 화면으로 이동하는 READ-ONLY 연결만 추가)
 
-| 건물 층 | 대응 오피스 구역 | 연결 앱 메뉴 (`showView` ID · [index.html](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/index.html#L218-L288)) | 연결 방식 |
+| 건물 층 | 대응 오피스 구역 | 연결 앱 메뉴 (`showView` ID · [index.html](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/index.html#L218-L288)) | 연결 방식 |
 | --- | --- | --- | --- |
 | **1F 로비·상업** | 안내데스크 / 로비 / 일보판 / 편의점 | `intake`(인포데스크) · `organization`(회사 소개) · `ilbo`(HANI 일보) | 표지판/핫스팟 클릭 이동 (편의점은 인앱 툴팁/미니 메뉴) |
 | **2F 업무·협업** | 재무자산관리실 / 팀 협업실 / 기업솔루션 | `investment` · `asset` · `ledger` · `monthlyReport`(컨퍼런스 룸) · `tasks` · `work` | 방 표지판 클릭 → 대표 뷰 이동 또는 2버튼 선택 배지 |
@@ -189,7 +189,7 @@ y=600+------------------------+     +------------------------+
 
 ## 3. 5F 라이프·크리에이티브 층 & 6F 옥상 테라스 (v1 통합)
 
-세부 좌표·도식·방 스펙은 [building-creative-floor-v1.md](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/design/building-creative-floor-v1.md) §1~§4의 설계를 그대로 v2 마스터 플랜에 편입합니다.
+세부 좌표·도식·방 스펙은 [building-creative-floor-v1.md](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/design/building-creative-floor-v1.md) §1~§4의 설계를 그대로 v2 마스터 플랜에 편입합니다.
 
 ### 3.1 5F 라이프·크리에이티브 요약 (4구역 + 우측 코어)
 
@@ -202,7 +202,7 @@ y=600+------------------------+     +------------------------+
 ### 3.2 6F 옥상 테라스 이관 & Floor ID 전략
 
 - 기존 5F 옥상(`garden`, `terrace`, `event_roof`, `quiet_roof`)은 물리 순서 `order: 6`, 탭 표기 **`6F 옥상`**으로 올립니다.
-- **내부 Floor ID 권장안**: v1 §4.1의 **안 A 하이브리드** (`id: "5f"`, `order: 6`, `code: "6F"`, `legacyIds: ["5f"]` + 새 5F에 `id: "creative"`, `order: 5`, `code: "5F"`)를 추천합니다. 이유: 기존 옥상 대사 100줄([office-drama-v1.json](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/data/office-drama-v1.json)), 크리스마스 전구(`xmas-lights`), 야간 배경(`floor-5f-night-243.webp`), 남매/순찰 테스트를 깨지 않고 `order` 역순(`6F → 5F → … → 1F`) 정렬만으로 완벽히 6층으로 동작하기 때문입니다.
+- **내부 Floor ID 권장안**: v1 §4.1의 **안 A 하이브리드** (`id: "5f"`, `order: 6`, `code: "6F"`, `legacyIds: ["5f"]` + 새 5F에 `id: "creative"`, `order: 5`, `code: "5F"`)를 추천합니다. 이유: 기존 옥상 대사 100줄([office-drama-v1.json](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/data/office-drama-v1.json)), 크리스마스 전구(`xmas-lights`), 야간 배경(`floor-5f-night-243.webp`), 남매/순찰 테스트를 깨지 않고 `order` 역순(`6F → 5F → … → 1F`) 정렬만으로 완벽히 6층으로 동작하기 때문입니다.
 - **부서 이동 연계 (안 1 기준)**: 기업솔루션사업부(`sua`, `taeo`)가 `1F`에서 `2F`로 옮겨가도, Floor Registry상 `people[].homeAnchor`만 `finance-row-spare` / `finance-row-spare-east`(또는 신규 `2f/business` 앵커)로 바뀌며 **사용자 저장 데이터 변경은 0**입니다.
 
 > **★ 회장님 4대 원칙 충족 점검 (3장)**:
@@ -217,7 +217,7 @@ y=600+------------------------+     +------------------------+
 
 ### 4.1 현재 건물 내 비직원(주민·방문객·동행) 전수 목록
 
-코드([hani-office-live.js:1364-1370](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L1364-L1370), [L2386-2407](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L2386-L2407), [L4123-4143](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L4123-L4143)) 및 [manifest-v3.json](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/sprites-v3/manifest-v3.json#L2787-L5047)에서 확인된 현재 목록입니다.
+코드([hani-office-live.js:1364-1370](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L1364-L1370), [L2386-2407](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L2386-L2407), [L4123-4143](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L4123-L4143)) 및 [manifest-v3.json](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/sprites-v3/manifest-v3.json#L2787-L5047)에서 확인된 현재 목록입니다.
 
 | 분류 | 현재 ID / 이름 | 활동 층 · 시간(KST) | 친밀도 저장 여부 | 비고 |
 | --- | --- | --- | --- | --- |
@@ -274,7 +274,7 @@ y=600+------------------------+     +------------------------+
 
 ### 5.1 "새 사람 = 데이터 + 스프라이트만으로 입사" 구조
 
-현재 코드는 새 직원 1명이 입사할 때마다 `hani-organization-hub.js` `rows[]`, `spatial-contract.json` `people[]`, `art-map-v1.json` `homeFurniture`, `office-actions-221.json` `actions[].participants`, `hani-office-live.js` `workLines`/`legacyDeskVoice`/`snackLines`/`eventLines`/`staffBirthdays`/`createOfficeAffinity().secrets` 등 **최소 7군데 JS/JSON 파일을 수작업으로 동시에 수정**해야 합니다([hani-office-live.js:1343](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L1343), [L4206-4326](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L4206-L4326)).
+현재 코드는 새 직원 1명이 입사할 때마다 `hani-organization-hub.js` `rows[]`, `spatial-contract.json` `people[]`, `art-map-v1.json` `homeFurniture`, `office-actions-221.json` `actions[].participants`, `hani-office-live.js` `workLines`/`legacyDeskVoice`/`snackLines`/`eventLines`/`staffBirthdays`/`createOfficeAffinity().secrets` 등 **최소 7군데 JS/JSON 파일을 수작업으로 동시에 수정**해야 합니다([hani-office-live.js:1343](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L1343), [L4206-4326](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L4206-L4326)).
 
 이를 해결하기 위해 **단일 입사 명세(`character-manifest` 확장 또는 `office-roster-v2.json`)** 구조로 수렴시킵니다.
 - `hani-office-live.js`가 런타임에 `staffData`를 읽어 `workLines`, `deskVoice`, `snackLines`, `eventLines`, `staffBirthdays`, `visitRules` 친화도, `kidsVisitLines` 풀까지 **동적으로 병합**하며, 누락 필드가 있어도 `role/team` 기반 안전한 기본 대사 fallback을 제공해 테스트 깨짐을 원천 방지합니다.
@@ -328,7 +328,7 @@ y=600+------------------------+     +------------------------+
 
 ### 6.1 코드 기반 비교 분석: 왜 수현·수연은 훌륭하고 나머지 직원은 반복적인가?
 
-실제 [hani-office-live.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js) 코드를 정밀 분석한 결과, 두 그룹의 설계 밀도에 명확한 차이가 있습니다.
+실제 [hani-office-live.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js) 코드를 정밀 분석한 결과, 두 그룹의 설계 밀도에 명확한 차이가 있습니다.
 
 | 비교 차원 | ★ 우수 사례: 수현 · 수연 남매 (`L2405-3351`) | 일반 직원 20명 현황 (`L356-383`, `802-878`, `1790-1928`) |
 | --- | --- | --- |
@@ -383,7 +383,7 @@ y=600+------------------------+     +------------------------+
 ## 7. [원칙 3] 회장님이 개입할 수 있는 요소 (Interactive Chairman)
 
 ### 7.1 기존 회장님 개입 기능 현황
-현재 [hani-office-live.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L3922-L4370)에는 아래 개입 기능이 이미 동작 중입니다.
+현재 [hani-office-live.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L3922-L4370)에는 아래 개입 기능이 이미 동작 중입니다.
 - **인물 탭 & 친밀도 (`window.HaniOfficeAffinity`)**: 직원·바리스타·4펫 클릭 시 대사 출력 + 하루 2회 친밀도 +1 (`hani_office_affinity_v1` 저장).
 - **회장님 이벤트 버튼 5종 (`ownerEvents`, `L4319`)**: `🍪 간식 돌리기`, `☕ 커피 쏘기`, `👏 칭찬 박수`, `📣 깜짝 응원`, `🎂 생일 축하` (층별 10분 쿨다운, 8초 지속, 저장 0).
 - **회의 소집 (`Agent Case`)**: 안건 검토 시 최대 6명을 2F 회의실로 소집.
@@ -410,13 +410,13 @@ y=600+------------------------+     +------------------------+
 
 ### 8.1 부서별 로고(CI/엠블럼) 시스템
 
-현재 1F 로비에는 `HANI GROUP` CI 로고([hani-group-ci-lobby-217.webp](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/data/hani-building/art-map-v1.json#L1365))만 존재하고, 각 부서 문·벽은 어두운 차콜 HTML 표지판(`.hani-office-room-plate`)만 붙어 있습니다. 이를 RPG 회사의 각 길드/부서 문장처럼 격상합니다.
+현재 1F 로비에는 `HANI GROUP` CI 로고([hani-group-ci-lobby-217.webp](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/data/hani-building/art-map-v1.json#L1365))만 존재하고, 각 부서 문·벽은 어두운 차콜 HTML 표지판(`.hani-office-room-plate`)만 붙어 있습니다. 이를 RPG 회사의 각 길드/부서 문장처럼 격상합니다.
 
 #### ★ 제작 철칙 (한글 깨짐 원천 차단 & 파일 예산 1개)
 - **그림에는 한글을 절대 넣지 않습니다!** `image_gen`의 한글 깨짐을 막기 위해 로고 아트는 **순수 심볼/문양(엠블럼)만** 그리며, 한글 부서명과 영문 부제는 기존 HTML `.hani-office-room-plate`가 선명한 폰트로 렌더링합니다.
-- **통합 로고 아틀라스 1장 전략**: [hani-organization-hub.js:7-13](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-organization-hub.js#L7-L13)의 공식 팀 색상·심볼 컨셉을 그대로 계승해, **`assets/brand/hani-dept-emblems-v1.webp`** (예: 512×256, 4×2 그리드 = 8개 심볼) **단 1파일(+1 closure)** 또는 인라인/SVG 스프라이트 1개로 제작해 모든 문·벽·명패·미니상태창에 재사용합니다.
+- **통합 로고 아틀라스 1장 전략**: [hani-organization-hub.js:7-13](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-organization-hub.js#L7-L13)의 공식 팀 색상·심볼 컨셉을 그대로 계승해, **`assets/brand/hani-dept-emblems-v1.webp`** (예: 512×256, 4×2 그리드 = 8개 심볼) **단 1파일(+1 closure)** 또는 인라인/SVG 스프라이트 1개로 제작해 모든 문·벽·명패·미니상태창에 재사용합니다.
 
-| 부서 / 공간 | 팀 공식 컬러 ([hani-organization-hub.js](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-organization-hub.js#L8-L12)) | 로고 심볼 컨셉 (텍스트 없음 · 순수 도형) | 부착 위치 |
+| 부서 / 공간 | 팀 공식 컬러 ([hani-organization-hub.js](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-organization-hub.js#L8-L12)) | 로고 심볼 컨셉 (텍스트 없음 · 순수 도형) | 부착 위치 |
 | --- | --- | --- | --- |
 | **회장실 · 전략기획실 · 비서실** | `#685486` (로열 퍼플) | 왕관/개구리 실루엣이 어우러진 육각 별(`✳`) 문장 | 4F 회장실·비서실·하니 전무실 명패 좌측 |
 | **AI플랫폼개발실** | `#43637f` (딥 슬레이트 블루) | 회로·기하학 커맨드(`⌘`) + 큐브 엠블럼 | 3F 개발실·서버실·릴리스룸 명패 및 벽면 |
@@ -438,7 +438,7 @@ y=600+------------------------+     +------------------------+
 
 ### 8.3 캐릭터 스프라이트 4방향 보행 확장 참고 (제작 리소스 검토)
 
-현재 [assets/sprites-v3/manifest-v3.json](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/sprites-v3/manifest-v3.json#L6)에 따르면 인간 직원 20명(`1152×1536` 아틀라스, `144×192` 셀)은 **`row 0`의 4칸(`standing`, `sitting`, `walk-a`, `walk-b`)만 채워져 있고 나머지 2~8행은 빈 예약 칸(`reserved capacity`)**으로 되어 있습니다!
+현재 [assets/sprites-v3/manifest-v3.json](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/assets/sprites-v3/manifest-v3.json#L6)에 따르면 인간 직원 20명(`1152×1536` 아틀라스, `144×192` 셀)은 **`row 0`의 4칸(`standing`, `sitting`, `walk-a`, `walk-b`)만 채워져 있고 나머지 2~8행은 빈 예약 칸(`reserved capacity`)**으로 되어 있습니다!
 - **장점**: 이미 아틀라스 캔버스 안에 빈 슬롯이 확보되어 있어 **추가 파일 수 증가 `0`개**로도 `row 1(좌측 보행)`, `row 2(우측 보행)`, `row 3(후면 보행)`을 채울 수 있습니다(단, 이미지 파일 용량은 `maxBytes: 100,000` · 총 `maxSpriteBytes: 1,475,000` vs 현재 `1,205,496` 여유 `~269KB` 확인 필수!).
 - **적용 단계**: 1~4차 배포까지는 현행 정면 4포즈 + CSS 좌우 기울기(`--step-lean`)를 유지하고, **RPG 직접 조작 단계(5단계)에서 먼저 회장님(`seongmin`) + 핵심 NPC부터 측면/후면 프레임 시범 적용** 후 전 직원 확대를 검토합니다(얼굴 일관성 검증 필수).
 
@@ -533,8 +533,8 @@ v1에서 수립한 표준 스키마(`floor-registry-v1`, `Room`, `visit-rules-v1
 | --- | --- | --- | --- |
 | **`hani_os_life_v23`** | HANI OS 핵심 사용자 생활 데이터 | **영향 0** (건물·층·좌석·NPC 일절 미저장, 접근 금지 유지) | **접근·변경 금지** |
 | **Cloud `hani_state`** | Supabase 클라우드 동기화 상태 | **영향 0** | **접근·변경 금지** |
-| **`hani_office_affinity_v1`** | 인물별 친밀도 `{v:2, counts, day, today}` ([hani-office-live.js:90-165](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L90-L165)) | **영향 0** — `personId` 키만 사용(`sua`, `taeo`가 1F→2F 이동해도 카운트·레벨 100% 유지; 신규 NPC는 아예 비대상) | 변경 없음 (단, 향후 직원 1명 추가 시 `ids` 허용셋 자동 연동만 확인) |
-| **`hani_helper_hidden_v1`** | 도우미 숨김 여부 ([CURRENT.md:35](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/development-history/CURRENT.md#L35)) | **영향 0** — 위치 좌표 저장 없음 (`scroll0`, hidden 불린만 저장) | 변경 없음 |
+| **`hani_office_affinity_v1`** | 인물별 친밀도 `{v:2, counts, day, today}` ([hani-office-live.js:90-165](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L90-L165)) | **영향 0** — `personId` 키만 사용(`sua`, `taeo`가 1F→2F 이동해도 카운트·레벨 100% 유지; 신규 NPC는 아예 비대상) | 변경 없음 (단, 향후 직원 1명 추가 시 `ids` 허용셋 자동 연동만 확인) |
+| **`hani_helper_hidden_v1`** | 도우미 숨김 여부 ([CURRENT.md:35](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/docs/development-history/CURRENT.md#L35)) | **영향 0** — 위치 좌표 저장 없음 (`scroll0`, hidden 불린만 저장) | 변경 없음 |
 | **좌석·자리 교체 데이터 (`spatial-contract.json`, `art-map-v1.json`, `office-actions-221.json`)** | 정적 JSON 파일 (이음 `desk_ieum`/`desk_yuna`, 수아/채원 `business-west/east`, `freeDesks`) | `localStorage` 미저장. 단, **부서 이동 시 위 3개 JSON의 `homeAnchor`·`actions`·`homeFurniture`를 동시에 옮겨야** 자리 불일치/경로 끊김이 없음 | 정적 Canon 데이터 수정 (`hani 전무` + `회장님` Spatial v2 승인) |
 | **(선택) RPG 영구 도감 / 소품 배치** | 신규 제안 기능 (세션 한정이면 저장 0) | 영구 보존을 원할 경우에만 별도 로컬 키(예: `hani_office_codex_v1`) 신설 필요 | **`★ 회장님 명시적 승인 필요`** |
 
@@ -553,8 +553,8 @@ v1에서 수립한 표준 스키마(`floor-registry-v1`, `Room`, `visit-rules-v1
 | 위험 영역 | 구체적 위험 | 발생 조건 | 영향 (데이터·기능·성능·일정) | 가능성 | 예방책 (Design Guard) | 터졌을 때 대응 (Fallback/Recovery) |
 | --- | --- | --- | --- | --- | --- | --- |
 | **1. 저장 데이터 & 자리 교체** | 부서 이동(`sua`, `taeo`)·신규 인원 추가 중 `homeAnchor` 불일치 또는 친밀도/도우미/보호 키 오염 | ① `spatial-contract.json`만 고치고 `office-actions-221.json`의 `base-work`·`base-stretch`를 빠뜨림<br>② RPG/소품 저장 구현 시 `hani_os_life_v23`에 쓰기 시도 | **기능**: 수아/채원 자리 실종 or `route()` 차단(`이동 경로 확인 불가` 문구)<br>**데이터**: 보호 키 오염 시 치명적 | **중** | ① `hani_os_life_v23`·Cloud 쓰기 0 및 `hani_office_affinity_v1` `personId` 불변 테스트(`denyWrite` Proxy) 모든 PR 강제<br>② 자리 이동 검증 스크립트로 `canon.people` ↔ `actions` ↔ `art` 3자 일치 자동 체크<br>③ 도우미(`hani_helper_hidden_v1`) 독립성 유지 | 문제 커밋 즉시 revert 또는 `FloorRegistry` fallback으로 기존 4F/5F 레거시 맵 복원 |
-| **2. 공간 계약 (Spatial Canon)** | `326` 앵커 고정 검사로 V2 건물 전체가 무력화됨 | [hani-office-live.js:16](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L16)의 `canon.anchors.length === 326`을 유지한 채 1F 편의점/5F 앵커 추가 | **기능**: 메타데이터 로드가 조용히 실패(catch)해 **옛날 4층 레거시 화면으로 퇴행** | **확정(100%)** | Phase 1(뼈대 리팩터)에서 `326` 고정 검사를 **"층별 앵커 합계 + 그래프 연결 무결성"**으로 선행 교체하고 하니 전무님 Canon v2 승인 획득 | `contractVersion` 검증 실패 시 콘솔 경고 및 단계별 Feature Flag로 구버전 JSON 임시 유지 |
-| **3. 시험 (Test Suite & Exact-Inverse)** | 수십 개 기존 사무실 테스트 대량 실패 및 `exact-inverse` 재층 비용 폭증 | `floors.length===5`, `326`/`333` 앵커, SHA-256([hani-office-onboarding-232-assertions.mjs](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/floor5/scripts/hani-office-onboarding-232-assertions.mjs#L14-L26)), `/^[1-5]f$/`, `parseInt(floor)`(`NaN`!) 단언이 깨짐 | **일정**: CI·One-Pass 대량 실패, 다른 탭 작업자가 `exact-inverse` 연결 시 병목 | **매우 높음** | ① **Stage 1~2에서 테스트 계약을 Canon v2 동적으로 일괄 이관하는 전용 PR 선행**<br>② `parseInt(floor)` 전수 제거 → `floor.order` 사용<br>③ v1 역사적 핀 테스트는 v1 fixture를 직접 주입하도록 격리 | 실패 테스트를 삭제하지 않고 v2 계약 어설션으로 분리 업데이트; `exact-inverse`는 배포 담당과 층 병합 조율 |
+| **2. 공간 계약 (Spatial Canon)** | `326` 앵커 고정 검사로 V2 건물 전체가 무력화됨 | [hani-office-live.js:16](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/hani-office-live.js#L16)의 `canon.anchors.length === 326`을 유지한 채 1F 편의점/5F 앵커 추가 | **기능**: 메타데이터 로드가 조용히 실패(catch)해 **옛날 4층 레거시 화면으로 퇴행** | **확정(100%)** | Phase 1(뼈대 리팩터)에서 `326` 고정 검사를 **"층별 앵커 합계 + 그래프 연결 무결성"**으로 선행 교체하고 하니 전무님 Canon v2 승인 획득 | `contractVersion` 검증 실패 시 콘솔 경고 및 단계별 Feature Flag로 구버전 JSON 임시 유지 |
+| **3. 시험 (Test Suite & Exact-Inverse)** | 수십 개 기존 사무실 테스트 대량 실패 및 `exact-inverse` 재층 비용 폭증 | `floors.length===5`, `326`/`333` 앵커, SHA-256([hani-office-onboarding-232-assertions.mjs](file:///~/Documents/HANI_OS_DEV_CLAUDE/floor5/scripts/hani-office-onboarding-232-assertions.mjs#L14-L26)), `/^[1-5]f$/`, `parseInt(floor)`(`NaN`!) 단언이 깨짐 | **일정**: CI·One-Pass 대량 실패, 다른 탭 작업자가 `exact-inverse` 연결 시 병목 | **매우 높음** | ① **Stage 1~2에서 테스트 계약을 Canon v2 동적으로 일괄 이관하는 전용 PR 선행**<br>② `parseInt(floor)` 전수 제거 → `floor.order` 사용<br>③ v1 역사적 핀 테스트는 v1 fixture를 직접 주입하도록 격리 | 실패 테스트를 삭제하지 않고 v2 계약 어설션으로 분리 업데이트; `exact-inverse`는 배포 담당과 층 병합 조율 |
 | **4. 성능 & 파일 상한 (200개)** | ① 휴대폰 발열·`400ms` 틱 초과<br>② 배포 closure `200`파일 초과 및 `allowed_paths` 누락 | ① `hani-office-live.js`(4,715줄)의 100ms 루프에 6층·NPC 15명+·행동 탐색 추가<br>② `one-pass-gate-contract.json` 상한 `200`(현재 `174/200`, 여유 26) 초과 또는 `data/` 파일만 넣고 `allowed_paths` 미확인 | **성능**: `lively-v2` 현재 `324~340ms`(합격선 `<400ms`, `fix278`) → 400ms 초과<br>**배포**: One-Pass Preflight BLOCK | **높음** | ① **규칙/행동 사전 인덱싱(`Map`)**: 매 100ms 틱마다 전 층 탐색 금지, **현재 보이는 `activeFloor`의 액터·규칙만** 계산<br>② **아틀라스 통합**: NPC·부서로고·소품은 시트 1장씩으로 묶어 추가 파일 수를 **총 +7~9개 이내(`183/200` 이하)** 유지<br>③ 동적 표시 `maxVisible` 상한 준수 (`1F <= 10`, `5F <= 7`) | NPC 동시 표시 상한 축소, 4방향 프레임 보류, 배경 해상도/WebP 품질(80~85) 재압축 |
 | **5. 일정·동시 작업 & `main` 드리프트** | 진행 중인 배포 줄(메뉴 배지·AI 예산·출석·밝은 테마·사무실 움직임 2단계·이달의 퀸 `hani/lounge-queen-v3`)과 동일 파일 충돌 | 다른 탭이 `index.html`, `hani-office-live.js`, `hani-office-live.css`를 수정한 뒤 `main`이 먼저 진행됨 | **일정**: 수동 merge 충돌 + `exact-inverse` 재작업 반복 | **높음** | ① **배포 열차(`AGENTS.md` §11) 엄수**: 기능 브랜치는 버전·캐시 태그(`?v=`)를 올리지 않고 Phase별로 작게 쪼개 탑승<br>② **"사무실 움직임 2단계" 완료 후 착수** 또는 데이터 파일(`assets/data/`, `data/hani-building/`) 위주로 충돌 면적 최소화 | `main` 진행 감지 시 임의 rebase 금지(`AGENTS.md` §4), 차이점 보고 후 새 base에서 Phase 재적용 |
 | **6. 그림 일관성 & 한글 깨짐** | 층마다 시점·조명 이질감, 간판/로고 한글 깨짐, 4방향 추가 시 얼굴 불일치 | 레퍼런스(`floor-2f-217.webp`) 오버레이 없이 새 층 생성, `image_gen` 프롬프트에 한글 간판 요청 | **시각/UX**: 층 전환 시 엘리베이터 위치 점프, 깨진 한글 노출 | **중~높음** | ① **한글·영문 텍스트 아트 삽입 절대 금지** (심볼만 + HTML `.hani-office-room-plate`)<br>② 도연 선임님 납품 전 `2F`와 **50% 오버레이 비교 PNG** 검수(아린 선임 필수 게이트)<br>③ 4방향 시트는 `identityReference` 얼굴 대조 통과분만 반영 | 문제된 층은 `FLOOR_ART` fallback 또는 이전 안정 WebP 유지, 부서 로고만 HTML 숨김 처리 가능 |

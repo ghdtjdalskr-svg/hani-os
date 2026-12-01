@@ -32,10 +32,10 @@
 ### 실행한 검증
 
 - 지정 Node 명령(착수 및 최종 각각 시도):
-  - C:\Users\홍성민\AppData\Local\Programs\nodejs\node.exe scripts/hani-board.test.mjs
-  - C:\Users\홍성민\AppData\Local\Programs\nodejs\node.exe scripts/hani-board-community.test.mjs
-  - C:\Users\홍성민\AppData\Local\Programs\nodejs\node.exe scripts/hani-board-living.test.mjs
-  - C:\Users\홍성민\AppData\Local\Programs\nodejs\node.exe scripts/hani-board-guard.test.mjs
+  - ~\AppData\Local\Programs\nodejs\node.exe scripts/hani-board.test.mjs
+  - ~\AppData\Local\Programs\nodejs\node.exe scripts/hani-board-community.test.mjs
+  - ~\AppData\Local\Programs\nodejs\node.exe scripts/hani-board-living.test.mjs
+  - ~\AppData\Local\Programs\nodejs\node.exe scripts/hani-board-guard.test.mjs
 - **Node 4개 모두 BLOCKED: Access is denied, 테스트 프로세스 시작 실패. Node PASS로 표시하지 않음**
 - 별도 node_repl도 Windows sandbox setup helper 오류로 kernel 시작 실패
 - 도구 V8 대체 실행: main → community(내부 living import) → guard, 최종 21그룹 / 31,184 assertion PASS

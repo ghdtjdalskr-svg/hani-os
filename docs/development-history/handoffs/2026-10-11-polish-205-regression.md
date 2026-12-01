@@ -46,7 +46,7 @@
 - 다음 한 가지 행동: Claude 허용 환경에서 아래 명령으로 IC UI 전체 1440/390 × cream/black 재실행. 별도 서버/Edge Function 설정 변경 없음. Candidate/One-Pass/HINA/PR/main/Pages/Production은 범위 밖이며 미수행. 커밋·push 없음.
 
 ~~~powershell
-node scripts/hani-investment-research-ui.test.mjs 'C:\Users\홍성민\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs' 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' .ai-budget-private/205-edge-followup/screenshots
+node scripts/hani-investment-research-ui.test.mjs '~\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs' 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' .ai-budget-private/205-edge-followup/screenshots
 ~~~
 
 - Notion: 기존 IC polish-205 페이지 https://app.notion.com/p/3f6c527570748179b7eacf5941afd748 읽기 성공. 진행 기록 append는 자동 승인 검토가 MCP tool call requires approval, but approval policy is never로 거절해 저장/read-back 미완료. 같은 차단에 반복 요청하지 않음. 갱신 대기 요약: 도연/2026-10-11 KST/hani/polish-205/4de750a/의견-행동 혼동한 IC 기대값 정정·과거 조회 state/write 불변 강화/Node33·실제 frozen renderer·mixed EOL·syntax PASS/Edge EPERM·원격 main 최신성 미확인/미커밋·데이터·버전·main·배포 변경 없음/다음 Claude Edge 재실행. 원문은 본 로컬 파일이며 원격 반영을 주장하지 않는다.

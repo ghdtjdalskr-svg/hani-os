@@ -247,7 +247,7 @@
     "ui": [
       {
         "file": "hani-navlogin-ui.test.mjs",
-        "command": "node scripts/hani-navlogin-ui.test.mjs C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "command": "node scripts/hani-navlogin-ui.test.mjs ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
         "exit": 0,
         "seconds": 9.5,
         "tests": 0,
@@ -259,7 +259,7 @@
       },
       {
         "file": "hani-navigation-state-ui.test.mjs",
-        "command": "node scripts/hani-navigation-state-ui.test.mjs C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "command": "node scripts/hani-navigation-state-ui.test.mjs ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
         "exit": 0,
         "seconds": 16,
         "tests": 0,
@@ -271,7 +271,7 @@
       },
       {
         "file": "hani-dashboard-period-ui.test.mjs",
-        "command": "node scripts/hani-dashboard-period-ui.test.mjs C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "command": "node scripts/hani-dashboard-period-ui.test.mjs ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
         "exit": 0,
         "seconds": 4.2,
         "tests": 0,

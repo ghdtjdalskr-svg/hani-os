@@ -29,7 +29,7 @@
       "command": "node --test-reporter=tap scripts/hani-qa-1st-safety.mjs",
       "cwd": "artifacts/life-bundle/snapshots/main",
       "errors": [
-        "Error: ENOENT: no such file or directory, open 'C:\\Users\\홍성민\\Documents\\HANI_OS_DEV_CLAUDE\\life-bundle\\artifacts\\life-bu"
+        "Error: ENOENT: no such file or directory, open '~\\Documents\\HANI_OS_DEV_CLAUDE\\life-bundle\\artifacts\\life-bu"
       ],
       "cause": "Required input artifacts/qa-1st/eol-map.diff is absent"
     },
@@ -289,7 +289,7 @@
       "file": "hani-qa-1st-safety.mjs",
       "reason": "baseline-test-defect",
       "details": [
-        "Error: ENOENT: no such file or directory, open 'C:\\Users\\홍성민\\Documents\\HANI_OS_DEV_CLAUDE\\life-bundle\\artifacts\\qa-1st\\"
+        "Error: ENOENT: no such file or directory, open '~\\Documents\\HANI_OS_DEV_CLAUDE\\life-bundle\\artifacts\\qa-1st\\"
       ]
     },
     {

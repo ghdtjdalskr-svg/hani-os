@@ -19,10 +19,10 @@
 - 두 로그 수집기 공통: mtime 최근 8일 파일만 열기, 파일당 8MiB/서비스당 64MiB/최대 500파일/디렉터리 깊이·항목 제한. malformed line 건너뛰기, 큰 JSONL은 tail의 완전한 행만 읽기, 빈 파일 건너뛰기. 부분 수집은 카드에서 안내. 로그 원문에 쓰기 없음, 집계 요약은 숫자·시각·allowlist 메타데이터만 보관.
 - 기존 Codex 주력/보조 카드 유지. Claude 개인 비교 막대·Gemini CLI 무료 카드 및 도움말 추가, 기존 이벤트 경로 사용. 기존 대기 RPC Map 정리를 delete 순회로 바꾸어 `.clear(` 호출 없음.
 - 로컬 표시 버전 `2.9.201`, index 마지막 UI JS `hani-ai-budget.js?v=2.9.201`. 운영 실제 로딩 미검증.
-- Node `v24.20.0`, 실행 파일 `C:\Users\홍성민\AppData\Local\Programs\nodejs\node.exe`.
+- Node `v24.20.0`, 실행 파일 `~\AppData\Local\Programs\nodejs\node.exe`.
 - `& '<node.exe>' scripts/hani-ai-budget.test.mjs`: PASS. fixture JSONL/JSON의 5시간·7일 경계, 4주 최대/만료, malformed/중복, Pacific 표준시·서머타임·23/25시간 날짜·자정, mtime/읽기 용량/빈 파일, 원문 비보존·로그 불변, 수동/statusline 및 수집 중 기록 보존, 서버 GET/CORS/refresh/실패 보존 검사.
 - 같은 테스트에서 실제 UI JS를 Node VM의 격리 DOM 어댑터로 실행: 네 슬롯·토큰/응답 수·개인 막대·CLI 요청수/%·KST 초기화·수동 제출 후 자동 갱신·가져오기 입력 제거·생활키 불변 PASS. 실제 DOM/레이아웃 검증과 구분.
-- `& '<node.exe>' scripts/hani-ai-budget-browser.test.mjs 'C:\Users\홍성민\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs' 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'`: 실행 시도, FAIL/BLOCKED `browserType.launch: spawn EPERM`. 최종 코드에서도 같은 차단 확인. Edge 프로세스를 시작하지 못해 390/1440 실제 화면·DOM·넘침·스크린샷 미검증. 과거 QA 이미지는 이번 변경의 증거로 재사용하지 않음.
+- `& '<node.exe>' scripts/hani-ai-budget-browser.test.mjs '~\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright\index.mjs' 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'`: 실행 시도, FAIL/BLOCKED `browserType.launch: spawn EPERM`. 최종 코드에서도 같은 차단 확인. Edge 프로세스를 시작하지 못해 390/1440 실제 화면·DOM·넘침·스크린샷 미검증. 과거 QA 이미지는 이번 변경의 증거로 재사용하지 않음.
 - 변경 JS 5파일 `node --check`, `git diff --check`: PASS.
 - 실제 홈 로그는 `collectLocalUsage`로 읽기만 수행하여 두 서비스 집계 생성 확인. 개인 사용량·원문은 이 문서/Notion에 복사하지 않음. Claude는 용량 제한에 따라 부분 집계, Gemini는 제한 플래그 없음.
 - 생활키/new storage key/내부 기준 버전/Cloud write/schema/auth/migration 변경 없음. 별도 AI 요약의 기존 키 유지. 버전·캐시 증가는 기능 탭 규칙과 사용자 요청에 따라 미수행(열차 담당 범위).

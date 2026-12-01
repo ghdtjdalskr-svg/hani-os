@@ -118,7 +118,7 @@ workspace-preservation.json
 - root hani JS/CSS·index·assets/data 파일 79개 원문 동일. 전체 착수 1996개 파일 중 의도한 변경은 위 도구 6개와 save-guard 정리뿐임. 신규 파일은 이 보고서와 최종 결과 JSON뿐임.
 - hani-main.js SHA256: abfa747c378aa826be9f286d60482d10dc12acfe5fcbab035122f5a0269d62fd, CRLF 5,310 / 단독 LF 3,624 유지.
 - index.html SHA256: 9891fd175fe50b280f921a275ae2c9f17bceeca553ac6f8d8861c3ded7722b62, CRLF 1,124 / 단독 LF 758 유지. 표시/cache 2.9.287, 마지막 UI 선언 hani-ui-v02992.js 확인은 소스 기준이며 실제 브라우저 로딩 검증은 아님.
-- 백업·runner·no-git·전체 로그는 worktree 밖 C:/Users/홍성민/AppData/Local/Temp/hani-tooling-287-JRr8oY에 있음.
+- 백업·runner·no-git·전체 로그는 worktree 밖 ~/AppData/Local/Temp/hani-tooling-287-JRr8oY에 있음.
 
 ## 미검증·다음 담당
 

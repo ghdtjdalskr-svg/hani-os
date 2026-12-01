@@ -1,7 +1,7 @@
 [
   {
     "file": "hani-office-219.test.mjs:1:1",
-    "title": "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\pets-bubble\\\\scripts\\\\hani-office-219.test.mjs",
+    "title": "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\pets-bubble\\\\scripts\\\\hani-office-219.test.mjs",
     "kind": "BLOCKED: spawnSync git EPERM",
     "error": "'test failed'"
   },
@@ -31,7 +31,7 @@
   },
   {
     "file": "hani-office-chairman-234.test.mjs:1:1",
-    "title": "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\pets-bubble\\\\scripts\\\\hani-office-chairman-234.test.mjs",
+    "title": "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\pets-bubble\\\\scripts\\\\hani-office-chairman-234.test.mjs",
     "kind": "BLOCKED: spawnSync git EPERM",
     "error": "'test failed'"
   },
@@ -67,7 +67,7 @@
   },
   {
     "file": "hani-office-obr12.test.mjs:1:1",
-    "title": "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\pets-bubble\\\\scripts\\\\hani-office-obr12.test.mjs",
+    "title": "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\pets-bubble\\\\scripts\\\\hani-office-obr12.test.mjs",
     "kind": "BLOCKED: spawnSync git EPERM",
     "error": "'test failed'"
   },
@@ -115,13 +115,13 @@
   },
   {
     "file": "hani-office-obr6.test.mjs:1:1",
-    "title": "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\pets-bubble\\\\scripts\\\\hani-office-obr6.test.mjs",
+    "title": "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\pets-bubble\\\\scripts\\\\hani-office-obr6.test.mjs",
     "kind": "BLOCKED: spawnSync git EPERM",
     "error": "'test failed'"
   },
   {
     "file": "hani-office-obr7.test.mjs:1:1",
-    "title": "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\pets-bubble\\\\scripts\\\\hani-office-obr7.test.mjs",
+    "title": "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\pets-bubble\\\\scripts\\\\hani-office-obr7.test.mjs",
     "kind": "BLOCKED: spawnSync git EPERM",
     "error": "'test failed'"
   },
@@ -133,7 +133,7 @@
   },
   {
     "file": "hani-office-obr9.test.mjs:1:1",
-    "title": "C:\\\\Users\\\\홍성민\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\pets-bubble\\\\scripts\\\\hani-office-obr9.test.mjs",
+    "title": "~\\\\Documents\\\\HANI_OS_DEV_CLAUDE\\\\pets-bubble\\\\scripts\\\\hani-office-obr9.test.mjs",
     "kind": "BLOCKED: spawnSync git EPERM",
     "error": "'test failed'"
   },

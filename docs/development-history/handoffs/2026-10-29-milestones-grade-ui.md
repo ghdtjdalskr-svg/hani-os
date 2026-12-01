@@ -21,7 +21,7 @@
 
 ### 실행한 검증
 
-Node 실행 파일: C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe (v24.22.1).
+Node 실행 파일: ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe (v24.22.1).
 
 - node scripts/hani-milestones-v1.test.mjs: 기존 Node 14개 PASS. 승인된 카드 구조(대표1+나머지3) 및 전용 히어로 상수에 맞춰 기대값만 갱신. 이 명령의 선택적 기존 browser suite는 인자 없이 실행하지 않았음.
 - node scripts/hani-milestones-grade-ui.test.mjs: 신규 8개 PASS. 등급 클래스/정확한 seal, 4등급×분야 AND 및 정렬/개수, 등급 없음 Record, 첫 featured 소유, before/change 누락, 렌더 불변/쓰기0, 반복 카드 id0, 흰 배너 문자 AA 대비 계산.
@@ -44,7 +44,7 @@ Node 실행 파일: C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runti
 PowerShell 재실행 예시:
 
 ~~~powershell
-& 'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe' scripts/hani-milestones-grade-ui.browser.mjs 'C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs' 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+& '~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe' scripts/hani-milestones-grade-ui.browser.mjs '~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs' 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 ~~~
 
 ### 미검증·경계

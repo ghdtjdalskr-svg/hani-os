@@ -18,7 +18,7 @@
 - 기존 실제 필드에 링크/쇼핑몰 별도 필드가 없어 빈 wishlistNote에 쇼핑몰과 URL 저장 전 초안으로 채움. 메모가 이미 있으면 보존. 이를 UI 안내로 알림.
 - 새 함수: WISHLIST_LINK_SHOPS, wishlistLinkName, inferWishlistLink, resetWishlistQuickAdd, previewWishlistLink. 기존 resetWishlistForm/normalizeWishItem/wishlistSave/commit/save 코드 원문 보존. openWishlistModal에 추가 입력칸 초기화 호출만 삽입.
 - 원본 main/HTML Git index blob 일치, 추가 코드를 제거한 exact inverse 전체 SHA-256 원본과 일치. 새 함수는 DOM value/textContent만 변경. 기존 시험 원문도 index와 일치.
-- Node 실행환경: C:/Users/홍성민/AppData/Local/OpenAI/Codex/runtimes/cua_node/9c26d707817e90a7/bin/node.exe (24.22.1). 기본 PATH의 node/git 실행은 권한 거절. Git subprocess 역시 EPERM.
+- Node 실행환경: ~/AppData/Local/OpenAI/Codex/runtimes/cua_node/9c26d707817e90a7/bin/node.exe (24.22.1). 기본 PATH의 node/git 실행은 권한 거절. Git subprocess 역시 EPERM.
 - 새 시험: node --test scripts/hani-wishlist-quick-add.test.mjs → 7/7.
 - 기존 Node: node --test scripts/hani-nav-groups.test.mjs scripts/hani-hero-cast-218.test.mjs scripts/hani-asset-intake-v2-{AB,C,ease}.test.mjs scripts/hani-hana-intake-224.test.mjs scripts/hani-toss-intake-224.test.mjs + 신규 → 62/62. Drive Vault/precheck 추가2/2. Git 차단 때문에 HANI_MAIN_BASELINE/HANI_BRANCH_BASELINE에 수정 전 runtime graph68파일 임시 snapshot 사용. main/HTML 원본은 index blob과 대조했고 다른 owner는 변경 없음. 임시 snapshot 최종 제거.
 - UI 실행 공통 인자: node scripts/<시험>.mjs <위 runtime bin/node_modules/playwright/index.mjs> <C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe>.

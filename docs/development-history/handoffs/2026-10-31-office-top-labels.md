@@ -23,7 +23,7 @@
 - 최종 수정본 targeted 재실행: obr18 12/12, 신규 회귀7/7 PASS. JS syntax·diff check PASS. 원문 비교 후 수정본 복원. 테스트로 의도 밖 tracked 파일 변경 없음.
 - 실제 Edge phone 검사 obr14/obr15/신규 측정3종: 실행 차단3, 통과0, 표본0/PNG0. obr14/15는 원문에서도 동일. 좌표 재현만으로 gap0, pill100x10, centre distance66.727px, 점→자기 sprite와 1.5px 떨어진 pill 확인(`top-contact.json`). 실제 phone 측정으로 표기하지 않음.
 - 360/390/416px 각1–5F 점 전후 수 및 scrollWidth−innerWidth: 전부 미측정. 오른쪽 잘림·pinch zoom 원인 미확인. CSS 추정 수정 없음.
-- Node_PATH: `C:\Users\홍성민\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules`, Playwright 그 아래 `playwright/index.mjs`, 브라우저 지정 Edge 경로 사용. Node v24.20.0. 상세 명령은 보고서.
+- Node_PATH: `~\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules`, Playwright 그 아래 `playwright/index.mjs`, 브라우저 지정 Edge 경로 사용. Node v24.20.0. 상세 명령은 보고서.
 
 ## 다음 담당에게
 

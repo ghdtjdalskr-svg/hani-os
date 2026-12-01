@@ -17,7 +17,7 @@
 
 ### 검증 완료
 
-실행 파일: `C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe`.
+실행 파일: `~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe`.
 
 - `node scripts/hani-milestones-grade-ui.test.mjs`: 8 PASS.
 - `node scripts/hani-milestones-v1.test.mjs`: 14 PASS(선택적 v1 browser 저장 suite는 미실행).
@@ -37,7 +37,7 @@
 
 ## 다음 담당에게
 
-- 서윤: 동일 browser 명령 재실행과 대표님 Preview 확인. Playwright: `C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`, Edge: `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`.
+- 서윤: 동일 browser 명령 재실행과 대표님 Preview 확인. Playwright: `~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs`, Edge: `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`.
 - 먼저 읽기: 이 문서, grade UI CSS와 browser script. 허용 환경에서 Notion 대기 요약 반영 후 읽어 확인.
 - blocker: 구현/targeted 검사 없음. 원격 최신성·Notion 기록 미확인/미반영. 배포 권한 없음.
 - CURRENT/DECISIONS·타 담당 문서 수정 없음. 배포 담당은 별도 열차 승인 범위와 최신 기준선을 확인해야 함.

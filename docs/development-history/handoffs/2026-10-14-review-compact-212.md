@@ -41,7 +41,7 @@
 실행기 약어(아래 명령은 rc212 루트):
 
 ~~~powershell
-$runtime='C:\Users\홍성민\.cache\codex-runtimes\codex-primary-runtime\dependencies'
+$runtime='~\.cache\codex-runtimes\codex-primary-runtime\dependencies'
 $node="$runtime\node\bin\node.exe"
 $pw="$runtime\node\node_modules\playwright\index.mjs"
 $edge='C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'

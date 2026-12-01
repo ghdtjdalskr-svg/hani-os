@@ -22,7 +22,7 @@
 - 검증: QA10 직접 PASS. reviewed12·설정전용3·OCR14 PASS는 검증된 Git 추출 원문123개 입력 adapter 사용(Node git subprocess EPERM). settings static4묶음 PASS. safety(runtimeJS7·graph68·저장/Cloud/버전 불변·EOL16,893줄), 원문/EOL 감사(보존9파일·unchanged2,744줄), syntax6개·diff-check PASS. 최종 전체39개 결합 실행 결과는 [로그](../../../artifacts/train233-two-failures/final-targeted.log)에 보존.
 - 변경 파일: CSS1, 기존 tooling5, 설정 guard helper/test2, 이 인수인계·작업별 보고서. 원문 snapshot/tar는 commit 대상에서 제외.
 - 증거: [보고서](../../../artifacts/train233-two-failures/report.md), [감사](../../../artifacts/train233-two-failures/audit.json). 이전 browser-3 로그 보존. Edge 미실행·우회0·새 PNG0. 실측·AA·browser dispatch 및 Preview 미검증.
-- Git: `git -c core.autocrlf=false add -- <수정6 + 신규검사2 + 인수인계 + report/audit>` 1회가 `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/t233/index.lock: Permission denied`로 실패. commit 미실행, HEAD18916a0 유지. 재시도·다른 worktree·직접 index 조작 없음. push/PR/main/배포 없음.
+- Git: `git -c core.autocrlf=false add -- <수정6 + 신규검사2 + 인수인계 + report/audit>` 1회가 `~/Documents/HANI_OS_DEV/.git/worktrees/t233/index.lock: Permission denied`로 실패. commit 미실행, HEAD18916a0 유지. 재시도·다른 worktree·직접 index 조작 없음. push/PR/main/배포 없음.
 - main/Pages/운영 read-back: 요청 범위 밖, 미실행.
 - Notion: 대표님 명시 금지로 미갱신. 공유 내용은 이 문서에 보존.
 

@@ -55,8 +55,8 @@
 
 ## 4. 변경 파일 및 테스트 인계 현황
 
-- **수정 파일**: [hani-attendance-board.css](file:///C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/attend2/hani-attendance-board.css)
-- **신규 테스트 파일**: [scripts/hani-attendance-layout.test.mjs](file:///C:/Users/홍성민/Documents/HANI_OS_DEV_CLAUDE/attend2/scripts/hani-attendance-layout.test.mjs)
+- **수정 파일**: [hani-attendance-board.css](file:///~/Documents/HANI_OS_DEV_CLAUDE/attend2/hani-attendance-board.css)
+- **신규 테스트 파일**: [scripts/hani-attendance-layout.test.mjs](file:///~/Documents/HANI_OS_DEV_CLAUDE/attend2/scripts/hani-attendance-layout.test.mjs)
   - `#attendanceBoard` DOM 마운트 및 스타일 로드 순서, Desktop(`-24`)/Mobile(`-25`) CSS `order` 범위, Finish 토큰 5종 매핑, 저장소/호감도 안전 경계를 파일 읽기 기반 `node:test` 단언으로 검증합니다.
 - **기존 파일 무수정 유지**: `hani-design-system.css`(`UI Polish 1`), `hani-attendance-core.js`, `hani-attendance-board.js`, `scripts/hani-attendance-board.test.mjs`, `scripts/hani-attendance-core.test.mjs`
 - **미실행 사유**: 작업 제약상 셸 명령을 사용하지 않고 파일 읽기/쓰기 도구만 사용했으므로 `node --test scripts/hani-attendance-layout.test.mjs` 및 브라우저 실화면 Preview는 서윤/CI에서 실행이 필요합니다.

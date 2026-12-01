@@ -69,7 +69,7 @@
 
 ## 2. 신규 테스트 및 검증 현황
 
-- **신규 테스트 작성**: [`scripts/hani-ui-polish-three.test.mjs`](file:///C:/Users/%ED%99%8D%EC%84%B1%EB%AF%BC/Documents/HANI_OS_DEV_CLAUDE/polish3/scripts/hani-ui-polish-three.test.mjs)
+- **신규 테스트 작성**: [`scripts/hani-ui-polish-three.test.mjs`](file:///~/Documents/HANI_OS_DEV_CLAUDE/polish3/scripts/hani-ui-polish-three.test.mjs)
   - 이슈 1: 상단 4 KPI + 하단 비겹침 3 KPI만 표시(1·3·4 숨김), `.live-stat:after` 제거, `white-space:nowrap`, 라벨 흰 띠 제거 검증
   - 이슈 2: `.ogh-hero-art>img` `object-fit:cover` + `center top`, 비겹침 2열/모바일 1열 그리드, 파란색 하드코딩 제거 및 마감 토큰 검증
   - 이슈 3: `.hani-remote-nav` 제거 및 4개 원형 버튼 유지, 모든 경로 클릭 실행(0 유실), 영어 제목 제거, 오늘 할 일 3개+`<details>` 제한, `.hani-remote-utility` 기본 접힘, 마감 토큰 적용, `localStorage`/`sessionStorage` 쓰기 0회 검증

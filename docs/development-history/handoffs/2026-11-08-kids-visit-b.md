@@ -19,7 +19,7 @@
 - 회귀 시험이 갱신한 타 폴더의 layout JSON3종·drama JSON은 이 작업 test-generated에 복사한 뒤 HEAD 원본으로 복원. runtime·미완료 타 작업을 덮어쓰지 않음.
 - 데이터 영향: 새 storage/timer/listener 0. 보호 저장소·Cloud/schema·auth·기존 v1/manifest·표시/cache/version 변경 없음.
 - Edge: `browserType.launch: spawn EPERM`, PC1280/390 실화면·접촉 위치·레이아웃은 미검증. 실행 가능한 `capture-office.mjs`와 차단 JSON 보존. 운영/main/Pages/HINA는 범위 밖.
-- Git: `git add -- <작업 소유 파일>` 실패. 공유 `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/kids-visit-b/index.lock` 생성 Permission denied. 승인 정책 never, 우회하지 않음. **미커밋**, push/PR/merge/배포 없음.
+- Git: `git add -- <작업 소유 파일>` 실패. 공유 `~/Documents/HANI_OS_DEV/.git/worktrees/kids-visit-b/index.lock` 생성 Permission denied. 승인 정책 never, 우회하지 않음. **미커밋**, push/PR/merge/배포 없음.
 - Notion: 현황판 조회 완료. 착수 요약 append가 자동 승인 검토 `approval policy is never`로 거절됨. 저장/read-back 완료 아님. 갱신 대기 내용: B안 구현/검증 수치, branch/base, Edge/Git blocker 및 로컬 보고서 원문 링크.
 
 ## 다음 담당에게

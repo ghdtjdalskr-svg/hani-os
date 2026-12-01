@@ -20,7 +20,7 @@
 
 ## 다음 담당에게
 - 먼저 읽기: artifacts/kids-visit/REPORT.md, targeted-final.log, final-regression/summary.json, browser-results.json, git-base-read.json.
-- 실행 명령: bundled node --test --test-isolation=none scripts/hani-office-kids-visit.test.mjs; 같은 옵션의 chairman-patrol/kids-lively/278-pins; node artifacts/kids-visit/final-regression.mjs. 최종 재검사는 targeted-final/lively-v2-final/patrol-final/lively-final 로그에 별도 보존. node 경로 C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe.
+- 실행 명령: bundled node --test --test-isolation=none scripts/hani-office-kids-visit.test.mjs; 같은 옵션의 chairman-patrol/kids-lively/278-pins; node artifacts/kids-visit/final-regression.mjs. 최종 재검사는 targeted-final/lively-v2-final/patrol-final/lively-final 로그에 별도 보존. node 경로 ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe.
 - 다음 행동: 허용된 Git 환경에서 본 작업 소유 파일만 새 로컬 commit. push·merge·버전 변경 금지 유지. 5층 서로 다른2~3명 보장은 추가 일정 변경 결정이 필요하므로 임의 구현 금지.
 - Notion 갱신 대기: 2026-11-07 KST / Codex / 남매 직원 방문 대화 / 위 branch·base·검증·5층 제약·Git 차단·운영 미반영 / 원문은 본 인수인계와 REPORT. 실제 저장 후 읽어 확인 필요. 자동 동기화 구현/승인으로 해석하지 않음.
 - CURRENT에는 확인된 요약만 추가하고 과거 기록 보존. DECISIONS 변경 없음.

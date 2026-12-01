@@ -41,7 +41,7 @@
 - hani-owner-verification-runtime.test.mjs: 1440/390 PASS; diagnostic fixture7 PASS; server owner handlers2 PASS.
 - hani-protected-write-contract.test.mjs: 19건 PASS; hani-protected-gate-integration.test.mjs: 12건 PASS. 중간에 비교 읽기 helper 재사용으로 정적 Cloud 호출수6→5가 게이트 차단되어 기존 직접 읽기6경로를 보존해 해결. 게이트/계약 완화 없음.
 - node --check hani-main.js / git diff --check PASS.
-- 테스트 실행 인자: node scripts/<runtime-test>.mjs C:/Users/홍성민/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs 'C:/Program Files/Google/Chrome/Application/chrome.exe'. Node v24.20.0.
+- 테스트 실행 인자: node scripts/<runtime-test>.mjs ~/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs 'C:/Program Files/Google/Chrome/Application/chrome.exe'. Node v24.20.0.
 
 ## 미검증·인계 경계
 

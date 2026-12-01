@@ -31,6 +31,6 @@
 
 - 먼저 읽을 파일: 위 report, `hani-design-system.css`의 기존 48px mobile header 블록, `scripts/hani-qa-1st-ui.test.mjs`.
 - 다음 한 가지 행동: 동일 최종 diff로 Edge 8종 재실행. QA의 early/settled/anchor/scroll-up geometry를 비교해 초기 중간 스크롤인지 지속 겹침인지 구분한다.
-- Git: `git -c core.autocrlf=false add -- <운영1+tooling4+인수인계+보고서/선택증거>` 1회가 `C:/Users/홍성민/Documents/HANI_OS_DEV/.git/worktrees/t233b/index.lock: Permission denied`로 실패(exit1). commit 미실행, HEAD a29ff90 유지. raw archive/base/작업 스크립트 및 기존 browser artifact는 stage 대상으로 지정하지 않았다. 우회/재시도/직접 index 조작 없음. push/PR/main/배포 없음.
+- Git: `git -c core.autocrlf=false add -- <운영1+tooling4+인수인계+보고서/선택증거>` 1회가 `~/Documents/HANI_OS_DEV/.git/worktrees/t233b/index.lock: Permission denied`로 실패(exit1). commit 미실행, HEAD a29ff90 유지. raw archive/base/작업 스크립트 및 기존 browser artifact는 stage 대상으로 지정하지 않았다. 우회/재시도/직접 index 조작 없음. push/PR/main/배포 없음.
 - blocker: Git index 쓰기 권한, Edge 실행 금지/환경 제한 및 원격 main 최신성 미확인. 권한 허용 담당자가 이번 명시 변경만 commit하고 동일 diff로 browser8종을 재실행해야 한다. 추가 데이터·배포 승인으로 추정하지 않는다.
 - CURRENT/DECISIONS: 다른 담당과 과거 기록 보존, 변경 없음.

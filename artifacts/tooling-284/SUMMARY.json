@@ -283,7 +283,7 @@
         "exit": 0,
         "signal": null,
         "seconds": 12,
-        "command": "node scripts/hani-navlogin-ui.test.mjs C:\\Users\\홍성민\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\node_modules\\playwright\\index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "command": "node scripts/hani-navlogin-ui.test.mjs ~\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\node_modules\\playwright\\index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
         "summary": [
           "PASS nav/login UI 2 viewports: design before entry, Cloud wait/retry, tab keyboard, drawer, dialog focus, logout preservation, fresh entry"
         ],
@@ -299,7 +299,7 @@
         "exit": 0,
         "signal": null,
         "seconds": 20,
-        "command": "node scripts/hani-navigation-state-ui.test.mjs C:\\Users\\홍성민\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\node_modules\\playwright\\index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "command": "node scripts/hani-navigation-state-ui.test.mjs ~\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\node_modules\\playwright\\index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
         "summary": [
           "PASS navigation 1440/390: last view and scroll after reopen, explicit hash wins, malformed/excluded view safe fallback, storage failure usable, UI metadata only, protected data/state unchanged. Draft persistence and Android unverified."
         ],
@@ -315,7 +315,7 @@
         "exit": 0,
         "signal": null,
         "seconds": 5,
-        "command": "node scripts/hani-dashboard-period-ui.test.mjs C:\\Users\\홍성민\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\node_modules\\playwright\\index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "command": "node scripts/hani-dashboard-period-ui.test.mjs ~\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\node_modules\\playwright\\index.mjs C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
         "summary": [
           "PASS dashboard 1440: real event, selected month, real clock, missing-owner block, protected source unchanged, selector fits. Synthetic only.",
           "PASS dashboard 390: real event, selected month, real clock, missing-owner block, protected source unchanged, selector fits. Synthetic only."
