@@ -4964,12 +4964,14 @@
   let bubbleAnchor=null;
   function baristaSpot(id){const npc=actors.get('npc-barista-'+id);return npc&&!npc.hidden?npc:baristaButton}
   function anchorBubble(element){bubbleAnchor=element;actorBubble.hidden=false;fitBubble()}
+  // Keep the tail under the speaker when the bubble is pushed in from the map edge.
+  function tailBubble(center,width){actorBubble.style.setProperty('--bubble-tail',Math.round(Math.max(16,Math.min(width-34,center-8)))+'px')}
   function fitBubble(follow=false){
     const cached=actorBubble.officeFollow,personNow=actors.get(bubblePerson);
     if(follow){
       if(actorBubble.hidden||!cached||cached.person!==bubblePerson||!personNow?.officePosition)return;
       const [x,y]=personNow.officePosition,dy=(y-cached.position[1])*cached.height/100,left=Math.max(4,Math.min(cached.width-cached.bw-(cached.pcBox?6:4),cached.left+(x-cached.position[0])*cached.width/100)),above=(cached.pcBox?.top??0)+dy-cached.bh-6,top=cached.pcBox?(above>=4?above:cached.pcBox.bottom+dy+6):Math.max(4,Math.min(cached.height-cached.bh-4,cached.top+dy));
-      if(actorBubble.style.left!==left+'px')actorBubble.style.left=left+'px';if(actorBubble.style.top!==top+'px')actorBubble.style.top=top+'px';return;
+      if(actorBubble.style.left!==left+'px'){actorBubble.style.left=left+'px';tailBubble(cached.left+(x-cached.position[0])*cached.width/100+cached.bw/2-left,cached.bw)}if(actorBubble.style.top!==top+'px')actorBubble.style.top=top+'px';return;
     }
     if(actorBubble.hidden)return;
     // Fix PC shrink-to-fit width before the existing read batch; moving the slot must not rewrap its text.
@@ -4982,7 +4984,7 @@
     const pcBox=compact?null:person.officeBubbleBox,above=(pcBox?.top??actor.top-floor.top)-bubble.height-6;
     const top=pcBox?(above>=4?above:pcBox.bottom+6):Math.max(4,Math.min(floor.height-bubble.height-4,actor.top-floor.top-bubble.height-6));
     actorBubble.officeFollow={person:bubblePerson,position:person.officePosition?.slice()||[0,0],left:actor.left-floor.left+actor.width/2-bubble.width/2,top:actor.top-floor.top-bubble.height-6,width:floor.width,height:floor.height,bw:bubble.width,bh:bubble.height,pcBox};
-    actorBubble.style.left=left+'px';actorBubble.style.top=top+'px';
+    actorBubble.style.left=left+'px';actorBubble.style.top=top+'px';tailBubble(actor.left-floor.left+actor.width/2-left,bubble.width);
   }
   function closeBubble(clearPending=true,explicit=false){
     if(explicit){
