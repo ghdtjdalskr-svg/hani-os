@@ -152,8 +152,14 @@ function indexBlock(reports) {
 export function generate(root = ROOT, { from, to = from, groupSize = 1, check = false, gitReader = localGit } = {}) {
   const catalog = JSON.parse(readFileSync(join(root, 'assets/data/hani-history-releases-v1.json'), 'utf8'));
   if (catalog.schema !== 1 || !Array.isArray(catalog.entries)) throw new Error('릴리스 원장 형식 오류');
-  const editorialPath = join(root, 'scripts/fixtures/dev-report-editorial-v230-280.json');
-  const editorial = existsSync(editorialPath) ? JSON.parse(readFileSync(editorialPath, 'utf8')) : {};
+  // 12/3: one editorial file per range (v230-280, v281-347, ...); a version may appear in only one.
+  const fixtures = join(root, 'scripts/fixtures'), editorial = {};
+  for (const file of (existsSync(fixtures) ? readdirSync(fixtures) : []).filter(f => /^dev-report-editorial-v\d+-\d+\.json$/.test(f)).sort()) {
+    for (const [id, value] of Object.entries(JSON.parse(readFileSync(join(fixtures, file), 'utf8')))) {
+      if (Object.hasOwn(editorial, id)) throw new Error(`${id}: 편집 원고가 두 파일에 있습니다.`);
+      editorial[id] = value;
+    }
+  }
   const rows = selectedEntries(catalog, from, to);
   const directory = join(root, 'docs/gemini-reports');
   const items = rows.map(row => {
