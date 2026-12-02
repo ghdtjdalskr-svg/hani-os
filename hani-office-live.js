@@ -4957,7 +4957,8 @@
     const sprite=actor.querySelector('.hani-office-sprite'),entry=spriteEntries.get(spriteId(actor));
     actor.dataset.pose=name;
     if(actor.dataset.avatar!=='v2'||!entry)return;
-    const f=entry.frames.find(f=>f.name===((actor.dataset.resident==='pet'||entry.officeCompanion)?name+'-'+(actor.dataset.facing||'left'):name))||entry.frames[0];
+    const drawn=actor.officeShowPose&&!actor.dataset.resident&&(name==='standing'||name==='sitting')?actor.officeShowPose:name;
+    const f=entry.frames.find(f=>f.name===((actor.dataset.resident==='pet'||entry.officeCompanion)?drawn+'-'+(actor.dataset.facing||'left'):drawn))||entry.frames.find(f=>f.name===name)||entry.frames[0];
     actor.officePivot=[f.pivot[0]/entry.cell[0],f.pivot[1]/entry.cell[1]];
     if(actor.dataset.resident){const bounds=HaniBuildingScene.residents.bounds(actor.dataset.person,name);actor.officeArtBounds=bounds.map((v,i)=>v/entry.cell[i%2]);actor.style.setProperty('--resident-top',String(bounds[1]/entry.cell[1]))}
     sprite.style.backgroundPosition=(f.rect[0]/(entry.atlas[0]-entry.cell[0])*100)+'% '+(f.rect[1]/(entry.atlas[1]-entry.cell[1])*100)+'%';
@@ -5999,6 +6000,15 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     if(id==='seongmin'||id.startsWith('visitor')||actor.dataset.walking==='true'||actor.officeTravel||actor.dataset.speaking==='true'||actor.dataset.behavior==='AT_HOME'||!actor.dataset.place)return '';
     return (actor.dataset.line||'').match(lineEmoji)?.[1]||quietIcons[placeKinds.get(actor.dataset.place)]||'';
   }
+  // A few emotes borrow a pose frame for one step, only for people standing still whose sheet has it.
+  const showPoses=Object.freeze({'👋':'wave','🙌':'cheer','🥳':'cheer','🎉':'cheer','🙇':'bow','👉':'point','☕':'cup','🍵':'cup'}),petEmotes=new Set(['🐾','🐶','🐕','🐱','🐰','🦊','🦦','🐧','🐸']);
+  function showPose(id,actor,emote){
+    const entry=spriteEntries.get(spriteId(actor));if(!entry||actor.dataset.avatar!=='v2'||actor.dataset.resident||!['standing','sitting'].includes(actor.dataset.pose)||actor.dataset.walking==='true'||actor.officeTravel)return '';
+    let name=showPoses[emote]||'';if(actor.dataset.pose!=='standing'&&!['wave','cheer','bow','point'].includes(name))return '';
+    if(!name&&petEmotes.has(emote)&&actor.officePosition){const [x,y]=actor.officePosition;for(const other of actors.values())if(other!==actor&&!other.hidden&&(other.dataset.resident==='pet'||other.dataset.companion==='true')&&other.officePosition&&Math.hypot((other.officePosition[0]-x)*16.72,(other.officePosition[1]-y)*9.41)<90){name='kneel-pet';break}}
+    return name&&entry.frames.some(x=>x.name===name)?name:'';
+  }
+  function endShowPose(actor){if(actor.officeShowPose){actor.officeShowPose='';applyPose(actor,actor.dataset.pose)}}
   function updateShow(now){
     if(now-showAt<200&&now>=showAt)return;showAt=now;
     if(!show){void loadShow();return}
@@ -6017,8 +6027,9 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     for(const [id,actor]of actors){
       const slot=actor.officeEmote,v=shown.get(id);
       if(!slot)continue;
-      if(!v){if(!slot.hidden){slot.hidden=true;delete actor.dataset.act;actor.officeShowKey=null}continue}
-      if(actor.officeShowKey===v.key)continue;
+      if(!v){if(!slot.hidden){slot.hidden=true;delete actor.dataset.act;actor.officeShowKey=null}endShowPose(actor);continue}
+      if(actor.officeShowKey===v.key){if(actor.officeShowPose&&(actor.dataset.walking==='true'||actor.officeTravel))endShowPose(actor);continue}
+      endShowPose(actor);actor.officeShowPose=showPose(id,actor,v.emote);if(actor.officeShowPose)applyPose(actor,actor.dataset.pose);
       actor.officeShowKey=v.key;slot.hidden=false;slot.dataset.quiet=String(!!v.quiet);
       if(slot.textContent!==v.emote)slot.textContent=v.emote;
       // Two names for one animation, so the same gesture can start again on the next step.

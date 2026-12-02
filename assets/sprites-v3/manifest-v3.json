@@ -3,11 +3,11 @@
   "canon": "spatial-216-v1",
   "base": "7978d7b91969db163f64b464bd416c3ecd78af98",
   "generator": "built-in image_gen",
-  "layout": "Row 0 columns 0..3 hold standing, sitting, walk-a, walk-b. Columns 4..5 now hold exercise and exercise-b for the 21 office staff. Other cells are transparent reserved capacity. This is the user-requested front-only pose subset, not a completed four-direction animation set. Resident humans use the same first four columns; pets use five poses in left/right rows.",
+  "layout": "Row 0 columns 0..3 hold standing, sitting, walk-a, walk-b. Columns 4..5 now hold exercise and exercise-b for the 21 office staff. Columns 6 and 7 hold extra pose frames for hani, seoyun, minji, haru, naeun, hyejin and ieum (column 7 only for hani and haru). Other cells are transparent reserved capacity. This is the user-requested front-only pose subset, not a completed four-direction animation set. Resident humans use the same first four columns; pets use five poses in left/right rows.",
   "shadow": "Generated translucent floor shadow included per frame. Do not double-render; future split shadow pass requires mask/extraction work.",
   "pivotMeaning": "Bottom center of included floor shadow; chair/desk masking must be validated by runtime owner.",
-  "spriteBytes": 1705840,
-  "maxSpriteBytes": 1750000,
+  "spriteBytes": 1774488,
+  "maxSpriteBytes": 1900000,
   "entries": [
     {
       "id": "hani",
@@ -15,8 +15,8 @@
       "kind": "human",
       "planned": false,
       "file": "hani.webp",
-      "sizeBytes": 63598,
-      "sha256": "7eb8d03cc6d6d46bdaa4d81dc396471b5e37cce42aad07d3e7d6bfb7b5a3f0b0",
+      "sizeBytes": 80134,
+      "sha256": "eafe1fcc81cf324793c2f3298fdba4319268c0e1c1965ff410c1ed8540f84641",
       "sourceSha256": "d86868fc0fab45a592ebad0fcb36ae687e886309f94d76f273fc0c7d0126d073",
       "sourceRowSplit": 621,
       "sourceGapSamples": 0,
@@ -180,12 +180,62 @@
             817,
             865
           ]
+        },
+        {
+          "name": "wave",
+          "rect": [
+            864,
+            0,
+            144,
+            192
+          ],
+          "pivot": [
+            72,
+            183
+          ],
+          "contentRect": [
+            8,
+            21,
+            131,
+            164
+          ],
+          "sourceRect": [
+            0,
+            0,
+            144,
+            192
+          ]
+        },
+        {
+          "name": "point",
+          "rect": [
+            1008,
+            0,
+            144,
+            192
+          ],
+          "pivot": [
+            72,
+            183
+          ],
+          "contentRect": [
+            3,
+            22,
+            132,
+            163
+          ],
+          "sourceRect": [
+            0,
+            0,
+            144,
+            192
+          ]
         }
       ],
       "alpha": {
-        "transparent": 1683750,
-        "partial": 83009,
-        "opaque": 2713
+        "transparent": 1657958,
+        "partial": 107862,
+        "opaque": 3652
       },
       "maxBytes": 100000,
       "scale": 3,
@@ -561,8 +611,8 @@
       "kind": "human",
       "planned": false,
       "file": "seoyun.webp",
-      "sizeBytes": 60590,
-      "sha256": "7605eb1eb75ac643c17d2d4183131f5f91204d951c4ab5a97c70a76756f8af28",
+      "sizeBytes": 67518,
+      "sha256": "0d9af27541658a28382bb704e39106f3cf973ad7a684b595fb14d8c8588b84e1",
       "sourceSha256": "3ca89b4df1f4a3bd9df5e997231b6706bc3f99ca37e9147703eaeb20ebb41883",
       "sourceRowSplit": 647,
       "sourceGapSamples": 0,
@@ -726,12 +776,37 @@
             761,
             858
           ]
+        },
+        {
+          "name": "cup",
+          "rect": [
+            864,
+            0,
+            144,
+            192
+          ],
+          "pivot": [
+            72,
+            183
+          ],
+          "contentRect": [
+            11,
+            25,
+            121,
+            160
+          ],
+          "sourceRect": [
+            0,
+            0,
+            144,
+            192
+          ]
         }
       ],
       "alpha": {
-        "transparent": 1692443,
-        "partial": 74170,
-        "opaque": 2859
+        "transparent": 1680978,
+        "partial": 85260,
+        "opaque": 3234
       },
       "maxBytes": 100000,
       "scale": 3,
@@ -1653,8 +1728,8 @@
       "kind": "human",
       "planned": false,
       "file": "haru.webp",
-      "sizeBytes": 63214,
-      "sha256": "8a07cc00487cb1bddeaa24df00cacbf35e740b791c0a9bdd669de1ac07cdb237",
+      "sizeBytes": 81634,
+      "sha256": "18312bbc4158eb124194be8bcc5b64ed46fafc722841c07b5f7346569ca1dc4d",
       "sourceSha256": "55327d0b7558dabb2f189e1516717d2b293123c417edd7a01b334c117a24197f",
       "sourceRowSplit": 637,
       "sourceGapSamples": 0,
@@ -1818,12 +1893,62 @@
             671,
             962
           ]
+        },
+        {
+          "name": "kneel-pet",
+          "rect": [
+            864,
+            0,
+            144,
+            192
+          ],
+          "pivot": [
+            72,
+            183
+          ],
+          "contentRect": [
+            4,
+            51,
+            136,
+            133
+          ],
+          "sourceRect": [
+            0,
+            0,
+            144,
+            192
+          ]
+        },
+        {
+          "name": "cheer",
+          "rect": [
+            1008,
+            0,
+            144,
+            192
+          ],
+          "pivot": [
+            72,
+            183
+          ],
+          "contentRect": [
+            1,
+            12,
+            135,
+            174
+          ],
+          "sourceRect": [
+            0,
+            0,
+            144,
+            192
+          ]
         }
       ],
       "alpha": {
-        "transparent": 1686629,
-        "partial": 80230,
-        "opaque": 2613
+        "transparent": 1660249,
+        "partial": 105660,
+        "opaque": 3563
       },
       "maxBytes": 100000,
       "scale": 3,
@@ -1835,8 +1960,8 @@
       "kind": "human",
       "planned": false,
       "file": "naeun.webp",
-      "sizeBytes": 58070,
-      "sha256": "6b949d7c08506d99cb7cbf3ff9af2f9904d0754cc2758b5a7004611b2849ee92",
+      "sizeBytes": 67096,
+      "sha256": "f9f073cf55c7196cb8aa1714c6989b3086b4325ea2af8b2399d9514b5020ca2e",
       "sourceSha256": "3cb7f12c21c7ef1b9362b2140bf96651eb2758d38cbe03dabab7312c4c9d66c7",
       "sourceRowSplit": 643,
       "sourceGapSamples": 0,
@@ -2000,12 +2125,37 @@
             597,
             975
           ]
+        },
+        {
+          "name": "cheer",
+          "rect": [
+            864,
+            0,
+            144,
+            192
+          ],
+          "pivot": [
+            72,
+            183
+          ],
+          "contentRect": [
+            2,
+            10,
+            135,
+            174
+          ],
+          "sourceRect": [
+            0,
+            0,
+            144,
+            192
+          ]
         }
       ],
       "alpha": {
-        "transparent": 1705821,
-        "partial": 61405,
-        "opaque": 2246
+        "transparent": 1693943,
+        "partial": 72791,
+        "opaque": 2738
       },
       "maxBytes": 100000,
       "scale": 3,
@@ -2199,8 +2349,8 @@
       "kind": "human",
       "planned": false,
       "file": "minji.webp",
-      "sizeBytes": 60626,
-      "sha256": "7a12bf38fef2a3dce2582ccda5a0191b25381bba8a86e5b178c38246641d3f88",
+      "sizeBytes": 67660,
+      "sha256": "3a7a2f76d03525b59731c10a8eff46d7385d59eaa9972703e686b19ed6a3f42f",
       "sourceSha256": "94aba21ee988a4f62cb15d2d9cc985bf69eec3ce3b71de8ddd1531be56a94069",
       "sourceRowSplit": 645,
       "sourceGapSamples": 0,
@@ -2364,12 +2514,37 @@
             657,
             976
           ]
+        },
+        {
+          "name": "kneel-pet",
+          "rect": [
+            864,
+            0,
+            144,
+            192
+          ],
+          "pivot": [
+            72,
+            183
+          ],
+          "contentRect": [
+            11,
+            39,
+            122,
+            147
+          ],
+          "sourceRect": [
+            0,
+            0,
+            144,
+            192
+          ]
         }
       ],
       "alpha": {
-        "transparent": 1700762,
-        "partial": 66334,
-        "opaque": 2376
+        "transparent": 1690757,
+        "partial": 75947,
+        "opaque": 2768
       },
       "maxBytes": 100000,
       "scale": 3,
@@ -6001,8 +6176,8 @@
       "kind": "human",
       "planned": false,
       "file": "ieum.webp",
-      "sizeBytes": 47842,
-      "sha256": "3000c0b7a3fc7e6b5b4187c595aae593d35a9a40cf35bd8d3f5199d5c1475ba5",
+      "sizeBytes": 52928,
+      "sha256": "12cebdeef6bb67bc20fae451093869fb69b503d146c1805489c13d86940b0fe6",
       "sourceSha256": "95644ec0a6c9516b8f61d71378ace41508d5918673edc234158ec24355ae36f9",
       "sourceRowSplit": 668,
       "identityReference": "../profiles/hani-profile-ieum.webp",
@@ -6165,12 +6340,37 @@
             628,
             988
           ]
+        },
+        {
+          "name": "bow",
+          "rect": [
+            864,
+            0,
+            144,
+            192
+          ],
+          "pivot": [
+            72,
+            183
+          ],
+          "contentRect": [
+            28,
+            39,
+            85,
+            145
+          ],
+          "sourceRect": [
+            0,
+            0,
+            144,
+            192
+          ]
         }
       ],
       "alpha": {
-        "transparent": 1715550,
-        "partial": 51890,
-        "opaque": 2032
+        "transparent": 1708603,
+        "partial": 58597,
+        "opaque": 2272
       },
       "maxBytes": 100000,
       "generator": "built-in image_gen",
@@ -6183,8 +6383,8 @@
       "kind": "human",
       "planned": false,
       "file": "hyejin.webp",
-      "sizeBytes": 50508,
-      "sha256": "1bb3d0e4475392af49d8de1ddb9665f99f76de3426cd044ce2fb85d9598d6fc6",
+      "sizeBytes": 56126,
+      "sha256": "c08c04eb518a2021510a7630124f296b244b7c90934a27b41ea44050deb43314",
       "sourceSha256": "62ac6ab4750c967b6e8bcf9f82c5e5a3c54ad8afcc522e894a44e66ba597353e",
       "sourceRowSplit": 627,
       "identityReference": "../profiles/hani-profile-hyejin.webp",
@@ -6347,12 +6547,37 @@
             653,
             974
           ]
+        },
+        {
+          "name": "bow",
+          "rect": [
+            864,
+            0,
+            144,
+            192
+          ],
+          "pivot": [
+            72,
+            183
+          ],
+          "contentRect": [
+            28,
+            38,
+            86,
+            147
+          ],
+          "sourceRect": [
+            0,
+            0,
+            144,
+            192
+          ]
         }
       ],
       "alpha": {
-        "transparent": 1712563,
-        "partial": 54927,
-        "opaque": 1982
+        "transparent": 1704674,
+        "partial": 62520,
+        "opaque": 2278
       },
       "maxBytes": 100000,
       "generator": "built-in image_gen",
