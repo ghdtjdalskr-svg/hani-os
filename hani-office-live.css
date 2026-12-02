@@ -423,13 +423,16 @@
 }
 .hani-office-character-bubble[hidden],.hani-office-character-bubble[data-zoom="true"][hidden],.hani-office-character-bubble [hidden]{display:none}
 /* Small shows: one persistent emote per person and one passing prop. Sprite-only motion; coordinates never change. */
-.hani-office-emote{position:absolute;left:68%;bottom:calc(100% - var(--actor-height)*.3);z-index:9;display:grid;place-items:center;box-sizing:border-box;min-width:22px;height:22px;padding:0 3px;border:1px solid #e5d8ef;border-radius:11px 11px 11px 3px;background:#fffdf9;box-shadow:0 2px 5px #4a35611f;font-size:14px;line-height:1;pointer-events:none;transform-origin:0 100%}
+.hani-office-emote{position:absolute;left:68%;bottom:calc(100% - var(--actor-height)*.3);z-index:9;display:grid;place-items:center;box-sizing:border-box;min-width:28px;height:28px;padding:0 4px;border:1px solid #e5d8ef;border-radius:14px 14px 14px 4px;background:#fffdf9;box-shadow:0 2px 6px #4a356126;font-size:18px;line-height:1;pointer-events:none;transform-origin:0 100%}
 .hani-office-emote[hidden],.hani-office-show-prop[hidden]{display:none!important}
 .hani-office-actor[data-resident] .hani-office-emote{bottom:calc(100% - var(--actor-height)*(var(--resident-top,0) + .18))}
-.hani-office-emote[data-turn="a"]{animation:hani-emote-a .32s cubic-bezier(.3,1.5,.5,1) both}
-.hani-office-emote[data-turn="b"]{animation:hani-emote-b .32s cubic-bezier(.3,1.5,.5,1) both}
-@keyframes hani-emote-a{from{opacity:0;transform:translateY(5px) scale(.4)}to{opacity:1;transform:none}}
-@keyframes hani-emote-b{from{opacity:0;transform:translateY(5px) scale(.4)}to{opacity:1;transform:none}}
+.hani-office-emote[data-turn="a"]{animation:hani-emote-a .5s ease-out both}
+.hani-office-emote[data-turn="b"]{animation:hani-emote-b .5s ease-out both}
+@keyframes hani-emote-a{0%{opacity:0;transform:translateY(6px) scale(.4)}45%{opacity:1;transform:translateY(-7px) scale(1.12)}70%{transform:translateY(1px) scale(.96)}85%{transform:translateY(-2px)}100%{opacity:1;transform:none}}
+@keyframes hani-emote-b{0%{opacity:0;transform:translateY(6px) scale(.4)}45%{opacity:1;transform:translateY(-7px) scale(1.12)}70%{transform:translateY(1px) scale(.96)}85%{transform:translateY(-2px)}100%{opacity:1;transform:none}}
+/* Quiet activity marks float without a bubble and bob gently while the activity lasts. */
+:root .hani-office-actor .hani-office-emote[data-quiet="true"]{border-color:transparent;background:none;box-shadow:none;filter:drop-shadow(0 2px 2px #33264a40);animation:hani-emote-a .5s ease-out both,hani-emote-bob 2.6s ease-in-out .5s infinite}
+@keyframes hani-emote-bob{0%,100%{transform:none}50%{transform:translateY(-4px)}}
 .hani-office-actor:has(.hani-office-emote:not([hidden])){z-index:7}
 .hani-office-actor[data-act$="-a"]:not([data-motion]):not([data-walking="true"]) .hani-office-sprite{animation:var(--act-name-a) 1.1s ease-in-out both}
 .hani-office-actor[data-act$="-b"]:not([data-motion]):not([data-walking="true"]) .hani-office-sprite{animation:var(--act-name-b) 1.1s ease-in-out both}
@@ -469,7 +472,7 @@
 @keyframes hani-show-fall{from{transform:translate(0,-6cqw)}35%{transform:translate(3cqw,17cqw)}70%{transform:translate(-2cqw,38cqw)}to{transform:translate(1cqw,60cqw)}}
 @keyframes hani-show-float{0%,100%{opacity:0;transform:translateY(8px)}18%,82%{opacity:1}50%{transform:translateY(-8px)}}
 :root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) .hani-office-emote{border-color:var(--border-subtle);background:var(--surface-raised)}
-@media(max-width:600px){.hani-office-emote{min-width:19px;height:19px;padding:0 2px;font-size:12px}}
+@media(max-width:600px){.hani-office-emote{min-width:24px;height:24px;padding:0 3px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){
   .hani-office-emote,.hani-office-actor[data-act] .hani-office-sprite{animation:none!important}
   .hani-office-show-prop{display:none!important}
