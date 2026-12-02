@@ -5071,6 +5071,250 @@
               "minji": "오늘 랠리 장면 완전 명장면이에요!"
             }
           }
+        },
+        {
+          "id": "rare-serin-arin-library",
+          "floorId": "creative",
+          "roomId": "library_cinema",
+          "category": "program",
+          "priority": 50,
+          "who": {
+            "required": [
+              "serin",
+              "arin"
+            ],
+            "optional": [],
+            "minParticipants": 2,
+            "maxParticipants": 2
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "14:00",
+                "15:00"
+              ]
+            ],
+            "chance": 0.3
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "lib_study_a",
+              "lib_study_b"
+            ]
+          },
+          "durationSeconds": [
+            300,
+            420
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "5층 도서관 코너 가는 중",
+          "lines": [
+            "도서관 코너에서 아이디어 나눠요"
+          ],
+          "beats": {
+            "gather": {
+              "serin": "아린 선임님, 이 차트 좀 봐줘요!",
+              "arin": "오, 색 대비부터 같이 볼까요?"
+            },
+            "exercise": {
+              "serin": "패턴 보이면 자동화 각이에요",
+              "arin": "여기 글자만 줄이면 딱이에요"
+            },
+            "finish": {
+              "serin": "덕분에 실험 아이디어 생겼어요",
+              "arin": "작은 디테일이 제일 설레요!"
+            }
+          }
+        },
+        {
+          "id": "rare-jieun-haru-terrace",
+          "floorId": "5f",
+          "roomId": "terrace",
+          "category": "program",
+          "priority": 50,
+          "who": {
+            "required": [
+              "jieun",
+              "haru"
+            ],
+            "optional": [],
+            "minParticipants": 2,
+            "maxParticipants": 2
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "10:30",
+                "11:30"
+              ]
+            ],
+            "chance": 0.3
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "rooftop_table_slot_2",
+              "rooftop_table_slot_3"
+            ]
+          },
+          "durationSeconds": [
+            300,
+            420
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "옥상 테라스 바람 쐬러 가는 중",
+          "lines": [
+            "테라스에서 잠깐 바람 쐬어요"
+          ],
+          "beats": {
+            "gather": {
+              "jieun": "하루 대리, 바람 좀 쐬고 갈까요?",
+              "haru": "좋아요, 따뜻한 거 챙겨 왔어요"
+            },
+            "exercise": {
+              "jieun": "이번 달 숫자, 생각보다 괜찮아요",
+              "haru": "그럼 위시리스트 하나 줄일게요"
+            },
+            "finish": {
+              "jieun": "쉬었으니 다시 꼼꼼하게 가요",
+              "haru": "네, 오늘도 현실적으로 가죠!"
+            }
+          }
+        },
+        {
+          "id": "rare-hina-yoonseul-lounge",
+          "floorId": "4f",
+          "roomId": "mir_nook",
+          "category": "program",
+          "priority": 50,
+          "who": {
+            "required": [
+              "hina",
+              "yoonseul"
+            ],
+            "optional": [],
+            "minParticipants": 2,
+            "maxParticipants": 2
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "10:00",
+                "11:00"
+              ]
+            ],
+            "chance": 0.3
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "lounge-center",
+              "lounge-east"
+            ]
+          },
+          "durationSeconds": [
+            300,
+            420
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "4층 라운지 가는 중",
+          "lines": [
+            "라운지에서 단어 퀴즈 한 판!"
+          ],
+          "beats": {
+            "gather": {
+              "hina": "윤슬 씨, 단어 퀴즈 하나 낼까?",
+              "yoonseul": "좋아요! 책갈피도 챙겨 왔어요"
+            },
+            "exercise": {
+              "hina": "정답! 선생님 모드 칭찬이야~",
+              "yoonseul": "이 단어, 책에서 봤던 거예요"
+            },
+            "finish": {
+              "hina": "앗, 나 방금 문제 틀리게 냈다",
+              "yoonseul": "헤헤, 그것도 메모해 둘게요"
+            }
+          }
+        },
+        {
+          "id": "rare-gaeun-yuna-rooftop",
+          "floorId": "5f",
+          "roomId": "event_roof",
+          "category": "program",
+          "priority": 50,
+          "who": {
+            "required": [
+              "gaeun",
+              "yuna"
+            ],
+            "optional": [],
+            "minParticipants": 2,
+            "maxParticipants": 2
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "13:30",
+                "14:30"
+              ]
+            ],
+            "chance": 0.3
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "rooftop_badminton_1",
+              "rooftop_badminton_3"
+            ]
+          },
+          "durationSeconds": [
+            300,
+            420
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "옥상에 바람 쐬러 가는 중",
+          "lines": [
+            "옥상에서 오후 일정 맞춰 봐요"
+          ],
+          "beats": {
+            "gather": {
+              "gaeun": "유나 씨, 오후 일정 먼저 볼까요?",
+              "yuna": "네! 메모 수첩 바로 꺼낼게요"
+            },
+            "exercise": {
+              "gaeun": "이 회의 뒤엔 10분 비워 둬요",
+              "yuna": "와, 미리 비워 두는 거 배워요!"
+            },
+            "finish": {
+              "gaeun": "정리 끝. 바람 좋아서 다행이네요",
+              "yuna": "덕분에 오후가 한눈에 보여요"
+            }
+          }
         }
       ]
     }
