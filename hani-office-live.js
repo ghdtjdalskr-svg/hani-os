@@ -5387,7 +5387,8 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     const face=document.createElement(kind==='queen'?'img':'span');if(kind==='queen'){face.alt='';face.draggable=false}else face.className=kind==='info'?'hani-museum-spark':'hani-museum-card';b.append(face);
     b.style.left=x0+'%';b.style.top=y0+'%';b.style.width=(x1-x0)+'%';b.style.height=(y1-y0)+'%';
     b.onclick=()=>{if(b.hidden||!b.title)return;closeBubble();lastBubbleTap=Date.now();autoBubbleEntry=false;bubbleSprite.hidden=true;actorBubble.dataset.zoom='false';actorBubble.officeFollow=null;
-      syncBubbleMeta(null);setBubbleText(b.title);profileLink.hidden=true;anchorBubble(b);const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial){bubbleTimer=null;closeBubble()}},bubbleDuration())};
+      const list=kind==='info'&&i===0?museumChronicle():'';actorBubble.dataset.list=String(!!list);
+      syncBubbleMeta(null);setBubbleText(list||b.title);profileLink.hidden=true;anchorBubble(b);const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial){bubbleTimer=null;closeBubble()}},bubbleDuration(list?7000:3000))};
     b.onkeydown=event=>{if(event.key==='Escape')closeBubble()};map.append(b);museumSlots.push({b,face,kind,key:''});
   }
   // Measured on floor-museum-v1.webp (percent): four wall cases, two low plinths, four portrait canvases.
@@ -5398,7 +5399,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   let museumReleases=null,museumReleasesAsked=false;
   function museumInfo(i){
     if(i===0){
-      if(!museumReleasesAsked&&window.HaniReleaseCatalog?.load){museumReleasesAsked=true;window.HaniReleaseCatalog.load().then(v=>{museumReleases=Array.isArray(v?.entries)?v.entries:null}).catch(()=>{museumReleases=null})}
+      if(!museumReleasesAsked&&window.HaniReleaseCatalog?.load){museumReleasesAsked=true;window.HaniReleaseCatalog.load().then(v=>{museumReleases=Array.isArray(v)?v:Array.isArray(v?.entries)?v.entries:null}).catch(()=>{museumReleases=null})}
       const list=museumReleases,last=list?.[0];
       return list?.length?'📜 회사 연표 · 지금까지 배포 '+list.length+'번 · 최근 '+String(last.id||'').replace(/^v/,'v')+' '+(last.title||''):'📜 회사 연표 · 첫 배포부터 오늘까지의 기록';
     }
@@ -5406,6 +5407,12 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     if(i===2)return '🗞️ 시황 4컷 · 금요일마다 모은 시장 이야기';
     const people=window.HaniOrganizationRoster?.people?.filter(p=>p.status!=='planned').length;
     return i===3?'📚 직원 기록 서가 · '+(people?'HANI 식구 '+people+'명의 이야기':'HANI 식구들의 이야기'):'📚 치비툰·화보 서가 · 입사 이야기와 기념 화보';
+  }
+  // Newest five releases, one per line: "v2.9.347 12/3 회장님 직접 걷기".
+  function museumChronicle(){
+    const list=museumReleases;if(!list?.length)return '';
+    const rows=list.slice(0,5).map(r=>String(r.id||'')+' '+Number(String(r.date).slice(5,7))+'/'+Number(String(r.date).slice(8,10))+' '+String(r.title||'').replaceAll(' · ','·'));
+    return '📜 회사 연표 · 최근 배포 '+rows.length+'개 (기록 '+list.length+'번)\n'+rows.join('\n');
   }
   const museumHash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
   function museumMilestones(day){

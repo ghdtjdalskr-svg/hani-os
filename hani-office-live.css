@@ -512,3 +512,5 @@
 .hani-office-near[hidden],.login-locked .hani-office-near{display:none!important}
 .hani-office-near b{font-size:12px;color:#3c3489}
 .hani-office-near button{min-height:44px}
+/* Museum chronicle: the release list keeps its line breaks. */
+.hani-office-character-bubble[data-list="true"] .hani-office-bubble-say{white-space:pre-line;line-height:1.55;font-variant-numeric:tabular-nums}
