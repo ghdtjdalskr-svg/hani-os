@@ -1569,6 +1569,66 @@
       ],
       "deskProps": []
     },
+    "museum": {
+      "background": "./assets/building/floor-museum-v1.webp",
+      "plates": [
+        {
+          "room": "milestone_gallery",
+          "label": "마일스톤 갤러리",
+          "english": "MILESTONES",
+          "material": "charcoal",
+          "mount": "wall",
+          "x": 24,
+          "y": 5,
+          "width": 22,
+          "rotate": 0,
+          "skew": 0,
+          "ink": "#ffffff"
+        },
+        {
+          "room": "company_chronicle",
+          "label": "회사 연표",
+          "english": "CHRONICLE",
+          "material": "charcoal",
+          "mount": "wall",
+          "x": 76,
+          "y": 5,
+          "width": 22,
+          "rotate": 0,
+          "skew": 0,
+          "ink": "#ffffff"
+        },
+        {
+          "room": "hall_of_fame",
+          "label": "명예의 전당",
+          "english": "HALL OF FAME",
+          "material": "charcoal",
+          "mount": "wall",
+          "x": 24,
+          "y": 92.5,
+          "width": 22,
+          "rotate": 0,
+          "skew": 0,
+          "ink": "#ffffff"
+        },
+        {
+          "room": "archive_library",
+          "label": "아카이브 열람실",
+          "english": "ARCHIVE",
+          "material": "charcoal",
+          "mount": "wall",
+          "x": 76,
+          "y": 92.5,
+          "width": 22,
+          "rotate": 0,
+          "skew": 0,
+          "ink": "#ffffff"
+        }
+      ],
+      "homeFurniture": {},
+      "deskProps": [],
+      "foregroundMasks": []
+    },
     "creative": {
       "background": "./assets/building/floor-5f-creative-v1.webp",
       "plates": [
@@ -3218,6 +3278,114 @@
       "y": 73,
       "furniture": "secretariat team4 chair back",
       "zone": "path"
+    },
+    "elevator_museum": {
+      "x": 51,
+      "y": 12
+    },
+    "corridor_museum_top": {
+      "x": 51,
+      "y": 30
+    },
+    "hall_museum": {
+      "x": 51,
+      "y": 52
+    },
+    "stairs_museum": {
+      "x": 51,
+      "y": 58
+    },
+    "curator_desk": {
+      "x": 38,
+      "y": 53.5
+    },
+    "museum_easel_view": {
+      "x": 64,
+      "y": 53
+    },
+    "door_gallery": {
+      "x": 40.5,
+      "y": 46
+    },
+    "junction_gallery": {
+      "x": 39,
+      "y": 39.5
+    },
+    "ms_view_main": {
+      "x": 24.2,
+      "y": 37
+    },
+    "ms_view_west": {
+      "x": 12.3,
+      "y": 37
+    },
+    "ms_view_low": {
+      "x": 18.5,
+      "y": 45
+    },
+    "door_chronicle": {
+      "x": 64.5,
+      "y": 46.5
+    },
+    "junction_chronicle": {
+      "x": 62.5,
+      "y": 41.5
+    },
+    "chronicle_timeline": {
+      "x": 70.9,
+      "y": 35.5
+    },
+    "chronicle_ilbo": {
+      "x": 65.5,
+      "y": 43.5
+    },
+    "chronicle_4cut": {
+      "x": 77,
+      "y": 43.5
+    },
+    "door_fame": {
+      "x": 41,
+      "y": 71
+    },
+    "junction_fame": {
+      "x": 38,
+      "y": 84
+    },
+    "hof_queen_a": {
+      "x": 16.5,
+      "y": 86
+    },
+    "hof_queen_b": {
+      "x": 24.5,
+      "y": 86
+    },
+    "hof_mvp_view": {
+      "x": 31,
+      "y": 86
+    },
+    "door_archive": {
+      "x": 58.8,
+      "y": 71
+    },
+    "junction_archive": {
+      "x": 61,
+      "y": 88.5
+    },
+    "archive_shelf": {
+      "x": 62.5,
+      "y": 80
+    },
+    "archive_table_a": {
+      "x": 70.3,
+      "y": 86.5
+    },
+    "archive_table_b": {
+      "x": 76.3,
+      "y": 86.5
+    },
+    "archive_sofa_a": {
+      "x": 87.2,
+      "y": 80.5
     }
   }
 }

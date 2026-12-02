@@ -6,7 +6,7 @@
   "layout": "Row 0 columns 0..3 hold standing, sitting, walk-a, walk-b. Columns 4..5 now hold exercise and exercise-b for the 21 office staff. Columns 6 and 7 hold extra pose frames for hani, seoyun, minji, haru, naeun, hyejin and ieum (column 7 only for hani and haru). Other cells are transparent reserved capacity. This is the user-requested front-only pose subset, not a completed four-direction animation set. Resident humans use the same first four columns; pets use five poses in left/right rows.",
   "shadow": "Generated translucent floor shadow included per frame. Do not double-render; future split shadow pass requires mask/extraction work.",
   "pivotMeaning": "Bottom center of included floor shadow; chair/desk masking must be validated by runtime owner.",
-  "spriteBytes": 1774488,
+  "spriteBytes": 1791040,
   "maxSpriteBytes": 1900000,
   "entries": [
     {
@@ -7105,6 +7105,113 @@
       },
       "maxBytes": 50000,
       "generator": "built-in image_gen",
+      "scale": 3,
+      "quality": 88
+    },
+    {
+      "id": "npc-curator",
+      "name": "학예사 · 박물관",
+      "kind": "npc",
+      "planned": false,
+      "file": "npc-curator.webp",
+      "sizeBytes": 16552,
+      "sha256": "74234e26b8dfaed0b253c03a1e01a45397532693fe83864fd2597aaa1ab3ea52",
+      "sourceSha256": "74234e26b8dfaed0b253c03a1e01a45397532693fe83864fd2597aaa1ab3ea52",
+      "identityReference": null,
+      "atlas": [
+        768,
+        768
+      ],
+      "cell": [
+        96,
+        144
+      ],
+      "direction": "front",
+      "frames": [
+        {
+          "name": "standing",
+          "rect": [
+            0,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            22,
+            15,
+            52,
+            120
+          ]
+        },
+        {
+          "name": "sitting",
+          "rect": [
+            96,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            23,
+            30,
+            51,
+            105
+          ]
+        },
+        {
+          "name": "walk-a",
+          "rect": [
+            192,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            22,
+            24,
+            52,
+            111
+          ]
+        },
+        {
+          "name": "walk-b",
+          "rect": [
+            288,
+            0,
+            96,
+            144
+          ],
+          "pivot": [
+            48,
+            135
+          ],
+          "contentRect": [
+            23,
+            24,
+            50,
+            111
+          ]
+        }
+      ],
+      "alpha": {
+        "transparent": 572753,
+        "partial": 16182,
+        "opaque": 889
+      },
+      "maxBytes": 50000,
+      "generator": "built-in image_gen (6F museum curator, 12/2)",
       "scale": 3,
       "quality": 88
     }
