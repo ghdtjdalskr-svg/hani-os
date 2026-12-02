@@ -71,7 +71,7 @@
       // All office catalogs/art are seeded separately; use the existing metadata URL list.
       // The v3 sprites and the seeded place catalog are optional (index >= 3).
       const [canon,sprites,art,spritesV3,places]=await Promise.all([
-        ['./data/hani-building/spatial-contract-v5.json','./data/hani-building/spatial-contract-v4.json','./data/hani-building/spatial-contract-v3.json','./data/hani-building/spatial-contract-v2.json','./data/hani-building/spatial-contract.json'],'./assets/sprites-v2/manifest.json',['./data/hani-building/art-map-v5.json','./data/hani-building/art-map-v4.json','./data/hani-building/art-map-v3.json','./data/hani-building/art-map-v2.json','./data/hani-building/art-map-v1.json'],'./assets/sprites-v3/manifest-v3.json',['./data/hani-building/office-places-v3.json','./data/hani-building/office-places.json']
+        ['./data/hani-building/spatial-contract-v6.json','./data/hani-building/spatial-contract-v5.json','./data/hani-building/spatial-contract-v4.json','./data/hani-building/spatial-contract-v3.json','./data/hani-building/spatial-contract-v2.json','./data/hani-building/spatial-contract.json'],'./assets/sprites-v2/manifest.json',['./data/hani-building/art-map-v6.json','./data/hani-building/art-map-v5.json','./data/hani-building/art-map-v4.json','./data/hani-building/art-map-v3.json','./data/hani-building/art-map-v2.json','./data/hani-building/art-map-v1.json'],'./assets/sprites-v3/manifest-v3.json',['./data/hani-building/office-places-v3.json','./data/hani-building/office-places.json']
       ].map(async (url,index)=>{
         // Building v2 data first (7-floor registry); older deployments and fixtures only ship the v1 files.
         for(const candidate of [].concat(url)){try{const response=await fetch(candidate);if(response.ok)return await response.json()}catch(_){}}
@@ -2605,6 +2605,8 @@
       const orderedRules=[...rules].sort((a,b)=>(b.priority||0)-(a.priority||0));
       for(const rule of orderedRules){
         if((rule.when.days==='weekend')!==weekend)continue;
+        // 12/3: rare scenes run only on some days (deterministic, nothing stored).
+        if(rule.when.chance!=null&&seed(day+'|'+rule.id+'|chance')%1000>=rule.when.chance*1000)continue;
         const [begin,end]=rule.when.timeWindows[0].map(t=>minute(t)*60);
         if(rule.who?.required?.length||rule.beats){
           const req=rule.who.required||[];
@@ -3029,7 +3031,7 @@
     [/조언|설명.*듣/,'설명 듣기|조언 듣기|이야기 듣기'],[/공부|단어|외우|복습/,'단어 복습|공부 하기|단어 외우기']
   ];
   function phoneStatusLine(line,used=new Set(),state='work',compact=true){
-    const eventStatus={'간식 먹는 중':'간식먹기','커피 마시는 중':'커피타임','칭찬 받는 중':'칭찬받기','화이팅 외치는 중':'화이팅','생일 축하 중':'생일축하'};
+    const eventStatus={'간식 먹는 중':'간식먹기','커피 마시는 중':'커피타임','칭찬 받는 중':'칭찬받기','화이팅 외치는 중':'화이팅','생일 축하 중':'생일축하','회식 가는 중':'회식준비','야식 먹는 중':'야식타임'};
     if(eventStatus[line]){const result=compact?eventStatus[line]:line;used.add(result);return result}
     const report=line.match(/회장님께 (.+?) 보고/);
     if(report){const topic=report[1].replace(/^(오늘|다음) /,'').split(' ')[0],short=/^[가-힣A-Za-z0-9]{1,4}$/.test(topic)?topic+(compact?'':' ')+'보고':compact?'회장보고':'회장 보고';used.add(short);return short}
@@ -5387,7 +5389,8 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     const face=document.createElement(kind==='queen'?'img':'span');if(kind==='queen'){face.alt='';face.draggable=false}else face.className=kind==='info'?'hani-museum-spark':'hani-museum-card';b.append(face);
     b.style.left=x0+'%';b.style.top=y0+'%';b.style.width=(x1-x0)+'%';b.style.height=(y1-y0)+'%';
     b.onclick=()=>{if(b.hidden||!b.title)return;closeBubble();lastBubbleTap=Date.now();autoBubbleEntry=false;bubbleSprite.hidden=true;actorBubble.dataset.zoom='false';actorBubble.officeFollow=null;
-      syncBubbleMeta(null);setBubbleText(b.title);profileLink.hidden=true;anchorBubble(b);const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial){bubbleTimer=null;closeBubble()}},bubbleDuration())};
+      const list=kind==='info'&&i===0?museumChronicle():'';actorBubble.dataset.list=String(!!list);
+      syncBubbleMeta(null);setBubbleText(list||b.title);profileLink.hidden=true;anchorBubble(b);const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial){bubbleTimer=null;closeBubble()}},bubbleDuration(list?7000:3000))};
     b.onkeydown=event=>{if(event.key==='Escape')closeBubble()};map.append(b);museumSlots.push({b,face,kind,key:''});
   }
   // Measured on floor-museum-v1.webp (percent): four wall cases, two low plinths, four portrait canvases.
@@ -5398,7 +5401,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   let museumReleases=null,museumReleasesAsked=false;
   function museumInfo(i){
     if(i===0){
-      if(!museumReleasesAsked&&window.HaniReleaseCatalog?.load){museumReleasesAsked=true;window.HaniReleaseCatalog.load().then(v=>{museumReleases=Array.isArray(v?.entries)?v.entries:null}).catch(()=>{museumReleases=null})}
+      if(!museumReleasesAsked&&window.HaniReleaseCatalog?.load){museumReleasesAsked=true;window.HaniReleaseCatalog.load().then(v=>{museumReleases=Array.isArray(v)?v:Array.isArray(v?.entries)?v.entries:null}).catch(()=>{museumReleases=null})}
       const list=museumReleases,last=list?.[0];
       return list?.length?'📜 회사 연표 · 지금까지 배포 '+list.length+'번 · 최근 '+String(last.id||'').replace(/^v/,'v')+' '+(last.title||''):'📜 회사 연표 · 첫 배포부터 오늘까지의 기록';
     }
@@ -5406,6 +5409,12 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     if(i===2)return '🗞️ 시황 4컷 · 금요일마다 모은 시장 이야기';
     const people=window.HaniOrganizationRoster?.people?.filter(p=>p.status!=='planned').length;
     return i===3?'📚 직원 기록 서가 · '+(people?'HANI 식구 '+people+'명의 이야기':'HANI 식구들의 이야기'):'📚 치비툰·화보 서가 · 입사 이야기와 기념 화보';
+  }
+  // Newest five releases, one per line: "v2.9.347 12/3 회장님 직접 걷기".
+  function museumChronicle(){
+    const list=museumReleases;if(!list?.length)return '';
+    const rows=list.slice(0,5).map(r=>String(r.id||'')+' '+Number(String(r.date).slice(5,7))+'/'+Number(String(r.date).slice(8,10))+' '+String(r.title||'').replaceAll(' · ','·'));
+    return '📜 회사 연표 · 최근 배포 '+rows.length+'개 (기록 '+list.length+'번)\n'+rows.join('\n');
   }
   const museumHash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
   function museumMilestones(day){
@@ -5648,6 +5657,52 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       yoonseul:["회장님, 아세요? 생일과 기쁨이 이어져요!","윤슬 사원님, 책향기 가득한 생일 축하해요!"],
       sua:["회장님 축하라니, 헤헤ㅎㅎ 오늘 참 기뻐요!","수아 과장님, 빈틈없이 행복한 생일 되세요!"],
       taeo:["회장님, 정리하면 뜻깊고 감사한 생일입니다.","채원 매니저님, 뜻깊은 생일 축하드립니다!"]
+    },
+    dinner:{
+      hyejin:["회장님, 회식 장소 예약은 제가 할게요!","일정 정리하고 바로 따라갈게요.","오늘은 저도 맛있게 먹을게요!"],
+      ieum:["회장님, 회식 사진은 제가 남겨둘게요.","마지막 확인만 하고 내려갈게요.","회식 자리, 조용히 즐겨볼게요."],
+      hani:["회장님 회식이라니, 메뉴는 제가 고를래요♡","오늘은 전략 회의 말고 수다 회의예요♡","회장님 옆자리는 제 자리예요, 헤헤♡"],
+      gaeun:["회장님, 회식 일정 바로 공지할게요.","장소랑 인원 정리 끝났어요.","회장님 덕분에 팀 분위기가 좋아요."],
+      yuna:["회장님! 회식 안내는 제가 일등으로요!","다들 로비로 모여주세요~!","회장님, 길 안내는 맡겨주세요!"],
+      mir:["회식? 다들 모이네. 헤헤, 연결되네.","왜 다들 신나지? 조금 더 볼게, 회장님.","회장님, 나도 따라가도 돼요?"],
+      seoyun:["회장님, 정리하면 오늘 일은 여기까지예요 💜","남은 작업만 마무리하고 갈게요.","회장님 덕분에 팀이 한숨 돌리네요."],
+      dohyun:["회장님, 커밋 끝. 회식 합류합니다.","회장님, 오늘 빌드는 여기서 종료요.","고기는 제가 굽겠습니다. 통과요."],
+      serin:["회장님!! 회식 맛집 리서치 끝났어요!!","후보 세 곳 비교표도 있어요!!","회장님 최고!! 신나게 먹어볼게요!"],
+      yuri:["회장님, 회식 장소 위생 PASS입니다.","검수는 내일 아침에 이어가겠습니다.","회장님, 감사히 참석하겠습니다."],
+      arin:["회장님, 회식 분위기 너무 예쁘겠어요 ✨","오늘은 잠깐 쉬어가요!","사진 찍기 좋은 곳이면 좋겠어요!"],
+      jieun:["회장님, 회식비는 복지 예산으로 할게요.","오늘은 지출보다 팀워크가 먼저예요.","회장님 덕분에 팀 지표가 올라가요."],
+      haru:["회장님, 오늘 회식 메뉴 픽 최고네요.","다들 좋아할 곳으로 골라둘게요.","후회 없는 저녁이 되겠어요."],
+      daon:["회장님… 저도 회식 가도 되는 거죠?","회장님, 리스크 없는 저녁이네요…","구석 자리여도 괜찮아요… 헤헤."],
+      naeun:["회장님, 회식 끝나면 같이 걸어요!","오늘은 맛있게 먹는 게 루틴이에요!","회장님 고마워요! 기운 충전할게요."],
+      hina:["회장님! 회식이라니 신나용♡","회장님 옆자리 노려볼게용♡","와아 회식이다! 회장님 최고예용♡"],
+      minji:["회장님, 회식 단체컷 제가 찍을게요!","컷! 오늘의 엔딩은 회식이에요.","회장님, 건배 장면 놓치지 않을게요!"],
+      sooyeon:["회장님! 회식이라니 낭만상 최고예요!","1등으로 도착할게요!","오늘 에너지 다 쓰고 갈게요!"],
+      yoonseul:["회장님, 아세요? 같이 먹으면 맛있대요!","회식 얘기도 책갈피처럼 남길게요.","회장님 감사해요! 즐겁게 갈게요."],
+      sua:["회장님, 회식 일정 빈틈없이 맞출게요!","헤헤ㅎㅎ 회장님 회식 최고예요!","제안서는 내일 아침에 끝낼게요!"],
+      taeo:["회장님, 정리하면 오늘 회식 확정입니다.","회장님, 회식 건 즉시 수용합니다.","감사히 참석하고 내일 실행할게요."]
+    },
+    latenight:{
+      hyejin:["회장님, 야식까지 챙겨주셔서 감사해요!","따뜻할 때 나눠 드릴게요.","먹고 마지막 일정 챙길게요."],
+      ieum:["회장님, 야식 덕분에 마무리 힘이 나요.","한 입 먹고 기록 정리할게요.","회장님, 잘 먹을게요."],
+      hani:["회장님 야식 센스, 오늘도 백점이에요♡","야근 팀 사기 바로 올라갔어요♡","회장님도 한 입 드세요, 헤헤♡"],
+      gaeun:["회장님, 야식 도착 안내 바로 할게요.","늦게까지 챙겨주셔서 감사해요.","내일 일정도 가볍게 정리해둘게요."],
+      yuna:["회장님! 야식 받으러 제가 갈게요!","다들 야식 왔어요~!","회장님 덕분에 밤에도 힘나요!"],
+      mir:["회장님, 밤에 먹는 거예요? 헤헤.","야식 냄새가 연결되네. 조금 더 볼게.","왜 다들 웃지? 회장님, 고마워요."],
+      seoyun:["회장님, 야식 먹고 마지막 검토할게요 💜","정리하면 오늘 밤도 든든해요.","회장님 덕분에 야근이 덜 힘드네요."],
+      dohyun:["회장님, 야식 수령. 디버깅 재개요.","회장님, 야식 패치 적용 완료요.","배포 전 야식은 국룰입니다. 통과요."],
+      serin:["회장님!! 야식 오니 집중력 급상승!!","야식 메뉴 패턴 분석 완료예요!!","회장님 감사해요!! 리서치 더 달려요!"],
+      yuri:["회장님, 야식 온도 확인 PASS입니다.","먹고 마지막 검증 하겠습니다.","회장님, 늦은 배려 감사합니다."],
+      arin:["회장님, 야식 비주얼 너무 예쁜데요? ✨","잠깐 숨 돌리고 다시 그려볼게요!","회장님 고마워요, 밤이 따뜻해요!"],
+      jieun:["회장님, 야식비는 야근 지원 예산으로요.","오늘 밤 마감도 무사히 넘길게요.","회장님 감사해요, 든든하네요."],
+      haru:["회장님, 야식 메뉴 픽 완벽하네요.","밤에는 역시 이 맛이죠.","회장님, 고마워요. 잘 먹을게요."],
+      daon:["회장님… 이 시간에 야식이라니 감동이에요…","칼로리 리스크는… 내일 걱정할게요…","회장님 감사합니다… 따뜻하네요."],
+      naeun:["회장님, 야식은 조금만 먹을게요!","대신 내일 아침에 같이 걸어요!","회장님 고마워요! 맛있게 먹을게요."],
+      hina:["회장님! 야식이다 신나용♡","밤에 먹는 건 더 맛있어용, 헤헤♡","회장님 최고예용♡ 먹고 마저 볼게용!"],
+      minji:["회장님, 야식 장면 분위기 최고예요!","컷! 오늘 밤 명장면은 야식이에요.","회장님, 김 나는 장면 찍어둘게요!"],
+      sooyeon:["회장님! 야식 보급에 체력 회복이에요!","후반전도 힘차게 뛸게요!","회장님 덕분에 밤에도 낭만 있어요!"],
+      yoonseul:["회장님, 아세요? 밤 독서엔 야식이죠!","책장 넘기며 맛있게 먹을게요!","회장님 감사해요! 잘 먹을게요."],
+      sua:["회장님, 야식 먹고 제안서 마무리할게요!","헤헤ㅎㅎ 야식이라니 힘나요!","회장님, 빈틈없이 잘 먹을게요!"],
+      taeo:["회장님, 정리하면 야식은 최고의 지원입니다.","회장님, 야식 지원 즉시 수용합니다.","감사히 먹고 마무리 정리할게요."]
     }
   };
   const ownerEvents={
@@ -5655,7 +5710,9 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     coffee:{label:'☕ 커피 쏘기',icon:'☕',status:'커피 마시는 중'},
     applause:{label:'👏 칭찬 박수',icon:'👏',status:'칭찬 받는 중'},
     cheer:{label:'📣 깜짝 응원',icon:'📣',status:'화이팅 외치는 중'},
-    birthday:{label:'🎂 생일 축하',icon:'🎂',status:'생일 축하 중'}
+    birthday:{label:'🎂 생일 축하',icon:'🎂',status:'생일 축하 중'},
+    dinner:{label:'🍽️ 회식 소집',icon:'🍽️',status:'회식 가는 중',hours:[17,22]},
+    latenight:{label:'🍜 야식 주문',icon:'🍜',status:'야식 먹는 중',hours:[20,5]}
   };
   const staffBirthdays={hyejin:'11-26',ieum:'06-03',hani:'01-17',gaeun:'09-25',yuna:'02-20',mir:'05-14',seoyun:'03-12',dohyun:'06-18',serin:'07-23',yuri:'09-11',arin:'04-24',jieun:'04-09',haru:'05-29',daon:'11-21',naeun:'07-08',hina:'08-21',minji:'10-08',sooyeon:'11-06',yoonseul:'03-26',sua:'12-12',taeo:'02-06'};
   const eventButton=document.createElement('button');eventButton.id='haniOfficeEvents';eventButton.type='button';eventButton.className='btn hani-office-events';eventButton.textContent='🎉 회장님 이벤트';eventButton.hidden=true;eventButton.setAttribute('aria-expanded','false');eventButton.setAttribute('aria-controls','haniOfficeEventPanel');caption.append(eventButton);
@@ -5814,11 +5871,12 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     if(birthdayDay!==key){birthdayDay=key;birthdayPresent=new Set(building.snapshot(new Date(day+'T12:00:00+09:00'),presence).floors.flatMap(f=>f.people.map(p=>p.id)))}
     return actors.get(id)?.hidden===false||birthdayPresent.has(id)?id:null;
   }
+  function eventInHours(id){const h=ownerEvents[id].hours;if(!h)return true;const hour=new Date(Date.now()+32400000).getUTCHours();return h[0]<h[1]?hour>=h[0]&&hour<h[1]:hour>=h[0]||hour<h[1]}
   function syncEventButtons(){
     eventButton.hidden=!document.getElementById('app')||document.getElementById('app').classList.contains('login-locked');
     if(eventButton.hidden)closeEventPanel();
     if(ctlToggle.hidden!==eventButton.hidden)ctlToggle.hidden=eventButton.hidden;if(eventButton.hidden)ctlStop();
-    for(const [id,button]of eventButtons){button.hidden=eventButton.hidden||id==='birthday'&&!birthdayPerson();button.disabled=(eventCooldowns.get(activeFloor+'|'+id)||0)>Date.now();const text=ownerEvents[id].label+(button.disabled?' (10분 뒤)':'');if(button.textContent!==text)button.textContent=text}
+    for(const [id,button]of eventButtons){button.hidden=eventButton.hidden||id==='birthday'&&!birthdayPerson()||!eventInHours(id);button.disabled=(eventCooldowns.get(activeFloor+'|'+id)||0)>Date.now();const text=ownerEvents[id].label+(button.disabled?' (10분 뒤)':'');if(button.textContent!==text)button.textContent=text}
   }
   function eventStationary(actor){return !actor.hidden&&!actor.dataset.resident&&actor.dataset.visitor!=='true'&&Object.hasOwn(eventLines.snack,actor.dataset.person)&&!actor.officeTravel&&actor.dataset.walking!=='true'&&!actor.dataset.pose?.startsWith('walk')&&!['GOING','RETURNING'].includes(actor.dataset.behavior)}
   function eventApplies(actor){return eventFloor===activeFloor&&Date.now()<eventUntil&&eventPeople.has(actor.dataset.person)&&eventStationary(actor)}
