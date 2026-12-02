@@ -5989,6 +5989,16 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     const kind=actor.dataset.resident;
     return kind==='npc'?'npc':kind==='kid'?'kid':kind==='pet'?'pet':id==='mir'?'mir':'all';
   }
+  // Quiet activity marks: while someone stays at a place, the place's emoji (or the one at the end of
+  // their status line) floats above them; sleeping pets get 💤. Display only, at most four per floor.
+  const placeKinds=new Map(building.places.map(p=>[p.id,p.kind]));
+  const quietIcons=Object.freeze({coffee:'☕',sofa:'☁️',library:'📖',cinema:'🍿',fitness:'💪',studio:'🎬',garden:'🌿',terrace:'🌇',playroom:'🧸',board:'💡'});
+  const lineEmoji=/(\p{Extended_Pictographic}\uFE0F?)\s*$/u;
+  function quietMark(id,actor){
+    if(actor.dataset.resident)return actor.dataset.resident==='pet'&&actor.dataset.pose==='sleep'?'💤':'';
+    if(id==='seongmin'||id.startsWith('visitor')||actor.dataset.walking==='true'||actor.officeTravel||actor.dataset.speaking==='true'||actor.dataset.behavior==='AT_HOME'||!actor.dataset.place)return '';
+    return (actor.dataset.line||'').match(lineEmoji)?.[1]||quietIcons[placeKinds.get(actor.dataset.place)]||'';
+  }
   function updateShow(now){
     if(now-showAt<200&&now>=showAt)return;showAt=now;
     if(!show){void loadShow();return}
@@ -6000,14 +6010,16 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
         state:actor.dataset.resident||id==='mir'?'both':actor.dataset.behavior==='AT_HOME'?'desk':'place',
         busy:actor.dataset.speaking==='true'||actor.dataset.pose==='sleep'||actor.dataset.called==='true'||!!actor.dataset.affection||eventPeople.has(id)});
     }
-    const time=koreaTime(new Date(now)),view=show.update(now,{floor:activeFloor,hour:time.getUTCHours(),month:time.getUTCMonth()+1,blocked:!!meeting||!!activeEvent||!eventPanel.hidden||!!kidsVisits.current(),actors:cast});
+    const blocked=!!meeting||!!activeEvent||!eventPanel.hidden||!!kidsVisits.current();
+    const time=koreaTime(new Date(now)),view=show.update(now,{floor:activeFloor,hour:time.getUTCHours(),month:time.getUTCMonth()+1,blocked,actors:cast});
     const shown=new Map(view.acts.map(v=>[v.id,v]));
+    if(!blocked){let quiet=0;for(const [id,actor]of actors){if(quiet>=4)break;if(shown.has(id)||actor.hidden||!actor.officeEmote)continue;const mark=quietMark(id,actor);if(mark){shown.set(id,{id,emote:mark,move:'none',key:'quiet|'+mark,quiet:true});quiet++}}}
     for(const [id,actor]of actors){
       const slot=actor.officeEmote,v=shown.get(id);
       if(!slot)continue;
       if(!v){if(!slot.hidden){slot.hidden=true;delete actor.dataset.act;actor.officeShowKey=null}continue}
       if(actor.officeShowKey===v.key)continue;
-      actor.officeShowKey=v.key;slot.hidden=false;
+      actor.officeShowKey=v.key;slot.hidden=false;slot.dataset.quiet=String(!!v.quiet);
       if(slot.textContent!==v.emote)slot.textContent=v.emote;
       // Two names for one animation, so the same gesture can start again on the next step.
       slot.dataset.turn=slot.dataset.turn==='a'?'b':'a';
