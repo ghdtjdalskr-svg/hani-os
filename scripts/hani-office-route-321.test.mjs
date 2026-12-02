@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'), json = f => JSON.parse(read(f));
-const files = { canon: 'data/hani-building/spatial-contract-v3.json', art: 'data/hani-building/art-map-v3.json', sprites: 'assets/sprites-v2/manifest.json', spritesV3: 'assets/sprites-v3/manifest-v3.json', places: 'data/hani-building/office-places-v3.json' };
+const files = { canon: 'data/hani-building/spatial-contract-v5.json', art: 'data/hani-building/art-map-v5.json', sprites: 'assets/sprites-v2/manifest.json', spritesV3: 'assets/sprites-v3/manifest-v3.json', places: 'data/hani-building/office-places-v3.json' };
 const assets = Object.fromEntries(Object.entries(files).map(([k, f]) => [k, json(f)]));
 function load() {
   let storage = 0;
