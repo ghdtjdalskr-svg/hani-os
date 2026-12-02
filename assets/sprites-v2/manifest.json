@@ -6,7 +6,7 @@
   "layout": "Row 0 columns 0..3 retain standing, sitting, walk-a, walk-b. Columns 4..5 hold exercise and exercise-b for the 19 v2 entries shared with the exercise-enabled v3 set, downscaled 144x192 to 48x64 with Lanczos3 and premultiplied alpha. Columns 6 and 7 hold extra pose frames for hani, seoyun, minji, haru and naeun (column 7 only for hani and haru). Other cells remain transparent reserved capacity. This is the front-only pose subset, not a completed four-direction animation set.",
   "shadow": "Generated translucent floor shadow included per frame. Do not double-render; future split shadow pass requires mask/extraction work.",
   "pivotMeaning": "Bottom center of included floor shadow; chair/desk masking must be validated by runtime owner.",
-  "spriteBytes": 271468,
+  "spriteBytes": 285406,
   "maxSpriteBytes": 1475000,
   "reviewSheet": "_contact-sheet.png",
   "reviewSheetBytes": 215147,
@@ -3252,8 +3252,8 @@
       "kind": "frog_ceo",
       "planned": false,
       "file": "seongmin.webp",
-      "sizeBytes": 7096,
-      "sha256": "5ff41b1425f9acbda1490ead975262d73fe1cd9573e0b27b9566813edd89f6ca",
+      "sizeBytes": 21034,
+      "sha256": "4d6cbc458ed599e9c6704faedbe578fd2b2bb0e1fc31c3f798077df76c6b862e",
       "sourceSha256": "3bb3d6ae85c88f08d96eb9169d7dd9999367c058aa26e55f9abf3b4d0cc21a06",
       "sourceRowSplit": 627,
       "sourceGapSamples": 0,
@@ -3367,14 +3367,128 @@
             412,
             539
           ]
+        },
+        {
+          "name": "standing-left",
+          "rect": [
+            0,
+            64,
+            48,
+            64
+          ],
+          "pivot": [
+            24,
+            61
+          ],
+          "contentRect": [
+            3,
+            3,
+            45,
+            61
+          ]
+        },
+        {
+          "name": "walk-a-left",
+          "rect": [
+            48,
+            64,
+            48,
+            64
+          ],
+          "pivot": [
+            24,
+            61
+          ],
+          "contentRect": [
+            1,
+            3,
+            47,
+            61
+          ]
+        },
+        {
+          "name": "walk-b-left",
+          "rect": [
+            96,
+            64,
+            48,
+            64
+          ],
+          "pivot": [
+            24,
+            61
+          ],
+          "contentRect": [
+            0,
+            3,
+            48,
+            61
+          ]
+        },
+        {
+          "name": "standing-right",
+          "rect": [
+            144,
+            64,
+            48,
+            64
+          ],
+          "pivot": [
+            24,
+            61
+          ],
+          "contentRect": [
+            0,
+            3,
+            46,
+            61
+          ]
+        },
+        {
+          "name": "walk-a-right",
+          "rect": [
+            192,
+            64,
+            48,
+            64
+          ],
+          "pivot": [
+            24,
+            61
+          ],
+          "contentRect": [
+            0,
+            3,
+            48,
+            61
+          ]
+        },
+        {
+          "name": "walk-b-right",
+          "rect": [
+            240,
+            64,
+            48,
+            64
+          ],
+          "pivot": [
+            24,
+            61
+          ],
+          "contentRect": [
+            0,
+            3,
+            48,
+            61
+          ]
         }
       ],
       "alpha": {
-        "transparent": 189279,
-        "partial": 6770,
-        "opaque": 559
+        "transparent": 178068,
+        "partial": 17058,
+        "opaque": 1482
       },
-      "maxBytes": 7350
+      "maxBytes": 22100
     },
     {
       "id": "daon",
