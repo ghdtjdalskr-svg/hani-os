@@ -353,6 +353,10 @@
    "afterSha256": "2c89d16ac31ee3b683025cdadb672affcf509e44a28fec42849b3e8e401be41b",
    "beforeSha256": "8ad52e21d587e4c735eb0a95c1027ebd69a47500c08d93558c03f1d6faaf3832"
   },
+  "scripts/hani-office-companions.test.mjs": {
+   "afterSha256": "c109230d8a34e73e7d8264adb0d8b569ec97fb51538a453ba8b258dd0447fdba",
+   "beforeSha256": "96e475e909b91b9eced7163776d39af68601ad13c628c6c75cd15aa61d7d1ee0"
+  },
   "scripts/hani-office-obr15-report.mjs": {
    "afterSha256": "63c5c2fb2bdc65dfccd1462338086156c94c0275951ccbfeb234a843708ff249",
    "beforeSha256": "726ccb7a0abfc7d428bd9adbb046808c73633f22b05762e13f92a0cae037d280"
@@ -360,6 +364,14 @@
   "scripts/hani-office-obr16-report.mjs": {
    "afterSha256": "e2cc7b7c663b6c29e2c28f1878cb607a95241c825c7325685520eb54bb40a674",
    "beforeSha256": "975b818d427618e51d4cdcf8fb303b0fda7af977686b99a5fd9a14ba4d255f3f"
+  },
+  "scripts/hani-office-route-321.test.mjs": {
+   "afterSha256": "f1e9f4229faa0bbb3634eda97316f0f4c3722add1ca5af93066313c8a873c2d7",
+   "beforeSha256": "c8357abd3d50a7b50a6818b461cbcf538ad46fbcd168268a68b0743f8e15ef91"
+  },
+  "scripts/hani-office-route-323.test.mjs": {
+   "afterSha256": "6c2d5341cb97ff537a16258ae247cb197d9b59b5192d94f67be1c223b3a526e1",
+   "beforeSha256": "3dd9035a517c75e29e6d2e87d08a5bc871547ec2d93442c0275f3c8a4d295ded"
   },
   "scripts/hani-remote-card-224.test.mjs": {
    "afterSha256": "501d9f7c53ba54a9a2360e42e5f5f442510a99bf3bdd990869b546bdeda329fb",
