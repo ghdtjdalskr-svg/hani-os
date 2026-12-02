@@ -5751,8 +5751,12 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   function ctlNearAction(kind,event){
     const actor=actors.get(nearBar.dataset.person||'');if(!actor||actor.hidden)return;
     if(kind==='talk'){ctl.last=Date.now();tapActor(actor,event);return}
-    const id=actor.dataset.person,pool=(kind==='praise'?eventLines.applause:eventLines.snack)?.[id],pick=Array.isArray(pool)&&pool.length?pool[Math.floor(Math.random()*pool.length)]:null;
+    const id=actor.dataset.person,pool=(kind==='praise'?eventLines.applause:eventLines.snack)?.[id],pick=Array.isArray(pool)&&pool.length?pool[Math.floor(Date.now()/1000)%pool.length]:null;
     ctlSay(actor,pick||(kind==='praise'?'회장님, 감사합니다! 더 힘낼게요.':'와, 간식이다! 잘 먹을게요, 회장님.'),kind==='praise'?'👏':'🍪');
+  }
+  function ctlFrame(me,base,dx){
+    if(!dx||!base.startsWith('walk-'))return base;const name=base+(dx<0?'-left':'-right'),entry=spriteEntries.get(spriteId(me));
+    return entry?.frames.some(f=>f.name===name)?name:base;
   }
   function ctlTick(now){
     if(!ctl.on)return;
@@ -5770,7 +5774,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
         const ok=q=>q[0]>=3&&q[0]<=97&&q[1]>=7&&q[1]<=96&&!rects.some(r=>q[0]>=r[0]&&q[0]<=r[2]&&q[1]>=r[1]&&q[1]<=r[3]);
         const moved=ok(next)?next:ok([next[0],ctl.pos[1]])?[next[0],ctl.pos[1]]:ok([ctl.pos[0],next[1]])?[ctl.pos[0],next[1]]:null;
         if(moved){ctl.pos=moved;ctl.step+=step;moveActor(me,moved);me.dataset.walking='true';if(dx)me.dataset.facing=dx<0?'left':'right';
-          const g=building.motion.gait(ctl.step,dx||1);if(me.dataset.pose!==g.pose)pose(me,g.pose);me.style.setProperty('--step-bounce',(reduced?0:g.bounce)+'px');me.style.setProperty('--step-lean',(reduced?0:g.lean)+'deg')}
+          const g=building.motion.gait(ctl.step,dx||1),f=ctlFrame(me,g.pose,dx);if(me.dataset.pose!==f)pose(me,f);me.style.setProperty('--step-bounce',(reduced?0:g.bounce)+'px');me.style.setProperty('--step-lean',(reduced?0:g.lean)+'deg')}
         ctl.last=now;return}
     }else if(me.dataset.walking==='true'&&!ctl.path){me.dataset.walking='false';pose(me,'standing');ctlGreet(now)}
     if(ctl.path){
@@ -5778,7 +5782,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       if(u>=1||reduced){ctl.pos=p.to;moveActor(me,p.to);ctlArrive(now);return}
       const dist=building.motion.ease(u,p.dur/1000)*p.curve.totalLen,s=building.motion.sampleCurve(p.curve,dist);
       ctl.pos=s.position;moveActor(me,s.position);me.dataset.walking='true';if(s.dx)me.dataset.facing=s.dx<0?'left':'right';
-      const g=building.motion.gait(dist,s.dx);if(me.dataset.pose!==g.pose)pose(me,g.pose);me.style.setProperty('--step-bounce',(reduced?0:g.bounce)+'px');me.style.setProperty('--step-lean',(reduced?0:g.lean)+'deg');
+      const g=building.motion.gait(dist,s.dx),f=ctlFrame(me,g.pose,Math.abs(s.dx)>.2?s.dx:0);if(me.dataset.pose!==f)pose(me,f);me.style.setProperty('--step-bounce',(reduced?0:g.bounce)+'px');me.style.setProperty('--step-lean',(reduced?0:g.lean)+'deg');
       return;
     }
     if(!ctl.returning&&now-ctl.last>30000)ctlReturn();
@@ -5795,9 +5799,11 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   }
   const ctlKeyMap={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
   const ctlTyping=el=>!!el?.closest?.('input,textarea,select,[contenteditable=""],[contenteditable="true"]');
+  if(typeof window.addEventListener==='function'){
   window.addEventListener('keydown',event=>{if(!ctl.on||ctl.floor!==activeFloor||!sceneVisible()||ctlTyping(event.target)||event.altKey||event.ctrlKey||event.metaKey)return;const k=ctlKeyMap[event.key];if(!k)return;event.preventDefault();ctl.keys.add(k)});
   window.addEventListener('keyup',event=>{const k=ctlKeyMap[event.key];if(k)ctl.keys.delete(k)});
   window.addEventListener('blur',()=>ctl.keys.clear());
+  }
   const eventCooldowns=new Map();let eventPeople=new Set(),eventFloor=null,eventUntil=0,eventEndTimer=null,eventCooldownTimer=null,activeEvent=null,eventBirthday=null,birthdayDay='',birthdayPresent=new Set();
   function closeEventPanel(){eventPanel.hidden=true;eventButton.setAttribute('aria-expanded','false')}
   function birthdayPerson(){
