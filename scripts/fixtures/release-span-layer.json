@@ -317,6 +317,10 @@
    "afterSha256": "6d07782760670549fc465e7ba287f6492fe8fd171ab08af0974cdfaf023c18ac",
    "beforeSha256": "73d3531d07e0de18bf9fef5d2477e25e9bb0c4e861e012f80fe7de8ddda13105"
   },
+  "scripts/hani-dev-report-generate.mjs": {
+   "afterSha256": "854781d17142f3307326fa82b26dbfc5510f65d1596b952c14739c6324fbe19c",
+   "beforeSha256": "3e88a8f8910b0ae0000ffa29b1a215358707008a62a78e203c5bdca349d1223a"
+  },
   "scripts/hani-earnings-stage-template-patch.mjs": {
    "afterSha256": "26b8a55622e0d5d4bbe9abce7122688960f81f352a7931f0803ecaa9bb930691",
    "beforeSha256": "e0e29af50f6694fa3445e8bd13e3c04e9ed52d4714ece81a107a529327053e32"
@@ -403,6 +407,7 @@
   }
  },
  "added": {
+  "scripts/fixtures/dev-report-editorial-v281-347.json": "09fcba3e11b2bddb3cf556b0cc41d3620fa1d7e9a07973a9c8cbf3972ca32ef3",
   "scripts/hani-boards-336.test.mjs": "97db162d3af13ea6fe0f94dd53ed92d429796bd8aa2cad7860bcbc86d3efdd8c",
   "scripts/hani-conference-call-store.test.mjs": "adceeb6fd4a104397cf07f20982cc202711f86911491c91831944d22d0040dd9",
   "scripts/hani-content-1a.test.mjs": "e97c977362b3984ab5735db7058a878245fffb2f353d07377d3acfb8338083f7",
