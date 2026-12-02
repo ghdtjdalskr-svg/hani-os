@@ -487,3 +487,17 @@
 .hani-museum-slot:focus-visible{outline:2px solid #7656c4;outline-offset:2px}
 /* Queen banners are wide (4:1) with the winner on the right; portraits are square. */
 .hani-museum-slot[data-banner="true"] img{object-position:88% 40%}
+/* Phase 5 chairman control: toggle, hint, destination ring, lift button and floor picker. */
+.hani-office-walk{min-height:44px}
+.hani-office-walk[aria-pressed="true"]{background:#7656c4;color:#fff;border-color:#7656c4}
+.hani-office-walk[hidden],.hani-office-walk-hint[hidden],.hani-office-dest-ring[hidden],.hani-office-lift[hidden],.hani-office-lift-picker[hidden],.login-locked .hani-office-walk{display:none!important}
+.hani-office-walk-hint{align-self:center;font-size:12px;color:#6b5a86}
+.hani-office-dest-ring{position:absolute;z-index:3;width:28px;height:14px;translate:-50% -50%;border:2px dashed #7656c4;border-radius:50%;pointer-events:none;animation:hani-dest-pulse 1.2s ease-in-out infinite}
+@keyframes hani-dest-pulse{0%,100%{scale:1;opacity:.9}50%{scale:1.25;opacity:.55}}
+.hani-office-lift{position:absolute;z-index:6;translate:-50% -50%;min-width:44px;min-height:44px;padding:0;border:2px solid #fff;border-radius:50%;background:#7656c4;color:#fff;font-size:20px;line-height:1;box-shadow:0 2px 8px #33264a55;cursor:pointer}
+#app #haniOfficeMap .hani-office-lift{min-width:44px!important;min-height:44px!important}
+.hani-office-lift-picker{position:absolute;z-index:11;translate:-50% 0;display:flex;flex-wrap:wrap;gap:4px;max-width:260px;padding:6px;border-radius:12px;background:#fffdf9;box-shadow:0 4px 14px #33264a40}
+.hani-office-lift-picker button{min-width:44px;min-height:44px;border:1px solid #d9cdea;border-radius:10px;background:#fff;color:#3c3489;font-weight:700;cursor:pointer}
+.hani-office-lift-picker button:disabled{opacity:.4;cursor:default}
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) .hani-office-lift-picker{background:var(--surface-raised)}
+@media (prefers-reduced-motion: reduce){.hani-office-dest-ring{animation:none}}
