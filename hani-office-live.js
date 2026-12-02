@@ -5383,7 +5383,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   const museumSlots=[];
   function museumSlot(kind,i,[x0,y0,x1,y1]){
     const b=document.createElement('button');b.type='button';b.className='hani-museum-slot';b.dataset.kind=kind;b.dataset.slot=String(i);b.hidden=true;
-    const face=document.createElement(kind==='queen'?'img':'span');if(kind==='queen'){face.alt='';face.draggable=false}else face.className='hani-museum-card';b.append(face);
+    const face=document.createElement(kind==='queen'?'img':'span');if(kind==='queen'){face.alt='';face.draggable=false}else face.className=kind==='info'?'hani-museum-spark':'hani-museum-card';b.append(face);
     b.style.left=x0+'%';b.style.top=y0+'%';b.style.width=(x1-x0)+'%';b.style.height=(y1-y0)+'%';
     b.onclick=()=>{if(b.hidden||!b.title)return;closeBubble();lastBubbleTap=Date.now();autoBubbleEntry=false;bubbleSprite.hidden=true;actorBubble.dataset.zoom='false';actorBubble.officeFollow=null;
       syncBubbleMeta(null);setBubbleText(b.title);profileLink.hidden=true;anchorBubble(b);const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial){bubbleTimer=null;closeBubble()}},bubbleDuration())};
@@ -5392,6 +5392,20 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   // Measured on floor-museum-v1.webp (percent): four wall cases, two low plinths, four portrait canvases.
   [[13.6,17.2,17.4,24.6],[19.8,17.2,23.6,24.6],[26.3,17.2,30.1,24.6],[32.6,17.2,36.4,24.6],[17.4,33.0,19.6,38.6],[29.1,33.0,31.4,38.6]].forEach((r,i)=>museumSlot('milestone',i,r));
   [[9.7,64.9,12.6,75.4],[15.1,64.9,17.9,75.4],[20.4,64.9,23.2,75.4],[25.6,64.9,28.4,75.4]].forEach((r,i)=>museumSlot('queen',i,r));
+  // Chronicle rail, the two newspaper stands, and the two archive bookshelves (percent, measured on the art).
+  [[61.3,22.4,81.6,26.4],[61.6,27.6,68.8,34.5],[73.0,27.6,81.0,34.5],[61.5,61.8,70.4,76.5],[80.6,61.8,89.2,76.5]].forEach((r,i)=>museumSlot('info',i,r));
+  let museumReleases=null,museumReleasesAsked=false;
+  function museumInfo(i){
+    if(i===0){
+      if(!museumReleasesAsked&&window.HaniReleaseCatalog?.load){museumReleasesAsked=true;window.HaniReleaseCatalog.load().then(v=>{museumReleases=Array.isArray(v?.entries)?v.entries:null}).catch(()=>{museumReleases=null})}
+      const list=museumReleases,last=list?.[0];
+      return list?.length?'📜 회사 연표 · 지금까지 배포 '+list.length+'번 · 최근 '+String(last.id||'').replace(/^v/,'v')+' '+(last.title||''):'📜 회사 연표 · 첫 배포부터 오늘까지의 기록';
+    }
+    if(i===1)return '📰 하니 일보 합본 · 매주 나온 사내 신문이에요';
+    if(i===2)return '🗞️ 시황 4컷 · 금요일마다 모은 시장 이야기';
+    const people=window.HaniOrganizationRoster?.people?.filter(p=>p.status!=='planned').length;
+    return i===3?'📚 직원 기록 서가 · '+(people?'HANI 식구 '+people+'명의 이야기':'HANI 식구들의 이야기'):'📚 치비툰·화보 서가 · 입사 이야기와 기념 화보';
+  }
   const museumHash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
   function museumMilestones(day){
     const M=window.HaniMilestones;let items=[];try{items=M?.merged?.().items||[]}catch(_){items=[]}
@@ -5424,6 +5438,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
           s.face.style.backgroundImage='url("'+M.ART.sheet+'")';s.face.style.backgroundPosition=(cell%4*100/3)+'% '+(Math.floor(cell/4)*50)+'%';
           s.b.dataset.pending=String(pending);const title='🏆 '+m.title+' · '+(pending?'달성 대기':String(m.date||'').replace(/-/g,'.'))+(m.grade?' · '+'★'.repeat(M.starCount(m.grade)):'');s.b.title=title;s.b.setAttribute('aria-label',title)}
         if(s.b.hidden)s.b.hidden=false;
+      }else if(s.kind==='info'){const title=museumInfo(Number(s.b.dataset.slot));if(s.b.title!==title){s.b.title=title;s.b.setAttribute('aria-label',title)}if(s.b.hidden)s.b.hidden=false;
       }else{const q=queens[qi++];if(!q?.image){if(!s.b.hidden)s.b.hidden=true;continue}
         const key=q.month+'|'+q.id+'|'+q.image;
         if(s.key!==key){s.key=key;s.face.src=q.image;s.b.dataset.banner=String(q.banner);const title='👑 '+Number(q.month.slice(5))+'월의 퀸 · '+q.name;s.b.title=title;s.b.setAttribute('aria-label',title)}
