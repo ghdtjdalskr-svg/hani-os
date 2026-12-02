@@ -1579,8 +1579,8 @@
           "material": "charcoal",
           "mount": "wall",
           "x": 24,
-          "y": 5,
-          "width": 22,
+          "y": 11,
+          "width": 9,
           "rotate": 0,
           "skew": 0,
           "ink": "#ffffff"
@@ -1592,8 +1592,8 @@
           "material": "charcoal",
           "mount": "wall",
           "x": 76,
-          "y": 5,
-          "width": 22,
+          "y": 11,
+          "width": 9,
           "rotate": 0,
           "skew": 0,
           "ink": "#ffffff"
@@ -1605,8 +1605,8 @@
           "material": "charcoal",
           "mount": "wall",
           "x": 24,
-          "y": 92.5,
-          "width": 22,
+          "y": 58,
+          "width": 9,
           "rotate": 0,
           "skew": 0,
           "ink": "#ffffff"
@@ -1618,8 +1618,8 @@
           "material": "charcoal",
           "mount": "wall",
           "x": 76,
-          "y": 92.5,
-          "width": 22,
+          "y": 58,
+          "width": 9,
           "rotate": 0,
           "skew": 0,
           "ink": "#ffffff"
