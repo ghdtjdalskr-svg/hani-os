@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.346",
+      "date": "2026-12-02",
+      "status": "released",
+      "title": "박물관 전시 2단계",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.346 박물관 전시 2단계"
+      }
+    },
+    {
       "id": "v2.9.345",
       "date": "2026-12-02",
       "status": "released",
@@ -33,8 +45,8 @@
       "category": "하니 그룹",
       "credits": [],
       "source": {
-        "commit": "",
-        "subject": "release: v2.9.345 6층 회사 박물관 개관"
+        "commit": "888f2fb429689c1db85f4ff1e543833955bdfd49",
+        "subject": "release: v2.9.345 6층 회사 박물관 개관 (#637)"
       }
     },
     {
