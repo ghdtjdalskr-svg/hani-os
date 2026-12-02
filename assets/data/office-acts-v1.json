@@ -779,7 +779,17 @@
     {"id":"solo-891","name":"밤 복도를 조심조심 걸어요","who":["all"],"state":["walk"],"floors":["any"],"time":["evening","night"],"steps":[{"emote":"🏮","move":"lean"},{"emote":"👣","move":"sway"},{"emote":"😌","move":"nod"}]},
     {"id":"solo-892","name":"야간 간식 손에 쥐고 총총","who":["all"],"state":["walk"],"floors":["any"],"time":["evening","night"],"steps":[{"emote":"🍫","move":"hop"},{"emote":"👟","move":"sway"},{"emote":"😋","move":"nod"}]},
     {"id":"solo-893","name":"새벽 복도에서 기지개 켜기","who":["all"],"state":["walk"],"floors":["any"],"time":["night"],"steps":[{"emote":"🌌","move":"stretch"},{"emote":"🙌","move":"puff"},{"emote":"😌","move":"nod"}]},
-    {"id":"solo-894","name":"조용한 밤 사뿐히 복귀","who":["all"],"state":["walk"],"floors":["any"],"time":["night"],"steps":[{"emote":"⭐","move":"lean"},{"emote":"🤫","move":"sway"},{"emote":"🙂","move":"nod"}]}
+    {"id":"solo-894","name":"조용한 밤 사뿐히 복귀","who":["all"],"state":["walk"],"floors":["any"],"time":["night"],"steps":[{"emote":"⭐","move":"lean"},{"emote":"🤫","move":"sway"},{"emote":"🙂","move":"nod"}]},
+    {"id":"solo-901","name":"마감이 번뜩 떠올랐어요","who":["all"],"state":["desk"],"floors":["any"],"time":["day"],"steps":[{"emote":"🤔","move":"lean"},{"emote":"❗","move":"hop"},{"emote":"💦","move":"shake"},{"emote":"💪","move":"puff"}]},
+    {"id":"solo-902","name":"저장 버튼 눌렀던가?","who":["all"],"state":["desk"],"floors":["any"],"time":["any"],"steps":[{"emote":"😮","move":"lean"},{"emote":"❗","move":"hop"},{"emote":"💦","move":"shake"},{"emote":"😌","move":"nod"}]},
+    {"id":"solo-903","name":"커피를 쏟을 뻔","who":["all"],"state":["desk"],"floors":["any"],"time":["morning","day"],"steps":[{"emote":"☕","move":"none"},{"emote":"❗","move":"hop"},{"emote":"💦","move":"shake"},{"emote":"😅","move":"nod"}]},
+    {"id":"solo-904","name":"좋은 생각이 번쩍","who":["all"],"state":["any"],"floors":["any"],"time":["any"],"steps":[{"emote":"🤔","move":"lean"},{"emote":"❗","move":"hop"},{"emote":"💡","move":"puff"},{"emote":"😄","move":"nod"}]},
+    {"id":"solo-905","name":"엘리베이터 놓칠 뻔","who":["all"],"state":["walk"],"floors":["any"],"time":["morning","day"],"steps":[{"emote":"👣","move":"none"},{"emote":"❗","move":"hop"},{"emote":"💦","move":"shake"},{"emote":"😅","move":"nod"}]},
+    {"id":"solo-906","name":"회의 시간 깜빡할 뻔","who":["all"],"state":["desk"],"floors":["any"],"time":["day"],"steps":[{"emote":"📅","move":"lean"},{"emote":"❗","move":"hop"},{"emote":"💦","move":"shake"},{"emote":"🙂","move":"nod"}]},
+    {"id":"solo-907","name":"반가운 알림","who":["all"],"state":["place"],"floors":["any"],"time":["any"],"steps":[{"emote":"📱","move":"none"},{"emote":"❗","move":"hop"},{"emote":"😊","move":"nod"}]},
+    {"id":"solo-908","name":"운동하고 땀 송골송골","who":["all"],"state":["place"],"floors":["creative","5f"],"time":["any"],"steps":[{"emote":"💪","move":"stretch"},{"emote":"💦","move":"puff"},{"emote":"😌","move":"nod"}]},
+    {"id":"solo-909","name":"부끄러운 오타 발견","who":["all"],"state":["desk"],"floors":["any"],"time":["any"],"steps":[{"emote":"⌨️","move":"none"},{"emote":"❗","move":"hop"},{"emote":"💦","move":"shake"},{"emote":"🤭","move":"nod"}]},
+    {"id":"solo-910","name":"달력 보고 깜짝","who":["all"],"state":["desk"],"floors":["any"],"time":["day"],"steps":[{"emote":"📅","move":"none"},{"emote":"❗","move":"hop"},{"emote":"🎉","move":"hop"}]}
   ],
   "pair": [
     {"id":"pair-001","name":"아침밥 먹었어 챙기기","a":["naeun"],"b":["hani"],"floors":["2f","4f"],"time":["morning"],"steps":[{"a":"🥚","moveA":"lean","b":"☕","moveB":"none"},{"a":"🗣️","moveA":"puff","b":"😅","moveB":"shake"},{"a":"🥗","moveA":"nod","b":"😊","moveB":"nod"}]},
@@ -1154,7 +1164,11 @@
     {"id":"pair-539","name":"모니터 보며 의견 나누어요","a":["all"],"b":["all"],"floors":["any"],"time":["day"],"steps":[{"a":"🖥️","moveA":"lean","b":"🤔","moveB":"lean"},{"a":"💡","moveA":"hop","b":"👌","moveB":"nod"}]},
     {"id":"pair-540","name":"오후에 귤 하나씩 까먹어요","a":["all"],"b":["all"],"floors":["any"],"time":["day"],"steps":[{"a":"🍊","moveA":"hop","b":"🍊","moveB":"hop"},{"a":"😋","moveA":"sway","b":"😄","moveB":"nod"}],"months":[11,12,1,2,3]},
     {"id":"pair-541","name":"책상 화분 새순 구경","a":["all"],"b":["all"],"floors":["any"],"time":["day"],"steps":[{"a":"🌱","moveA":"lean","b":"👀","moveB":"lean"},{"a":"🤩","moveA":"hop","b":"😊","moveB":"nod"}]},
-    {"id":"pair-542","name":"오후 잠 깨는 기지개 쭉","a":["all"],"b":["all"],"floors":["any"],"time":["day"],"steps":[{"a":"🙆","moveA":"stretch","b":"👏","moveB":"hop"},{"a":"😁","moveA":"puff","b":"😎","moveB":"nod"}]}
+    {"id":"pair-542","name":"오후 잠 깨는 기지개 쭉","a":["all"],"b":["all"],"floors":["any"],"time":["day"],"steps":[{"a":"🙆","moveA":"stretch","b":"👏","moveB":"hop"},{"a":"😁","moveA":"puff","b":"😎","moveB":"nod"}]},
+    {"id":"pair-601","name":"뒤에서 깜짝 인사","a":["all"],"b":["all"],"floors":["any"],"time":["day","evening"],"steps":[{"a":"🤫","moveA":"lean","b":"","moveB":"none"},{"a":"👋","moveA":"hop","b":"❗","moveB":"hop"},{"a":"😄","moveA":"nod","b":"💦","moveB":"shake"},{"a":"😊","moveA":"nod","b":"😆","moveB":"nod"}]},
+    {"id":"pair-602","name":"같은 생각을 했어","a":["all"],"b":["all"],"floors":["any"],"time":["any"],"steps":[{"a":"💡","moveA":"hop","b":"💡","moveB":"hop"},{"a":"❗","moveA":"hop","b":"❗","moveB":"hop"},{"a":"😄","moveA":"nod","b":"😄","moveB":"nod"}]},
+    {"id":"pair-603","name":"급한 부탁","a":["all"],"b":["all"],"floors":["any"],"time":["day"],"steps":[{"a":"🙏","moveA":"lean","b":"🙂","moveB":"none"},{"a":"💦","moveA":"shake","b":"❗","moveB":"hop"},{"a":"😊","moveA":"nod","b":"👍","moveB":"nod"}]},
+    {"id":"pair-604","name":"보고서 실수 발견","a":["all"],"b":["all"],"floors":["any"],"time":["day"],"steps":[{"a":"🧐","moveA":"lean","b":"📋","moveB":"none"},{"a":"❗","moveA":"hop","b":"💦","moveB":"shake"},{"a":"😊","moveA":"nod","b":"😅","moveB":"nod"}]}
   ],
   "special": [
     {"id":"special-001","name":"종이비행기","floors":["any"],"time":["day"],"prop":"🛩️","path":"left-right","react":"😮"},
@@ -1262,6 +1276,9 @@
     {"id":"special-225","name":"비서실 날아온 리본 매듭","floors":["4f"],"time":["morning","day"],"prop":"🎀","path":"left-right","react":"😊"},
     {"id":"special-226","name":"4층을 스친 따뜻한 등불","floors":["4f"],"time":["evening","night"],"prop":"🏮","path":"fall","react":"😇"},
     {"id":"special-227","name":"미르 스테이션 작은 빛구슬","floors":["4f"],"time":["any"],"prop":"🔮","path":"float","react":"✨"},
-    {"id":"special-228","name":"살랑 날아든 4층 작은 꽃","floors":["4f"],"time":["day"],"prop":"🌷","path":"fall","react":"🙂","months":[3,4,5]}
+    {"id":"special-228","name":"살랑 날아든 4층 작은 꽃","floors":["4f"],"time":["day"],"prop":"🌷","path":"fall","react":"🙂","months":[3,4,5]},
+    {"id":"special-301","name":"갑자기 내린 소나기","floors":["5f"],"time":["day"],"prop":"🌧️","path":"fall","react":"💦","months":[6,7,8,9]},
+    {"id":"special-302","name":"통통 굴러온 공","floors":["any"],"time":["day"],"prop":"⚽","path":"left-right","react":"❗"},
+    {"id":"special-303","name":"펄럭 떨어진 서류","floors":["2f","3f","4f"],"time":["day"],"prop":"📄","path":"fall","react":"❗"}
   ]
 }
