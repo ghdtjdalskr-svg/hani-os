@@ -6,7 +6,7 @@
   "layout": "Row 0 columns 0..3 hold standing, sitting, walk-a, walk-b. Columns 4..5 now hold exercise and exercise-b for the 21 office staff. Columns 6 and 7 hold extra pose frames for hani, seoyun, minji, haru, naeun, hyejin and ieum (column 7 only for hani and haru). Other cells are transparent reserved capacity. This is the user-requested front-only pose subset, not a completed four-direction animation set. Resident humans use the same first four columns; pets use five poses in left/right rows.",
   "shadow": "Generated translucent floor shadow included per frame. Do not double-render; future split shadow pass requires mask/extraction work.",
   "pivotMeaning": "Bottom center of included floor shadow; chair/desk masking must be validated by runtime owner.",
-  "spriteBytes": 1791040,
+  "spriteBytes": 1837168,
   "maxSpriteBytes": 1900000,
   "entries": [
     {
@@ -3284,8 +3284,8 @@
       "kind": "frog_ceo",
       "planned": false,
       "file": "seongmin.webp",
-      "sizeBytes": 38510,
-      "sha256": "415aafe7c1f44e7d0b433344a89e8e01cf4e7f469632bc76f33182e4427ebbf1",
+      "sizeBytes": 84638,
+      "sha256": "d283454de41e1b9df8797f5db1f3320424dea8227e82425ae3b783c47d614fc9",
       "sourceSha256": "3bb3d6ae85c88f08d96eb9169d7dd9999367c058aa26e55f9abf3b4d0cc21a06",
       "sourceRowSplit": 627,
       "sourceGapSamples": 0,
@@ -3399,12 +3399,126 @@
             412,
             539
           ]
+        },
+        {
+          "name": "standing-left",
+          "rect": [
+            0,
+            192,
+            144,
+            192
+          ],
+          "pivot": [
+            72,
+            183
+          ],
+          "contentRect": [
+            16,
+            16,
+            123,
+            168
+          ]
+        },
+        {
+          "name": "walk-a-left",
+          "rect": [
+            144,
+            192,
+            144,
+            192
+          ],
+          "pivot": [
+            72,
+            183
+          ],
+          "contentRect": [
+            9,
+            16,
+            129,
+            168
+          ]
+        },
+        {
+          "name": "walk-b-left",
+          "rect": [
+            288,
+            192,
+            144,
+            192
+          ],
+          "pivot": [
+            72,
+            183
+          ],
+          "contentRect": [
+            8,
+            16,
+            130,
+            168
+          ]
+        },
+        {
+          "name": "standing-right",
+          "rect": [
+            432,
+            192,
+            144,
+            192
+          ],
+          "pivot": [
+            72,
+            183
+          ],
+          "contentRect": [
+            6,
+            16,
+            123,
+            168
+          ]
+        },
+        {
+          "name": "walk-a-right",
+          "rect": [
+            576,
+            192,
+            144,
+            192
+          ],
+          "pivot": [
+            72,
+            183
+          ],
+          "contentRect": [
+            7,
+            16,
+            129,
+            168
+          ]
+        },
+        {
+          "name": "walk-b-right",
+          "rect": [
+            720,
+            192,
+            144,
+            192
+          ],
+          "pivot": [
+            72,
+            183
+          ],
+          "contentRect": [
+            7,
+            16,
+            130,
+            168
+          ]
         }
       ],
       "alpha": {
-        "transparent": 1707077,
-        "partial": 60602,
-        "opaque": 1793
+        "transparent": 1619195,
+        "partial": 145288,
+        "opaque": 4989
       },
       "maxBytes": 100000,
       "scale": 3,
