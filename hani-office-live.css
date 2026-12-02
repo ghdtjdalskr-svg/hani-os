@@ -477,3 +477,13 @@
   .hani-office-emote,.hani-office-actor[data-act] .hani-office-sprite{animation:none!important}
   .hani-office-show-prop{display:none!important}
 }
+/* Museum exhibits: milestone cards in the gallery cases and queen portraits in the hall of fame. */
+.hani-museum-slot{position:absolute;z-index:2;box-sizing:border-box;display:block;margin:0;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer;pointer-events:auto}
+.hani-museum-slot[hidden]{display:none}
+#app #haniOfficeMap .hani-museum-slot{min-width:0!important;min-height:0!important}
+.hani-museum-slot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%;pointer-events:none}
+.hani-museum-card{display:block;height:100%;aspect-ratio:512/734;margin:0 auto;background-size:400% 300%;background-repeat:no-repeat;border-radius:2px;box-shadow:0 1px 3px #4a356140;pointer-events:none}
+.hani-museum-slot[data-pending="true"] .hani-museum-card{filter:grayscale(.75) brightness(1.04)}
+.hani-museum-slot:focus-visible{outline:2px solid #7656c4;outline-offset:2px}
+/* Queen banners are wide (4:1) with the winner on the right; portraits are square. */
+.hani-museum-slot[data-banner="true"] img{object-position:88% 40%}

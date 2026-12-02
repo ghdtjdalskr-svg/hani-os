@@ -5363,6 +5363,59 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial){bubbleTimer=null;closeBubble()}},bubbleDuration());
   };
   queenFrame.onkeydown=event=>{if(event.key==='Escape')closeBubble()};
+  // Museum exhibits (6F): real milestone cards in the gallery cases and past queens in the hall of fame.
+  // Persistent slots, display only. Reads HaniMilestones, HaniBoard and HaniOrganizationHub; never stores anything.
+  const museumSlots=[];
+  function museumSlot(kind,i,[x0,y0,x1,y1]){
+    const b=document.createElement('button');b.type='button';b.className='hani-museum-slot';b.dataset.kind=kind;b.dataset.slot=String(i);b.hidden=true;
+    const face=document.createElement(kind==='queen'?'img':'span');if(kind==='queen'){face.alt='';face.draggable=false}else face.className='hani-museum-card';b.append(face);
+    b.style.left=x0+'%';b.style.top=y0+'%';b.style.width=(x1-x0)+'%';b.style.height=(y1-y0)+'%';
+    b.onclick=()=>{if(b.hidden||!b.title)return;closeBubble();lastBubbleTap=Date.now();autoBubbleEntry=false;bubbleSprite.hidden=true;actorBubble.dataset.zoom='false';actorBubble.officeFollow=null;
+      syncBubbleMeta(null);setBubbleText(b.title);profileLink.hidden=true;anchorBubble(b);const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial){bubbleTimer=null;closeBubble()}},bubbleDuration())};
+    b.onkeydown=event=>{if(event.key==='Escape')closeBubble()};map.append(b);museumSlots.push({b,face,kind,key:''});
+  }
+  // Measured on floor-museum-v1.webp (percent): four wall cases, two low plinths, four portrait canvases.
+  [[13.6,17.2,17.4,24.6],[19.8,17.2,23.6,24.6],[26.3,17.2,30.1,24.6],[32.6,17.2,36.4,24.6],[17.4,33.0,19.6,38.6],[29.1,33.0,31.4,38.6]].forEach((r,i)=>museumSlot('milestone',i,r));
+  [[9.7,64.9,12.6,75.4],[15.1,64.9,17.9,75.4],[20.4,64.9,23.2,75.4],[25.6,64.9,28.4,75.4]].forEach((r,i)=>museumSlot('queen',i,r));
+  const museumHash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
+  function museumMilestones(day){
+    const M=window.HaniMilestones;let items=[];try{items=M?.merged?.().items||[]}catch(_){items=[]}
+    if(!M||!items.length)return [];
+    const done=items.filter(m=>!M.isPending(m)),pending=items.filter(m=>M.isPending(m)),byDate=[...done].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    const legend=byDate.filter(m=>m.importance==='HISTORIC'||m.grade==='LEGENDARY'),out=[],add=m=>{if(m&&!out.includes(m))out.push(m)};
+    // Two showpieces (rotating weekly when there are more), the newest one, then two that change every day.
+    const week=Math.floor(Date.parse(day+'T00:00:00Z')/604800000);for(let k=0;k<Math.min(2,legend.length);k++)add(legend[(week+k)%legend.length]);
+    add(byDate[0]);const pool=done.filter(m=>!out.includes(m)).sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+    const start=pool.length?museumHash(day+'|museum-ms')%pool.length:0;for(let k=0;k<Math.min(2,pool.length);k++)add(pool[(start+k)%pool.length]);
+    while(out.length<5&&out.length<done.length)add(byDate.find(m=>!out.includes(m)));
+    const slots=out.slice(0,5);while(slots.length<5)slots.push(null);slots.push(pending[0]||pool[(start+2)%Math.max(1,pool.length)]||null);return slots;
+  }
+  function museumQueens(now){
+    const B=window.HaniBoard,H=window.HaniOrganizationHub,out=[];if(!B?.queenWinner)return out;
+    const kst=new Date(now+32400000);
+    for(let k=0;k<6&&out.length<4;k++){const y=kst.getUTCFullYear(),m=kst.getUTCMonth()-k,at=Date.UTC(y,m,15,3);let w=null;try{w=B.queenWinner(at)}catch(_){w=null}
+      if(w?.month&&!out.some(q=>q.month===w.month))out.push({...w,banner:!!B.queenImages?.[w.month],image:B.queenImages?.[w.month]||H?.portraitSource?.(w.id)||''})}
+    return out;
+  }
+  function updateMuseum(now=Date.now()){
+    const on=activeFloor==='museum'&&map.dataset.art==='floor';
+    if(!on){for(const s of museumSlots)if(!s.b.hidden)s.b.hidden=true;return}
+    const M=window.HaniMilestones,day=new Date(now+32400000).toISOString().slice(0,10),cards=museumMilestones(day),queens=museumQueens(now);
+    let ci=0,qi=0;
+    for(const s of museumSlots){
+      if(s.kind==='milestone'){const m=cards[ci++];if(!m){if(!s.b.hidden)s.b.hidden=true;continue}
+        const pending=M.isPending(m),key=m.id+'|'+m.title+'|'+m.date+'|'+pending;
+        if(s.key!==key){s.key=key;const cell=Math.max(0,M.ART.cells.indexOf(M.artKey(m)));
+          s.face.style.backgroundImage='url("'+M.ART.sheet+'")';s.face.style.backgroundPosition=(cell%4*100/3)+'% '+(Math.floor(cell/4)*50)+'%';
+          s.b.dataset.pending=String(pending);const title='🏆 '+m.title+' · '+(pending?'달성 대기':String(m.date||'').replace(/-/g,'.'))+(m.grade?' · '+'★'.repeat(M.starCount(m.grade)):'');s.b.title=title;s.b.setAttribute('aria-label',title)}
+        if(s.b.hidden)s.b.hidden=false;
+      }else{const q=queens[qi++];if(!q?.image){if(!s.b.hidden)s.b.hidden=true;continue}
+        const key=q.month+'|'+q.id+'|'+q.image;
+        if(s.key!==key){s.key=key;s.face.src=q.image;s.b.dataset.banner=String(q.banner);const title='👑 '+Number(q.month.slice(5))+'월의 퀸 · '+q.name;s.b.title=title;s.b.setAttribute('aria-label',title)}
+        if(s.b.hidden)s.b.hidden=false;
+      }
+    }
+  }
   // Visible barista pixels only: (1536,650)..(1581,706) in floor-1f-217.webp.
   // Below staff/visitor sprites; no enlarged invisible touch area over the counter.
   const baristaButton=document.createElement('button');baristaButton.type='button';baristaButton.id='haniOfficeBarista';baristaButton.className='hani-office-barista';baristaButton.hidden=true;baristaButton.onclick=activateActor;baristaButton.onkeydown=event=>{if(event.key==='Escape')closeBubble()};baristaButton.setAttribute('aria-label','바리스타 이슬 · 카페 운영 중');
@@ -5699,7 +5752,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       map.dataset.mask='none';
       for(const entry of plates)entry.plate.hidden=entry.floor!==floor.id||!isFloor;
       for(const entry of deskProps){entry.prop.hidden=entry.floor!==floor.id||!isFloor;if(!entry.prop.hidden&&!entry.prop.src)entry.prop.src=entry.src}
-      updateLiveProps(floor,background,isFloor);updateQueenFrame();updateBarista();
+      updateLiveProps(floor,background,isFloor);updateQueenFrame();updateMuseum();updateBarista();
       updateAtmosphere(Date.now());
       scheduleFloorBubble();
     });
@@ -5733,7 +5786,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     const floor=floorSnapshot.floors.find(f=>f.id===activeFloor),selected=meeting&&activeFloor==="2f"?selectedAgents():null;
     const entries=selected?building.assignSeats(activeFloor,selected.map(id=>({id,activity:"meeting"}))):meeting&&activeFloor==='4f'&&selectedAgents().includes('mir')?building.assignSeats(activeFloor,[...floor.visible.filter(p=>p.id!=='mir'),{id:'mir',activity:'meeting'}]):[...floor.visible,...(meeting?[]:(floorSnapshot.visitors||[]).filter(v=>v.floor===activeFloor))];
     const nextKey=floorSnapshot.day+":"+activeFloor+":"+entries.map(p=>p.id+"/"+p.activity+"/"+p.seat?.id+"/"+p.actionId+"/"+p.eventId+"/"+p.outingId+"/"+p.line+"/"+p.state+"/"+(p.walking?'walk':p.pose)).join(",")+":"+Boolean(selected)+":"+Math.floor(floorSnapshot.minutes/5);
-    updateQueenFrame(now.getTime());updateBarista();
+    updateQueenFrame(now.getTime());updateMuseum(now.getTime());updateBarista();
     if(!force&&nextKey===layoutKey){updateGroupSceneBubble();return}
     const sameFloor=displayedFloor===activeFloor;displayedFloor=activeFloor;
     for(const [id,list] of roomLabels)list.hidden=id!==activeFloor;
@@ -5742,7 +5795,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     for(const entry of plates)entry.plate.hidden=entry.floor!==activeFloor||map.dataset.art!=='floor';
     if(!sameFloor)for(const entry of deskProps)entry.prop.hidden=true;
     if(!sameFloor)foregrounds.forEach(img=>{img.hidden=true});
-    setBackground(floor);updateQueenFrame(now.getTime());updateBarista();
+    setBackground(floor);updateQueenFrame(now.getTime());updateMuseum(now.getTime());updateBarista();
     for(const entry of plannedRows)entry.row.hidden=entry.floor!==activeFloor;
     // Reuse the scheduler's exact formal/outing legs; never predict a route.
     const formal=building.scheduler&&!meeting?building.scheduler.plan(day,presence):[];
