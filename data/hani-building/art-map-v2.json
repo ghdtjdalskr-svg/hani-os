@@ -123,7 +123,7 @@
         }
       ],
       "homeZones": {},
-      "backgroundSha256": "6532b7fcd36c47a46a6c427009d3f5bc99b82f6349b4aab07debc24bab83ac30",
+      "backgroundSha256": "792075bd23e238d43c4ff7abc397381fbe64af28a282908381ffb76428b47469",
       "deskProps": []
     },
     "4f": {
@@ -723,7 +723,7 @@
           ]
         }
       },
-      "backgroundSha256": "3529aea428e077dfd3e1c8fa929a471b125d8ef71b87ed47511878f475a1d56c",
+      "backgroundSha256": "1c7c62cd472f9aa0305412f87f4d999dce8d01ae4c5edb796406a198651d39b0",
       "signPatchBoxes": [
         [
           125,
