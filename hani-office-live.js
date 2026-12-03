@@ -4038,26 +4038,42 @@
   }
 
   const companionPrevFacing=new Map();
-  // Weekend outings share the existing lift-leg sampler. Kids/followers keep priority.
-  function creativePetState(person,now,reduced,occupied){
+  // Lounge outings share the existing lift-leg sampler. Kids/followers keep priority.
+  // Weekend 09-19: two animals per 2h block (unchanged). 12/3 회장님: on weekday evenings (18-21) one
+  // department mascot per hour drops by the 5F kids·pet lounge, and the weekday after-school visitor
+  // slips off from the 4F to the play corner once (15 minutes between 18:40 and 20:20). Display only.
+  const loungeMascots=Object.freeze(['companion-frog','companion-penguin','companion-otter','companion-chick','companion-fox']);
+  function creativePetState(person,now,reduced,occupied,kidFrom=null){
     if(!scheduler||!floorRegistry.hasFloor('creative'))return null;
-    const date=koreaTime(now),weekday=date.getUTCDay(),seconds=date.getUTCHours()*3600+date.getUTCMinutes()*60+date.getUTCSeconds()+date.getUTCMilliseconds()/1000;
-    if(![0,6].includes(weekday)||seconds<32400||seconds>=68400)return null;
-    const ids=['pet-cat','pet-dog','pet-rabbit','pet-bori','companion-frog','companion-penguin','companion-otter','companion-chick','companion-fox'];
-    const day=date.toISOString().slice(0,10),block=Math.floor((seconds-32400)/7200),pick=residentSeed(day+'|creative-pets|'+block)%ids.length;
-    if(![ids[pick],ids[(pick+1)%ids.length]].includes(person.id))return null;
-    const clock=residentClock(now),homeFloor=person.companion?['4f','3f','1f','2f','2f'][person.atlasRow]:person.hours.find(([a,b])=>clock.seconds/3600>=a&&clock.seconds/3600<b)?.[2];
+    const date=koreaTime(now),weekday=date.getUTCDay(),weekend=weekday===0||weekday===6,seconds=date.getUTCHours()*3600+date.getUTCMinutes()*60+date.getUTCSeconds()+date.getUTCMilliseconds()/1000;
+    const day=date.toISOString().slice(0,10);let homeFloor,target,start,stay=1200;
+    if(kidFrom){
+      if(weekend)return null;
+      homeFloor=kidFrom;target='lounge_kids_play_a';start=67200+residentSeed(day+'|kids-lounge')%6000;stay=900;
+    }else if(weekend){
+      if(seconds<32400||seconds>=68400)return null;
+      const ids=['pet-cat','pet-dog','pet-rabbit','pet-bori','companion-frog','companion-penguin','companion-otter','companion-chick','companion-fox'];
+      const block=Math.floor((seconds-32400)/7200),pick=residentSeed(day+'|creative-pets|'+block)%ids.length;
+      if(![ids[pick],ids[(pick+1)%ids.length]].includes(person.id))return null;
+      const clock=residentClock(now),slotIndex=person.id===ids[pick]?0:1;
+      homeFloor=person.companion?companionHome[person.id]?.floor:person.hours.find(([a,b])=>clock.seconds/3600>=a&&clock.seconds/3600<b)?.[2];
+      target='pet_cushion_'+(slotIndex+1);start=32400+block*7200+slotIndex*4;
+    }else{
+      if(!person.companion||seconds<64800||seconds>=75600)return null;
+      const block=Math.floor((seconds-64800)/3600);
+      if(loungeMascots[residentSeed(day+'|weekday-lounge|'+block)%loungeMascots.length]!==person.id)return null;
+      homeFloor=companionHome[person.id]?.floor;target='pet_cushion_3';start=64800+block*3600+600;
+    }
     if(!homeFloor)return null;
-    const slotIndex=person.id===ids[pick]?0:1,target='pet_cushion_'+(slotIndex+1),home='elevator_'+homeFloor;
-    const seat=scheduler.slot(target,'sit');if(!seat)return null;
-    const start=32400+block*7200+slotIndex*4;let cursor=start;
+    const home='elevator_'+homeFloor,seat=scheduler.slot(target,kidFrom?'stand':'sit');if(!seat)return null;
+    let cursor=start;
     const legs=nodes=>nodes.slice(1).map((b,i)=>{const a=nodes[i],pa=visualPoint(a),pb=visualPoint(b),duration=a.floor!==b.floor?1.6:Math.hypot((pa[0]-pb[0])*art.width/100,(pa[1]-pb[1])*art.height/100)/180;const leg={from:a.id,to:b.id,start:cursor,end:cursor+duration};cursor=leg.end;return leg});
-    const out=legs(route(home,target)),performStart=cursor;cursor+=1200;const performEnd=cursor,back=legs(route(target,home)),end=cursor;
+    const out=legs(route(home,target)),performStart=cursor;cursor+=stay;const performEnd=cursor,back=legs(route(target,home)),end=cursor;
     if(seconds<start||seconds>=end)return null;
     const event={start,end,performStart,performEnd},trip={id:person.id,home:{floor:homeFloor,anchorId:home},seat,out,back};
     const state=scheduler.stateAt(event,trip,seconds,reduced),position=state.position||[state.seat.x,state.seat.y];
     if(occupied.some(q=>{const at=q.position||[q.seat?.x,q.seat?.y];return q.floor===state.floor&&at.every(Number.isFinite)&&Math.hypot((at[0]-position[0])*art.width/100,(at[1]-position[1])*art.height/100)<96}))return null;
-    return {id:person.id,name:person.name,sprite:person.sprite||person.id,pet:true,companion:!!person.companion,kid:false,following:false,floor:state.floor,anchor:state.seat.anchor,position,point:[anchors.get(state.seat.anchor).x,anchors.get(state.seat.anchor).y],walking:state.walking,facing:'left',pose:state.walking?(Math.floor(seconds*4)%2?'walk-a':'walk-b'):state.seat.posture,creative:true};
+    return {id:person.id,name:person.name,sprite:person.sprite||person.id,pet:!kidFrom,companion:!!person.companion,kid:!!kidFrom,following:false,floor:state.floor,anchor:state.seat.anchor,position,point:[anchors.get(state.seat.anchor).x,anchors.get(state.seat.anchor).y],walking:state.walking,facing:'left',pose:state.walking?(Math.floor(seconds*4)%2?'walk-a':'walk-b'):kidFrom?'standing':state.seat.posture,creative:true,loungeArrive:now.getTime()+(performStart-seconds)*1000,loungeDay:day};
   }
   const companionHeld=new Map();function companionSnapshot(now=new Date(),staff=null,enabled=true,reduced=false,neighbors=[]){
     if(!enabled||!canon||!art)return [];
@@ -4072,6 +4088,7 @@
     // Reserve the chairman's companions first, then place department pets safely.
     for(const person of companionPeople.filter(follows).concat(companionPeople.filter(p=>!follows(p)))){
       const follow=follows(person);
+      if(person.kid&&person.id===visitor){const lounge=creativePetState(person,now,reduced,people.concat(states),'4f');if(lounge){if(!lounge.walking)lounge.scene={key:lounge.loungeDay+'|kids-lounge|'+person.id,line:person.id==='kid-suyeon'?'보리야! 나랑 같이 놀자!':'…동물들 보러 온 거 아니야. 여기가 조용해서.',patrol:true,notBefore:lounge.loungeArrive+3000};states.push(lounge);continue}}
       if(person.kid&&!weekend&&person.id!==visitor||follow&&(!chair||!center?.every(Number.isFinite)))continue;
       const seed=residentSeed(day+'|'+person.id),rhythm=residentRhythm(person.id,day,seconds),free=(floor,v)=>!people.concat(states).some(p=>{const at=p.position||[p.seat?.x,p.seat?.y];return p.floor===floor&&at.every(Number.isFinite)&&(Math.hypot((v[0]-at[0])*art.width/100,(v[1]-at[1])*art.height/100)<(p.id==='seongmin'?80:p.resident||p.pet?96:person.kid?90:70)||p.id==='pet-bori'&&p.stroll?.stops?.some((id,i,ids)=>{const a=residentSpot(id),b=residentSpot(ids[(i+1)%ids.length]),x=(v[0]-a.visual[0])*art.width/100,y=(v[1]-a.visual[1])*art.height/100,dx=(b.visual[0]-a.visual[0])*art.width/100,dy=(b.visual[1]-a.visual[1])*art.height/100,t=Math.max(0,Math.min(1,(x*dx+y*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-t*dx,y-t*dy)<108}))});
       let floor,position,point=[500,330],walking=false,facing='left',pose='standing',motion;
@@ -4133,7 +4150,7 @@
     // positions. The brother can see where his sister actually went this frame.
     for(const id of ['kid-suyeon','kid-suhyeon']){
       const child=states.find(p=>p.id===id);
-      if(child){
+      if(child&&!child.creative){
         companionActivity(child,chair,people,states,day,seconds,reduced,now);
         if(surprise)child.weekdayArrival={day,line:kidsWeekdayGreetings[child.id][(residentSeed(day+'|kids-weekday-greeting')>>>8)%3]};
       }
