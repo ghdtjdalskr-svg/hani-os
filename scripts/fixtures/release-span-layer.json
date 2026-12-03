@@ -357,6 +357,10 @@
    "afterSha256": "87adc498715b8f6fc65b96c1eefe724a8ff95384884d93a1cdd0972c7faa5b0f",
    "beforeSha256": "6ecdc9f86622b2e619b11544de06ee3c5c59c763e809b4204fc1742b4da228cd"
   },
+  "scripts/hani-invest-split-ui.test.mjs": {
+   "afterSha256": "dd64d9a03e0d9b082ae7be78d8531ad0269f15085ff7cfeaef551c30d113dab0",
+   "beforeSha256": "33e18397ccff317db1ad2813e8402efe8a0befa3bc3dbb9bea081628747bac51"
+  },
   "scripts/hani-m9-link.browser.mjs": {
    "afterSha256": "4f347dd90230e5a8863142b14d7c396baa1f15492cc1604f87ce3911d0f7fa18",
    "beforeSha256": "e856265f3c50a37a2d2a3936984d4d72dcbcb4f5d267ed5937d45d12c1d8f703"
@@ -435,6 +439,7 @@
   "scripts/hani-notion-card.test.mjs": "64b4adb82f51b331eb292c3a275ab062b0f84ce963d6727c38ad16adac04f68a",
   "scripts/hani-npc-5f.test.mjs": "7e3dd4e82e270c48c9993394863aa17bcd6a09ad36d1a81cc09aeb0e1e3f9a20",
   "scripts/hani-test-current-files.mjs": "809c87db6b86afbda2cb415f02dc7bee7f00a479b5c61b5be48eee67fbfc939a",
+  "scripts/hani-text-diet-1a.test.mjs": "e87be908e8d553852a0c399af5e76c9ea6ff0ecefd32d00b1773d8b84d80324d",
   "scripts/hani-weekly-board.test.mjs": "64a9d1ed19e0c4693d8c64a1612945932573aaadc9cd3f79122298b1b31932c5"
  },
  "removed": {
