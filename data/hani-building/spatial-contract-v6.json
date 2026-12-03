@@ -6267,6 +6267,72 @@
               "taeo": "번역기 성능 오늘도 정상 가동 중"
             }
           }
+        },
+        {
+          "id": "group-pantry-coffee-break",
+          "floorId": "2f",
+          "roomId": "pantry",
+          "category": "program",
+          "priority": 55,
+          "who": {
+            "required": [
+              "jieun"
+            ],
+            "optional": [
+              "daon",
+              "yoonseul"
+            ],
+            "minParticipants": 3,
+            "maxParticipants": 3
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "15:30",
+                "16:30"
+              ]
+            ]
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "pantry_2f",
+              "finance-lounge-a",
+              "finance-lounge-b"
+            ]
+          },
+          "durationSeconds": [
+            360,
+            540
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "2층 탕비실 커피 타임 가는 중",
+          "lines": [
+            "탕비실에서 잠깐 커피 한 잔 해요!"
+          ],
+          "beats": {
+            "gather": {
+              "jieun": "다들 탕비실로 잠깐 모여요!",
+              "daon": "저는 따뜻한 밀크티로 할게요",
+              "yoonseul": "원두 새로 뜯었대요, 향 좋다"
+            },
+            "exercise": {
+              "jieun": "오후엔 이 한 잔이 꼭 필요해요",
+              "daon": "창밖 보면서 쉬니까 좋네요",
+              "yoonseul": "잠깐 수다 떠니 머리가 맑아요"
+            },
+            "finish": {
+              "jieun": "충전 완료! 마감까지 힘내요",
+              "daon": "컵은 제가 헹궈 둘게요",
+              "yoonseul": "내일도 이 시간에 모여요"
+            }
+          }
         }
       ]
     }
