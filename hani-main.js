@@ -10386,8 +10386,11 @@ globalThis.HaniGeminiReportCatalog=Object.freeze({"reports":[{"title":"데이터
       .slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
   }
   const validBody=value=>typeof value==='string'&&Boolean(value.trim())&&value.length<=100000;
+  let contentIndex=null;
   const safeFile=file=>typeof file==='string'&&/^\d{4}-\d{2}-\d{2}-[a-z0-9.-]+\.md$/.test(file)&&!file.includes('..');
   function validateCatalog(value, requireBody=true) {
+    // 1-c1: render() keeps its original line; a validated, newer content index stands in for the embedded catalog.
+    if(requireBody&&contentIndex&&value===global.HaniGeminiReportCatalog)return validateCatalog(contentIndex,false);
     if (!value || (!Number.isSafeInteger(value.catalog_version)||value.catalog_version<1) || !Array.isArray(value.reports)||value.reports.length>300) throw Error('catalog');
     const ids=new Set();
     for (const r of value.reports) {
@@ -10438,6 +10441,15 @@ globalThis.HaniGeminiReportCatalog=Object.freeze({"reports":[{"title":"데이터
       throw Error('report-body');
     }
   }
+  // Reads content/reports/index.json first. Null (use the embedded catalog) when the loader is missing,
+  // the index fails or is invalid, or its catalog_version is older than the embedded one.
+  async function loadContentIndex() {
+    const loader=global.HaniContentLoader;if(!loader||typeof loader.fetchJson!=='function')return null;
+    const embedded=global.HaniGeminiReportCatalog,embeddedVersion=Number.isSafeInteger(embedded?.catalog_version)?embedded.catalog_version:0;
+    const usable=value=>{try{if(!value||JSON.stringify(value).length>1000000||value.catalog_version<embeddedVersion)return false;validateCatalog(value,false);return true;}catch{return false;}};
+    try {const result=await loader.fetchJson('reports/index.json',{validate:usable,timeoutMs:8000});return usable(result?.data)?result.data:null;}
+    catch {return null;}
+  }
   async function openReport(id) {
     const report=reports?.find(r=>r.id===id);if(!report)return;
     const sequence=++detailSequence;activeId=id;renderList();
@@ -10472,7 +10484,8 @@ globalThis.HaniGeminiReportCatalog=Object.freeze({"reports":[{"title":"데이터
     if(reports&&!refresh){renderList();return;}
     loading=Promise.resolve().then(async()=>{
       status('보고서 목록을 불러오고 있습니다.');
-      try {const embedded=global.HaniGeminiReportCatalog;let embeddedReports=null,embeddedVersion=0;try{if(embedded&&JSON.stringify(embedded)?.length<=1000000){embeddedReports=validateCatalog(embedded);embeddedVersion=embedded.catalog_version;}}catch{}const loader=global.HaniContentLoader;let nextReports=null;if(loader&&typeof loader.fetchJson==='function'){try{const usable=value=>{if(!value||JSON.stringify(value)?.length>1000000)return false;if(embeddedVersion&&value.catalog_version<embeddedVersion)return false;try{validateCatalog(value,false);return true;}catch{return false;}};const result=await loader.fetchJson('reports/index.json',{validate:usable,timeoutMs:8000});nextReports=validateCatalog(result?.data,false);}catch{}}if(!nextReports){if(!embeddedReports)throw Error('catalog');nextReports=embeddedReports;}reports=nextReports;if(refresh)cache.clear();if(!reports.some(report=>report.id===activeId))activeId=null;renderList();status('');if(reports.length&&(refresh||!activeId))await openReport(activeId||selectReports(reports)[0].id);else if(!reports.length){++detailSequence;document.getElementById('geminiReportDetail').replaceChildren(el('p','아직 등록된 보고서가 없습니다.','sub'));}}
+      contentIndex=await loadContentIndex();
+      try {const catalog=global.HaniGeminiReportCatalog;if(JSON.stringify(catalog)?.length>1000000)throw Error('size');reports=validateCatalog(catalog);if(refresh)cache.clear();if(!reports.some(report=>report.id===activeId))activeId=null;renderList();status('');if(reports.length&&(refresh||!activeId))await openReport(activeId||selectReports(reports)[0].id);else if(!reports.length){++detailSequence;document.getElementById('geminiReportDetail').replaceChildren(el('p','아직 등록된 보고서가 없습니다.','sub'));}}
       catch {status('목록을 읽지 못했습니다. 목록 새로고침으로 다시 확인해 주세요.');}
       finally {loading=null;}
     });return loading;
