@@ -3775,6 +3775,55 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
   overflow-wrap:anywhere;
 }
 
+/* Polish after the phone preview: compact cert rows, one-line 4cut strip, tight source rows */
+#app [data-care-certificate] .hani-care-list .ds-cert-row{
+  flex-direction:row;
+  flex-wrap:nowrap;
+  justify-content:flex-start;
+  min-height:0;
+  height:auto;
+}
+#app [data-care-certificate] .hani-care-list .ds-cert-meta{
+  align-items:flex-start;
+  flex:1 1 auto;
+}
+#app #newsroom .newsroom-4cut .newsroom-4cut-past{
+  flex-wrap:nowrap;
+}
+#app #newsroom .newsroom-4cut .newsroom-4cut-past li{
+  flex-basis:132px;
+}
+#app #newsroom .newsroom-4cut .ds-4cut-past-week{
+  white-space:nowrap;
+  font-size:10.5px;
+}
+#app .ledger-practical .ds-ledger-source,
+#app .ledger-practical .ds-ledger-source>summary{
+  margin:0;
+  min-height:0;
+}
+#app .ledger-practical .ds-ledger-source{
+  padding:0;
+  border:0;
+  background:none;
+}
+#app .ledger-practical .ds-ledger-source>summary{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:0;
+}
+#app .ledger-practical .ds-ledger-diff-table .ds-ledger-source-row td{
+  padding:0 8px;
+}
+#app .ledger-practical .ds-ledger-source>summary::before{
+  content:'▸';
+  font-size:11px;
+}
+#app .ledger-practical .ds-ledger-source[open]>summary::before{
+  content:'▾';
+}
+
 /* Dark Finishes (midnight-black & titanium-graphite) */
 :root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #app .ds-delta-chip.is-up{
   color:#ff8a98;
@@ -3817,7 +3866,7 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
     padding:2px 6px;
   }
   #app #newsroom .newsroom-4cut .newsroom-4cut-past li{
-    flex-basis:98px;
+    flex-basis:124px;
   }
 }
 
