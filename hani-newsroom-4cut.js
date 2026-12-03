@@ -107,7 +107,12 @@
     archive.replaceChildren();
     for (const past of list.slice(1, 9)) {
       const li = document.createElement('li'), button = document.createElement('button');
-      button.type = 'button'; button.textContent = `제${past.number}호 · ${past.week}`;
+      const thumb = document.createElement('img'), weekLabel = document.createElement('small');
+      button.type = 'button'; button.className = 'ds-4cut-past-card'; button.textContent = `제${past.number}호`;
+      thumb.className = 'newsroom-4cut-thumb'; thumb.src = imageFile(past); thumb.alt = '';
+      thumb.width = 120; thumb.height = 160; thumb.loading = 'lazy'; thumb.decoding = 'async';
+      weekLabel.className = 'ds-4cut-past-week'; weekLabel.textContent = past.week;
+      button.append(thumb, weekLabel);
       button.setAttribute('aria-label', `제${past.number}호 · ${past.week} · ${past.title}`);
       button.setAttribute('aria-pressed', String(past.number === selected));
       button.onclick = () => { selected = past.number; render(); };
