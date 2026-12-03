@@ -3870,6 +3870,196 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
   }
 }
 
+/* ===== Text Diet Phase 1C: Ranks 5, 6, 7, 9, 10 ===== */
+/* Rank 5: Home Data Hub bar chip + fold */
+#app #home .home-source-controls{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 8px;
+  min-width:0;
+}
+#app #home .home-source-controls .ds-info-fold{
+  margin-top:0;
+}
+#app #home .home-source-controls .ds-info-fold .ds-info-body{
+  margin-top:6px;
+}
+
+/* Rank 6: Procrastination board 5-segment gauge + note fold */
+#procrastination .pb-gauge{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:4px;
+  margin:4px 0 8px;
+}
+#procrastination .pb-gauge span{
+  height:7px;
+  border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--pb-border) 28%,transparent);
+  background:color-mix(in srgb,var(--pb-border) 12%,transparent);
+}
+#procrastination [data-level="0"] .pb-gauge span:nth-child(1){
+  background:#2faa77;
+  border-color:#2faa77;
+}
+#procrastination [data-level="1"] .pb-gauge span:nth-child(-n+2){
+  background:#d69e2e;
+  border-color:#d69e2e;
+}
+#procrastination [data-level="2"] .pb-gauge span:nth-child(-n+3){
+  background:#dd6b20;
+  border-color:#dd6b20;
+}
+#procrastination [data-level="3"] .pb-gauge span:nth-child(-n+4){
+  background:#c94a5a;
+  border-color:#c94a5a;
+}
+#procrastination [data-level="4"] .pb-gauge span{
+  background:#727a8c;
+  border-color:#727a8c;
+}
+#procrastination [data-level="unknown"] .pb-gauge span{
+  border-style:dashed;
+  background:transparent;
+}
+#procrastination .pb-note-fold{
+  margin-top:14px;
+}
+#procrastination .pb-note-fold .pb-note{
+  margin:8px 0 0;
+}
+
+/* Rank 7: Calendar Sync chips & Settings safety/folds */
+#app #taskCalendarHub .task-calendar-kpis{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:10px;
+}
+#app #taskCalendarHub .task-calendar-kpis>span{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 10px;
+  border:1px solid var(--border-subtle,var(--line,#e6e9f0));
+  border-radius:999px;
+  background:var(--surface-panel,var(--panel,#fff));
+  font-size:12px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+#app #settingsData #mediaSeparationStats.ds-chip{
+  display:inline-flex;
+  margin-top:6px;
+}
+
+/* Rank 9: Weight journey 4-column summary + milestone progress + Exercise folds */
+#app #diet .weight-journey .journey-values{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin:10px 0;
+}
+#app #diet .weight-journey .journey-values>div{
+  min-width:0;
+  padding:10px 12px;
+  border:1px solid var(--border-subtle,var(--line,#e6e9f0));
+  border-radius:12px;
+  background:var(--surface-raised,var(--panel2,#f5f7fb));
+}
+#app #diet .weight-journey .journey-values dt{
+  font-size:11.5px;
+  color:var(--text-secondary,var(--muted,#5c6578));
+  margin-bottom:4px;
+  overflow-wrap:anywhere;
+}
+#app #diet .weight-journey .journey-values dd{
+  margin:0;
+  font-size:16px;
+  font-weight:800;
+  color:var(--text-primary,var(--text,#202638));
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+#app #diet .weight-journey .ds-journey-meter{
+  display:grid;
+  gap:6px;
+  margin:8px 0 4px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--text-primary,var(--text,#202638));
+}
+#app #diet .weight-journey .ds-journey-meter progress{
+  width:100%;
+  height:10px;
+  accent-color:var(--control-accent,var(--structure-accent,var(--health,#2faa77)));
+}
+#app #diet .ds-pace-verdict{
+  margin:10px 0 4px;
+  font-weight:700;
+  color:var(--text-primary,var(--text,#202638));
+}
+#app #exercise .step-journey .ds-info-fold,
+#app #exercise #exercisePeriodBasis{
+  margin-top:8px;
+}
+
+/* Rank 10: Newsroom F/U fold spacing */
+#app #newsroom .company-followup-head .ds-info-fold{
+  margin-top:8px;
+}
+
+/* Dark Finishes (midnight-black & titanium-graphite) */
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #app #taskCalendarHub .task-calendar-kpis>span,
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #app #diet .weight-journey .journey-values>div{
+  background:var(--surface-raised);
+  border-color:var(--border-subtle);
+  color:var(--text-primary);
+}
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #app #diet .weight-journey .journey-values dd,
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #app #diet .weight-journey .ds-journey-meter,
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #app #diet .ds-pace-verdict{
+  color:var(--text-primary);
+}
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #app #diet .weight-journey .journey-values dt{
+  color:var(--text-secondary);
+}
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #procrastination [data-level="0"] .pb-gauge span:nth-child(1){
+  background:#57c288;
+  border-color:#57c288;
+}
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #procrastination [data-level="1"] .pb-gauge span:nth-child(-n+2){
+  background:#e5ad5d;
+  border-color:#e5ad5d;
+}
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #procrastination [data-level="2"] .pb-gauge span:nth-child(-n+3){
+  background:#ed8d70;
+  border-color:#ed8d70;
+}
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #procrastination [data-level="3"] .pb-gauge span:nth-child(-n+4){
+  background:#eb7ca0;
+  border-color:#eb7ca0;
+}
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #procrastination [data-level="4"] .pb-gauge span{
+  background:#9aa5b8;
+  border-color:#9aa5b8;
+}
+
+/* 390px Mobile Viewport Zero Horizontal Overflow */
+@media(max-width:640px){
+  #app #home .home-source-controls{
+    align-items:flex-start;
+  }
+  #app #home .home-source-controls #dataHubStatus{
+    max-width:100%;
+    white-space:normal;
+  }
+  #app #diet .weight-journey .journey-values{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
 /* light finish fix 1 */
 /* L1: Unify fixed blue/purple/teal/orange controls, tabs and accents to active light-finish tokens. */
 :root:not([data-finish="midnight-black"]):not([data-finish="titanium-graphite"]) body[data-finish-active] #app .view:not(#investmentIntake):not(#deployment) .btn:not(#group-backup .btn):not(#group-cloud .btn):not(#cloudBridgeCard .btn):not(#loadRecoveryPanel .btn):focus-visible,
