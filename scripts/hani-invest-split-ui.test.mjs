@@ -43,6 +43,10 @@ try{
       window.dispatchEvent(new Event('hani:market-updated'));showView('asset');
     });
     assert.equal(await page.locator('#asset #assetMarket').count(),0);assert.equal(await page.locator('#asset #portfolioLivePreview').count(),0);
+    // Text diet 1A: the hero amount stays visible while the full basis lines sit in a closed ⓘ fold.
+    assert.match(await page.locator('#asset [data-portfolio-summary] .ds-kpi-value').innerText(),/₩1,861,665/,'hero amount visible before opening the fold');
+    assert.equal(await page.locator('#asset [data-portfolio-summary] .ds-info-fold').evaluate(d=>d.open),false,'basis fold starts closed');
+    await page.locator('#asset [data-portfolio-summary] .ds-info-fold > summary').click();
     const assetBasis=await page.locator('#asset [data-portfolio-summary]').innerText();
     console.log('DIAGNOSTICS asset basis',JSON.stringify({width,text:assetBasis}));
     assert.match(assetBasis,/실시간 평가 ₩1,861,665 · 10\/11 14:20 시세/,'asset live amount has quote time in KST');
@@ -58,6 +62,7 @@ try{
     assert.equal(await page.locator('#assetMarket').isVisible(),true,'['+width+'] canonical market root is visible: '+JSON.stringify(layout));
     assert.equal(await page.locator(visibleMap).isVisible(),true,'['+width+'] responsive holdings visualization is visible: '+JSON.stringify(layout));
     assert.match(await page.locator(visibleMap).innerText(),/Apple/,'['+width+'] priced synthetic holding is rendered');
+    await page.locator('#portfolioLivePreview [data-p-summary] .ds-info-fold > summary').click();
     assert.equal(await page.locator('#portfolioLivePreview [data-p-summary]').innerText(),assetBasis,'stock and asset summary share the same basis labels');
     await page.waitForFunction(()=>!!document.querySelector('#investment > .ds-main-character-banner'));
     assert.equal(await page.locator('#investment .ic-section-tabs').count(),0);

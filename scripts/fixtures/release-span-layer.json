@@ -3,7 +3,7 @@
  "layer": "release-span",
  "pins": "3505822d25ea6542a040a9f95ffd55b062876ec2",
  "base": "cb393fb03f5110e7c51e6f318c888719ed6a0b15",
- "release": "a3a58cfd259e3942951373c234077f164f517622",
+ "release": "b48fd02a40118d7525d13aca5da12ea345ef9597",
  "files": {
   ".github/workflows/hani-dev-center-gate.yml": {
    "afterSha256": "e030af3ca69992ccda22aa15384c2e6c7cefb42df217e836cb03e910f1e4d261",
@@ -22,7 +22,7 @@
    "beforeSha256": "bf20bb9b1f50a6df87dea7ec0276b1c1d5d81e22d25bffd8f002fc3b9645a60c"
   },
   "assets/data/hani-history-releases-v1.json": {
-   "afterSha256": "04bd64e28eb2c01e404ac952af031a4b5e4c08d6b4acb37df4217c989f19f7b1",
+   "afterSha256": "0aab1f20c0361bc93fcb4c3f62b8a59cdfbeddfe9ca069462f870e5c3e177e01",
    "beforeSha256": "c717f5b6f185f498ac6087613fe9639e3f40ab12ac2f7090cfb74bb20d772853"
   },
   "assets/office-companions/companions-v1.webp": {
@@ -237,12 +237,16 @@
    "afterSha256": "c1210e3c384cf26823702d91cf6960b4ce2478c2a6c8ea39b0bbbd903379784e",
    "beforeSha256": "c58fb2921f1331e1fa2a089864e52267d6c87546fed0eeabf133b82376af16af"
   },
+  "hani-asset-market-view.js": {
+   "afterSha256": "a423b47be8371f76ef607fe588e363f704890b594ba3ed2106ae36343c51d609",
+   "beforeSha256": "c6d5d7775d724178e5a34873db89fc8c0cab4bd3bd5466b91b819c700942ee0a"
+  },
   "hani-context-remote-v1.js": {
    "afterSha256": "7f1265a124f1b70325c0f7767833e88cdb7c93e58e37906ea37b2178723f502c",
    "beforeSha256": "93790e91766e2395c718bf25c82211e35c866205104cd98053d99b812caa5741"
   },
   "hani-design-system.css": {
-   "afterSha256": "a27cd703efdc08bb9321315e6ce6ddc0e67fbe293efdfff228f352a1bc2a9822",
+   "afterSha256": "73dd603ffee4d9d056f0789dc699b5df0b99c933c190aa2ce5f75b1188dfe4d3",
    "beforeSha256": "41d37e4605ec99c9b811603a577f08a34ee296e80ebcd5235b2a80f403e4d0ef"
   },
   "hani-development-history-v1.js": {
@@ -254,8 +258,12 @@
    "beforeSha256": "69c36af964e17ed3b1ddcd7351772b9cce5e47e0b66fae964b45ebcc47e792a8"
   },
   "hani-main.js": {
-   "afterSha256": "32d20f8e17b09c2beabc50aef29410206a9910ca56143ee4195550fc7600f917",
+   "afterSha256": "cd7c5e7b478991100ebcb082de58624914b1133baea98bd3a9e52500c04fddba",
    "beforeSha256": "9d4db7e6023199d8bd8859a3b17d3dba6fca9c952f5c4fb50ed029706f29f853"
+  },
+  "hani-newsroom-4cut.js": {
+   "afterSha256": "37d691887fcaab063a42a727ba45066491fcbc3e8cc722405ec0be6939b74df0",
+   "beforeSha256": "c7cae2727ab84feee24b0b6f57009f6fe424df0740ed51b67244d95d4d337022"
   },
   "hani-office-live.css": {
    "afterSha256": "1dae6ea5f36a9ef0726d781b0f48f61b99a0a954c869740bf312fe28310682a4",
@@ -274,7 +282,7 @@
    "beforeSha256": "cd11482ba9f08427ce1a23678f93f92d515db3bddc5a12798e76b311d311eb62"
   },
   "index.html": {
-   "afterSha256": "9c824e012a2301e42a64495ed807a79f28f46c26da263f3960c860476244ab86",
+   "afterSha256": "b9b57154e6ef3c323609f952f2c338e98371f44a09a8a6ef4e13954bf953e13b",
    "beforeSha256": "8a4c2a3483f5f1c9ff2eb48f822867cffbf6fb740523bc386ba4a5b8410fa0e3"
   },
   "scripts/check-organization-hub.mjs": {
@@ -348,6 +356,10 @@
   "scripts/hani-hero-restore.test.mjs": {
    "afterSha256": "87adc498715b8f6fc65b96c1eefe724a8ff95384884d93a1cdd0972c7faa5b0f",
    "beforeSha256": "6ecdc9f86622b2e619b11544de06ee3c5c59c763e809b4204fc1742b4da228cd"
+  },
+  "scripts/hani-invest-split-ui.test.mjs": {
+   "afterSha256": "dd64d9a03e0d9b082ae7be78d8531ad0269f15085ff7cfeaef551c30d113dab0",
+   "beforeSha256": "33e18397ccff317db1ad2813e8402efe8a0befa3bc3dbb9bea081628747bac51"
   },
   "scripts/hani-m9-link.browser.mjs": {
    "afterSha256": "4f347dd90230e5a8863142b14d7c396baa1f15492cc1604f87ce3911d0f7fa18",
@@ -427,6 +439,7 @@
   "scripts/hani-notion-card.test.mjs": "64b4adb82f51b331eb292c3a275ab062b0f84ce963d6727c38ad16adac04f68a",
   "scripts/hani-npc-5f.test.mjs": "7e3dd4e82e270c48c9993394863aa17bcd6a09ad36d1a81cc09aeb0e1e3f9a20",
   "scripts/hani-test-current-files.mjs": "809c87db6b86afbda2cb415f02dc7bee7f00a479b5c61b5be48eee67fbfc939a",
+  "scripts/hani-text-diet-1a.test.mjs": "e87be908e8d553852a0c399af5e76c9ea6ff0ecefd32d00b1773d8b84d80324d",
   "scripts/hani-weekly-board.test.mjs": "64a9d1ed19e0c4693d8c64a1612945932573aaadc9cd3f79122298b1b31932c5"
  },
  "removed": {
