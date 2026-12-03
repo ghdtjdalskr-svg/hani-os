@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.350",
+      "date": "2026-12-04",
+      "status": "released",
+      "title": "글자 줄이기 1차",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.350 글자 줄이기 1차"
+      }
+    },
+    {
       "id": "v2.9.349",
       "date": "2026-12-03",
       "status": "released",
