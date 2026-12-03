@@ -5315,6 +5315,958 @@
               "yuna": "덕분에 오후가 한눈에 보여요"
             }
           }
+        },
+        {
+          "id": "persona-hani-board",
+          "floorId": "4f",
+          "roomId": "exec",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "hani"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "10:00",
+                "11:00"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "board-n"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "전략 보드 정리하러 가는 중",
+          "lines": [
+            "큰 그림 먼저 다시 잡아볼까"
+          ],
+          "beats": {
+            "gather": {
+              "hani": "우선순위부터 깔끔히 묶어보자"
+            },
+            "exercise": {
+              "hani": "핵심 흐름이 딱 잡히네, 좋아"
+            },
+            "finish": {
+              "hani": "꽤 괜찮은데? 에헴, 돌아가자"
+            }
+          }
+        },
+        {
+          "id": "persona-gaeun-schedule",
+          "floorId": "2f",
+          "roomId": "team_meeting",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "gaeun"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "10:30",
+                "11:30"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "meeting-nw"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "회의실 일정 미리 보러 가는 중",
+          "lines": [
+            "미리 동선 맞춰두면 편하니까요"
+          ],
+          "beats": {
+            "gather": {
+              "gaeun": "오후 회의실 순서부터 확인해요"
+            },
+            "exercise": {
+              "gaeun": "여유 10분 확보, 의자도 반듯"
+            },
+            "finish": {
+              "gaeun": "미래의 저한테 박수 한 번 쳐야죠"
+            }
+          }
+        },
+        {
+          "id": "persona-yuna-parcel",
+          "floorId": "1f",
+          "roomId": "lobby",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "yuna"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "14:00",
+                "15:00"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "parcel_box"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "택배함 정리하러 내려가는 중",
+          "lines": [
+            "도착한 물품 먼저 챙겨둘게요!"
+          ],
+          "beats": {
+            "gather": {
+              "yuna": "어, 오늘 박스 꽤 많이 왔네?"
+            },
+            "exercise": {
+              "yuna": "층별로 딱딱 나누니까 속 시원해"
+            },
+            "finish": {
+              "yuna": "오, 금방 끝났다! 기분 최고!"
+            }
+          }
+        },
+        {
+          "id": "persona-mir-observe",
+          "floorId": "4f",
+          "roomId": "mir_nook",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "mir"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "13:30",
+                "14:30"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "lounge-armchair"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "라운지 안락의자로 가는 중",
+          "lines": [
+            "잠깐 앉아서 층의 리듬을 봐요"
+          ],
+          "beats": {
+            "gather": {
+              "mir": "지금 다들 왜 저쪽을 자주 보지?"
+            },
+            "exercise": {
+              "mir": "빛 방향 때문인가? 흥미롭네요"
+            },
+            "finish": {
+              "mir": "이유를 알았으니 슬슬 움직여요"
+            }
+          }
+        },
+        {
+          "id": "persona-seoyun-impact",
+          "floorId": "3f",
+          "roomId": "release",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "seoyun"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "11:30",
+                "12:30"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "dev-meeting-n"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "릴리즈실 구조도 보러 가는 중",
+          "lines": [
+            "바꾸기 전에 연결부터 짚어봐요"
+          ],
+          "beats": {
+            "gather": {
+              "seoyun": "이 모듈 고치면 어디까지 닿을까"
+            },
+            "exercise": {
+              "seoyun": "하위 경로 두 군데만 챙기면 돼요"
+            },
+            "finish": {
+              "seoyun": "팀원들 덜 수고롭게 정리됐네요"
+            }
+          }
+        },
+        {
+          "id": "persona-dohyun-repro",
+          "floorId": "3f",
+          "roomId": "server",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "dohyun"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "10:00",
+                "11:00"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "server-console"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "서버 콘솔 로그 확인하러 가는 중",
+          "lines": [
+            "추측 말고 바로 재현부터 하죠"
+          ],
+          "beats": {
+            "gather": {
+              "dohyun": "방금 뜬 타임아웃, 직접 찍어보자"
+            },
+            "exercise": {
+              "dohyun": "재현 완료. 원인 딱 한 줄이네"
+            },
+            "finish": {
+              "dohyun": "패치 감 잡았으니 바로 고치죠"
+            }
+          }
+        },
+        {
+          "id": "persona-serin-automate",
+          "floorId": "3f",
+          "roomId": "platform",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "serin"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "15:00",
+                "16:00"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "dev-lounge-a"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "플랫폼 라운지로 바람 쐬러 가는 중",
+          "lines": [
+            "방금 본 패턴, 자동화 각인데요?"
+          ],
+          "beats": {
+            "gather": {
+              "serin": "수작업 세 번이면 스크립트감이지"
+            },
+            "exercise": {
+              "serin": "이 지표만 엮으면 실험 바로 가능!"
+            },
+            "finish": {
+              "serin": "재밌는 가설 생겼다, 돌려보자!"
+            }
+          }
+        },
+        {
+          "id": "persona-yuri-edge",
+          "floorId": "3f",
+          "roomId": "standup",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "yuri"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "13:00",
+                "14:00"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "standup_room"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "스탠드업룸 검증하러 가는 중",
+          "lines": [
+            "빈틈없는지 끝값만 다시 볼게요"
+          ],
+          "beats": {
+            "gather": {
+              "yuri": "정상 케이스 말고 경계값부터 보자"
+            },
+            "exercise": {
+              "yuri": "예외 두 개 잡았고, 여긴 깔끔해"
+            },
+            "finish": {
+              "yuri": "잘 짠 부분은 인정! 보고 올리자"
+            }
+          }
+        },
+        {
+          "id": "persona-arin-detail",
+          "floorId": "1f",
+          "roomId": "consult",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "arin"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "14:30",
+                "15:30"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "client_booth_slot_1"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "상담 부스 동선 보러 가는 중",
+          "lines": [
+            "손님 눈높이로 한 번 앉아볼까요"
+          ],
+          "beats": {
+            "gather": {
+              "arin": "처음 오신 분 시선엔 뭐가 보일까"
+            },
+            "exercise": {
+              "arin": "안내 문구 한 줄 줄이면 다정해요"
+            },
+            "finish": {
+              "arin": "이 작은 여백, 은근 설레네요!"
+            }
+          }
+        },
+        {
+          "id": "persona-jieun-care",
+          "floorId": "2f",
+          "roomId": "pantry",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "jieun"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "10:00",
+                "11:00"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "finance-lounge-a"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "2층 라운지 비품 확인하러 가는 중",
+          "lines": [
+            "수량 먼저 맞추고 편히 쓰게 해요"
+          ],
+          "beats": {
+            "gather": {
+              "jieun": "이번 주 소모량, 숫자로 봅시다"
+            },
+            "exercise": {
+              "jieun": "인당 넉넉하네요. 여유분도 충분"
+            },
+            "finish": {
+              "jieun": "다들 잘 챙겨 쓰는 거 참 고맙지"
+            }
+          }
+        },
+        {
+          "id": "persona-haru-browse",
+          "floorId": "1f",
+          "roomId": "convenience",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "haru"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "15:30",
+                "16:30"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "convenience_browse"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "1층 편의점 구경하러 가는 중",
+          "lines": [
+            "오늘 기분에 딱 맞는 걸로 고르죠"
+          ],
+          "beats": {
+            "gather": {
+              "haru": "단 거 하나, 쌉쌀한 거 하나 볼까"
+            },
+            "exercise": {
+              "haru": "이 조합이 딱 과하지 않고 좋네요"
+            },
+            "finish": {
+              "haru": "취향 맞췄으니, 딱 하나만 사."
+            }
+          }
+        },
+        {
+          "id": "persona-naeun-tea",
+          "floorId": "2f",
+          "roomId": "pantry",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "naeun"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "10:30",
+                "11:30"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "pantry_2f"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "2층 탕비실 차 내리러 가는 중",
+          "lines": [
+            "물 한 잔 마시고 어깨 좀 펴요"
+          ],
+          "beats": {
+            "gather": {
+              "naeun": "오후엔 카페인 말고 따뜻한 허브차"
+            },
+            "exercise": {
+              "naeun": "물 거르는 건 절대 안 돼요, 진짜"
+            },
+            "finish": {
+              "naeun": "숨 돌렸으니 다시 힘내 볼까요"
+            }
+          }
+        },
+        {
+          "id": "persona-hina-review",
+          "floorId": "5f",
+          "roomId": "quiet_roof",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "hina"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "14:30",
+                "15:30"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "rooftop_rest_slot_1"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "조용한 옥상에서 검수하러 가는 중",
+          "lines": [
+            "바람 맞으며 오탈자만 딱 잡을래"
+          ],
+          "beats": {
+            "gather": {
+              "hina": "어, 펜 뚜껑 또 거꾸로 닫았네?"
+            },
+            "exercise": {
+              "hina": "자, 이제 여기 밑줄부터 정확히!"
+            },
+            "finish": {
+              "hina": "완벽! 우리 팀 다들 너무 잘해!"
+            }
+          }
+        },
+        {
+          "id": "persona-minji-frame",
+          "floorId": "5f",
+          "roomId": "garden",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "minji"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "11:00",
+                "12:00"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "rooftop_garden"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "옥상 정원 구도 잡으러 가는 중",
+          "lines": [
+            "오후 빛이 딱 영화 컷 같은데?"
+          ],
+          "beats": {
+            "gather": {
+              "minji": "액션! 여기 앵글 장난 아니다~"
+            },
+            "exercise": {
+              "minji": "컷보다 여백 리듬이 포인트지"
+            },
+            "finish": {
+              "minji": "좋아, 담백한 진심만 남기자고"
+            }
+          }
+        },
+        {
+          "id": "persona-sooyeon-court",
+          "floorId": "5f",
+          "roomId": "event_roof",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "sooyeon"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "16:30",
+                "17:30"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "rooftop_badminton_1"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "옥상 배드민턴장 몸 풀러 가는 중",
+          "lines": [
+            "5분만 몸 풀고 바로 스퍼트 내자!"
+          ],
+          "beats": {
+            "gather": {
+              "sooyeon": "오늘 바람 세기? 딱 치기 좋네!"
+            },
+            "exercise": {
+              "sooyeon": "스텝 가볍다, 컨디션 완전 1등!"
+            },
+            "finish": {
+              "sooyeon": "노을 색감 확인 끝! 계획대로!"
+            }
+          }
+        },
+        {
+          "id": "persona-sua-followup",
+          "floorId": "1f",
+          "roomId": "cafe",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "sua"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "13:30",
+                "14:30"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "coffee_counter"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "1층 카페 커피 챙기러 가는 중",
+          "lines": [
+            "커피 뽑으면서 후속 기한만 체크!"
+          ],
+          "beats": {
+            "gather": {
+              "sua": "담당자, 마감일, 회신까지 OK"
+            },
+            "exercise": {
+              "sua": "빠진 건 없고, 리마인드만 한 통"
+            },
+            "finish": {
+              "sua": "깔끔하단 말 들었어… 헤헤ㅎㅎ"
+            }
+          }
+        },
+        {
+          "id": "persona-taeo-bridge",
+          "floorId": "5f",
+          "roomId": "terrace",
+          "category": "program",
+          "priority": 45,
+          "who": {
+            "required": [
+              "taeo"
+            ],
+            "optional": [],
+            "minParticipants": 1,
+            "maxParticipants": 1
+          },
+          "when": {
+            "days": "weekday",
+            "timeWindows": [
+              [
+                "15:00",
+                "16:00"
+              ]
+            ],
+            "chance": 0.35
+          },
+          "trigger": {
+            "mode": "deterministic_slot"
+          },
+          "where": {
+            "anchors": [
+              "rooftop_table_slot_1"
+            ]
+          },
+          "durationSeconds": [
+            240,
+            360
+          ],
+          "cooldowns": {
+            "personNonWorkSeconds": 2700,
+            "crossFloorSeconds": 5400
+          },
+          "go": "옥상 테라스 메모 정리하러 가는 중",
+          "lines": [
+            "요구사항을 실무 언어로 바꿔보죠"
+          ],
+          "beats": {
+            "gather": {
+              "taeo": "이 문장, 핵심 조건 세 개로 압축"
+            },
+            "exercise": {
+              "taeo": "기획과 개발 사이 딱 다리 놨어요"
+            },
+            "finish": {
+              "taeo": "번역기 성능 오늘도 정상 가동 중"
+            }
+          }
         }
       ]
     }
