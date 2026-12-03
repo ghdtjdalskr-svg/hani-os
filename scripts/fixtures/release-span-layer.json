@@ -3,7 +3,7 @@
  "layer": "release-span",
  "pins": "3505822d25ea6542a040a9f95ffd55b062876ec2",
  "base": "cb393fb03f5110e7c51e6f318c888719ed6a0b15",
- "release": "b48fd02a40118d7525d13aca5da12ea345ef9597",
+ "release": "2ad69468ac11dc5822c59b3b29a7fcab8aa85220",
  "files": {
   ".github/workflows/hani-dev-center-gate.yml": {
    "afterSha256": "e030af3ca69992ccda22aa15384c2e6c7cefb42df217e836cb03e910f1e4d261",
@@ -22,7 +22,7 @@
    "beforeSha256": "bf20bb9b1f50a6df87dea7ec0276b1c1d5d81e22d25bffd8f002fc3b9645a60c"
   },
   "assets/data/hani-history-releases-v1.json": {
-   "afterSha256": "0aab1f20c0361bc93fcb4c3f62b8a59cdfbeddfe9ca069462f870e5c3e177e01",
+   "afterSha256": "82e8beb040a20a541ad52250fc2359aca853f266033d25ad3766afb14a1bd46e",
    "beforeSha256": "c717f5b6f185f498ac6087613fe9639e3f40ab12ac2f7090cfb74bb20d772853"
   },
   "assets/office-companions/companions-v1.webp": {
@@ -258,7 +258,7 @@
    "beforeSha256": "69c36af964e17ed3b1ddcd7351772b9cce5e47e0b66fae964b45ebcc47e792a8"
   },
   "hani-main.js": {
-   "afterSha256": "cd7c5e7b478991100ebcb082de58624914b1133baea98bd3a9e52500c04fddba",
+   "afterSha256": "602346194ccc356c2eef7d0664c8cd95ede7e723fab0c49dc981d01d1a3ae356",
    "beforeSha256": "9d4db7e6023199d8bd8859a3b17d3dba6fca9c952f5c4fb50ed029706f29f853"
   },
   "hani-newsroom-4cut.js": {
@@ -270,7 +270,7 @@
    "beforeSha256": "011726cf70e01f363b113185b774d230f35be760bb93ea0427ab52f9784f9cc9"
   },
   "hani-office-live.js": {
-   "afterSha256": "9038b8d44f5f8cd8d9b6ab394eec301130aa67676ea443891a07bd72313eaf47",
+   "afterSha256": "ecc42b135f86b755e1fb38a53d3a963d68af318d956beb1742a4e04249a2fb80",
    "beforeSha256": "5199152c265f66000c020b99ae0c1db664b2929e8965238176540e631f57bdac"
   },
   "hani-organization-hub.js": {
@@ -282,7 +282,7 @@
    "beforeSha256": "cd11482ba9f08427ce1a23678f93f92d515db3bddc5a12798e76b311d311eb62"
   },
   "index.html": {
-   "afterSha256": "b9b57154e6ef3c323609f952f2c338e98371f44a09a8a6ef4e13954bf953e13b",
+   "afterSha256": "ef9e653759f0833c950aa015c19138106ed741e6cb6208551f3841aba21fddb0",
    "beforeSha256": "8a4c2a3483f5f1c9ff2eb48f822867cffbf6fb740523bc386ba4a5b8410fa0e3"
   },
   "scripts/check-organization-hub.mjs": {
@@ -438,6 +438,7 @@
   "scripts/hani-content-loader.test.mjs": "8158648e7c54c3bf0f95e8e5116505b9f4106259db99027f3d252df4afa94b43",
   "scripts/hani-notion-card.test.mjs": "64b4adb82f51b331eb292c3a275ab062b0f84ce963d6727c38ad16adac04f68a",
   "scripts/hani-npc-5f.test.mjs": "7e3dd4e82e270c48c9993394863aa17bcd6a09ad36d1a81cc09aeb0e1e3f9a20",
+  "scripts/hani-office-calm.test.mjs": "93477caf4e132fb40b63b25ab7d90b51b69aa2dd0816dce7f676a4443451c24d",
   "scripts/hani-test-current-files.mjs": "809c87db6b86afbda2cb415f02dc7bee7f00a479b5c61b5be48eee67fbfc939a",
   "scripts/hani-text-diet-1a.test.mjs": "e87be908e8d553852a0c399af5e76c9ea6ff0ecefd32d00b1773d8b84d80324d",
   "scripts/hani-weekly-board.test.mjs": "64a9d1ed19e0c4693d8c64a1612945932573aaadc9cd3f79122298b1b31932c5"
