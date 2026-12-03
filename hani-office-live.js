@@ -3230,6 +3230,29 @@
     if(kid)for(const [row,dir]of ['left','right'].entries())for(const [col,pose]of ['wave','seat-b','startled','cling'].entries())frames.push({name:pose+'-'+dir,rect:[col*96,(4+person.atlasRow*2+row)*144,96,144],pivot:[48,135]});
     return {id:person.id,officeCompanion:true,file:kid?'./assets/office-companions/kids-v2.webp':'./assets/office-companions/companions-v1.webp',scale:3,cell:[96,144],atlas:[kid?384:480,kid?1152:1728],frames};
   }
+  // 12/3 회장님: mascots keep to their own department. Staff rooms stay closed to animals (residentSafe),
+  // so each zone is the hall stretch right beside the team (art percent). 2F splits the hall by row:
+  // finance above, 기업솔루션 (수아·채원 at the finance-row ends) in the middle, life & entertainment below.
+  const companionHome=Object.freeze({
+    'companion-frog':Object.freeze({floor:'4f',zone:Object.freeze([47,32,57,57])}),
+    'companion-penguin':Object.freeze({floor:'3f',zone:Object.freeze([47,38,57,92])}),
+    'companion-otter':Object.freeze({floor:'2f',zone:Object.freeze([47,45,57,68])}),
+    'companion-chick':Object.freeze({floor:'2f',zone:Object.freeze([47,70,57,99])}),
+    'companion-fox':Object.freeze({floor:'2f',zone:Object.freeze([47,18,57,44])}),
+    'companion-sikppang':Object.freeze({floor:'4f',zone:Object.freeze([47,58,57,99])})
+  });
+  const companionStopCache=new Map();
+  // Up to six furniture-safe stops spread across the zone (farthest-point order); computed once per mascot.
+  function companionStops(id){
+    if(companionStopCache.has(id))return companionStopCache.get(id);
+    const home=companionHome[id],[x0,y0,x1,y1]=home.zone,grid=[];
+    for(let y=y0+2;y<=y1-1;y+=1.5)for(let x=x0+2;x<=x1-2;x+=1.5){const v=[x,y];if(companionSafe(home.floor,v)&&residentSafe(home.floor,[500,330],v,true))grid.push(v)}
+    const d=(a,b)=>Math.hypot((a[0]-b[0])*art.width/100,(a[1]-b[1])*art.height/100),mid=[(x0+x1)/2,(y0+y1)/2],picked=[];
+    if(grid.length)picked.push(grid.slice().sort((a,b)=>d(a,mid)-d(b,mid))[0]);
+    while(picked.length<6&&picked.length<grid.length){let best=null,score=-1;for(const v of grid){const m=Math.min(...picked.map(q=>d(v,q)));if(m>score){score=m;best=v}}if(score<60)break;picked.push(best)}
+    const stops=Object.freeze(picked.map((v,i)=>Object.freeze({id:id+'-stop-'+i,floor:home.floor,x:500,y:330,visual:Object.freeze(v),pet:true})));
+    if(art)companionStopCache.set(id,stops);return stops;
+  }
   function companionSafe(floor,v,kid=false){
     const x=v[0]*art.width/100,y=v[1]*art.height/100,half=kid?34:38,height=kid?104:80,items=art.floors[floor];
     if(!Number.isFinite(x)||!Number.isFinite(y)||x<half+12||x>art.width-half-12||y<height+60||y>art.height-12)return false;
@@ -4044,7 +4067,8 @@
     // One weekday visitor replaces the one animal follower; siblings keep weekends.
     const surprise=!weekend&&seconds>=18*3600&&seconds<22*3600;
     const visitor=surprise?((residentSeed(day+'|kids-weekday-child')>>>8)%2?'kid-suyeon':'kid-suhyeon'):null;
-    const follows=person=>person.id==='companion-sikppang'?!!staff?.manualChairman:person.kid?weekend||person.id===visitor:!weekend&&!surprise&&person.atlasRow===weekday-1;
+    // 12/3 회장님: among the animals only 식빵 accompanies the chairman; department mascots stay with their teams.
+    const follows=person=>person.id==='companion-sikppang'?!!staff?.manualChairman:person.kid?weekend||person.id===visitor:false;
     // Reserve the chairman's companions first, then place department pets safely.
     for(const person of companionPeople.filter(follows).concat(companionPeople.filter(p=>!follows(p)))){
       const follow=follows(person);
@@ -4068,13 +4092,11 @@
         walking=!reduced&&!!chair.walking;pose=walking?(Math.floor((seconds+walkJitter)*4)%2?'walk-a':'walk-b'):chair.pose==='sitting'||chair.seat?.posture==='sitting'?'sitting':'standing';
         if(walking)motion={bob:-Math.abs(Math.sin(walkWave))*(person.id==='kid-suyeon'?2.8:person.id==='kid-suhyeon'?1.8:person.id==='companion-frog'||person.id==='companion-chick'?2.4:1.6),lean:Math.sin(walkWave)*(person.id==='kid-suyeon'?1.6:person.id==='kid-suhyeon'?1.1:1.2),spin:0};
       }else{
-        const visit=creativePetState({...person,companion:true},now,reduced,people.concat(states));if(visit){states.push(visit);continue}
         // Off-duty companions stay in their department, on the existing pet rhythm.
-        floor=['4f','3f','1f','2f','2f','4f'][person.atlasRow];
+        floor=companionHome[person.id].floor;
         // Static order: a passer-by may block a stop for a moment but never reshuffles the sequence.
-        const available=[...residentStops.values()].filter(a=>a.floor===floor&&a.pet&&residentSpot(a.id)).flatMap(a=>[0,-12,12,24].map(dy=>({...a,visual:[a.visual[0],a.visual[1]+dy]}))).filter(a=>residentSafe(floor,[a.x,a.y],a.visual));
-        // The 2F hall stops face finance above and life/entertainment below.
-        const preferred=available.filter(a=>person.id==='companion-chick'?a.id.startsWith('resident_bori_'):person.id==='companion-fox'?a.id.startsWith('resident_dog_'):true),stops=preferred.length?preferred:available;
+        // 12/3: each mascot rounds only its own team's open floor area (see companionHome).
+        const stops=companionStops(person.id).filter(a=>residentSafe(floor,[a.x,a.y],a.visual));
         if(!stops.length)continue;
         const open=s=>!usedStops.has(s.id)&&free(floor,s.visual),index=reduced?seed%stops.length:(rhythm.beat+seed)%stops.length,a=stops[(index+stops.length-1)%stops.length],H=companionHeld.get(person.id),cont=!reduced&&!!H&&H.floor===floor&&H.day===day,same=cont&&H.beat===rhythm.beat,stuck=cont&&!same&&H.hold&&H.holds>=3;
         // Each beat starts where the pet actually is. A blocked stop or route means waiting in place for the beat; only 3+ blocked beats in a row re-seat once.
@@ -4791,7 +4813,8 @@
     if(table?.schemaVersion!=='office-acts-v1')return null;
     const solo=rows(table.solo,r=>list(r.who)&&list(r.state)&&r.state.every(x=>['desk','place','walk','any'].includes(x))&&when(r)&&steps(r.steps,s=>emote(s?.emote)&&move(s.move)));
     const pair=rows(table.pair,r=>list(r.a)&&list(r.b)&&when(r)&&steps(r.steps,s=>s&&(s.a===''||emote(s.a))&&(s.b===''||emote(s.b))&&!!(s.a||s.b)&&move(s.moveA)&&move(s.moveB)));
-    const special=rows(table.special,r=>when(r)&&emote(r.prop)&&Object.hasOwn(showPaths,r.path)&&emote(r.react));
+    // 12/3 회장님: passing props are off; staff emotes and acts stay.
+    const special=[];
     return solo.length?Object.freeze({solo,pair,special}):null;
   }
   function createShow(table){
@@ -5023,8 +5046,18 @@
   }
   // Batch reset -> one geometry read per node -> pure packing -> batch commit.
   // Name and status travel together; actor coordinates and foot pivots never move.
-  function fitStatusLabels(){
-    const floor=map.getBoundingClientRect?.();if(!floor?.width)return;
+  // 12/3 perf: the label packer measures every pill; skip it when none of its inputs changed since the last fit.
+  // Positions count in half-percent steps so a small step does not repack every pill. Resize, font load and sprite load pass force=true.
+  let labelSignature='';
+  function labelInputs(){
+    let s=(matchMedia('(max-width:600px)').matches?'c':'w')+(reduced?'r':'')+'|'+actorBubble.hidden+'|'+bubblePerson+'|'+!!(bubbleSelection?.kidsVisit||bubbleSelection?.staffChat||bubbleSelection?.groupScene);
+    for(const [key,a]of actors)if(!a.hidden)s+='|'+key+':'+Math.round(parseFloat(a.style.left)*2)+','+Math.round(parseFloat(a.style.top)*2)+','+a.dataset.pose+','+a.dataset.status+','+a.dataset.name+','+a.dataset.avatar+','+a.dataset.sprite+','+a.dataset.speaking+','+(a.officeResidentState?.following?1:0)+','+(a.querySelector('.hani-office-status')?.dataset.full||'')+','+(a.querySelector('.hani-office-activity-icon')?.textContent||'');
+    for(const node of root.querySelectorAll('.hani-desk-mascots:not([hidden]) .hani-desk-mascot[data-ready="true"]'))s+='|m'+node.style.cssText;
+    return s;
+  }
+  function fitStatusLabels(force=false){
+    const signature=labelInputs();if(force!==true&&signature===labelSignature)return;labelSignature=signature;
+    const floor=map.getBoundingClientRect?.();if(!floor?.width){labelSignature='';return}
     const visible=[...actors.values()].filter(a=>!a.hidden),compact=matchMedia('(max-width:600px)').matches;
     const rows=visible.map(actor=>({actor,name:actor.querySelector('.hani-office-name'),status:actor.querySelector('.hani-office-status')}));
     const used=new Set();
@@ -5956,7 +5989,10 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     button.type="button";button.dataset.buildingFloor=floor.id;button.setAttribute("role","tab");button.setAttribute("aria-controls",map.id);button.id="hani-building-tab-"+floor.id;
     title.textContent=floor.label;button.append(title,count);tabs.append(button);floorButtons.set(floor.id,button);
   }
-  function viewVisible(){return !document.hidden&&!!root.closest(".view")?.classList.contains("active")&&!root.hidden&&getComputedStyle(root).display!=="none"}
+  // 12/3 perf: the shared 100ms clock memoizes visibility for its whole tick, so per-actor loops
+  // do not force a style recalculation after every DOM write.
+  let visibleMemo=null;
+  function viewVisible(){if(visibleMemo)return visibleMemo.value;return !document.hidden&&!!root.closest(".view")?.classList.contains("active")&&!root.hidden&&getComputedStyle(root).display!=="none"}
   function sceneVisible(){return mapOnScreen&&viewVisible()}
   function loadImage(src){return new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(src);img.onerror=()=>resolve(null);img.src=src})}
   function setBackground(floor){
@@ -6038,7 +6074,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     for(const actor of actors.values()){if(actor.dataset.resident)continue;actor.officeWasVisible=!actor.hidden;actor.hidden=true;actor.officeRow.hidden=true;actor.dataset.called="false"}
     for(const p of entries){const actor=actors.get(p.id);if(!actor||!p.seat)continue;actor.hidden=false;actor.officeRow.hidden=false;actor.dataset.activity=p.activity;actor.dataset.plain=String(Boolean(p.plain&&!selected&&!meeting));
       if(p.visitor){actor.dataset.visitor='true';actor.dataset.name=p.name;actor.officeName.textContent=p.name;actor.officeRowName.textContent=p.name;if(actor.dataset.sprite!==p.sprite){actor.dataset.sprite=p.sprite;actor.dataset.avatar='pending'}}
-      if(actor.dataset.avatar==='pending')legacySprite(actor);if(sceneVisible())loadSprite(actor,fitStatusLabels);
+      if(actor.dataset.avatar==='pending')legacySprite(actor);if(sceneVisible())loadSprite(actor,()=>fitStatusLabels(true));
       if(!actor.officeWasVisible||!sameFloor){clearMotion(actor);applyPose(actor,reduced&&p.walking?'standing':p.pose||p.seat.posture)}
       const event=scheduled.find(e=>e.id===(p.eventId||p.outingId));actor.officeSchedule=event?{event,person:event.people.find(t=>t.id===p.id),midnight}:null;
       // Prepare the existing sitting sprite before a scheduled departure. This
@@ -6121,7 +6157,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       if(person.pet&&effectivePose==='sleep'&&(!wasVisible||prior?.pose!=='sleep'))clearMotion(actor);
       if(!wasVisible){actor.hidden=false;changed=true}
       if(!prior||prior.walking!==state.walking||prior.anchor!==state.anchor||prior.following!==state.following)changed=true;
-      if(sceneVisible())loadSprite(actor,fitStatusLabels);
+      if(sceneVisible())loadSprite(actor,()=>fitStatusLabels(true));
       if(!prior){actor.officeRow.hidden=true;actor.dataset.activity='resident';actor.dataset.status='resident';actor.dataset.line=person.lines[0];const status=actor.querySelector('.hani-office-status');status.dataset.full=actor.dataset.line;status.hidden=true;actor.setAttribute('aria-label',actor.dataset.name)}
       if(turned)actor.dataset.facing=effectiveFacing;
       if(!prior||actor.dataset.walking!==walking)actor.dataset.walking=walking;
@@ -6208,8 +6244,8 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   globalThis.addEventListener?.('pagehide',()=>affinity.flush(true));
   new MutationObserver(syncVisibility).observe(root.closest(".view"),{attributes:true,attributeFilter:["class","hidden","style"]});
   if(typeof IntersectionObserver==='function')new IntersectionObserver(entries=>{mapOnScreen=entries[entries.length-1].isIntersecting;syncVisibility()}).observe(map);
-  if(typeof ResizeObserver==='function')new ResizeObserver(()=>{fitStatusLabels();fitBubble()}).observe(map);
-  document.fonts?.ready.then(()=>{fitStatusLabels();fitBubble()});
+  if(typeof ResizeObserver==='function')new ResizeObserver(()=>{fitStatusLabels(true);fitBubble()}).observe(map);
+  document.fonts?.ready.then(()=>{fitStatusLabels(true);fitBubble()});
   updateBuilding(true);syncVisibility();
   function changeOne(){officePresence.read();if(sceneVisible()&&!meeting)updateBuilding()}
   function homeAll(){updateBuilding(true)}
@@ -6333,6 +6369,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   // One existing 100ms movement clock. Sample the reserved route at wall time;
   // persistent actor left/top remain the canonical coordinates for all readers.
   setInterval(()=>{affinity.flush();const now=Date.now();if(!sceneActive||document.hidden)return;
+    visibleMemo={value:viewVisible()};try{
     if(building.scheduler&&!meeting&&now-lastProjection>=200){lastProjection=now;updateBuilding(false,false)}
     updateResidents(new Date(now));
     for(const actor of actors.values()){
@@ -6365,6 +6402,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     updateAtmosphere(now,true);
     updateShow(now);
     map.officeMascotMotion?.({now,reduced,visible:true,actors});
+    }finally{visibleMemo=null}
   },100);
   setInterval(changeOne,4200);
 })();
