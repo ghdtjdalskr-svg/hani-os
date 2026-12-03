@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.352",
+      "date": "2026-12-04",
+      "status": "released",
+      "title": "주말 아이들 라운지 나들이",
+      "category": "하니 그룹",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.352 주말 아이들 라운지 나들이"
+      }
+    },
+    {
       "id": "v2.9.351",
       "date": "2026-12-04",
       "status": "released",

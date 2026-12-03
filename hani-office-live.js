@@ -4042,14 +4042,20 @@
   // Weekend 09-19: two animals per 2h block (unchanged). 12/3 회장님: on weekday evenings (18-21) one
   // department mascot per hour drops by the 5F kids·pet lounge, and the weekday after-school visitor
   // slips off from the 4F to the play corner once (15 minutes between 18:40 and 20:20). Display only.
+  // 12/4 회장님: on weekends each sibling sometimes plays in the lounge on their own (20 minutes,
+  // once between 10:30 and 12:00, and on about two of three days again between 14:00 and 16:00).
+  // 수연 uses play spot a and 수현 play spot b, so both can be there together.
+  const kidWeekendTrips=(day,id)=>{const am=37800+residentSeed(day+'|kids-weekend-am|'+id)%5400;return residentSeed(day+'|kids-weekend-pm|'+id)%3?[am,50400+residentSeed(day+'|kids-weekend-pm-at|'+id)%7200]:[am]};
   const loungeMascots=Object.freeze(['companion-frog','companion-penguin','companion-otter','companion-chick','companion-fox']);
   function creativePetState(person,now,reduced,occupied,kidFrom=null){
     if(!scheduler||!floorRegistry.hasFloor('creative'))return null;
     const date=koreaTime(now),weekday=date.getUTCDay(),weekend=weekday===0||weekday===6,seconds=date.getUTCHours()*3600+date.getUTCMinutes()*60+date.getUTCSeconds()+date.getUTCMilliseconds()/1000;
     const day=date.toISOString().slice(0,10);let homeFloor,target,start,stay=1200;
     if(kidFrom){
-      if(weekend)return null;
-      homeFloor=kidFrom;target='lounge_kids_play_a';start=67200+residentSeed(day+'|kids-lounge')%6000;stay=900;
+      if(weekend){
+        start=kidWeekendTrips(day,person.id).find(t=>seconds>=t&&seconds<t+1800);if(start==null)return null;
+        homeFloor=kidFrom;target=person.id==='kid-suhyeon'?'lounge_kids_play_b':'lounge_kids_play_a';stay=1200;
+      }else{homeFloor=kidFrom;target='lounge_kids_play_a';start=67200+residentSeed(day+'|kids-lounge')%6000;stay=900;}
     }else if(weekend){
       if(seconds<32400||seconds>=68400)return null;
       const ids=['pet-cat','pet-dog','pet-rabbit','pet-bori','companion-frog','companion-penguin','companion-otter','companion-chick','companion-fox'];
@@ -4088,7 +4094,7 @@
     // Reserve the chairman's companions first, then place department pets safely.
     for(const person of companionPeople.filter(follows).concat(companionPeople.filter(p=>!follows(p)))){
       const follow=follows(person);
-      if(person.kid&&person.id===visitor){const lounge=creativePetState(person,now,reduced,people.concat(states),'4f');if(lounge){if(!lounge.walking)lounge.scene={key:lounge.loungeDay+'|kids-lounge|'+person.id,line:person.id==='kid-suyeon'?'보리야! 나랑 같이 놀자!':'…동물들 보러 온 거 아니야. 여기가 조용해서.',patrol:true,notBefore:lounge.loungeArrive+3000};states.push(lounge);continue}}
+      if(person.kid&&(weekend||person.id===visitor)){const lounge=creativePetState(person,now,reduced,people.concat(states),'4f');if(lounge){if(!lounge.walking)lounge.scene={key:lounge.loungeDay+'|kids-lounge|'+person.id+'|'+Math.round(lounge.loungeArrive/60000),line:person.id==='kid-suyeon'?'보리야! 나랑 같이 놀자!':'…동물들 보러 온 거 아니야. 여기가 조용해서.',patrol:true,notBefore:lounge.loungeArrive+3000};states.push(lounge);continue}}
       if(person.kid&&!weekend&&person.id!==visitor||follow&&(!chair||!center?.every(Number.isFinite)))continue;
       const seed=residentSeed(day+'|'+person.id),rhythm=residentRhythm(person.id,day,seconds),free=(floor,v)=>!people.concat(states).some(p=>{const at=p.position||[p.seat?.x,p.seat?.y];return p.floor===floor&&at.every(Number.isFinite)&&(Math.hypot((v[0]-at[0])*art.width/100,(v[1]-at[1])*art.height/100)<(p.id==='seongmin'?80:p.resident||p.pet?96:person.kid?90:70)||p.id==='pet-bori'&&p.stroll?.stops?.some((id,i,ids)=>{const a=residentSpot(id),b=residentSpot(ids[(i+1)%ids.length]),x=(v[0]-a.visual[0])*art.width/100,y=(v[1]-a.visual[1])*art.height/100,dx=(b.visual[0]-a.visual[0])*art.width/100,dy=(b.visual[1]-a.visual[1])*art.height/100,t=Math.max(0,Math.min(1,(x*dx+y*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-t*dx,y-t*dy)<108}))});
       let floor,position,point=[500,330],walking=false,facing='left',pose='standing',motion;
