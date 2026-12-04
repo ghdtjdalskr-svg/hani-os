@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.354",
+      "date": "2026-12-04",
+      "status": "released",
+      "title": "치비 3차 · 빈 화면 친구들",
+      "category": "화면·디자인",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.354 치비 3차 · 빈 화면 친구들"
+      }
+    },
+    {
       "id": "v2.9.353",
       "date": "2026-12-04",
       "status": "released",
