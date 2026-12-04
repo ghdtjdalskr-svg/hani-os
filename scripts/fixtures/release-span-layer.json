@@ -3,7 +3,7 @@
  "layer": "release-span",
  "pins": "3505822d25ea6542a040a9f95ffd55b062876ec2",
  "base": "cb393fb03f5110e7c51e6f318c888719ed6a0b15",
- "release": "2ad69468ac11dc5822c59b3b29a7fcab8aa85220",
+ "release": "e325d59797de74b8e685dad5ddaae166a02f61df",
  "files": {
   ".github/workflows/hani-dev-center-gate.yml": {
    "afterSha256": "e030af3ca69992ccda22aa15384c2e6c7cefb42df217e836cb03e910f1e4d261",
@@ -22,7 +22,7 @@
    "beforeSha256": "bf20bb9b1f50a6df87dea7ec0276b1c1d5d81e22d25bffd8f002fc3b9645a60c"
   },
   "assets/data/hani-history-releases-v1.json": {
-   "afterSha256": "82e8beb040a20a541ad52250fc2359aca853f266033d25ad3766afb14a1bd46e",
+   "afterSha256": "a9b0314ae8fe5f7515e3aa181dc1b44cac1eccfdecfe2e39688835f20bc8aa2e",
    "beforeSha256": "c717f5b6f185f498ac6087613fe9639e3f40ab12ac2f7090cfb74bb20d772853"
   },
   "assets/office-companions/companions-v1.webp": {
@@ -246,7 +246,7 @@
    "beforeSha256": "93790e91766e2395c718bf25c82211e35c866205104cd98053d99b812caa5741"
   },
   "hani-design-system.css": {
-   "afterSha256": "73dd603ffee4d9d056f0789dc699b5df0b99c933c190aa2ce5f75b1188dfe4d3",
+   "afterSha256": "e31758006fca6c5ea70f12fa4fb1652b93036f9215415c02cc82c90e9f1b7237",
    "beforeSha256": "41d37e4605ec99c9b811603a577f08a34ee296e80ebcd5235b2a80f403e4d0ef"
   },
   "hani-development-history-v1.js": {
@@ -258,7 +258,7 @@
    "beforeSha256": "69c36af964e17ed3b1ddcd7351772b9cce5e47e0b66fae964b45ebcc47e792a8"
   },
   "hani-main.js": {
-   "afterSha256": "602346194ccc356c2eef7d0664c8cd95ede7e723fab0c49dc981d01d1a3ae356",
+   "afterSha256": "4f71200c2c6ddcece80b3b7523671a052ab728f04b2b8bd42a0be34558fcece0",
    "beforeSha256": "9d4db7e6023199d8bd8859a3b17d3dba6fca9c952f5c4fb50ed029706f29f853"
   },
   "hani-newsroom-4cut.js": {
@@ -270,19 +270,23 @@
    "beforeSha256": "011726cf70e01f363b113185b774d230f35be760bb93ea0427ab52f9784f9cc9"
   },
   "hani-office-live.js": {
-   "afterSha256": "ecc42b135f86b755e1fb38a53d3a963d68af318d956beb1742a4e04249a2fb80",
+   "afterSha256": "12e04a54d0ddda1355643074dc20544b635584ef731103fb824d4c09c34674d7",
    "beforeSha256": "5199152c265f66000c020b99ae0c1db664b2929e8965238176540e631f57bdac"
   },
   "hani-organization-hub.js": {
    "afterSha256": "df6555db6c5490a0239fde7c4a06bb1d0e48a55ab70618a428618d9070c57926",
    "beforeSha256": "fce2e2d1284a2511a286c393130f379214cb19c5ab741d96f7119fa1e8dc7fdf"
   },
+  "hani-procrastination-board.js": {
+   "afterSha256": "6433ff4f72f11a7ef01592d505e9e5a21bf6a7577dfb9e946916b5d7f54d560f",
+   "beforeSha256": "e7fa2f04eb73b8aa9f46e1b82d1fc6c7a63c169b9a854f7a13141747ca0526bd"
+  },
   "hani-ui-v02992.js": {
    "afterSha256": "4cd9537d65c4eff56c6db0bd35ea83083f900a2504a3325adf71209a3f07e6a7",
    "beforeSha256": "cd11482ba9f08427ce1a23678f93f92d515db3bddc5a12798e76b311d311eb62"
   },
   "index.html": {
-   "afterSha256": "ef9e653759f0833c950aa015c19138106ed741e6cb6208551f3841aba21fddb0",
+   "afterSha256": "9267534107a0bf77932d4f5212cf247e2a676c8e3d39200ab11ed4b633c409fd",
    "beforeSha256": "8a4c2a3483f5f1c9ff2eb48f822867cffbf6fb740523bc386ba4a5b8410fa0e3"
   },
   "scripts/check-organization-hub.mjs": {
@@ -436,11 +440,13 @@
   "scripts/hani-content-gate.mjs": "ca8ba2ad4af6da948a1450ace266da1768a843ef14ba7f5bb5132736a30399e8",
   "scripts/hani-content-gate.test.mjs": "4904ea2193295244ed00084102e2e72df6b26ee182c8331e3d7023614690bd35",
   "scripts/hani-content-loader.test.mjs": "8158648e7c54c3bf0f95e8e5116505b9f4106259db99027f3d252df4afa94b43",
+  "scripts/hani-kids-weekend-lounge.test.mjs": "819d70be2f51821f66a91db8ad524d5d50f4f9bee5c5a400118ba770dc7ff8f3",
   "scripts/hani-notion-card.test.mjs": "64b4adb82f51b331eb292c3a275ab062b0f84ce963d6727c38ad16adac04f68a",
   "scripts/hani-npc-5f.test.mjs": "7e3dd4e82e270c48c9993394863aa17bcd6a09ad36d1a81cc09aeb0e1e3f9a20",
   "scripts/hani-office-calm.test.mjs": "93477caf4e132fb40b63b25ab7d90b51b69aa2dd0816dce7f676a4443451c24d",
   "scripts/hani-test-current-files.mjs": "809c87db6b86afbda2cb415f02dc7bee7f00a479b5c61b5be48eee67fbfc939a",
   "scripts/hani-text-diet-1a.test.mjs": "e87be908e8d553852a0c399af5e76c9ea6ff0ecefd32d00b1773d8b84d80324d",
+  "scripts/hani-text-diet-1c.test.mjs": "3492e1fa6a9c8975a2aaa2a827c97235f3458fa84f5089c5997789bc767973ac",
   "scripts/hani-weekly-board.test.mjs": "64a9d1ed19e0c4693d8c64a1612945932573aaadc9cd3f79122298b1b31932c5"
  },
  "removed": {
