@@ -5611,8 +5611,8 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     for(const entry of liveProps)entry.prop.hidden=!isFloor||entry.floor!==floor.id||(entry.nightOnly&&background!==floor.nightBackground)||(!!entry.event&&!activeEvents.has(entry.event));
   }
   let activeFloor=building.floorRegistry.defaultFloorId,floorSnapshot=null,layoutKey="",backgroundToken=0,returnFloor=building.floorRegistry.defaultFloorId,displayedFloor=null;
-  floorLabel.className="hani-building-floor-label";overflowChip.className="hani-building-overflow";const caption=document.createElement('div');caption.className='hani-building-floor-caption';const presenceNote=document.createElement('small');presenceNote.className='hani-building-presence-note';presenceNote.setAttribute('role','status');presenceNote.hidden=true;caption.append(floorLabel,overflowChip,presenceNote);root.querySelector('.hani-office-scroll').after(caption);
-  const dramaCaption=document.createElement('small'),dramaTitle=document.createElement('b'),dramaSummary=document.createElement('span');dramaCaption.className='hani-building-drama-caption';dramaCaption.hidden=true;dramaCaption.append(dramaTitle,dramaSummary);caption.append(dramaCaption);const nowLine=document.createElement('small');nowLine.className='hani-building-now-line';nowLine.hidden=true;caption.insertBefore(nowLine,presenceNote);let tapCatalogStarted=false;
+  floorLabel.className="hani-building-floor-label";overflowChip.className="hani-building-overflow";const caption=document.createElement('div');caption.className='hani-building-floor-caption';const presenceNote=document.createElement('small');presenceNote.className='hani-building-presence-note';presenceNote.setAttribute('role','status');presenceNote.hidden=true;const nowLine=document.createElement('small');nowLine.className='hani-building-now-line';nowLine.hidden=true;caption.append(floorLabel,overflowChip,nowLine,presenceNote);root.querySelector('.hani-office-scroll').after(caption);
+  const dramaCaption=document.createElement('small'),dramaTitle=document.createElement('b'),dramaSummary=document.createElement('span');dramaCaption.className='hani-building-drama-caption';dramaCaption.hidden=true;dramaCaption.append(dramaTitle,dramaSummary);caption.append(dramaCaption);let tapCatalogStarted=false;
   // View-only snack overlay. The table is the sole copy-edit point (up to 3 lines per staff id).
   const snackLines={
     hyejin:["회장님, 간식 감사합니다!","잠깐 수첩 덮고 맛있게 먹을게요.","가은님 몫도 살짝 나눠뒀어요."],
@@ -6079,14 +6079,14 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   }
   // Office idea ① (12/4): one read-only line for the shown floor, built from the snapshot already in hand.
   // Visitors from other floors first, then staff doing something other than plain desk work; at most two names.
-  const nowGeneric=new Set(['업무 이어가는 중','이동 중','근무 중','휴식 중','대기 중','야근 중','회의 중','']);
+  const nowGeneric=new Set(['업무 이어가는 중','근무 중','휴식 중','대기 중','야근 중','회의 중','']);
   function floorNowText(floor,entries){
     const staff=entries.filter(p=>p&&p.id&&p.id!=='seongmin'&&!p.visitor&&!/^(pet|kid|companion|npc)-/.test(p.id)&&actors.get(p.id)?.dataset.name);
     if(!staff.length)return '조용한 시간이에요';
     // Same short words as the map's status pill (labels.short over actor.dataset.line, set just above in this pass).
     const label=p=>{const a=actors.get(p.id);return p.walking||a.officeTravel?'이동 중':String(HaniBuildingScene.labels.short(a.dataset.line||'',new Set(),a.dataset.status,false)||'').trim()};
     const guest=p=>p.home&&p.home!==floor.id;
-    const notable=staff.filter(p=>guest(p)||!p.plain&&!nowGeneric.has(label(p))).sort((a,b)=>Number(guest(b))-Number(guest(a))||String(a.id).localeCompare(String(b.id)));
+    const notable=staff.filter(p=>guest(p)||(!p.plain||label(p)==='이동 중')&&!nowGeneric.has(label(p))).sort((a,b)=>Number(guest(b))-Number(guest(a))||String(a.id).localeCompare(String(b.id)));
     if(!notable.length)return staff.length===1?actors.get(staff[0].id).dataset.name+' 혼자 집중하는 중':'모두 자리에서 일하는 중';
     // Same doing -> one group ("서윤·유리 이야기 나누는 중"); at most two groups and two names per group.
     const groups=new Map();for(const p of notable){const what=guest(p)&&nowGeneric.has(label(p))?'놀러 옴':label(p);if(!groups.has(what))groups.set(what,[]);groups.get(what).push(actors.get(p.id).dataset.name)}

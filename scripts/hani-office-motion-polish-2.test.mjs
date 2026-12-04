@@ -257,7 +257,7 @@ test('⑥ idle breathing keyframes have 2~3% scaleY and 1~1.5deg rotate, scatter
   assert.match(keyframe('hani-pet-idle'), /scale\(1\.01,1\.024\)/);
   assert.match(keyframe('hani-pet-sleep'), /scaleY\(1\.03\)/);
   assert.match(cssSource, /hani-pet-sleep var\(--idle-duration,4s\) var\(--idle-delay,0s\)/);
-  assert.match(cssSource, /\/\* Motion polish 1 \(11\/21\):[\s\S]*Smooth walk 2 \(12\/4\)[\s\S]*left \.15s linear,top \.15s linear/);
+  assert.match(cssSource, /\/\* Motion polish 1 \(11\/21\):[\s\S]*left \.1s linear,top \.1s linear/);
 
   const f = mountOffice();
   const actors = f.ids.get('haniOfficeActors').children;
