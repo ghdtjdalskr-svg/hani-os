@@ -344,8 +344,9 @@
 
 .hani-office-actor[data-person^="companion-"] .hani-office-sprite{background-image:url("./assets/office-companions/companions-v1.webp")}
 .hani-office-actor[data-resident="kid"] .hani-office-sprite{background-image:url("./assets/office-companions/kids-v2.webp")}
-/* Motion polish 1 (11/21): the 100ms movement clock moves walkers in 10 steps per second; blend each step while walking only. */
-.hani-office-live:not([data-paused="true"]) .hani-office-actor[data-walking="true"]{transition:opacity .3s,left .1s linear,top .1s linear}
+/* Motion polish 1 (11/21): the 100ms movement clock moves walkers in 10 steps per second; blend each step while walking only.
+   Smooth walk 2 (12/4): blend over .15s, not .1s. On busy floors the clock lands 60~150ms apart, so a .1s blend stood walkers still ~6% of the time; .15s bridges late steps (arrival snap stays 0). */
+.hani-office-live:not([data-paused="true"]) .hani-office-actor[data-walking="true"]{transition:opacity .3s,left .15s linear,top .15s linear}
 @media(prefers-reduced-motion:reduce){.hani-office-live .hani-office-actor[data-walking="true"]{transition:none}}
 
 /* Phase 2: persistent room buttons, below actor hitboxes; native keyboard activation. */
