@@ -12,8 +12,22 @@
   const relationNickname=(from,to)=>{const r=relation(from,to);return r?.nicknames?.[r.a===from?"a_to_b":"b_to_a"]||""};
   const posts=()=>state.boardPosts||[],comments=()=>state.boardComments||[];
   const published=p=>!p.pending&&!p.draft&&!p.boardMeta&&!p.disposition;
-  const visibleComments=()=>comments().filter(c=>!c.pending&&!c.draft&&!c.disposition)
+  const visibleCommentRows=()=>comments().filter(c=>!c.pending&&!c.draft&&!c.disposition)
     .map(queenCommentProjection).filter(Boolean);
+  // Read-only per-render memo: one render pass reuses the visible list and a postId index,
+  // rebuilt if the stored arrays are replaced; outside render() nothing is cached.
+  let commentMemo=null,commentMemoDepth=0;
+  const visibleComments=()=>{
+    if(!commentMemoDepth)return visibleCommentRows();
+    const c=comments(),p=posts();
+    if(!commentMemo||commentMemo.c!==c||commentMemo.p!==p){
+      const list=visibleCommentRows(),by=new Map();
+      for(const row of list){const group=by.get(row.postId);if(group)group.push(row);else by.set(row.postId,[row])}
+      commentMemo={c,p,list,by};
+    }
+    return commentMemo.list;
+  };
+  const commentsOf=id=>{const list=visibleComments();return commentMemoDepth?(commentMemo.by.get(id)||[]):list.filter(c=>c.postId===id)};
   const count=v=>typeof v==="number"&&Number.isFinite(v)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.floor(v))):0;
   // Read projections only: loading never rewrites legacy or unknown fields.
   const postFields=r=>({...r,views:count(r.views),likes:count(r.likes),likedByOwner:r.likedByOwner===true});
@@ -21,7 +35,7 @@
   function boardReaders(post,now=Date.now()){
     const created=Date.parse(post.createdAt),age=Number.isFinite(created)?Math.max(0,Math.round((Date.parse(dayKey(now))-Date.parse(dayKey(created)))/86400000)):0;
     const probability=age<=2 ? .4+.15*age : Math.min(.9,.7+.04*(age-2));
-    const participants=new Set([post.authorId,...visibleComments().filter(c=>c.postId===post.id).map(c=>c.authorId)]);
+    const participants=new Set([post.authorId,...commentsOf(post.id).map(c=>c.authorId)]);
     // Anonymous reaction counts cannot identify staff. Use identities only when supplied.
     for(const reaction of Object.values(post.reactions||{})){
       if(reaction?.authorId)participants.add(reaction.authorId);
@@ -31,7 +45,7 @@
     return [...members.values()].filter(p=>participants.has(p.id)||hash(JSON.stringify([post.id,p.id,"read"])) / 4294967296<probability);
   }
   function boardSupporters(post,now=Date.now()){
-    const positive=new Set(visibleComments().filter(c=>c.postId===post.id&&
+    const positive=new Set(commentsOf(post.id).filter(c=>
       !/동의하지|좋지 않|좋아하지|축하.*못|응원.*못|추천하지|반대/.test(c.body||"")&&
       (["agree","cheer"].includes(c.intent)||/공감|동의|축하|응원|좋아요|좋네요|좋아 보여|멋져|멋지|잘하셨|수고하셨|박수|고마워|감사/.test(c.body||""))).map(c=>c.authorId));
     const celebrated=post.authorId===actor()||!!post.sourceEventId||/축하|달성|완독|완료/.test(post.title||"");
@@ -41,7 +55,7 @@
   // Staff may reread a post: commenters come back once, and older posts collect a few repeat reads.
   function staffReads(post,now=Date.now()){
     const created=Date.parse(post.createdAt),age=Number.isFinite(created)?Math.max(0,Math.round((Date.parse(dayKey(now))-Date.parse(dayKey(created)))/86400000)):0;
-    const talkers=new Set(visibleComments().filter(c=>c.postId===post.id).map(c=>c.authorId));
+    const talkers=new Set(commentsOf(post.id).map(c=>c.authorId));
     return boardReaders(post,now).reduce((sum,p)=>{const r=hash(JSON.stringify([post.id,p.id,"again"]))/4294967296;return sum+1+(talkers.has(p.id)?1:0)+(r<Math.min(.5,.15+.05*age)?1:0)+(r<Math.min(.2,.03*age)?1:0)},0);
   }
   function displayViews(post,now=Date.now()){
@@ -337,6 +351,10 @@
       (allowReply?'<button class="btn sm" type="button" data-board-reply="'+escape(c.id)+'"'+(!canWrite()?' disabled':'')+'>답글</button>':"")+'</article>';
   }
   function render(){
+    commentMemoDepth++;
+    try{return renderPass()}finally{if(!--commentMemoDepth)commentMemo=null}
+  }
+  function renderPass(){
     if(!root)return;
     const now=Date.now(),writable=canWrite(),notice=get("syncNotice");
     if(notice){if(writable&&!notice.hidden)status("");notice.hidden=writable}
@@ -365,7 +383,7 @@
     get("replyContext").textContent=replyTo?author(comments().find(c=>c.id===replyTo)?.authorId)+"에게 답글":"";
     if(!post){html("article","");html("comments","");return}
     html("article",'<span class="pill">'+escape(post.category)+'</span>'+(post.pinned?' <span class="board-notice">공지</span>':"")+'<h3 tabindex="-1" data-board-heading>'+escape(displayText(post,post.title))+'</h3><div class="board-detail-meta">'+authorCard(post.authorId,40)+'<span class="sub">'+stamp(post)+' · <span title="'+escape(countTitle(post,"views",now))+'">조회 '+displayViews(post,now)+'</span> · <span title="'+escape(countTitle(post,"likes",now))+'">추천 '+displayLikes(post,now)+'</span>'+'</span>'+newBadge(post)+'</div><p class="board-body">'+escape(displayText(post,post.body))+'</p>'+interactiveMarkup(post,writable&&!post.queenResult)+'<button class="btn" type="button" data-board-like="'+escape(post.id)+'" aria-pressed="'+post.likedByOwner+'"'+(!writable||post.queenResult?' disabled':'')+' title="'+escape(countTitle(post,"likes",now))+'">👍 추천 '+displayLikes(post,now)+'</button>'+actions(post,"post"));
-    const thread=visibleComments().filter(c=>c.postId===post.id).map(commentFields).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));
+    const thread=commentsOf(post.id).map(commentFields).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));
     html("comments",(orderedComments(thread).map(({comment,nested})=>commentMarkup(comment,nested,!comment.parentId)).join("")||'<p class="empty">첫 댓글을 남겨 주세요.</p>')+queenRivalryMarkup(post));
   }
 
@@ -856,7 +874,7 @@
     const marked=mode==="thread"?posts().map(p=>p.id===post.id?{...p,aiThreadRequested:true}:p):posts();
     const quota={owner,day:dayKey(now),count:loungeQuota(now)+1};
     if(!persist(settingsRow({loungeAI:quota},marked,now),comments())){releaseLoungeRequest(requestKey);return false}
-    const history=visibleComments().filter(c=>c.postId===post.id).slice(-60);
+    const history=commentsOf(post.id).slice(-60);
     const body={mode,post:{id:post.id,title:post.title,body:post.body,authorId:post.authorId,category:post.category,createdAt:post.createdAt},
       comments:history.map(c=>({id:c.id,authorId:c.authorId,body:c.body,parentId:c.parentId||""})),staff,limit:mode==="thread"?4:2,
       ...(mode==="reply"?{chairmanComment:{id:source.id,authorId:source.authorId,body:source.body,parentId:source.parentId||""}}:{})};
@@ -908,7 +926,7 @@
   }
   const postDrafts=()=>posts().filter(p=>p.draft&&!p.pending&&!p.boardMeta&&!p.disposition);
   const replyDrafts=()=>comments().filter(c=>c.draft&&!c.disposition&&posts().some(p=>p.id===c.postId&&published(p)));
-  const unreadCount=p=>visibleComments().filter(c=>c.postId===p.id&&c.generated&&new Date(c.arrivedAt||c.createdAt).getTime()>new Date(p.seenStaffAt||0).getTime()).length;
+  const unreadCount=p=>commentsOf(p.id).filter(c=>c.generated&&new Date(c.arrivedAt||c.createdAt).getTime()>new Date(p.seenStaffAt||0).getTime()).length;
   const newBadge=p=>unreadCount(p)?'<span class="board-new">새 댓글 '+unreadCount(p)+'</span>':"";
   const seasonFor=now=>["winter","winter","spring","spring","spring","summer","summer","summer","autumn","autumn","autumn","winter"][new Date(now+9*3600000).getUTCMonth()];
   function pageOwner(page){

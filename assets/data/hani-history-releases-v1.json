@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.355",
+      "date": "2026-12-04",
+      "status": "released",
+      "title": "라운지 속도 개선",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.355 라운지 속도 개선"
+      }
+    },
+    {
       "id": "v2.9.354",
       "date": "2026-12-04",
       "status": "released",
