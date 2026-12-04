@@ -60,7 +60,7 @@ test('Target 1: home certificate card renders 30-day SVG ring, big D-N, date chi
   assert.match(slot.innerHTML, /class="ds-dday-hero">D-Day</);
   assert.match(slot.innerHTML, /class="ds-dday-hero">D-23</);
   assert.match(slot.innerHTML, /class="ds-chip">2026-11-03</);
-  assert.match(slot.innerHTML, /hsj-p-hina-cheer/);
+  assert.match(slot.innerHTML, /hsj-p-hina-fighting/);
   assert.match(slot.innerHTML, /data-hani-care-view="certificate"/);
   assert.deepEqual(writes, []);
 });
