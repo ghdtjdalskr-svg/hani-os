@@ -120,3 +120,13 @@
 .hani-birthday-portraits{display:flex;gap:4px;flex-wrap:wrap;max-width:100%}
 .hani-birthday-person{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--surface-raised,var(--ds-paper)) center/cover no-repeat;color:var(--text);border:1px solid var(--border-strong,var(--ds-line))}
 .hani-birthday-person[hidden]{display:none!important}
+/* Chibi pack 4: one transparent 4x2 sheet (left 2x2 D-1..D-4, right 2x2 D-5..D-7) to stay inside the 200-file package limit. */
+.hani-chibi-note .hsj-p-hina-fighting,.hani-chibi-note .hsj-p-naeun-wellness,.hani-chibi-note .hsj-p-sua-checklist,.hani-chibi-note .hsj-p-yuna-receipt,.hani-chibi-note .hsj-p-daon-inspect,.hani-chibi-note .hsj-p-haru-wishlist,.hani-chibi-note .hsj-p-hina-stamp{background-image:url("./assets/street-journal/chibi-sheet-pack4.webp");background-size:400% 200%}
+.hani-chibi-note .hsj-p-hina-fighting{background-position:0% 0%}
+.hani-chibi-note .hsj-p-naeun-wellness{background-position:33.333% 0%}
+.hani-chibi-note .hsj-p-sua-checklist{background-position:0% 100%}
+.hani-chibi-note .hsj-p-yuna-receipt{background-position:33.333% 100%}
+.hani-chibi-note .hsj-p-daon-inspect{background-position:66.667% 0%}
+.hani-chibi-note .hsj-p-haru-wishlist{background-position:100% 0%}
+.hani-chibi-note .hsj-p-hina-stamp{background-position:66.667% 100%}
+#assetCaptureChibiNote{margin:0;flex:0 0 auto;justify-content:center}
