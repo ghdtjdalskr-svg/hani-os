@@ -130,29 +130,29 @@ function harness() {
   };
 }
 
-test('Chibi pack 4 CSS defines all 7 scene positions on v4/v5 2x2 sheets and valid WebP files exist in closure', async () => {
+test('Chibi pack 4 CSS defines all 7 scene positions on one 4x2 sheet and the valid WebP is the only new closure file', async () => {
   assert.match(css, /\/\* Chibi pack 4:/);
-  const v4 = [['hina-fighting', '0% 0%'], ['naeun-wellness', '100% 0%'], ['sua-checklist', '0% 100%'], ['yuna-receipt', '100% 100%']];
-  const v5 = [['daon-inspect', '0% 0%'], ['haru-wishlist', '100% 0%'], ['hina-stamp', '0% 100%']];
-  for (const [pose, xy] of [...v4, ...v5]) {
+  const poses = [['hina-fighting', '0% 0%'], ['naeun-wellness', '33.333% 0%'], ['sua-checklist', '0% 100%'], ['yuna-receipt', '33.333% 100%'],
+    ['daon-inspect', '66.667% 0%'], ['haru-wishlist', '100% 0%'], ['hina-stamp', '66.667% 100%']];
+  for (const [pose, xy] of poses) {
     assert.ok(css.includes(`.hani-chibi-note .hsj-p-${pose}{background-position:${xy}}`), `missing CSS position for ${pose}`);
+    assert.match(css, new RegExp(`\\.hani-chibi-note \\.hsj-p-${pose}[,{][^\\n]*chibi-sheet-pack4\\.webp"\\);background-size:400% 200%`));
   }
-  assert.match(css, /\.hani-chibi-note \.hsj-p-hina-fighting[^\n]+chibi-sheet-v4\.webp"\);background-size:200% 200%/);
-  assert.match(css, /\.hani-chibi-note \.hsj-p-daon-inspect[^\n]+chibi-sheet-v5\.webp"\);background-size:200% 200%/);
+  assert.doesNotMatch(css, /chibi-sheet-v[45]\.webp/);
 
-  for (const sheet of ['assets/street-journal/chibi-sheet-v4.webp', 'assets/street-journal/chibi-sheet-v5.webp']) {
-    const b = readBin(sheet);
-    assert.equal(b.toString('ascii', 0, 4), 'RIFF');
-    assert.equal(b.toString('ascii', 8, 12), 'WEBP');
-    assert.equal(b.readUIntLE(24, 3) + 1, 1024);
-    assert.equal(b.readUIntLE(27, 3) + 1, 1024);
-    assert.ok(b.includes(Buffer.from('ALPH')));
-    assert.ok(b.length >= 120 * 1024 && b.length <= 240 * 1024);
-  }
+  const b = readBin('assets/street-journal/chibi-sheet-pack4.webp');
+  assert.equal(b.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(b.toString('ascii', 8, 12), 'WEBP');
+  assert.equal(b.readUIntLE(24, 3) + 1, 1024);
+  assert.equal(b.readUIntLE(27, 3) + 1, 512);
+  assert.ok(b.includes(Buffer.from('ALPH')));
+  assert.ok(b.length >= 60 * 1024 && b.length <= 160 * 1024);
+
   const closure = await resolveRuntimeClosure({ exists: f => fs.existsSync(new URL(f, root)), read });
   assert.deepEqual(closure.missing, []);
-  assert.ok(closure.files.includes('assets/street-journal/chibi-sheet-v4.webp'));
-  assert.ok(closure.files.includes('assets/street-journal/chibi-sheet-v5.webp'));
+  assert.ok(!closure.files.some(f => /chibi-sheet-v[45]\.webp$/.test(f)));
+  assert.ok(closure.files.length <= 200, String(closure.files.length));
+  assert.ok(closure.files.includes('assets/street-journal/chibi-sheet-pack4.webp'));
 });
 
 test('D-1: home certificate card uses hsj-p-hina-fighting and #certificate shows single empty slot only when empty', () => {
