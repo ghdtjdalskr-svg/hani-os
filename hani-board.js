@@ -1908,7 +1908,7 @@
   // Only list/detail reads include these results. Persistence owners still read posts().
   const displayPosts=(now=Date.now())=>[...posts(),...queenResultThreads(now)];
   const fixedQueenResults=Object.freeze({'2026-10':'seoyun'});
-  const queenImages=Object.freeze({'2026-10':'./assets/queen/2026-10.webp'});
+  const queenImages=Object.freeze({'2026-10':'./assets/queen/2026-10.webp','2026-11':'./assets/queen/2026-11.webp'});
   function queenWinner(now=Date.now()){
     const month=dayKey(now).slice(0,7),previous=new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5))-2,1)).toISOString().slice(0,7);
     const source=posts().filter(published).find(p=>queenMonth(p)===previous&&Date.parse(p.createdAt)<=now);
