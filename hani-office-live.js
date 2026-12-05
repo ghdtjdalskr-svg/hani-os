@@ -5596,7 +5596,10 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       ['xmas-snow','event-window','1f',1580,230,160,204,'center',false],
       ['xmas-wreath','event-wall','1f',832,196,76,76,'center',false],
       ['xmas-gifts','event-floor','1f',520,443,48,36,'bottom-center',false],
-      ['xmas-lights','event-wide','5f',1344,565,384,64,'bottom-center',true]
+      ['xmas-lights','event-wide','5f',1344,565,384,64,'bottom-center',true],
+      // Office idea ⑤ (12/5): rooftop snowman on open tiles, chalk winter menu over the 1F cafe wall screen.
+      ['xmas-snowman','event-snowman','5f',975,640,96,128,'bottom-center',false],
+      ['xmas-menu','event-menu','1f',1603,615,104,60,'center',false]
     ].map(Object.freeze))})
   ]);
   // Opaque 120x110 patch in the same art coordinates; below props and actors.
