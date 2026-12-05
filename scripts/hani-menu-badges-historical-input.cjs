@@ -9,8 +9,8 @@ const outerFiles=new Map([
  ['scripts/hani-release-span-preload.cjs','c33a0cb89f4fee2ad76c5b3fffffcd155bca679e575d77c4d74d33da7ae297b6'],
  ['scripts/hani-release-span-reviewed-input.cjs','17ab2adc0bb6b502f4c027d2a87f0f17f03ee60579c541dbf7b38a7a779ba86f'],
  ['scripts/hani-release-span-update.cjs','e9b9d4fff9ac4f194aa45d8a2496613f63da05f3f4f970d8d5988c47fbbb9b14'],
- ['scripts/hani-release-span.test.mjs','b358b35f85117cab2170ee8dde90615e1e3819d81c4c35b79b2b5f8827fd2ee9'],
- ['scripts/fixtures/release-span-layer.json','7440dd6c80f625486d623e1c7276236bc643c7b4b991e1d9f1be1ea31527b093'],
+ ['scripts/hani-release-span.test.mjs','30ab1cb32c7c9c7b2d022994db62bd23f597003af4f8766504b7e1734bcc7476'],
+ ['scripts/fixtures/release-span-layer.json','0c214d0594d76abee6dd290f6175bab7c4ae2ccefbc3bb7d334da50e81b5184e'],
  // release-span outer boundaries end
  // tooling328 outer boundaries
  ['scripts/hani-release-328-source.cjs','1850cc844d6e132f59e425549141201f97ac9a7c2c122ee197323ec6fb77c581'],
