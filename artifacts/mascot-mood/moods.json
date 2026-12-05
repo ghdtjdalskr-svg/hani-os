@@ -1,0 +1,56 @@
+{
+  "companion-frog": [
+    {"mood": "신나요", "emoji": "🐸", "react": "hop", "line": "회장님, 오늘은 아이디어가 폴짝!"},
+    {"mood": "궁금해요", "emoji": "🔍", "react": "lean", "line": "회장님, 오늘 계획은 뭔가요?"},
+    {"mood": "느긋해요", "emoji": "🪷", "react": "wiggle", "line": "회장님, 연못가처럼 평온해요."},
+    {"mood": "기운차요", "emoji": "✨", "react": "stand", "line": "회장님, 첫 안건부터 힘차게 가요!"},
+    {"mood": "뿌듯해요", "emoji": "📝", "react": "nod", "line": "회장님, 전략 메모 다 적었어요!"},
+    {"mood": "나른해요", "emoji": "🌞", "react": "tap", "line": "회장님, 연잎 위 햇살이 따뜻해요."},
+    {"mood": "설레요", "emoji": "🌱", "react": "hop", "line": "회장님, 새 기획이 싹트고 있어요!"}
+  ],
+  "companion-penguin": [
+    {"mood": "든든해요", "emoji": "💻", "react": "stand", "line": "회장님, 오늘도 버그 순찰 중이에요!"},
+    {"mood": "집중해요", "emoji": "🧐", "react": "lean", "line": "회장님, 코드 한 줄씩 보고 있어요."},
+    {"mood": "뿌듯해요", "emoji": "✅", "react": "nod", "line": "회장님, 오늘 테스트도 말끔해요!"},
+    {"mood": "신나요", "emoji": "🐧", "react": "hop", "line": "회장님, 배포 날개 파닥거려요!"},
+    {"mood": "상쾌해요", "emoji": "🧊", "react": "wiggle", "line": "회장님, 서버실 공기가 시원해요!"},
+    {"mood": "부지런해요", "emoji": "🔧", "react": "tap", "line": "회장님, 타닥타닥 작업 시작해요!"},
+    {"mood": "반가워요", "emoji": "👋", "react": "wiggle", "line": "회장님, 3층 개발실에 어서 오세요!"}
+  ],
+  "companion-otter": [
+    {"mood": "반짝여요", "emoji": "🐚", "react": "hop", "line": "회장님, 예쁜 조개 찾았어요!"},
+    {"mood": "출출해요", "emoji": "🍪", "react": "tap", "line": "회장님, 오늘은 간식 뭐 드세요?"},
+    {"mood": "다정해요", "emoji": "🦦", "react": "lean", "line": "회장님, 고객님 이야기도 잘 들어요."},
+    {"mood": "똑똑해요", "emoji": "💡", "react": "nod", "line": "회장님, 좋은 해결책이 떠올랐어요!"},
+    {"mood": "들떠요", "emoji": "🫧", "react": "wiggle", "line": "회장님, 둥실둥실 기분 최고예요!"},
+    {"mood": "포근해요", "emoji": "☕", "react": "lean", "line": "회장님, 따뜻한 차 한 잔 어때요?"},
+    {"mood": "씩씩해요", "emoji": "🤝", "react": "stand", "line": "회장님, 오늘 요청도 거뜬해요!"}
+  ],
+  "companion-chick": [
+    {"mood": "명랑해요", "emoji": "🐥", "react": "hop", "line": "회장님, 오늘도 삐약 신나게 놀아요!"},
+    {"mood": "흥겨워요", "emoji": "🎵", "react": "wiggle", "line": "회장님, 콧노래가 절로 나와요!"},
+    {"mood": "졸려요", "emoji": "😴", "react": "nod", "line": "회장님, 잠깐 꾸벅해도 될까요?"},
+    {"mood": "상큼해요", "emoji": "🌼", "react": "stand", "line": "회장님, 기분 좋은 햇살이에요!"},
+    {"mood": "달콤해요", "emoji": "🍓", "react": "tap", "line": "회장님, 간식 시간이 기다려져요!"},
+    {"mood": "재밌어요", "emoji": "🎬", "react": "hop", "line": "회장님, 오늘은 볼거리 가득해요!"},
+    {"mood": "따뜻해요", "emoji": "🐣", "react": "lean", "line": "회장님, 오늘 하루도 포근해요."}
+  ],
+  "companion-fox": [
+    {"mood": "꼼꼼해요", "emoji": "📒", "react": "lean", "line": "회장님, 오늘 장부도 꼼꼼히 봤어요."},
+    {"mood": "만족해요", "emoji": "🧮", "react": "nod", "line": "회장님, 숫자가 딱 맞아떨어졌어요!"},
+    {"mood": "똑부러져요", "emoji": "🦊", "react": "stand", "line": "회장님, 영수증 정리 끝냈어요!"},
+    {"mood": "호기심", "emoji": "🔎", "react": "tap", "line": "회장님, 이건 어디에 적을까요?"},
+    {"mood": "차분해요", "emoji": "🍵", "react": "lean", "line": "회장님, 차 마시며 계산해 봐요."},
+    {"mood": "산뜻해요", "emoji": "🍀", "react": "wiggle", "line": "회장님, 오늘 기운이 참 좋네요."},
+    {"mood": "기대돼요", "emoji": "🌟", "react": "hop", "line": "회장님, 반짝이는 하루 보내세요!"}
+  ],
+  "companion-sikppang": [
+    {"mood": "행복해요", "emoji": "🐶", "react": "wiggle", "line": "회장님, 오늘도 꼬리가 빙글빙글 멍!"},
+    {"mood": "신나요", "emoji": "🐾", "react": "hop", "line": "회장님, 발바닥이 근질근질해요!"},
+    {"mood": "기다려요", "emoji": "🦴", "react": "stand", "line": "회장님, 간식 시간 언제예요? 멍!"},
+    {"mood": "졸려요", "emoji": "💤", "react": "lean", "line": "회장님, 발치에서 잠깐 쉬어요."},
+    {"mood": "반가워요", "emoji": "💛", "react": "tap", "line": "회장님, 마중 나오길 잘했어요! 멍!"},
+    {"mood": "듬직해요", "emoji": "🏅", "react": "stand", "line": "회장님 곁은 제가 지킬게요, 멍!"},
+    {"mood": "장난꾸러기", "emoji": "🎾", "react": "nod", "line": "회장님, 공 던져 주실 거죠?"}
+  ]
+}
