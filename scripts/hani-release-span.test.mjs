@@ -38,7 +38,7 @@ test('old tests read 328-era files, and a test that asks for current files reads
  assert.equal(read(''),layer.files['index.html'].beforeSha256);
  assert.equal(read('globalThis.HANI_TEST_CURRENT_FILES=true;'),layer.files['index.html'].afterSha256);
  const users=fs.readdirSync(path.join(root,'scripts')).filter(f=>/\.test\.mjs$/.test(f)&&/^import '\.\/hani-test-current-files\.mjs';/m.test(raw('scripts/'+f).toString()));
- assert.deepEqual(users,['hani-npc-5f.test.mjs'],'only tests of newer features may opt out; review every addition');
+ assert.deepEqual(users,['hani-npc-5f.test.mjs','hani-office-walk-nowline.test.mjs'],'only tests of newer features may opt out; review every addition');
 });
 test('an image read as text also gives its 328-era bytes, through all three read calls',current,()=>{
  const f=Object.keys(layer.files).find(x=>x.endsWith('.webp'));assert.ok(f);
