@@ -4096,7 +4096,7 @@
       const follow=follows(person);
       if(person.kid&&(weekend||person.id===visitor)){const lounge=creativePetState(person,now,reduced,people.concat(states),'4f');if(lounge){if(!lounge.walking)lounge.scene={key:lounge.loungeDay+'|kids-lounge|'+person.id+'|'+Math.round(lounge.loungeArrive/60000),line:person.id==='kid-suyeon'?'보리야! 나랑 같이 놀자!':'…동물들 보러 온 거 아니야. 여기가 조용해서.',patrol:true,notBefore:lounge.loungeArrive+3000};states.push(lounge);continue}}
       if(person.kid&&!weekend&&person.id!==visitor||follow&&(!chair||!center?.every(Number.isFinite)))continue;
-      const seed=residentSeed(day+'|'+person.id),rhythm=residentRhythm(person.id,day,seconds),free=(floor,v)=>!people.concat(states).some(p=>{const at=p.position||[p.seat?.x,p.seat?.y];return p.floor===floor&&at.every(Number.isFinite)&&(Math.hypot((v[0]-at[0])*art.width/100,(v[1]-at[1])*art.height/100)<(p.id==='seongmin'?80:p.resident||p.pet?96:person.kid?90:70)||p.id==='pet-bori'&&p.stroll?.stops?.some((id,i,ids)=>{const a=residentSpot(id),b=residentSpot(ids[(i+1)%ids.length]),x=(v[0]-a.visual[0])*art.width/100,y=(v[1]-a.visual[1])*art.height/100,dx=(b.visual[0]-a.visual[0])*art.width/100,dy=(b.visual[1]-a.visual[1])*art.height/100,t=Math.max(0,Math.min(1,(x*dx+y*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-t*dx,y-t*dy)<108}))});
+      const seed=residentSeed(day+'|'+person.id),rhythm=residentRhythm(person.id,day,seconds),free=(floor,v)=>!someOf2(people,states,p=>{const at=p.position||[p.seat?.x,p.seat?.y];return p.floor===floor&&at.every(Number.isFinite)&&(Math.hypot((v[0]-at[0])*art.width/100,(v[1]-at[1])*art.height/100)<(p.id==='seongmin'?80:p.resident||p.pet?96:person.kid?90:70)||p.id==='pet-bori'&&p.stroll?.stops?.some((id,i,ids)=>{const a=residentSpot(id),b=residentSpot(ids[(i+1)%ids.length]),x=(v[0]-a.visual[0])*art.width/100,y=(v[1]-a.visual[1])*art.height/100,dx=(b.visual[0]-a.visual[0])*art.width/100,dy=(b.visual[1]-a.visual[1])*art.height/100,t=Math.max(0,Math.min(1,(x*dx+y*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-t*dx,y-t*dy)<108}))});
       let floor,position,point=[500,330],walking=false,facing='left',pose='standing',motion;
       if(follow){
         floor=chair.floor;facing=chair.facing==='left'?'left':'right';
@@ -4169,7 +4169,7 @@
   function companionActivity(child,chair,people,states,day,seconds,reduced,now){
     const sister=child.id==='kid-suyeon',rhythm=residentRhythm(child.id,day,seconds),kind=(rhythm.beat%6+6)%6,home=child.position.slice(),center=chair.position||[chair.seat?.x,chair.seat?.y],floor=child.floor;
     const at=p=>p.position||[p.seat?.x,p.seat?.y],distance=(a,b)=>Math.hypot((a[0]-b[0])*art.width/100,(a[1]-b[1])*art.height/100);
-    const safe=v=>companionSafe(floor,v,true)&&!people.concat(states).some(p=>p.id!==child.id&&p.floor===floor&&at(p).every(Number.isFinite)&&distance(v,at(p))<(p.id==='seongmin'?80:p.id==='pet-bori'?96:86));
+    const safe=v=>companionSafe(floor,v,true)&&!someOf2(people,states,p=>p.id!==child.id&&p.floor===floor&&at(p).every(Number.isFinite)&&distance(v,at(p))<(p.id==='seongmin'?80:p.id==='pet-bori'?96:86));
     const clear=(a,b)=>{const steps=Math.max(1,Math.ceil(distance(a,b)/12));for(let i=0;i<=steps;i++)if(!safe([a[0]+(b[0]-a[0])*i/steps,a[1]+(b[1]-a[1])*i/steps]))return false;return true};
     let route=[home],partner,line,action=sister?['orbit','explore','bounce','wave','visit','wave'][kind]:['book','check','beside','book','check','beside'][kind];
     const extra=!chair.walking&&!reduced&&kidsExtraActions[sister?'sister':'brother'][((Math.floor(rhythm.beat/6)%3)+3)%3]?.[kind];if(extra)action=extra;
@@ -4423,7 +4423,22 @@
   ].map(([id,floor,vx,vy,pet],i)=>[id,Object.freeze({id,floor,x:/^resident_(rabbit|bori)_/.test(id)?500:100+i*40,y:330,visual:[vx,vy],pet:!!pet})]));for(const id of ['corridor_creative_top','corridor_creative_bottom','junction_studio','studio_camera','studio_4cut','junction_fitness','fit_mat_a','fit_mat_b','junction_kids_pet_lounge','lounge_kids_play_b']){const a=anchors.get(id),v=art?.anchors?.[id];if(a?.floor==='creative'&&v&&!residentStops.has(id))residentStops.set(id,Object.freeze({id,floor:'creative',x:a.x,y:a.y,visual:[v.x,v.y],pet:false}))}for(const id of ['curator_desk','museum_easel_view','junction_gallery','junction_fame']){const a=anchors.get(id),v=art?.anchors?.[id];if(a?.floor==='museum'&&v&&!residentStops.has(id))residentStops.set(id,Object.freeze({id,floor:'museum',x:a.x,y:a.y,visual:[v.x,v.y],pet:false}))}for(const [id,vx,vy] of [['resident_library_shelf',78.7,35.5],['resident_library_table',79.3,44.3]])residentStops.set(id,Object.freeze({id,floor:'creative',x:500,y:330,visual:[vx,vy],pet:false}));const residentPosts=new Map([['resident_post_store','1f',20,67.5],['resident_post_reception','1f',50.19,33.4],['resident_post_cafe','1f',92.823,79.4899]].map(([id,floor,vx,vy])=>[id,Object.freeze({id,floor,x:500,y:330,visual:[vx,vy],pet:false,post:true,art:'floor-1f-v2'})]));// 2.9.315 counter posts: fixed spots behind painted counters, only on the new 1F art; never in residentStops/routes.
   function residentBounds(id,pose){if(id.startsWith('companion-'))return [12,60,84,135];if(id.startsWith('kid-'))return ['wave','seat-b','startled','cling'].includes(pose)?[12,31,84,135]:[18,35,78,135];const pet=id.startsWith('pet-');if(id==='pet-bori')return [2,({sitting:52,standing:53,'walk-a':63,'walk-b':65,sleep:89})[pose]??52,94,135];if(id==='pet-rabbit')return [11,({sitting:61,standing:63,'hop-a':74,'hop-b':70,sleep:100})[pose]??61,85,135];const top=pet?(pose==='sleep'?102:({sitting: id==='pet-cat'?81:76,standing:id==='pet-cat'?83:75,'walk-a':id==='pet-cat'?87:82,'walk-b':id==='pet-cat'?90:83})[pose]):({standing:15,sitting:30,'walk-a':24,'walk-b':24})[pose];return [pet?13:9,top??15,pet?82:87,135]}
   const residentPaths=new Map();
+  // Smooth walk 2 (12/4): residentSafe only reads this scene's frozen art, seat maps and obstacle tables,
+  // so the same (floor, point, visual, pet) always gives the same answer. Remember answers in memory
+  // (bounded, display-only, dropped if the floor registry is rebuilt); path sampling re-asked the same
+  // points hundreds of times per 100ms tick on busy floors.
+  // Same answer as a.concat(b).some(f), without building a new array for every sampled point.
+  function someOf2(a,b,f){return a.some(f)||b.some(f)}
+  const residentSafeMemo=new Map();let residentSafeRegistry=null;
   function residentSafe(floorId,point,visual,pet=true){
+    if(!point||!visual)return false;
+    if(residentSafeRegistry!==floorRegistry){residentSafeMemo.clear();residentSafeRegistry=floorRegistry}
+    const key=floorId+'|'+point[0]+','+point[1]+'|'+visual[0]+','+visual[1]+(pet?'|p':'|s');
+    let safe=residentSafeMemo.get(key);
+    if(safe===undefined){safe=residentSafeCheck(floorId,point,visual,pet);if(residentSafeMemo.size>=20000)residentSafeMemo.clear();residentSafeMemo.set(key,safe)}
+    return safe;
+  }
+  function residentSafeCheck(floorId,point,visual,pet){
     const floor=floorRegistry.get(floorId);if(!floor||!point||!visual)return false;
     if([...(floorObstacles[floorId]||[]),...(pet?petOnlyObstacles[floorId]||[]:[])].some(r=>visual[0]>=r[0]&&visual[0]<=r[2]&&visual[1]>=r[1]&&visual[1]<=r[3]))return false;// 2.9.321 painted furniture
     const inside=(p,r)=>p[0]>=r.x&&p[0]<=r.x+r.w&&p[1]>=r.y&&p[1]<=r.y+r.h;
@@ -5596,7 +5611,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     for(const entry of liveProps)entry.prop.hidden=!isFloor||entry.floor!==floor.id||(entry.nightOnly&&background!==floor.nightBackground)||(!!entry.event&&!activeEvents.has(entry.event));
   }
   let activeFloor=building.floorRegistry.defaultFloorId,floorSnapshot=null,layoutKey="",backgroundToken=0,returnFloor=building.floorRegistry.defaultFloorId,displayedFloor=null;
-  floorLabel.className="hani-building-floor-label";overflowChip.className="hani-building-overflow";const caption=document.createElement('div');caption.className='hani-building-floor-caption';const presenceNote=document.createElement('small');presenceNote.className='hani-building-presence-note';presenceNote.setAttribute('role','status');presenceNote.hidden=true;caption.append(floorLabel,overflowChip,presenceNote);root.querySelector('.hani-office-scroll').after(caption);
+  floorLabel.className="hani-building-floor-label";overflowChip.className="hani-building-overflow";const caption=document.createElement('div');caption.className='hani-building-floor-caption';const presenceNote=document.createElement('small');presenceNote.className='hani-building-presence-note';presenceNote.setAttribute('role','status');presenceNote.hidden=true;const nowLine=document.createElement('small');nowLine.className='hani-building-now-line';nowLine.hidden=true;caption.append(floorLabel,overflowChip,nowLine,presenceNote);root.querySelector('.hani-office-scroll').after(caption);
   const dramaCaption=document.createElement('small'),dramaTitle=document.createElement('b'),dramaSummary=document.createElement('span');dramaCaption.className='hani-building-drama-caption';dramaCaption.hidden=true;dramaCaption.append(dramaTitle,dramaSummary);caption.append(dramaCaption);let tapCatalogStarted=false;
   // View-only snack overlay. The table is the sole copy-edit point (up to 3 lines per staff id).
   const snackLines={
@@ -6062,6 +6077,22 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       }
     }else if(bubbleSelection?.groupScene)closeBubble();
   }
+  // Office idea ① (12/4): one read-only line for the shown floor, built from the snapshot already in hand.
+  // Visitors from other floors first, then staff doing something other than plain desk work; at most two names.
+  const nowGeneric=new Set(['업무 이어가는 중','근무 중','휴식 중','대기 중','야근 중','회의 중','']);
+  function floorNowText(floor,entries){
+    const staff=entries.filter(p=>p&&p.id&&p.id!=='seongmin'&&!p.visitor&&!/^(pet|kid|companion|npc)-/.test(p.id)&&actors.get(p.id)?.dataset.name);
+    if(!staff.length)return '조용한 시간이에요';
+    // Same short words as the map's status pill (labels.short over actor.dataset.line, set just above in this pass).
+    const label=p=>{const a=actors.get(p.id);return p.walking||a.officeTravel?'이동 중':String(HaniBuildingScene.labels.short(a.dataset.line||'',new Set(),a.dataset.status,false)||'').trim()};
+    const guest=p=>p.home&&p.home!==floor.id;
+    const notable=staff.filter(p=>guest(p)||(!p.plain||label(p)==='이동 중')&&!nowGeneric.has(label(p))).sort((a,b)=>Number(guest(b))-Number(guest(a))||String(a.id).localeCompare(String(b.id)));
+    if(!notable.length)return staff.length===1?actors.get(staff[0].id).dataset.name+' 혼자 집중하는 중':'모두 자리에서 일하는 중';
+    // Same doing -> one group ("서윤·유리 이야기 나누는 중"); at most two groups and two names per group.
+    const groups=new Map();for(const p of notable){const what=guest(p)&&nowGeneric.has(label(p))?'놀러 옴':label(p);if(!groups.has(what))groups.set(what,[]);groups.get(what).push(actors.get(p.id).dataset.name)}
+    const shown=[...groups].slice(0,2),rest=notable.length-shown.reduce((n,[,names])=>n+Math.min(2,names.length),0);
+    return shown.map(([what,names])=>names.slice(0,2).join('·')+' '+what).join(', ')+(rest>0?' 외 '+rest+'명':'');
+  }
   function updateBuilding(force=false,animate=true){
     syncEventButtons();
     if(sceneVisible()&&!tapCatalogStarted){tapCatalogStarted=true;void tapLines.load().then(()=>{if(sceneVisible())updateBuilding(true,false)})}
@@ -6130,6 +6161,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     if(pendingTap){const {actor,selection,floor}=pendingTap;if(floor!==activeFloor||actor.hidden)pendingTap=null;else if(!actionRunning(actor)&&sceneVisible()){pendingTap=null;showBubble(actor,selection)}}
     if(bubblePerson&&actors.get(bubblePerson)?.hidden)closeBubble();
     updateAtmosphere(now);
+    {const text=selected?'':'지금 · '+floorNowText(floor,entries);if(nowLine.textContent!==text)nowLine.textContent=text;nowLine.hidden=!text}
     fitStatusLabels();fitBubble();updateGroupSceneBubble();
     scheduleFloorBubble();
   }
