@@ -5408,6 +5408,7 @@
     if(actor&&actorLayer.contains(actor)){if(!dismissOnly)tapActor(actor,event);return}
     const link=event.target.closest?.('[data-room-view]');
     if(link&&root.contains(link)){if(!dismissOnly){const room=building.floorRegistry.get(activeFloor)?.rooms.find(r=>r.id===link.dataset.room);if(link.dataset.roomFloor===activeFloor&&room?.menuLink.choices.some(c=>c.view===link.dataset.roomView)&&typeof showView==='function'){event.preventDefault?.();closeBubble();showView(link.dataset.roomView)}}return}
+    if(event.target.closest?.('.hani-office-desk-gift')===deskGift){if(!dismissOnly)openDeskGift();return}
     if(event.target.closest?.('.hani-office-barista')===baristaButton){if(!dismissOnly)openBaristaBubble(event);return}
     if(!dismissOnly||actorBubble.contains(event.target)||[...actors.values()].some(a=>a.officeRow.contains(event.target)))return;
     if(!actorBubble.hidden||kidsVisits.current()||staffChats?.current())closeBubble(true,true);
@@ -5575,6 +5576,40 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       if(baristaAwake){baristaAwake=false;updateBarista();if(duration>3000){queueBubbleTimer(()=>{if(serial===bubbleSerial){bubbleTimer=null;closeBubble()}},duration-3000);return}}
       closeBubble();
     },baristaAwake?3000:duration);
+  }
+  // S1 (12/6): a small gift left on the 4F chairman desk once or twice a day. Picked from the KST date and hour only;
+  // nothing is stored, and "already read" lives in memory until the page closes. Notes: 세린 연구원님 (artifacts/desk-gift/notes.json).
+  const DESK_GIFTS=Object.freeze({staff:Object.freeze([Object.freeze({giver:"hyejin",name:"혜진",emoji:"🍵",gift:"캐모마일 티백",line:"회장님, 자리 비우신 사이 차 올려뒀어요."}),Object.freeze({giver:"ieum",name:"이음",emoji:"🔖",gift:"가죽 책갈피",line:"회장님, 아까 책상 모서리에 살짝 뒀어요."}),Object.freeze({giver:"hani",name:"하니",emoji:"🍓",gift:"딸기 마카롱",line:"회장님, 아까 당 충전용으로 몰래 뒀어요♡"}),Object.freeze({giver:"gaeun",name:"가은",emoji:"🫖",gift:"따뜻한 보리차",line:"회장님, 회의실 가신 사이 슬쩍 놔뒀어요."}),Object.freeze({giver:"yuna",name:"유나",emoji:"🍬",gift:"레몬 사탕",line:"회장님! 로비에서 받아서 몰래 올려뒀어요!"}),Object.freeze({giver:"mir",name:"미르",emoji:"🔮",gift:"작은 유리구슬",line:"회장님, 반짝여서 책상에 살짝 뒀어. 헤헤."}),Object.freeze({giver:"seoyun",name:"서윤",emoji:"🍫",gift:"다크 초콜릿",line:"회장님, 아까 당 보충하시라고 놔뒀어요 💜"}),Object.freeze({giver:"dohyun",name:"도연",emoji:"☕",gift:"드립 커피백",line:"회장님, 자리 비우신 사이 배치 완료. 통과요."}),Object.freeze({giver:"serin",name:"세린",emoji:"🥜",gift:"고소한 견과류",line:"회장님!! 아까 집중력 간식 몰래 뒀어요!"}),Object.freeze({giver:"yuri",name:"유리",emoji:"📌",gift:"메모 포스트잇",line:"회장님, 품질 확인 후 몰래 두었습니다."}),Object.freeze({giver:"arin",name:"아린",emoji:"🌷",gift:"작은 튤립",line:"회장님, 색감이 예뻐서 몰래 올려뒀어요 ✨"}),Object.freeze({giver:"jieun",name:"지은",emoji:"🍊",gift:"달콤한 귤",line:"회장님, 사기 진작 예산으로 몰래 놔뒀어요."}),Object.freeze({giver:"haru",name:"하루",emoji:"🥐",gift:"버터 크루아상",line:"회장님, 후회 없는 간식 픽이라 살짝 뒀어요."}),Object.freeze({giver:"daon",name:"다온",emoji:"🧣",gift:"포근한 손수건",line:"회장님… 자리 비우신 사이 조심스레 뒀어요."}),Object.freeze({giver:"naeun",name:"나은",emoji:"🍎",gift:"세척 사과",line:"회장님, 아까 건강 간식 챙겨서 올려뒀어요!"}),Object.freeze({giver:"hina",name:"히나",emoji:"🍰",gift:"작은 롤케이크",line:"회장님! 아까 몰래 달달한 거 놔뒀어용♡"}),Object.freeze({giver:"minji",name:"민지",emoji:"📸",gift:"즉석 사진",line:"회장님, 예쁜 소품처럼 몰래 두고 갈게요!"}),Object.freeze({giver:"sooyeon",name:"수연",emoji:"🧃",gift:"비타민 음료",line:"회장님! 책상에 에너지 보급 몰래 뒀어요!"}),Object.freeze({giver:"yoonseul",name:"윤슬",emoji:"📚",gift:"짧은 시집",line:"회장님, 아세요? 잠깐 쉬기 좋은 책 뒀어요."}),Object.freeze({giver:"sua",name:"수아",emoji:"🍯",gift:"꿀스틱 꾸러미",line:"회장님, 아까 책상에 빈틈없이 챙겨뒀어요!"}),Object.freeze({giver:"taeo",name:"채원",emoji:"📝",gift:"튼튼한 수첩",line:"회장님, 아까 책상 정리 후 살짝 두었습니다."}),Object.freeze({giver:"iseul",name:"이슬",emoji:"🍪",gift:"갓 구운 쿠키",line:"회장님, 방금 구운 쿠키 몰래 놓고 가요!"}),Object.freeze({giver:"eunha",name:"은하",emoji:"🥛",gift:"따뜻한 코코아",line:"회장님, 조금 졸려서 코코아만 몰래 뒀어요…"})]),kids:Object.freeze([Object.freeze({giver:"kid-suyeon",name:"수연이",emoji:"⭐",gift:"별 스티커",line:"아빠! 자리 없길래 몰래 별 붙여 놨어!"}),Object.freeze({giver:"kid-suyeon",name:"수연이",emoji:"🖍️",gift:"아빠 초상화",line:"아빠! 아까 직접 그린 그림 몰래 두고 가!"}),Object.freeze({giver:"kid-suyeon",name:"수연이",emoji:"🍭",gift:"딸기 막대사탕",line:"아빠 힘내라고 몰래 사탕 숨겨 두고 가!"}),Object.freeze({giver:"kid-suyeon",name:"수연이",emoji:"🎀",gift:"반짝이 리본",line:"아빠! 내 보물 몰래 책상 위에 올려뒀어!"}),Object.freeze({giver:"kid-suyeon",name:"수연이",emoji:"🧁",gift:"미니 컵케이크",line:"아빠 자리 비웠길래 몰래 빵 놓고 간다!"}),Object.freeze({giver:"kid-suyeon",name:"수연이",emoji:"🌸",gift:"예쁜 종이꽃",line:"아빠! 아까 고사리손으로 접어서 두고 갔어!"}),Object.freeze({giver:"kid-suhyeon",name:"수현이",emoji:"💧",gift:"시원한 물병",line:"…아빠 없길래 물만 놓고 가. 그냥 지나가다."}),Object.freeze({giver:"kid-suhyeon",name:"수현이",emoji:"🍫",gift:"아몬드 초코",line:"…아빠 먹으라고 몰래 두고 가는 거 아니야."}),Object.freeze({giver:"kid-suhyeon",name:"수현이",emoji:"🥨",gift:"소금 프레첼",line:"아빠… 배고플까 봐 아까 슬쩍 두고 갔어."}),Object.freeze({giver:"kid-suhyeon",name:"수현이",emoji:"✏️",gift:"깎아둔 연필",line:"…아빠 연필 뭉툭하길래 아까 깎아 뒀어."}),Object.freeze({giver:"kid-suhyeon",name:"수현이",emoji:"🍀",gift:"행운의 클로버",line:"…아빠 책상 옆에 몰래 놓고 가는 거야."}),Object.freeze({giver:"kid-suhyeon",name:"수현이",emoji:"🍞",gift:"식빵 지우개",line:"…아빠 쓰라고 몰래 놔두고 가. 그냥 책상에."})])});
+  function deskGiftFor(now,catalog){
+    const k=new Date(new Date(now).getTime()+32400000),day=k.toISOString().slice(0,10),h=k.getUTCHours(),dow=k.getUTCDay(),weekend=dow===0||dow===6;
+    const slot=h>=8&&h<13?'am':h>=15&&h<21?'pm':'';if(!slot||!catalog)return null;
+    let seed=2166136261;for(const c of day+'|'+slot)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
+    // About three evenings in five; weekends belong to the kids, weekday mornings to the staff, weekday evenings are shared.
+    if(slot==='pm'&&(seed>>>3)%5>=3)return null;
+    const kids=weekend||slot==='pm'&&(seed>>>11)%2===0,list=kids?catalog.kids:catalog.staff,note=list[(seed>>>16)%list.length];
+    return note?{key:day+'|'+slot,slot,...note}:null;
+  }
+  const deskGiftRead=new Set(),deskGift=document.createElement('button'),deskGiftArt=document.createElementNS('http://www.w3.org/2000/svg','svg'),deskGiftEmoji=document.createElementNS('http://www.w3.org/2000/svg','text');
+  deskGift.type='button';deskGift.className='hani-office-desk-gift';deskGift.hidden=true;deskGift.dataset.opened='false';
+  deskGiftArt.setAttribute('viewBox','0 0 52 52');deskGiftArt.setAttribute('aria-hidden','true');deskGiftEmoji.setAttribute('x','26');deskGiftEmoji.setAttribute('y','38');deskGiftEmoji.setAttribute('text-anchor','middle');deskGiftEmoji.setAttribute('font-size','34');deskGiftArt.append(deskGiftEmoji);deskGift.append(deskGiftArt);
+  // Free desk top between the monitor and the books (4F art 1672x941), 76px touch box centred at (382,290).
+  deskGift.style.left=(344/(building.art?.width||1672)*100)+'%';deskGift.style.top=(252/(building.art?.height||941)*100)+'%';deskGift.style.width=(76/(building.art?.width||1672)*100)+'%';deskGift.style.height=(76/(building.art?.height||941)*100)+'%';map.append(deskGift);
+  function updateDeskGift(now=new Date()){
+    const gift=deskGiftFor(now,DESK_GIFTS),hidden=!gift||activeFloor!=='4f'||map.dataset.art!=='floor';
+    if(deskGift.hidden!==hidden)deskGift.hidden=hidden;if(!gift)return null;
+    if(deskGift.dataset.key!==gift.key){deskGift.dataset.key=gift.key;deskGiftEmoji.textContent=gift.emoji;deskGift.setAttribute('aria-label','회장님 책상 위 '+gift.gift+' · '+gift.name+'의 쪽지')}
+    const opened=String(deskGiftRead.has(gift.key));if(deskGift.dataset.opened!==opened)deskGift.dataset.opened=opened;
+    return gift;
+  }
+  function openDeskGift(){
+    const gift=updateDeskGift();if(!gift||deskGift.hidden||!sceneVisible()||document.getElementById('app')?.classList.contains('login-locked'))return;
+    closeBubble();lastBubbleTap=Date.now();autoBubbleEntry=false;
+    bubbleSprite.hidden=true;actorBubble.dataset.zoom='false';actorBubble.officeFollow=null;
+    syncBubbleMeta(gift.giver.startsWith('kid-')?null:gift.giver);bubblePlace.textContent='';bubblePlace.hidden=true;
+    setBubbleText(gift.name+' · '+gift.emoji+' 몰래 두고 간 '+gift.gift+' · '+gift.line);
+    profileLink.hidden=true;anchorBubble(deskGift);
+    deskGiftRead.add(gift.key);deskGift.dataset.opened='true';
+    const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial){bubbleTimer=null;closeBubble()}},bubbleDuration(4500));
   }
   // Each floor owns persistent decorative slots; positions are desk anchor + art offset.
   const deskProps=[];
@@ -6079,7 +6114,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       map.dataset.mask='none';
       for(const entry of plates)entry.plate.hidden=entry.floor!==floor.id||!isFloor;
       for(const entry of deskProps){entry.prop.hidden=entry.floor!==floor.id||!isFloor;if(!entry.prop.hidden&&!entry.prop.src)entry.prop.src=entry.src}
-      updateLiveProps(floor,background,isFloor);updateQueenFrame();updateMuseum();updateBarista();
+      updateLiveProps(floor,background,isFloor);updateQueenFrame();updateMuseum();updateBarista();updateDeskGift();
       updateAtmosphere(Date.now());
       scheduleFloorBubble();
     });
@@ -6146,7 +6181,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     const entries=selected?building.assignSeats(activeFloor,selected.map(id=>({id,activity:"meeting"}))):meeting&&activeFloor==='4f'&&selectedAgents().includes('mir')?building.assignSeats(activeFloor,[...floor.visible.filter(p=>p.id!=='mir'),{id:'mir',activity:'meeting'}]):[...floor.visible,...(meeting?[]:(floorSnapshot.visitors||[]).filter(v=>v.floor===activeFloor))];
     const nextKey=floorSnapshot.day+":"+activeFloor+":"+entries.map(p=>p.id+"/"+p.activity+"/"+p.seat?.id+"/"+p.actionId+"/"+p.eventId+"/"+p.outingId+"/"+p.line+"/"+p.state+"/"+(p.walking?'walk':p.pose)).join(",")+":"+Boolean(selected)+":"+Math.floor(floorSnapshot.minutes/5);
     updateQueenFrame(now.getTime());updateMuseum(now.getTime());updateBarista();
-    if(!force&&nextKey===layoutKey){updateGroupSceneBubble();return}
+    updateDeskGift(now);if(!force&&nextKey===layoutKey){updateGroupSceneBubble();return}
     const sameFloor=displayedFloor===activeFloor;displayedFloor=activeFloor;
     for(const [id,list] of roomLabels)list.hidden=id!==activeFloor;
     layoutKey=nextKey;map.dataset.floor=activeFloor;map.style.setProperty("--floor-tint",floor.tint);map.setAttribute("aria-labelledby",floorButtons.get(activeFloor).id);map.setAttribute("aria-label",floor.label);floorLabel.textContent=floor.label;
@@ -6154,7 +6189,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     for(const entry of plates)entry.plate.hidden=entry.floor!==activeFloor||map.dataset.art!=='floor';
     if(!sameFloor)for(const entry of deskProps)entry.prop.hidden=true;
     if(!sameFloor)foregrounds.forEach(img=>{img.hidden=true});
-    setBackground(floor);updateQueenFrame(now.getTime());updateMuseum(now.getTime());updateBarista();
+    setBackground(floor);updateQueenFrame(now.getTime());updateMuseum(now.getTime());updateBarista();updateDeskGift(now);
     for(const entry of plannedRows)entry.row.hidden=entry.floor!==activeFloor;
     // Reuse the scheduler's exact formal/outing legs; never predict a route.
     const formal=building.scheduler&&!meeting?building.scheduler.plan(day,presence):[];
