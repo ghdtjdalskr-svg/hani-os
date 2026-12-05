@@ -108,6 +108,9 @@
 .hani-office-event-panel button{flex:1 1 180px;text-align:left}.hani-office-event-panel button:disabled{opacity:.55;cursor:default}
 .hani-building-drama-caption{flex:1 1 100%;font-size:12px;line-height:17px;color:inherit;overflow-wrap:anywhere}
 .hani-building-drama-caption[hidden]{display:none}
+/* Office idea ① (12/4): one-line "now on this floor" summary in the existing caption; inherits theme text colour. */
+.hani-building-now-line{flex:1 1 100%;font-size:12px;line-height:17px;color:inherit;opacity:.85;overflow-wrap:anywhere}
+.hani-building-now-line[hidden]{display:none}
 :root:is([data-theme="dark"],[data-finish="midnight-black"]) .hani-office-live{background:#201e2a;border-color:#51445e;color:#f4edf8}
 :root:is([data-theme="dark"],[data-finish="midnight-black"]) .hani-office-live-head p,:root:is([data-theme="dark"],[data-finish="midnight-black"]) .hani-building-rooms{color:#d7cbe3}
 :root:is([data-theme="dark"],[data-finish="midnight-black"]) .hani-building-tabs button{background:#302839;color:#f4edf8;border-color:#685477}
@@ -344,8 +347,9 @@
 
 .hani-office-actor[data-person^="companion-"] .hani-office-sprite{background-image:url("./assets/office-companions/companions-v1.webp")}
 .hani-office-actor[data-resident="kid"] .hani-office-sprite{background-image:url("./assets/office-companions/kids-v2.webp")}
-/* Motion polish 1 (11/21): the 100ms movement clock moves walkers in 10 steps per second; blend each step while walking only. */
-.hani-office-live:not([data-paused="true"]) .hani-office-actor[data-walking="true"]{transition:opacity .3s,left .1s linear,top .1s linear}
+/* Motion polish 1 (11/21): the 100ms movement clock moves walkers in 10 steps per second; blend each step while walking only.
+   Smooth walk 2 (12/4): blend over .15s, not .1s. On busy floors the clock lands 60~150ms apart, so a .1s blend stood walkers still ~6% of the time; .15s bridges late steps (arrival snap stays 0). */
+.hani-office-live:not([data-paused="true"]) .hani-office-actor[data-walking="true"]{transition:opacity .3s,left .15s linear,top .15s linear}
 @media(prefers-reduced-motion:reduce){.hani-office-live .hani-office-actor[data-walking="true"]{transition:none}}
 
 /* Phase 2: persistent room buttons, below actor hitboxes; native keyboard activation. */
