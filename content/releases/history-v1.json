@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.361",
+      "date": "2026-12-04",
+      "status": "released",
+      "title": "갓생 칭호 배지",
+      "category": "라이프",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.361 갓생 칭호 배지"
+      }
+    },
+    {
       "id": "v2.9.360",
       "date": "2026-12-04",
       "status": "released",
