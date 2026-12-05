@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.358",
+      "date": "2026-12-04",
+      "status": "released",
+      "title": "마스코트 오늘의 기분",
+      "category": "사무실",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.358 마스코트 오늘의 기분"
+      }
+    },
+    {
       "id": "v2.9.357",
       "date": "2026-12-04",
       "status": "released",
