@@ -2016,7 +2016,7 @@ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",
   window.HaniBoard?.syncBanner?.();
   if(id==="ilbo")window.HaniIlbo?.enter();
   if(id==="hanitoon")window.HaniToons?.enter();
-  if(id==="milestones")window.HaniMilestones?.enter();
+  if(id==="milestones"){window.HaniMilestones?.enter();window.HaniLifeBadges?.render(state)}
   if(id==="weeklyBoard"&&typeof weeklyBoardEnter==="function")weeklyBoardEnter();
   // BEGIN PROCRASTINATION ENTER
   if(id==="procrastination")window.HaniProcrastination?.render(state);
