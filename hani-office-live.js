@@ -5486,9 +5486,11 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   // Chronicle rail, the two newspaper stands, and the two archive bookshelves (percent, measured on the art).
   [[61.3,22.4,81.6,26.4],[61.6,27.6,68.8,34.5],[73.0,27.6,81.0,34.5],[61.5,61.8,70.4,76.5],[80.6,61.8,89.2,76.5]].forEach((r,i)=>museumSlot('info',i,r));
   let museumReleases=null,museumReleasesAsked=false;
+  // Release catalog read once for the museum and the weekly card; a late answer refreshes the shown floor once.
+  function askReleases(){if(!museumReleasesAsked&&window.HaniReleaseCatalog?.load){museumReleasesAsked=true;window.HaniReleaseCatalog.load().then(v=>{museumReleases=Array.isArray(v)?v:Array.isArray(v?.entries)?v.entries:null;if(museumReleases&&sceneVisible())updateBuilding(true,false)}).catch(()=>{museumReleases=null})}return museumReleases}
   function museumInfo(i){
     if(i===0){
-      if(!museumReleasesAsked&&window.HaniReleaseCatalog?.load){museumReleasesAsked=true;window.HaniReleaseCatalog.load().then(v=>{museumReleases=Array.isArray(v)?v:Array.isArray(v?.entries)?v.entries:null}).catch(()=>{museumReleases=null})}
+      askReleases();
       const list=museumReleases,last=list?.[0];
       return list?.length?'📜 회사 연표 · 지금까지 배포 '+list.length+'번 · 최근 '+String(last.id||'').replace(/^v/,'v')+' '+(last.title||''):'📜 회사 연표 · 첫 배포부터 오늘까지의 기록';
     }
@@ -5626,7 +5628,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   }
   let activeFloor=building.floorRegistry.defaultFloorId,floorSnapshot=null,layoutKey="",backgroundToken=0,returnFloor=building.floorRegistry.defaultFloorId,displayedFloor=null;
   floorLabel.className="hani-building-floor-label";overflowChip.className="hani-building-overflow";const caption=document.createElement('div');caption.className='hani-building-floor-caption';const presenceNote=document.createElement('small');presenceNote.className='hani-building-presence-note';presenceNote.setAttribute('role','status');presenceNote.hidden=true;const nowLine=document.createElement('small');nowLine.className='hani-building-now-line';nowLine.hidden=true;caption.append(floorLabel,overflowChip,nowLine,presenceNote);root.querySelector('.hani-office-scroll').after(caption);
-  const dramaCaption=document.createElement('small'),dramaTitle=document.createElement('b'),dramaSummary=document.createElement('span');dramaCaption.className='hani-building-drama-caption';dramaCaption.hidden=true;dramaCaption.append(dramaTitle,dramaSummary);caption.append(dramaCaption);let tapCatalogStarted=false;
+  const dramaCaption=document.createElement('small'),dramaTitle=document.createElement('b'),dramaSummary=document.createElement('span');dramaCaption.className='hani-building-drama-caption';dramaCaption.hidden=true;dramaCaption.append(dramaTitle,dramaSummary);caption.append(dramaCaption);const weeklyCard=document.createElement('section'),weeklyHead=document.createElement('b'),weeklyList=document.createElement('ul');weeklyCard.className='hani-building-weekly';weeklyCard.hidden=true;weeklyCard.setAttribute('aria-label','이번 주 사무실 하이라이트');weeklyCard.append(weeklyHead,weeklyList);caption.append(weeklyCard);let tapCatalogStarted=false;
   // View-only snack overlay. The table is the sole copy-edit point (up to 3 lines per staff id).
   const snackLines={
     hyejin:["회장님, 간식 감사합니다!","잠깐 수첩 덮고 맛있게 먹을게요.","가은님 몫도 살짝 나눠뒀어요."],
@@ -6109,12 +6111,26 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     const shown=[...groups].slice(0,2),rest=notable.length-shown.reduce((n,[,names])=>n+Math.min(2,names.length),0);
     return shown.map(([what,names])=>names.slice(0,2).join('·')+' '+what).join(', ')+(rest>0?' 외 '+rest+'명':'');
   }
+  // Office idea ④ (12/5): Friday to Sunday, a short look back at the week. Rows appear only when their data is in hand.
+  function weeklyHighlight(now){
+    const kst=new Date(now.getTime()+32400000),dow=kst.getUTCDay();if(dow!==5&&dow!==6&&dow!==0)return null;
+    const mon=Date.UTC(kst.getUTCFullYear(),kst.getUTCMonth(),kst.getUTCDate()-(dow===0?6:dow-1)),noon=d=>new Date(mon+d*86400000+3*3600000),md=d=>{const t=new Date(mon+d*86400000);return (t.getUTCMonth()+1)+'/'+t.getUTCDate()};
+    const from=new Date(mon).toISOString().slice(0,10),today=kst.toISOString().slice(0,10),rows=[];
+    const episode=tapLines.episode(noon(4));if(episode)rows.push('🎬 이번 주 연속극 「'+episode.title+'」 완결');
+    let best=null;try{best=window.HaniBoard?.weeklyBest?.(now.getTime())?.[0]||null}catch(_){best=null}
+    if(best?.title)rows.push('📝 라운지 인기글 · '+String(best.title).trim());
+    const list=askReleases(),week=Array.isArray(list)?list.filter(r=>r&&String(r.date)>=from&&String(r.date)<=today):[];
+    if(week.length)rows.push('🚀 이번 주 배포 '+week.length+'번 · 최근 '+String(week[0].title||'').trim());
+    const next=tapLines.episode(noon(7));if(next)rows.push('🔜 다음 주 연속극 「'+next.title+'」');
+    return rows.length?{head:'📰 이번 주 사무실 하이라이트 · '+md(0)+'~'+md(4),rows}:null;
+  }
   function updateBuilding(force=false,animate=true){
     syncEventButtons();
     if(sceneVisible()&&!tapCatalogStarted){tapCatalogStarted=true;void tapLines.load().then(()=>{if(sceneVisible())updateBuilding(true,false)})}
     const now=new Date(),day=new Date(now.getTime()+32400000).toISOString().slice(0,10);
     const episode=tapLines.episode(now),dramaText=episode?episode.title+' · '+episode.summary:'';
     if(dramaCaption.title!==dramaText){dramaTitle.textContent=episode?episode.title+' · ':'';dramaSummary.textContent=episode?.summary||'';dramaCaption.title=dramaText}dramaCaption.hidden=!episode;
+    {const weekly=weeklyHighlight(now),key=weekly?weekly.head+'|'+weekly.rows.join('|'):'';if(weeklyCard.dataset.key!==key){weeklyCard.dataset.key=key;weeklyHead.textContent=weekly?.head||'';weeklyList.replaceChildren(...(weekly?.rows||[]).map(text=>{const li=document.createElement('li');li.textContent=text;return li}))}weeklyCard.hidden=!weekly}
     if(bubbleSelection?.drama&&bubbleSelection.day!==day)closeBubble();
     if(day!==cancelledDay){cancelled=new Set();cancelledDay=day}
     const presence=officePresence.read();
