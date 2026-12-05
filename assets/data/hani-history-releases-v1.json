@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.360",
+      "date": "2026-12-04",
+      "status": "released",
+      "title": "옥상 눈사람과 겨울 메뉴판",
+      "category": "사무실",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.360 옥상 눈사람과 겨울 메뉴판"
+      }
+    },
+    {
       "id": "v2.9.359",
       "date": "2026-12-04",
       "status": "released",
