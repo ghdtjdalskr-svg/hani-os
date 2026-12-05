@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.357",
+      "date": "2026-12-04",
+      "status": "released",
+      "title": "11월 퀸 민지 사진",
+      "category": "사무실",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.357 11월 퀸 민지 사진"
+      }
+    },
+    {
       "id": "v2.9.356",
       "date": "2026-12-04",
       "status": "released",

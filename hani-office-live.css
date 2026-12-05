@@ -302,18 +302,19 @@
 .hani-office-live-prop[data-anchor="center"]{transform:translate(-50%,-50%)}
 .hani-office-live-props[hidden],.hani-office-live-prop[hidden]{display:none}
 .hani-office-live-props[hidden] .hani-office-live-prop,.hani-office-live-prop[hidden],.hani-office-live[data-paused="true"] .hani-office-live-prop{animation-play-state:paused}
-.hani-office-live-prop[data-sprite="coffee-steam"]{background-image:url("./assets/office-props/coffee-steam.webp");animation-duration:2.4s}
-.hani-office-live-prop[data-sprite="plant-sway"]{background-image:url("./assets/office-props/plant-sway.webp")}
-.hani-office-live-prop[data-sprite="monitor-glow"]{background-image:url("./assets/office-props/monitor-glow.webp");opacity:.32}
-.hani-office-live-prop[data-sprite="lantern-flicker"]{background-image:url("./assets/office-props/lantern-flicker.webp");animation-duration:3.2s}
-.hani-office-live-prop[data-sprite="stamp-sparkle"]{background-image:url("./assets/office-props/stamp-sparkle.webp");animation-name:hani-office-prop-sparkle;animation-duration:12s}
-.hani-office-live-prop[data-sprite="paper-flutter"]{background-image:url("./assets/office-props/paper-flutter.webp")}
+.hani-office-live-prop[data-sprite="coffee-steam"]{background-image:url("./assets/office-props/office-props-sheet-v1.webp");background-size:800% 620.833333%;--prop-y:0%;--prop-end:57.142857%;--prop-static:14.285714%;--prop-last:42.857143%;animation-duration:2.4s}
+.hani-office-live-prop[data-sprite="plant-sway"]{background-image:url("./assets/office-props/office-props-sheet-v1.webp");background-size:533.333333% 465.625%;--prop-y:85.470085%;--prop-end:92.307692%;--prop-static:23.076923%;--prop-last:69.230769%}
+.hani-office-live-prop[data-sprite="monitor-glow"]{background-image:url("./assets/office-props/office-props-sheet-v1.webp");background-size:400% 745%;--prop-y:41.860465%;--prop-end:133.333333%;--prop-static:33.333333%;--prop-last:100%;opacity:.32}
+.hani-office-live-prop[data-sprite="lantern-flicker"]{background-image:url("./assets/office-props/office-props-sheet-v1.webp");background-size:640% 532.142857%;--prop-y:20.661157%;--prop-end:74.074074%;--prop-static:18.518519%;--prop-last:55.555556%;animation-duration:3.2s}
+.hani-office-live-prop[data-sprite="stamp-sparkle"]{background-image:url("./assets/office-props/office-props-sheet-v1.webp");background-size:800% 931.25%;--prop-y:100%;--prop-end:57.142857%;--prop-static:14.285714%;--prop-last:42.857143%;animation-name:hani-office-prop-sparkle;animation-duration:12s}
+.hani-office-live-prop[data-sprite="paper-flutter"]{background-image:url("./assets/office-props/office-props-sheet-v1.webp");background-size:640% 620.833333%;--prop-y:60%;--prop-end:74.074074%;--prop-static:18.518519%;--prop-last:55.555556%}
 /* 400% background width: -133.333% is one whole strip. steps(4) holds each valid frame. */
-@keyframes hani-office-prop-frames{from{background-position:0% 0}to{background-position:133.333333% 0}}
+/* Package room (12/5): the six prop strips now share one sheet (one row each); each sprite sets its row and frame stops. Defaults keep the old single-strip values. */
+@keyframes hani-office-prop-frames{from{background-position:0% var(--prop-y,0)}to{background-position:var(--prop-end,133.333333%) var(--prop-y,0)}}
 /* Four 0.2s frames, then invisible until the next 12s cycle. */
-@keyframes hani-office-prop-sparkle{0%{opacity:1;background-position:0% 0}6.666667%{opacity:1;background-position:133.333333% 0}6.666668%,100%{opacity:0;background-position:100% 0}}
+@keyframes hani-office-prop-sparkle{0%{opacity:1;background-position:0% var(--prop-y,0)}6.666667%{opacity:1;background-position:var(--prop-end,133.333333%) var(--prop-y,0)}6.666668%,100%{opacity:0;background-position:var(--prop-last,100%) var(--prop-y,0)}}
 @media(prefers-reduced-motion:reduce){
- .hani-office-live-props .hani-office-live-prop{animation:none;background-position:33.333333% 0}
+ .hani-office-live-props .hani-office-live-prop{animation:none;background-position:var(--prop-static,33.333333%) var(--prop-y,0)}
 }
 
 /* Christmas atlas: 1536x400, original RGBA pixels, 4px row gaps.

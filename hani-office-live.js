@@ -6086,10 +6086,12 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     // Same short words as the map's status pill (labels.short over actor.dataset.line, set just above in this pass).
     const label=p=>{const a=actors.get(p.id);return p.walking||a.officeTravel?'이동 중':String(HaniBuildingScene.labels.short(a.dataset.line||'',new Set(),a.dataset.status,false)||'').trim()};
     const guest=p=>p.home&&p.home!==floor.id;
+    // Roster names like "뮤즈 · 가은" read as just "가은" in this short line.
+    const nm=p=>String(actors.get(p.id).dataset.name).split(' · ').pop();
     const notable=staff.filter(p=>guest(p)||(!p.plain||label(p)==='이동 중')&&!nowGeneric.has(label(p))).sort((a,b)=>Number(guest(b))-Number(guest(a))||String(a.id).localeCompare(String(b.id)));
-    if(!notable.length)return staff.length===1?actors.get(staff[0].id).dataset.name+' 혼자 집중하는 중':'모두 자리에서 일하는 중';
+    if(!notable.length)return staff.length===1?nm(staff[0])+' 혼자 집중하는 중':'모두 자리에서 일하는 중';
     // Same doing -> one group ("서윤·유리 이야기 나누는 중"); at most two groups and two names per group.
-    const groups=new Map();for(const p of notable){const what=guest(p)&&nowGeneric.has(label(p))?'놀러 옴':label(p);if(!groups.has(what))groups.set(what,[]);groups.get(what).push(actors.get(p.id).dataset.name)}
+    const groups=new Map();for(const p of notable){const what=guest(p)&&nowGeneric.has(label(p))?'놀러 옴':label(p);if(!groups.has(what))groups.set(what,[]);groups.get(what).push(nm(p))}
     const shown=[...groups].slice(0,2),rest=notable.length-shown.reduce((n,[,names])=>n+Math.min(2,names.length),0);
     return shown.map(([what,names])=>names.slice(0,2).join('·')+' '+what).join(', ')+(rest>0?' 외 '+rest+'명':'');
   }
