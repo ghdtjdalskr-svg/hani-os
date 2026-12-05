@@ -111,6 +111,12 @@
 /* Office idea ① (12/4): one-line "now on this floor" summary in the existing caption; inherits theme text colour. */
 .hani-building-now-line{flex:1 1 100%;font-size:12px;line-height:17px;color:inherit;opacity:.85;overflow-wrap:anywhere}
 .hani-building-now-line[hidden]{display:none}
+/* Office idea ④ (12/5): Friday~Sunday weekly look-back card inside the floor caption; theme colours inherited. */
+.hani-building-weekly{flex:1 1 100%;margin:6px 0 2px;padding:8px 10px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);font-size:12px;line-height:18px}
+.hani-building-weekly>b{display:block;margin-bottom:2px;font-size:12.5px}
+.hani-building-weekly>ul{margin:0;padding:0;list-style:none}
+.hani-building-weekly>ul>li{overflow-wrap:anywhere}
+.hani-building-weekly[hidden]{display:none}
 :root:is([data-theme="dark"],[data-finish="midnight-black"]) .hani-office-live{background:#201e2a;border-color:#51445e;color:#f4edf8}
 :root:is([data-theme="dark"],[data-finish="midnight-black"]) .hani-office-live-head p,:root:is([data-theme="dark"],[data-finish="midnight-black"]) .hani-building-rooms{color:#d7cbe3}
 :root:is([data-theme="dark"],[data-finish="midnight-black"]) .hani-building-tabs button{background:#302839;color:#f4edf8;border-color:#685477}
