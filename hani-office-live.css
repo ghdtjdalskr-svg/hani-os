@@ -145,10 +145,10 @@
 #app #haniOfficeMap .hani-office-barista{min-width:0!important;min-height:0!important;max-width:none;transform:none;transition:none}
 .hani-office-barista:focus-visible{outline:2px solid #7656c4;outline-offset:0}
 /* S1 (12/6): gift on the 4F chairman desk; soft glow until read, still under reduced motion. */
-.hani-office-desk-gift{position:absolute;z-index:2;box-sizing:border-box;display:block;margin:0;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;cursor:pointer;pointer-events:auto}
+.hani-office-desk-gift{position:absolute;z-index:2;container-type:size;box-sizing:border-box;display:block;margin:0;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;cursor:pointer;pointer-events:auto}
 .hani-office-desk-gift[hidden],.login-locked .hani-office-desk-gift{display:none}
 #app #haniOfficeMap .hani-office-desk-gift{min-width:0!important;min-height:0!important;max-width:none;transform:none;transition:none}
-.hani-office-desk-gift svg{position:relative;display:block;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(40,30,20,.45))}
+.hani-office-desk-gift-emoji{position:relative;display:grid;place-items:center;width:100%;height:100%;font-size:62cqw;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(40,30,20,.45))}
 .hani-office-desk-gift::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,rgba(255,240,170,.95) 0,rgba(255,226,120,.55) 38%,rgba(255,236,160,0) 70%);pointer-events:none;animation:hani-desk-gift-glow 2.4s ease-in-out infinite}
 .hani-office-desk-gift[data-opened="true"]::before{display:none}
 .hani-office-desk-gift:focus-visible{outline:2px solid #7656c4;outline-offset:0}

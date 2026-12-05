@@ -5589,9 +5589,9 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     const kids=weekend||slot==='pm'&&(seed>>>11)%2===0,list=kids?catalog.kids:catalog.staff,note=list[(seed>>>16)%list.length];
     return note?{key:day+'|'+slot,slot,...note}:null;
   }
-  const deskGiftRead=new Set(),deskGift=document.createElement('button'),deskGiftArt=document.createElementNS('http://www.w3.org/2000/svg','svg'),deskGiftEmoji=document.createElementNS('http://www.w3.org/2000/svg','text');
+  const deskGiftRead=new Set(),deskGift=document.createElement('button'),deskGiftEmoji=document.createElement('span');
   deskGift.type='button';deskGift.className='hani-office-desk-gift';deskGift.hidden=true;deskGift.dataset.opened='false';
-  deskGiftArt.setAttribute('viewBox','0 0 52 52');deskGiftArt.setAttribute('aria-hidden','true');deskGiftEmoji.setAttribute('x','26');deskGiftEmoji.setAttribute('y','38');deskGiftEmoji.setAttribute('text-anchor','middle');deskGiftEmoji.setAttribute('font-size','34');deskGiftArt.append(deskGiftEmoji);deskGift.append(deskGiftArt);
+  deskGiftEmoji.className='hani-office-desk-gift-emoji';deskGiftEmoji.setAttribute('aria-hidden','true');deskGift.append(deskGiftEmoji);
   // Free desk top between the monitor and the books (4F art 1672x941), 76px touch box centred at (382,290).
   deskGift.style.left=(344/(building.art?.width||1672)*100)+'%';deskGift.style.top=(252/(building.art?.height||941)*100)+'%';deskGift.style.width=(76/(building.art?.width||1672)*100)+'%';deskGift.style.height=(76/(building.art?.height||941)*100)+'%';map.append(deskGift);
   function updateDeskGift(now=new Date()){
