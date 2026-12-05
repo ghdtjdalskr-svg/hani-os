@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.356",
+      "date": "2026-12-04",
+      "status": "released",
+      "title": "부드러운 걷기·층별 지금 한 줄",
+      "category": "사무실",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.356 부드러운 걷기·층별 지금 한 줄"
+      }
+    },
+    {
       "id": "v2.9.355",
       "date": "2026-12-04",
       "status": "released",
