@@ -335,6 +335,8 @@
 .hani-office-live-prop[data-sprite="event-window"]{background-size:1745.454545% 357.142857%;--event-y:48.611111%;--event-end:24.309392%;--event-static:6.077348%;filter:brightness(0) invert(1) drop-shadow(0 0 .08cqw #fff) drop-shadow(.6cqw 1cqw 0 #fff) drop-shadow(-.7cqw 1.4cqw 0 #fff);clip-path:inset(0)}
 .hani-office-live-prop[data-sprite="event-wall"]{background-size:2021.052632% 526.315789%;--event-y:79.012346%;--event-static:0%;animation:none}
 .hani-office-live-prop[data-sprite="event-floor"]{background-size:1920% 666.666667%;--event-x:5.494505%;--event-y:75.294118%;--event-static:5.494505%;animation:none}
+.hani-office-live-prop[data-sprite="event-snowman"]{background-size:1600% 312.5%;--event-x:33.333333%;--event-y:1.470588%;--event-static:33.333333%;animation:none}
+.hani-office-live-prop[data-sprite="event-menu"]{background-size:1476.923077% 666.666667%;--event-x:41.899441%;--event-y:1.176471%;--event-static:41.899441%;animation:none}
 .hani-office-live-prop[data-sprite="event-wide"]{background-size:400% 625%;--event-y:100%;--event-end:133.333333%;--event-static:33.333333%}
 @keyframes hani-office-event-frames{from{background-position:var(--event-x) var(--event-y)}to{background-position:var(--event-end) var(--event-y)}}
 @media(prefers-reduced-motion:reduce){
