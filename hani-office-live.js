@@ -5402,6 +5402,7 @@
     if(!dismissOnly&&ctlToggle.contains(event.target)){if(ctl.on)ctlReturn();else ctlStart();return}
     if(!dismissOnly&&nearBar.contains(event.target)){const b=event.target.closest?.('[data-near]');if(b)ctlNearAction(b.dataset.near,event);return}
     if(!dismissOnly&&liftPicker.contains(event.target)){const b=event.target.closest?.('[data-lift-floor]');if(b&&!b.disabled)ctlRide(b.dataset.liftFloor);return}
+    if(boothCard.contains(event.target)){if(!dismissOnly&&(event.target===boothCard||event.target.closest?.('.hani-office-photobooth-close')===boothClose))closePhotobooth();return}
     if(!eventPanel.hidden&&!eventPanel.contains(event.target)&&!eventButton.contains(event.target))closeEventPanel();
     if(eventPanel.contains(event.target)||eventButton.contains(event.target)){if(dismissOnly&&!actorBubble.hidden)closeBubble(true,true);return}
     if(ctl.on&&!dismissOnly&&event.type==='click'&&ctl.floor===activeFloor&&map.contains(event.target)){
@@ -5420,13 +5421,14 @@
     if(actor&&actorLayer.contains(actor)){if(!dismissOnly)tapActor(actor,event);return}
     const link=event.target.closest?.('[data-room-view]');
     if(link&&root.contains(link)){if(!dismissOnly){const room=building.floorRegistry.get(activeFloor)?.rooms.find(r=>r.id===link.dataset.room);if(link.dataset.roomFloor===activeFloor&&room?.menuLink.choices.some(c=>c.view===link.dataset.roomView)&&typeof showView==='function'){event.preventDefault?.();closeBubble();showView(link.dataset.roomView)}}return}
+    if(event.target.closest?.('.hani-office-photobooth')===booth){if(!dismissOnly)openPhotobooth();return}
     if(event.target.closest?.('.hani-office-desk-gift')===deskGift){if(!dismissOnly)openDeskGift();return}
     if(event.target.closest?.('.hani-office-barista')===baristaButton){if(!dismissOnly)openBaristaBubble(event);return}
     if(!dismissOnly||actorBubble.contains(event.target)||[...actors.values()].some(a=>a.officeRow.contains(event.target)))return;
     if(!actorBubble.hidden||kidsVisits.current()||staffChats?.current())closeBubble(true,true);
   }
   root.addEventListener('click',activateActor);
-  root.addEventListener('keydown',event=>{if(event.target.closest?.('[data-room-view]'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();activateActor(event)}else if(event.key==='Escape')closeBubble(true,true)});
+  root.addEventListener('keydown',event=>{if(event.target.closest?.('[data-room-view]'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();activateActor(event)}else if(event.key==='Escape'){closePhotobooth();closeBubble(true,true)}});
   profileLink.addEventListener('click',event=>{if(typeof showView==='function'){event.preventDefault();showView('organization/people/'+bubblePerson)}});
   // The existing roster is also a touch-sized entry to the same bubble.
   for(const actor of actors.values()){actor.officeRow.setAttribute('role','button');actor.officeRow.tabIndex=0;actor.officeRow.addEventListener('click',event=>tapActor(actor,event));actor.officeRow.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();tapActor(actor,event)}})}
@@ -5623,6 +5625,42 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     deskGiftRead.add(gift.key);deskGift.dataset.opened='true';
     const serial=++bubbleSerial;queueBubbleTimer(()=>{if(serial===bubbleSerial){bubbleTimer=null;closeBubble()}},bubbleDuration(4500));
   }
+  // S3 (12/6): the 5F studio photobooth. A 📸 sign on the green screen opens today's four cuts, picked from the KST date only. Nothing stored.
+  const PHOTO_CUTS=Object.freeze({hani:Object.freeze([Object.freeze({pose:"✌️",line:"우리 팀 추억 남기자♡"}),Object.freeze({pose:"🫶",line:"회장님도 꼭 보세요♡"}),Object.freeze({pose:"✨",line:"이 컷은 Scope 안이네요♡"})]),yuna:Object.freeze([Object.freeze({pose:"👋",line:"사진 접수는 제 담당이에요!"}),Object.freeze({pose:"🙌",line:"제가요?! 웃어볼게요!"}),Object.freeze({pose:"✌️",line:"포즈도 씩씩하게 브이!"})]),mir:Object.freeze([Object.freeze({pose:"🤳",line:"왜 찍으면 웃음이 나지? 헤헤."}),Object.freeze({pose:"✌️",line:"이 표정 잘 연결되네. 헤헤."}),Object.freeze({pose:"👀",line:"카메라 렌즈, 조금 더 볼게."})]),seoyun:Object.freeze([Object.freeze({pose:"💜",line:"정리하면 베스트 컷이네요 💜"}),Object.freeze({pose:"👍",line:"카메라 범위 딱 맞아요"}),Object.freeze({pose:"😊",line:"같이 찍으니 든든하네요 💜"})]),dohyun:Object.freeze([Object.freeze({pose:"☕",line:"촬영 테스트 통과요 ☕"}),Object.freeze({pose:"👍",line:"초점 재현 완료. 깔끔해요."}),Object.freeze({pose:"😎",line:"표정 커밋 완료입니다."})]),serin:Object.freeze([Object.freeze({pose:"📊",line:"웃음 패턴이 딱 보여요!!"}),Object.freeze({pose:"✨",line:"이 컷 저장 자동화 각인데요?!"}),Object.freeze({pose:"✌️",line:"새 그래프보다 신나요!! ✨"})]),yuri:Object.freeze([Object.freeze({pose:"✅",line:"구도 품질 확인. PASS입니다."}),Object.freeze({pose:"🧐",line:"표정 검수 완료, 깔끔합니다."}),Object.freeze({pose:"👍",line:"흔들림 없음. 통과입니다 ✅"})]),arin:Object.freeze([Object.freeze({pose:"🎨",line:"색감이 너무 예쁜데요? ✨"}),Object.freeze({pose:"✌️",line:"프레임 여백까지 완벽해요 🎨"}),Object.freeze({pose:"✨",line:"스티커 붙일 자리 남겼어요!"})]),gaeun:Object.freeze([Object.freeze({pose:"📋",line:"촬영 일정도 깔끔히 맞췄어요."}),Object.freeze({pose:"😊",line:"함께 남기는 컷이라 반갑네요."}),Object.freeze({pose:"👍",line:"여유 공간까지 챙겨뒀습니다."})]),jieun:Object.freeze([Object.freeze({pose:"👍",line:"이번 촬영 건은 즉시 승인해요."}),Object.freeze({pose:"☕",line:"추억 적립 예산으로 처리할게요."}),Object.freeze({pose:"😌",line:"웃는 지표가 참 든든하네요."})]),haru:Object.freeze([Object.freeze({pose:"😎",line:"이 포즈, 후회 없는 픽이네요."}),Object.freeze({pose:"👍",line:"구도 큐레이션 아주 좋네요."}),Object.freeze({pose:"☕",line:"인화지 고르면 딱 예쁘겠어요."})]),naeun:Object.freeze([Object.freeze({pose:"💪",line:"기분 좋은 활력 루틴이네요!"}),Object.freeze({pose:"😊",line:"다 같이 웃으니 포근해져요."}),Object.freeze({pose:"🫶",line:"어깨 펴고 밝게 찍어봐요!"})]),hina:Object.freeze([Object.freeze({pose:"🐰",line:"토끼 귀 포즈 잘 나왔나용?♡"}),Object.freeze({pose:"✌️",line:"사진 찍기 진짜 신나용, 헤헤♡"}),Object.freeze({pose:"🎀",line:"이 컷은 완전 최고예용♡"})]),minji:Object.freeze([Object.freeze({pose:"📸",line:"컷! 이 표정 그대로 저장해요!"}),Object.freeze({pose:"🎞️",line:"영화 포스터 같은 장면이네요!"}),Object.freeze({pose:"✌️",line:"자연스러운 연출 아주 완벽해요!"})]),sooyeon:Object.freeze([Object.freeze({pose:"🏃",line:"이 컷 에너지 완전 넘쳐요!"}),Object.freeze({pose:"✌️",line:"낭만 가득한 포즈로 출발!"}),Object.freeze({pose:"🙌",line:"활기찬 표정, 페이스 최고예요!"})]),sua:Object.freeze([Object.freeze({pose:"🌺",line:"빈틈없이 예쁘게 찍을게요ㅎㅎ"}),Object.freeze({pose:"✌️",line:"헤헤ㅎㅎ 웃는 컷 잘 나왔나요?"}),Object.freeze({pose:"👍",line:"모서리까지 깔끔히 맞췄어요ㅎㅎ"})]),taeo:Object.freeze([Object.freeze({pose:"🫡",line:"정리하면 최고의 구도입니다."}),Object.freeze({pose:"👍",line:"촬영 안건 즉시 수용합니다."}),Object.freeze({pose:"😎",line:"진지한 표정도 성과로 칩니다."})]),hyejin:Object.freeze([Object.freeze({pose:"📓",line:"수첩 덮고 밝게 웃어볼게요!"}),Object.freeze({pose:"😊",line:"소중한 기억 꼼꼼히 챙길게요."}),Object.freeze({pose:"👍",line:"포즈도 빈틈없이 준비 완료예요!"})]),ieum:Object.freeze([Object.freeze({pose:"🔖",line:"이 장면도 기록장에 엮어둘게요."}),Object.freeze({pose:"😊",line:"파일철 덮고 미소 지어봐요."}),Object.freeze({pose:"🫶",line:"소중한 기억 잘 이어둘게요."})]),daon:Object.freeze([Object.freeze({pose:"😅",line:"혹시… 눈 감진 않았겠죠? 😅"}),Object.freeze({pose:"✌️",line:"사진 찍기는… 위험이 없네요!"}),Object.freeze({pose:"🙈",line:"조금 쑥스럽지만… 웃어볼게요!"})]),yoonseul:Object.freeze([Object.freeze({pose:"📚",line:"이 장면, 책 표지 같지 않나요?"}),Object.freeze({pose:"🔖",line:"책갈피처럼 꺼내 볼 컷이에요!"}),Object.freeze({pose:"😊",line:"글과 사진이 여기서 이어지네요!"})]),iseul:Object.freeze([Object.freeze({pose:"☕",line:"라떼 거품처럼 부드럽게 웃어요."}),Object.freeze({pose:"🫶",line:"하트 라떼아트 같은 미소예요!"}),Object.freeze({pose:"🧁",line:"향긋한 원두 향이 느껴지네요."})]),eunha:Object.freeze([Object.freeze({pose:"🌟",line:"앞치마 별 자수랑 잘 어울려요."}),Object.freeze({pose:"☕",line:"은은한 조명 아래 잔잔히 웃어요."}),Object.freeze({pose:"😌",line:"조용한 음악처럼 포근한 컷이네요."})]),"kid-suyeon":Object.freeze([Object.freeze({pose:"✌️",line:"아빠한테 자랑할 거라 브이!"}),Object.freeze({pose:"🌟",line:"반짝반짝 별처럼 크게 웃을래!"}),Object.freeze({pose:"🙌",line:"아빠아! 나 점프하는 거 봐 봐!"}),Object.freeze({pose:"🎀",line:"양갈래 머리 예쁘게 나왔지?"}),Object.freeze({pose:"🫶",line:"아빠랑 같이 찍으면 제일 좋아!"}),Object.freeze({pose:"😜",line:"오빠 몰래 장난꾸러기 표정!"})]),"kid-suhyeon":Object.freeze([Object.freeze({pose:"😎",line:"…굳이 찍자면 서 있을게."}),Object.freeze({pose:"📚",line:"…책 살짝 덮고 서 있을게."}),Object.freeze({pose:"😒",line:"수연아, 렌즈 앞에서 뛰지 마."}),Object.freeze({pose:"🫡",line:"…아빠, 옆에 가만히 서 있어."}),Object.freeze({pose:"😌",line:"…웃는 거 아니야. 원래 이래."}),Object.freeze({pose:"👍",line:"찍고 싶어서 온 건 아니지만…"})]),"pet-cat":Object.freeze([Object.freeze({pose:"🐱",line:"찍으려면 빨리 찍으라옹."}),Object.freeze({pose:"🍞",line:"식빵 자세가 제일 완벽하다옹."}),Object.freeze({pose:"🙈",line:"관심 없는 척 살짝 고개 돌린다옹."})]),"pet-dog":Object.freeze([Object.freeze({pose:"🐶",line:"꼬리가 먼저 브이 흔들어요!"}),Object.freeze({pose:"🐾",line:"카메라 앞에 발도장 꾹 찍어요!"}),Object.freeze({pose:"🎾",line:"찍고 나서 공 던져 주실 거죠?!"})]),"pet-rabbit":Object.freeze([Object.freeze({pose:"🐰",line:"귀를 쫑긋 세우고 가만히 있어요."}),Object.freeze({pose:"🥕",line:"당근처럼 달콤한 미소 지을래요."}),Object.freeze({pose:"🌸",line:"조용히 곁에 앉아 찍을게요."})]),"pet-bori":Object.freeze([Object.freeze({pose:"🐾",line:"듬직하게 자리 잡고 앉았어요, 멍."}),Object.freeze({pose:"🦴",line:"큰 꼬리 살랑이며 웃어볼게요, 멍."}),Object.freeze({pose:"💛",line:"제 옆에서 천천히 찍어요, 멍."})])});
+  const PHOTO_NAMES=Object.freeze({hani:'하니',yuna:'유나',mir:'미르',seoyun:'서윤',dohyun:'도연',serin:'세린',yuri:'유리',arin:'아린',gaeun:'가은',jieun:'지은',haru:'하루',naeun:'나은',hina:'히나',minji:'민지',sooyeon:'수연',sua:'수아',taeo:'채원',hyejin:'혜진',ieum:'이음',daon:'다온',yoonseul:'윤슬',iseul:'이슬',eunha:'은하','kid-suyeon':'수연이','kid-suhyeon':'수현이','pet-cat':'치즈','pet-dog':'크림','pet-rabbit':'모찌','pet-bori':'보리'});
+  const PHOTO_IMAGES=Object.freeze({'pet-cat':'cheese','pet-dog':'cream','pet-rabbit':'mochi','pet-bori':'bori','kid-suyeon':'','kid-suhyeon':''});
+  function photoboothFor(now,catalog){
+    const k=new Date(new Date(now).getTime()+32400000),day=k.toISOString().slice(0,10),dow=k.getUTCDay(),weekend=dow===0||dow===6;
+    let seed=2166136261;for(const c of day+'|photobooth')seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
+    const next=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>8),ids=Object.keys(catalog);
+    const staff=ids.filter(id=>!id.startsWith('kid-')&&!id.startsWith('pet-')),pets=ids.filter(id=>id.startsWith('pet-')),pick=list=>list.splice(next()%list.length,1)[0];
+    const fourth=next()%4===0?['kid-suyeon','kid-suhyeon'][next()%2]:pick(pets);
+    const people=weekend?['kid-suyeon','kid-suhyeon',pick(staff),pick(pets)]:[pick(staff),pick(staff),pick(staff),fourth];
+    return {day,weekend,month:k.getUTCMonth()+1,date:k.getUTCDate(),cuts:people.map(id=>{const list=catalog[id];return {id,...list[next()%list.length]}})};
+  }
+  const booth=document.createElement('button'),boothEmoji=document.createElement('span');
+  booth.type='button';booth.className='hani-office-photobooth';booth.hidden=true;booth.setAttribute('aria-label','5층 스튜디오 · 오늘의 4컷 포토부스');
+  boothEmoji.className='hani-office-photobooth-emoji';boothEmoji.setAttribute('aria-hidden','true');boothEmoji.textContent='📸';booth.append(boothEmoji);
+  // Upper-left of the studio green screen (5F art 1672x941), 64px touch box centred at (318,132); staff heads and the 4-cut spot stay clear.
+  booth.style.left=(286/(building.art?.width||1672)*100)+'%';booth.style.top=(100/(building.art?.height||941)*100)+'%';booth.style.width=(64/(building.art?.width||1672)*100)+'%';booth.style.height=(64/(building.art?.height||941)*100)+'%';map.append(booth);
+  const boothCard=document.createElement('div'),boothSheet=document.createElement('div'),boothTitle=document.createElement('b'),boothDate=document.createElement('small'),boothClose=document.createElement('button'),boothGrid=document.createElement('div'),boothNote=document.createElement('small');
+  boothCard.className='hani-office-photobooth-card';boothCard.hidden=true;boothCard.setAttribute('role','dialog');boothCard.setAttribute('aria-modal','true');boothCard.setAttribute('aria-label','오늘의 4컷');
+  boothSheet.className='hani-office-photobooth-sheet';boothTitle.textContent='📸 오늘의 4컷';boothDate.className='hani-office-photobooth-date';boothClose.type='button';boothClose.className='hani-office-photobooth-close';boothClose.textContent='✕';boothClose.setAttribute('aria-label','닫기');
+  boothGrid.className='hani-office-photobooth-grid';boothNote.className='hani-office-photobooth-note';boothNote.textContent='HANI STUDIO · 오늘 하루만 걸려 있는 사진이에요';
+  const boothCuts=[0,1,2,3].map(()=>{const cut=document.createElement('figure'),photo=document.createElement('span'),pose=document.createElement('span'),name=document.createElement('b'),line=document.createElement('small');cut.className='hani-office-photobooth-cut';photo.className='hani-office-photobooth-photo';pose.className='hani-office-photobooth-pose';name.className='hani-office-photobooth-name';line.className='hani-office-photobooth-line';photo.append(pose);cut.append(photo,name,line);boothGrid.append(cut);return {photo,pose,name,line}});
+  boothSheet.append(boothTitle,boothDate,boothClose,boothGrid,boothNote);boothCard.append(boothSheet);root.append(boothCard);
+  function updatePhotobooth(){
+    const hidden=activeFloor!=='creative'||map.dataset.art!=='floor';
+    if(booth.hidden!==hidden)booth.hidden=hidden;if(hidden)closePhotobooth(false);
+  }
+  function openPhotobooth(){
+    if(booth.hidden||!sceneVisible()||document.getElementById('app')?.classList.contains('login-locked'))return;
+    const shot=photoboothFor(Date.now(),PHOTO_CUTS);closeBubble();lastBubbleTap=Date.now();autoBubbleEntry=false;
+    boothDate.textContent=shot.month+'월 '+shot.date+'일 · '+(shot.weekend?'주말 가족 촬영':'오늘 스튜디오 손님');
+    shot.cuts.forEach((c,i)=>{const s=boothCuts[i],img=Object.hasOwn(PHOTO_IMAGES,c.id)?PHOTO_IMAGES[c.id]:c.id;s.photo.style.backgroundImage=img?`url("assets/profiles/thumb/hani-profile-${img}-128.webp")`:'';s.photo.dataset.kid=String(!img);s.photo.dataset.emoji=img?'':c.id==='kid-suyeon'?'👧':'👦';s.pose.textContent=c.pose;s.name.textContent=PHOTO_NAMES[c.id];s.line.textContent=c.line});
+    boothCard.hidden=false;boothClose.focus?.();
+  }
+  function closePhotobooth(refocus=true){if(boothCard.hidden)return;boothCard.hidden=true;if(refocus&&!booth.hidden)booth.focus?.()}
   // Each floor owns persistent decorative slots; positions are desk anchor + art offset.
   const deskProps=[];
   for(const floor of building.floors)for(const entry of building.art?.floors[floor.id].deskProps||[]){
@@ -6127,7 +6165,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       map.dataset.mask='none';
       for(const entry of plates)entry.plate.hidden=entry.floor!==floor.id||!isFloor;
       for(const entry of deskProps){entry.prop.hidden=entry.floor!==floor.id||!isFloor;if(!entry.prop.hidden&&!entry.prop.src)entry.prop.src=entry.src}
-      updateLiveProps(floor,background,isFloor);updateQueenFrame();updateMuseum();updateBarista();updateDeskGift();
+      updatePhotobooth();updateLiveProps(floor,background,isFloor);updateQueenFrame();updateMuseum();updateBarista();updateDeskGift();
       updateAtmosphere(Date.now());
       scheduleFloorBubble();
     });
@@ -6194,7 +6232,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     const entries=selected?building.assignSeats(activeFloor,selected.map(id=>({id,activity:"meeting"}))):meeting&&activeFloor==='4f'&&selectedAgents().includes('mir')?building.assignSeats(activeFloor,[...floor.visible.filter(p=>p.id!=='mir'),{id:'mir',activity:'meeting'}]):[...floor.visible,...(meeting?[]:(floorSnapshot.visitors||[]).filter(v=>v.floor===activeFloor))];
     const nextKey=floorSnapshot.day+":"+activeFloor+":"+entries.map(p=>p.id+"/"+p.activity+"/"+p.seat?.id+"/"+p.actionId+"/"+p.eventId+"/"+p.outingId+"/"+p.line+"/"+p.state+"/"+(p.walking?'walk':p.pose)).join(",")+":"+Boolean(selected)+":"+Math.floor(floorSnapshot.minutes/5);
     updateQueenFrame(now.getTime());updateMuseum(now.getTime());updateBarista();
-    updateDeskGift(now);if(!force&&nextKey===layoutKey){updateGroupSceneBubble();return}
+    updateDeskGift(now);updatePhotobooth();if(!force&&nextKey===layoutKey){updateGroupSceneBubble();return}
     const sameFloor=displayedFloor===activeFloor;displayedFloor=activeFloor;
     for(const [id,list] of roomLabels)list.hidden=id!==activeFloor;
     layoutKey=nextKey;map.dataset.floor=activeFloor;map.style.setProperty("--floor-tint",floor.tint);map.setAttribute("aria-labelledby",floorButtons.get(activeFloor).id);map.setAttribute("aria-label",floor.label);floorLabel.textContent=floor.label;
@@ -6202,7 +6240,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     for(const entry of plates)entry.plate.hidden=entry.floor!==activeFloor||map.dataset.art!=='floor';
     if(!sameFloor)for(const entry of deskProps)entry.prop.hidden=true;
     if(!sameFloor)foregrounds.forEach(img=>{img.hidden=true});
-    setBackground(floor);updateQueenFrame(now.getTime());updateMuseum(now.getTime());updateBarista();updateDeskGift(now);
+    setBackground(floor);updatePhotobooth();updateQueenFrame(now.getTime());updateMuseum(now.getTime());updateBarista();updateDeskGift(now);
     for(const entry of plannedRows)entry.row.hidden=entry.floor!==activeFloor;
     // Reuse the scheduler's exact formal/outing legs; never predict a route.
     const formal=building.scheduler&&!meeting?building.scheduler.plan(day,presence):[];
