@@ -8,7 +8,7 @@ const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const js = read('hani-office-live.js'), css = read('hani-office-live.css');
 const start = js.indexOf('  // S3 (12/6): the 5F studio photobooth'), end = js.indexOf('  // Each floor owns persistent decorative slots', start);
 const block = js.slice(start, end);
-const { PHOTO_CUTS, PHOTO_NAMES, PHOTO_IMAGES, photoboothFor } = new Function(block.slice(0, block.indexOf("  const booth=document.createElement('button')")) + 'return {PHOTO_CUTS,PHOTO_NAMES,PHOTO_IMAGES,photoboothFor};')();
+const { PHOTO_CUTS, PHOTO_NAMES, PHOTO_IMAGES, PHOTO_SPRITES, photoboothFor, photoFrameFor } = new Function(block.slice(0, block.indexOf("  const booth=document.createElement('button')")) + 'return {PHOTO_CUTS,PHOTO_NAMES,PHOTO_IMAGES,PHOTO_SPRITES,photoboothFor,photoFrameFor};')();
 const at = iso => photoboothFor(Date.parse(iso), PHOTO_CUTS);
 
 test('one block, read-only: no storage, save, fetch, timers or innerHTML', () => {
@@ -56,6 +56,36 @@ test('timing: same card all KST day, weekends are family shots, a year shows eve
   assert.ok(weekdayKids > weekdays * 0.15 && weekdayKids < weekdays * 0.35, 'kids sometimes on weekdays: ' + weekdayKids);
 });
 
+test('365 chibi cuts: every person gets a photo pose from a sprite already in the package', () => {
+  const v3 = JSON.parse(read('assets/sprites-v3/manifest-v3.json')).entries, byId = new Map(v3.map(e => [e.id, e]));
+  // Kids use the shared companion sheet (same frame names as companionAtlas); baristas use their resident sheet.
+  const kidFrames = ['left', 'right'].flatMap(d => ['standing', 'sitting', 'walk-a', 'walk-b', 'wave', 'seat-b', 'startled', 'cling'].map(p => ({ name: p + '-' + d, rect: [0, 0, 96, 144] })));
+  const residentFrames = ['standing', 'sitting', 'walk-a', 'walk-b'].map(name => ({ name, rect: [0, 0, 96, 144] }));
+  const entryFor = id => id.startsWith('kid-') ? { cell: [96, 144], atlas: [384, 576], frames: kidFrames } : PHOTO_SPRITES[id] ? { cell: [96, 144], atlas: [384, 144], frames: residentFrames } : byId.get(id);
+  assert.deepEqual(PHOTO_SPRITES, { iseul: 'npc-barista-iseul', eunha: 'npc-barista-eunha' });
+  for (const sid of Object.values(PHOTO_SPRITES)) assert.ok(fs.existsSync(new URL('../assets/sprites-v3/' + sid + '.webp', import.meta.url)), sid);
+  for (const [id, list] of Object.entries(PHOTO_CUTS)) {
+    const entry = entryFor(id), seen = new Set();
+    assert.ok(entry, id + ' sprite');
+    for (const [slot, c] of list.entries()) {
+      const name = photoFrameFor(id, c.line, slot, entry).name; seen.add(name.replace(/-(left|right)$/, ''));
+      assert.doesNotMatch(name, /^(sitting|walk-b|exercise-b|seat-b)$/, id + ' ' + name);
+      if (id.startsWith('kid-') || id.startsWith('pet-')) assert.ok(name.endsWith(slot % 2 ? '-left' : '-right'), id + ' faces the strip: ' + name);
+    }
+    if (!PHOTO_SPRITES[id]) assert.ok(seen.size >= Math.min(3, list.length), id + ' poses vary: ' + [...seen]);
+  }
+  assert.equal(photoFrameFor('hani', PHOTO_CUTS.hani[0].line, 0, byId.get('hani')).name, 'wave');
+  assert.equal(photoFrameFor('hani', 'unknown', 0, null), null, 'no sprite → profile photo fallback');
+});
+
+test('365 wiring: chibi reuses loaded sprite entries, profile photo stays as the fallback, film strip CSS', () => {
+  assert.match(block, /sid=PHOTO_SPRITES\[c\.id\]\|\|c\.id,entry=hdEntries\.get\(sid\)\|\|spriteEntries\.get\(sid\),frame=photoFrameFor\(c\.id,c\.line,i,entry\)/);
+  assert.match(block, /HaniBuildingScene\.spriteSource\(sid,entry\)/);
+  assert.match(block, /else\{s\.photo\.style\.backgroundImage=img\?/);
+  assert.doesNotMatch(block, /new Image|\.decode\(/);
+  for (const sel of ['.hani-office-photobooth-chibi{position:absolute;', '.hani-office-photobooth-grid::before,.hani-office-photobooth-grid::after{', '.hani-office-photobooth-cut{display:grid;grid-template-columns:88px 1fr;', '.hani-office-photobooth-chibi[hidden]{display:none}']) assert.ok(css.includes(sel), sel);
+});
+
 test('wiring: one 5F sign and one card, shared click path, Escape and floor change close, CSS present', () => {
   assert.equal(js.split("booth.className='hani-office-photobooth'").length - 1, 1);
   assert.equal(js.split("boothCard.className='hani-office-photobooth-card'").length - 1, 1);
@@ -66,5 +96,5 @@ test('wiring: one 5F sign and one card, shared click path, Escape and floor chan
   assert.match(js, /else if\(event\.key==='Escape'\)\{closePhotobooth\(\);closeBubble\(true,true\)\}/);
   assert.equal(js.split('updatePhotobooth(').length - 1, 1 + 3, 'definition + three refresh points');
   assert.match(block, /boothCuts=\[0,1,2,3\]\.map/);
-  for (const sel of ['.hani-office-photobooth{position:absolute;', '.hani-office-photobooth-card{position:fixed;inset:0;', '.hani-office-photobooth-card[hidden]{display:none}', '.hani-office-photobooth-grid{display:grid;grid-template-columns:1fr 1fr;']) assert.ok(css.includes(sel) || css.includes(sel.replace('{display:none}', '')), sel);
+  for (const sel of ['.hani-office-photobooth{position:absolute;', '.hani-office-photobooth-card{position:fixed;inset:0;', '.hani-office-photobooth-card[hidden]{display:none}', '.hani-office-photobooth-grid{position:relative;display:grid;grid-template-columns:1fr;']) assert.ok(css.includes(sel) || css.includes(sel.replace('{display:none}', '')), sel);
 });
