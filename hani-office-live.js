@@ -5640,6 +5640,16 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     const people=weekend?['kid-suyeon','kid-suhyeon',pick(staff),pick(pets)]:[pick(staff),pick(staff),pick(staff),fourth];
     return {day,weekend,month:k.getUTCMonth()+1,date:k.getUTCDate(),cuts:people.map(id=>{const list=catalog[id];return {id,...list[next()%list.length]}})};
   }
+  // 365 (12/6): each cut is a chibi pose cut from the office sprite already in the package; the line picks the pose. No new art files.
+  const PHOTO_SPRITES=Object.freeze({iseul:'npc-barista-iseul',eunha:'npc-barista-eunha'});
+  const PHOTO_POSES=Object.freeze({staff:Object.freeze(['wave','cheer','cup','bow','point','kneel-pet','exercise','walk-a','standing']),kid:Object.freeze(['wave','standing','startled','cling','walk-a','wave']),pet:Object.freeze(['sitting','standing','sleep'])});
+  function photoFrameFor(id,line,slot,entry){
+    if(!entry?.frames?.length||!entry.cell||!entry.atlas)return null;
+    const names=new Set(entry.frames.map(f=>f.name)),index=Math.max(0,(PHOTO_CUTS[id]||[]).findIndex(c=>c.line===line)),side=slot%2?'left':'right';
+    const kind=id.startsWith('kid-')?'kid':id.startsWith('pet-')?'pet':'staff',choices=PHOTO_POSES[kind].map(n=>kind==='staff'?n:n+'-'+side).filter(n=>names.has(n));
+    const wanted=choices.length?choices[index%choices.length]:null;
+    return entry.frames.find(f=>f.name===wanted)||entry.frames.find(f=>f.name==='standing'||f.name==='standing-'+side)||entry.frames[0];
+  }
   const booth=document.createElement('button'),boothEmoji=document.createElement('span');
   booth.type='button';booth.className='hani-office-photobooth';booth.hidden=true;booth.setAttribute('aria-label','5층 스튜디오 · 오늘의 4컷 포토부스');
   boothEmoji.className='hani-office-photobooth-emoji';boothEmoji.setAttribute('aria-hidden','true');boothEmoji.textContent='📸';booth.append(boothEmoji);
@@ -5649,7 +5659,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   boothCard.className='hani-office-photobooth-card';boothCard.hidden=true;boothCard.setAttribute('role','dialog');boothCard.setAttribute('aria-modal','true');boothCard.setAttribute('aria-label','오늘의 4컷');
   boothSheet.className='hani-office-photobooth-sheet';boothTitle.textContent='📸 오늘의 4컷';boothDate.className='hani-office-photobooth-date';boothClose.type='button';boothClose.className='hani-office-photobooth-close';boothClose.textContent='✕';boothClose.setAttribute('aria-label','닫기');
   boothGrid.className='hani-office-photobooth-grid';boothNote.className='hani-office-photobooth-note';boothNote.textContent='HANI STUDIO · 오늘 하루만 걸려 있는 사진이에요';
-  const boothCuts=[0,1,2,3].map(()=>{const cut=document.createElement('figure'),photo=document.createElement('span'),pose=document.createElement('span'),name=document.createElement('b'),line=document.createElement('small');cut.className='hani-office-photobooth-cut';photo.className='hani-office-photobooth-photo';pose.className='hani-office-photobooth-pose';name.className='hani-office-photobooth-name';line.className='hani-office-photobooth-line';photo.append(pose);cut.append(photo,name,line);boothGrid.append(cut);return {photo,pose,name,line}});
+  const boothCuts=[0,1,2,3].map(()=>{const cut=document.createElement('figure'),photo=document.createElement('span'),chibi=document.createElement('span'),pose=document.createElement('span'),name=document.createElement('b'),line=document.createElement('small');cut.className='hani-office-photobooth-cut';photo.className='hani-office-photobooth-photo';pose.className='hani-office-photobooth-pose';name.className='hani-office-photobooth-name';line.className='hani-office-photobooth-line';chibi.className='hani-office-photobooth-chibi';chibi.hidden=true;chibi.setAttribute('aria-hidden','true');photo.append(chibi,pose);cut.append(photo,name,line);boothGrid.append(cut);return {photo,chibi,pose,name,line}});
   boothSheet.append(boothTitle,boothDate,boothClose,boothGrid,boothNote);boothCard.append(boothSheet);root.append(boothCard);
   function updatePhotobooth(){
     const hidden=activeFloor!=='creative'||map.dataset.art!=='floor';
@@ -5659,7 +5669,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     if(booth.hidden||!sceneVisible()||document.getElementById('app')?.classList.contains('login-locked'))return;
     const shot=photoboothFor(Date.now(),PHOTO_CUTS);closeBubble();lastBubbleTap=Date.now();autoBubbleEntry=false;
     boothDate.textContent=shot.month+'월 '+shot.date+'일 · '+(shot.weekend?'주말 가족 촬영':'오늘 스튜디오 손님');
-    shot.cuts.forEach((c,i)=>{const s=boothCuts[i],img=Object.hasOwn(PHOTO_IMAGES,c.id)?PHOTO_IMAGES[c.id]:c.id;s.photo.style.backgroundImage=img?`url("assets/profiles/thumb/hani-profile-${img}-128.webp")`:'';s.photo.dataset.kid=String(!img);s.photo.dataset.emoji=img?'':c.id==='kid-suyeon'?'👧':'👦';s.pose.textContent=c.pose;s.name.textContent=PHOTO_NAMES[c.id];s.line.textContent=c.line});
+    shot.cuts.forEach((c,i)=>{const s=boothCuts[i],img=Object.hasOwn(PHOTO_IMAGES,c.id)?PHOTO_IMAGES[c.id]:c.id,sid=PHOTO_SPRITES[c.id]||c.id,entry=hdEntries.get(sid)||spriteEntries.get(sid),frame=photoFrameFor(c.id,c.line,i,entry);s.photo.dataset.chibi=String(!!frame);s.chibi.hidden=!frame;s.chibi.dataset.kind=c.id.startsWith('kid-')?'kid':c.id.startsWith('pet-')?'pet':'staff';if(frame){const [aw,ah]=entry.atlas,[cw,ch]=entry.cell;s.chibi.style.backgroundImage='url("'+HaniBuildingScene.spriteSource(sid,entry)+'")';s.chibi.style.backgroundSize=(aw/cw*100)+'% '+(ah/ch*100)+'%';s.chibi.style.backgroundPosition=(frame.rect[0]/((aw-cw)||1)*100)+'% '+(frame.rect[1]/((ah-ch)||1)*100)+'%';s.chibi.style.setProperty('--chibi-ratio',String(cw/ch));s.photo.style.backgroundImage='';s.photo.dataset.kid='false';s.photo.dataset.emoji=''}else{s.photo.style.backgroundImage=img?`url("assets/profiles/thumb/hani-profile-${img}-128.webp")`:'';s.photo.dataset.kid=String(!img);s.photo.dataset.emoji=img?'':c.id==='kid-suyeon'?'👧':'👦'}s.pose.textContent=c.pose;s.name.textContent=PHOTO_NAMES[c.id];s.line.textContent=c.line});
     boothCard.hidden=false;boothClose.focus?.();
   }
   function closePhotobooth(refocus=true){if(boothCard.hidden)return;boothCard.hidden=true;if(refocus&&!booth.hidden)booth.focus?.()}
