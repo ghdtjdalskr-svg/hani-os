@@ -427,7 +427,7 @@
 /* S2 (12/6): Lv4+ affinity bubble gets a gold star frame */
 .hani-office-character-bubble[data-vip="true"]{border-color:#f0c24f;box-shadow:0 0 0 2px #ffe9a8,0 10px 24px #5a3a6e2e,0 2px 6px #5a3a6e1a}
 .hani-office-character-bubble[data-vip="true"]::after{border-right-color:#f0c24f;border-bottom-color:#f0c24f}
-.hani-office-character-bubble[data-vip="true"]::before{content:"⭐";position:absolute;left:-9px;top:-11px;font-size:18px;line-height:1;filter:drop-shadow(0 1px 1px rgba(90,60,20,.35));pointer-events:none}
+.hani-office-character-bubble[data-vip="true"]::before{content:"⭐";position:absolute;z-index:1;left:1px;top:-1px;font-size:15px;line-height:1;filter:drop-shadow(0 1px 1px rgba(90,60,20,.35));pointer-events:none}
 .hani-office-bubble-quote:not([hidden]){display:block;margin-top:4px;color:#9b84a6;font-size:11.5px;line-height:1.45}
 .hani-office-character-bubble .hani-office-affinity:not([hidden]){order:3;grid-column:auto;flex:0 1 auto;min-width:0;width:auto;max-width:100%;margin-top:0;font-size:11.5px;line-height:1.35;color:#b0306a;background:#ffeef5;border-radius:999px;padding:3px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hani-office-character-bubble a:not([hidden]){order:4;margin-left:auto;min-height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1.2;font-weight:700;color:#fff;background:linear-gradient(135deg,#9a6fd0,#c77dbb);padding:6px 12px;border-radius:999px;text-decoration:none;white-space:nowrap}
