@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.363",
+      "date": "2026-12-04",
+      "status": "released",
+      "title": "최애 콤비 마중과 비밀 귓속말",
+      "category": "office",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.363 최애 콤비 마중과 비밀 귓속말"
+      }
+    },
+    {
       "id": "v2.9.362",
       "date": "2026-12-04",
       "status": "released",
