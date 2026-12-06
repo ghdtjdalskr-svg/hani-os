@@ -5424,8 +5424,8 @@
     if(link&&root.contains(link)){if(!dismissOnly){const room=building.floorRegistry.get(activeFloor)?.rooms.find(r=>r.id===link.dataset.room);if(link.dataset.roomFloor===activeFloor&&room?.menuLink.choices.some(c=>c.view===link.dataset.roomView)&&typeof showView==='function'){event.preventDefault?.();closeBubble();showView(link.dataset.roomView)}}return}
     if(event.target.closest?.('.hani-office-photobooth')===booth){if(!dismissOnly)openPhotobooth();return}
     if(event.target.closest?.('.hani-office-desk-gift')===deskGift){if(!dismissOnly)openDeskGift();return}
-    if(event.target.closest?.('.hani-office-poll')===pollBoard){if(!dismissOnly)openDailyPoll();return}
     if(event.target.closest?.('.hani-office-barista')===baristaButton){if(!dismissOnly)openBaristaBubble(event);return}
+    if(event.target.closest?.('.hani-office-poll')===pollBoard){if(!dismissOnly)openDailyPoll();return}
     if(!dismissOnly||actorBubble.contains(event.target)||[...actors.values()].some(a=>a.officeRow.contains(event.target)))return;
     if(!actorBubble.hidden||kidsVisits.current()||staffChats?.current())closeBubble(true,true);
   }
