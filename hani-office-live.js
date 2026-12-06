@@ -5236,11 +5236,23 @@
   actorBubble.append(affinityRow,affinityFloat);
   function showAffinity(id,result=null){
     const info=affinity.get(id),actor=actors.get(id),known=actor?actor.dataset.companion!=='true'&&(actor.dataset.resident==='pet'||(!actor.dataset.resident&&actor.dataset.visitor!=='true'&&id!=='seongmin')):id==='iseul'||id==='eunha';
-    affinityRow.hidden=!known;affinityFloat.hidden=!result?.added;
+    affinityRow.hidden=!known;affinityFloat.hidden=!result?.added;actorBubble.dataset.vip=String(known&&info.level>=4);
     if(!known)return;
     affinityRow.textContent=(actor?.dataset.name||(id==='eunha'?'은하':'이슬'))+' · Lv'+info.level+' '+info.name+' '+info.hearts;
     affinityFloat.dataset.beat=affinityFloat.dataset.beat==='a'?'b':'a';
   }
+  // S2 (12/6): staff at affinity Lv4+ get a starred bubble, greet the walking chairman first, and once a KST day may whisper one harmless line about a colleague. Reads affinity only; nothing stored.
+  const VIP_WHISPERS=Object.freeze({hani:Object.freeze(["서윤이는 설계가 막히면 보라색 펜을 굴려요♡","가은 비서님은 빈 회의실 의자 각도까지 맞춰둬요♡","나은이는 책상 위 꽃병 물을 갈며 혼잣말을 해요♡","미르는 조용할 때 유리구슬을 손바닥에 굴려 보더라♡"]),gaeun:Object.freeze(["하니 전무님은 좋은 생각이 나면 메모지부터 뜯어요.","이음 사원님은 파일철 색인을 자로 잰 듯이 맞춰요.","유나 사원님은 긴장하면 클립보드를 꼭 안고 있어요.","민지 대리님은 복도 빛이 좋으면 카메라부터 꺼내요."]),yuna:Object.freeze(["가은 비서님은 메모지 모서리가 접히면 바로 펴셔요!","지은 부장님은 서랍 속에 달콤한 귤을 몰래 챙겨두셔요!","도연 선임님 머그컵 받침엔 귀여운 버그 그림 있어요!","이슬 바리스타님 앞치마 주머니엔 하트 메모가 있어요!"]),jieun:Object.freeze(["하루 대리님 서랍엔 예쁜 포장지가 반듯하게 모여요.","다온 사원님은 메모지 끝을 꼭 조금 접어두더라고요.","수아 과장님은 문서 끝에 작은 꽃 낙서를 남긴대요.","채원 매니저님은 볼펜 뚜껑을 딸깍이며 정리한대요."]),haru:Object.freeze(["지은 부장님 책상 화분 이름은 꾸준함이라고 하더군요.","나은 차장님은 찻잔을 따뜻하게 데우고 나서 차를 우리세요.","민지 대리님은 책상에 좋아하는 영화 엽서를 꽂아둬요.","은하 바리스타님은 카페 조명을 은은하게 낮추는 걸 좋아한대요."]),naeun:Object.freeze(["히나 과장님 필통 속엔 반짝이는 별 스티커가 가득해요!","수아 과장님은 집중할수록 의자 끝에 살짝 당겨 앉아요.","수연 주임님은 운동화 끈을 아주 단단히 매고 다녀요~","윤슬 사원님은 책갈피마다 작은 별자리 그림을 그려둬요."]),hina:Object.freeze(["윤슬 사원님은 책방에 가면 표지 색깔부터 구경한대용♡","세린 연구원님은 신나면 손뼉을 살짝 치면서 메모해용!","아린 선임님 스케치북엔 귀여운 말풍선 그림이 가득해용♡","하니 전무님은 기분 좋으면 펜을 톡톡 두드리셔용♡"]),minji:Object.freeze(["수연 주임님은 영화 볼 때 맘에 든 대사를 수첩에 적어요!","유나 사원님은 몰래 거울을 보며 인사 연습을 하더라고요!","아린 선임님은 예쁜 색연필을 무지개 순서로 꽂아둬요.","이음 사원님은 기록장 맨 뒷장에 비밀 스티커를 붙여요."]),sooyeon:Object.freeze(["민지 대리님은 답사 가면 풍경 소리까지 녹음해 두더라고요!","하루 대리님은 컵 손잡이 각도까지 편한 걸로 고른대요!","미르님은 창가에 서서 먼 풍경을 가만히 바라보더라고요!","이슬님은 라떼 위에 하트를 그리며 환하게 웃으시더라고요!"]),sua:Object.freeze(["채원 매니저님 메모지엔 은근히 귀여운 농담이 숨어 있어요ㅎㅎ","지은 부장님은 서류 모서리를 손끝으로 반듯하게 맞춰요ㅎㅎ","다온 사원님은 태블릿 뒤에 작은 클로버 스티커를 붙였대요.","가은 비서님은 로비 꽃병 방향을 슬쩍 바꿔 놓으시더라고요ㅎㅎ"]),taeo:Object.freeze(["수아 과장님은 중요한 서류를 묶을 때 예쁜 집게를 고릅니다.","다온 사원님은 반대 근거를 꼭 다른 색 펜으로 적더군요.","서윤 리드님은 키보드 치기 전에 손목을 가볍게 풉니다.","유리 책임님은 사소한 메모도 체크박스를 그려서 지웁니다."]),seoyun:Object.freeze(["도연 선임님은 집중할 때 모니터 앞에 커피잔을 딱 맞춰둬요💜","세린 연구원님은 좋은 가설이 뜨면 포스트잇을 잔뜩 붙여요💜","유리 책임님은 몰래 책상 위에 귀여운 지우개를 모아둬요.","아린 선임님이 제 모니터 옆에 작은 별을 붙여줬어요💜"]),dohyun:Object.freeze(["서윤 리드님은 조용할 때 키보드 타건음이 참 일정해요☕","유리 책임님은 검수 끝난 메모를 반듯하게 접어 두더군요.","세린 연구원님 노트 여백엔 귀여운 그래프 낙서가 많아요.","채원 매니저님은 농담할 때도 표정이 아주 진지하시더군요☕"]),serin:Object.freeze(["도연 선임님은 테스트 통과하면 혼자 작게 주먹을 쥐어요!!✨","유리 책임님은 본인 책상 낙서엔 검사표를 안 붙인대요!!✨","윤슬 사원님은 책 속 재밌는 구절마다 색깔 탭을 붙여요!!📊","이음 사원님은 서류 철마다 파스텔 색인표를 예쁘게 달아둬요!"]),yuri:Object.freeze(["아린 선임님은 여백을 살리려고 책상도 비워 두고 씁니다.","서윤 리드님은 작은 수정도 노트에 손글씨로 먼저 적습니다.","도연 선임님은 배포가 끝나면 열려 있던 창부터 닫습니다.","세린 연구원님은 표가 완성되면 형광펜으로 밑줄을 긋습니다✅"]),arin:Object.freeze(["유리 책임님은 책상 위 펜을 간격 맞춰 나란히 둬요✨","서윤 리드님은 연한 보라색 포스트잇만 골라 써요🎨","은하 바리스타님 앞치마엔 작은 별 자수가 반짝거려요✨","히나 과장님은 귀여운 도장을 보물처럼 모아 두시더라고요🎨"]),daon:Object.freeze(["하루 대리님은 물건 고를 때 마감 상태부터 꼼꼼히 살피세요…","채원 매니저님은 긴 메모도 줄 맞춰 반듯하게 적어두셔요.","윤슬 사원님은 책 냄새를 맡으며 기분 좋게 웃곤 해요…","지은 부장님은 결론 없는 잡담도 끝까지 들어주시더라고요😅"]),yoonseul:Object.freeze(["히나 과장님은 단어장 모서리에 작은 리본을 그리시더라고요📚","하루 대리님은 책 읽을 때 가죽 책갈피를 꼭 챙기시네요🔖","다온 사원님은 필기할 때 노트를 반듯하게 각 맞춰 써요📚","은하 바리스타님은 조용히 책 읽는 손님을 반기시더라고요🔖"]),mir:Object.freeze(["하니는 아이디어가 떠오르면 창가에서 혼자 고개를 끄덕이더라.","유나는 복도 걸을 때 혼자 작게 구호를 외치나 봐, 헤헤.","이음은 흩어진 쪽지를 보면 기어코 짝을 맞춰 이어 주더라.","수연은 지도를 펼치면 답사 루트부터 쓱 그리더라, 헤헤."]),ieum:Object.freeze(["하니 전무님은 완료된 안건 옆에 작은 하트를 그려 넣어요.","서윤 선배는 제 기록장 앞표지 안에 응원 문구를 적어줬어요.","가은 비서님은 수첩 가름끈 색깔을 일정 종류별로 꽂아둬요.","미르님은 복도 끝 전구 빛을 가만히 올려다보더라고요."]),iseul:Object.freeze(["나은 차장님은 텀블러에 예쁜 꽃 스티커를 붙여 오셨어요.","하루 대리님은 원두 봉투 클립을 아주 야무지게 접어 꽂아요.","은하 바리스타님은 교대할 때 원두 통을 꼭 꽉 채워 두고 가요.","민지 대리님은 카페 조명이 예쁠 때마다 머그잔을 찍어가요."]),eunha:Object.freeze(["이슬 바리스타님은 원두를 볶을 때마다 콧노래를 흥얼거려요.","미르님은 조용한 카페 카운터 앞에서 멍하니 잔을 바라봐요…","도연 선임님은 커피를 받고 나면 고개를 끄덕이며 인사해요.","유나 사원님은 카페에 오면 메뉴판을 끝까지 정독하더라고요."])});
+  function vipWhisperFor(id,now,seen){
+    const day=new Date(now+32400000).toISOString().slice(0,10),key=day+'|'+id,list=VIP_WHISPERS[id];
+    if(!list?.length||seen.has(key))return null;
+    for(const k of seen)if(!k.startsWith(day+'|'))seen.delete(k);
+    seen.add(key);
+    let seed=2166136261;for(const c of key+'|whisper')seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
+    return seed%3===0?null:list[(seed>>>8)%list.length];
+  }
+  const vipWhispered=new Set();
+  function vipLine(id,result){const whisper=result.added&&!result.up&&result.level>=4?vipWhisperFor(id,Date.now(),vipWhispered):null;return whisper?'🤫 회장님한테만 말하는데요… '+whisper:result.line}
   function tapActor(actor,event){
     if(actor.hidden||!sceneVisible()||document.getElementById('app')?.classList.contains('login-locked'))return;
     openBubble(actor,false,event);
@@ -5320,7 +5332,7 @@
       // the next 100ms resident sample can immediately reopen the same bubble.
       const clock=building.residents.clock(new Date());root.officeTrioBeat=clock.day+'|'+Math.floor(clock.seconds/120);
     }
-    clearBubbleTimer();affinityRow.hidden=true;affinityFloat.hidden=true;bubbleSerial++;bubblePerson=null;bubbleAnchor=null;bubbleSelection=null;if(clearPending)pendingTap=null;actorBubble.hidden=true;for(const actor of actors.values())actor.dataset.speaking='false';fitStatusLabels();
+    clearBubbleTimer();affinityRow.hidden=true;affinityFloat.hidden=true;actorBubble.dataset.vip='false';bubbleSerial++;bubblePerson=null;bubbleAnchor=null;bubbleSelection=null;if(clearPending)pendingTap=null;actorBubble.hidden=true;for(const actor of actors.values())actor.dataset.speaking='false';fitStatusLabels();
     if(baristaAwake){baristaAwake=false;updateBarista()}
   }
   function updateBubbleSprite(actor,automatic){
@@ -5364,7 +5376,7 @@
     if(result?.line){
       pendingTap=null;const person=residentSlots.find(p=>p.id===actor.dataset.person);
       if(!reduced){if(person?.pet)actor.officeReactions.reset();actor.officeReactions.request(person?.pet?'hop':'tap',Date.now(),true)}
-      showBubble(actor,{speaker:actor.dataset.person,line:result.line,affinity:result,resident:!!person},3000,false);return;
+      showBubble(actor,{speaker:actor.dataset.person,line:vipLine(actor.dataset.person,result),affinity:result,resident:!!person},3000,false);return;
     }
     actor.officeAffinityTap=result;
     if(actor.dataset.resident){
@@ -5568,7 +5580,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     bubbleSprite.hidden=true;actorBubble.dataset.zoom='false';actorBubble.officeFollow=null;
     syncBubbleMeta(null);setBubbleText(clock.night?'은하 · 야간 카페 · '+(waking?'앗, 회장님! 졸지 않았어요… 커피 드릴게요.':baristaNightLines[baristaNightTap++%baristaNightLines.length]):'바리스타 이슬 · '+(matchMedia('(max-width:600px)').matches?'카페운영':'카페 운영 중')+' · '+baristaLines[baristaTap++%baristaLines.length]);
     const id=clock.night?'eunha':'iseul',result=affinity.tap(id,event);
-    showAffinity(id,result);if(result?.line)setBubbleText((clock.night?'은하 · 야간 카페':'바리스타 이슬 · 카페 운영 중')+' · '+result.line);
+    showAffinity(id,result);if(result?.line)setBubbleText((clock.night?'은하 · 야간 카페':'바리스타 이슬 · 카페 운영 중')+' · '+vipLine(id,result));
     profileLink.hidden=true;anchorBubble(baristaSpot(id));
     const serial=++bubbleSerial,duration=bubbleDuration();queueBubbleTimer(()=>{
       if(serial!==bubbleSerial)return;
@@ -5908,10 +5920,11 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     if(ctl.talk){const {actor,event}=ctl.talk;ctl.talk=null;if(!actor.hidden&&ctlDist(actor.officePosition||ctl.pos,ctl.pos)<=140)tapActor(actor,event)}
     ctlGreet(now);
   }
-  // Staff close by wave at the chairman when he stops, at most two, once a minute and a half each.
+  // Staff close by wave at the chairman when he stops, at most two, once a minute and a half each. S2: Lv4+ staff notice him from farther and greet first with a heart.
   function ctlGreet(now){
-    let n=0;for(const [id,actor]of actors){if(n>=2)break;if(id==='seongmin'||actor.hidden||actor.dataset.resident||actor.dataset.walking==='true'||!actor.officePosition)continue;
-      if(ctlDist(actor.officePosition,ctl.pos)>130||(ctl.greeted.get(id)||0)>now-90000)continue;ctl.greeted.set(id,now);ctl.greet.set(id,{until:now+2600,emote:'👋'});n++}
+    const near=[];for(const [id,actor]of actors){if(id==='seongmin'||actor.hidden||actor.dataset.resident||actor.dataset.walking==='true'||!actor.officePosition)continue;const vip=affinity.get(id).level>=4;
+      if(ctlDist(actor.officePosition,ctl.pos)>(vip?220:130)||(ctl.greeted.get(id)||0)>now-90000)continue;near.push({id,vip})}
+    near.sort((a,b)=>b.vip-a.vip);for(const g of near.slice(0,2)){ctl.greeted.set(g.id,now);ctl.greet.set(g.id,{until:now+(g.vip?3200:2600),emote:g.vip?'💖':'👋'})}
   }
   const nearBar=document.createElement('div');nearBar.className='hani-office-near';nearBar.hidden=true;nearBar.setAttribute('role','group');
   const nearName=document.createElement('b');nearBar.append(nearName);
