@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.366",
+      "date": "2026-12-04",
+      "status": "released",
+      "title": "2층 휴게실 오늘의 사내 투표",
+      "category": "office",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.366 2층 휴게실 오늘의 사내 투표"
+      }
+    },
+    {
       "id": "v2.9.365",
       "date": "2026-12-04",
       "status": "released",
