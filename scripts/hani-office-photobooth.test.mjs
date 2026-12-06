@@ -63,7 +63,7 @@ test('wiring: one 5F sign and one card, shared click path, Escape and floor chan
   assert.match(block, /if\(hidden\)closePhotobooth\(false\)/);
   assert.match(js, /if\(boothCard\.contains\(event\.target\)\)\{if\(!dismissOnly&&\(event\.target===boothCard\|\|event\.target\.closest\?\.\('\.hani-office-photobooth-close'\)===boothClose\)\)closePhotobooth\(\);return\}/);
   assert.match(js, /if\(event\.target\.closest\?\.\('\.hani-office-photobooth'\)===booth\)\{if\(!dismissOnly\)openPhotobooth\(\);return\}\r?\n\s+if\(event\.target\.closest\?\.\('\.hani-office-desk-gift'\)===deskGift\)/);
-  assert.match(js, /else if\(event\.key==='Escape'\)\{closePhotobooth\(\);closeBubble\(true,true\)\}/);
+  assert.match(js, /else if\(event\.key==='Escape'\)\{(?:closeDailyPoll\(\);)?closePhotobooth\(\);closeBubble\(true,true\)\}/);
   assert.equal(js.split('updatePhotobooth(').length - 1, 1 + 3, 'definition + three refresh points');
   assert.match(block, /boothCuts=\[0,1,2,3\]\.map/);
   for (const sel of ['.hani-office-photobooth{position:absolute;', '.hani-office-photobooth-card{position:fixed;inset:0;', '.hani-office-photobooth-card[hidden]{display:none}', '.hani-office-photobooth-grid{display:grid;grid-template-columns:1fr 1fr;']) assert.ok(css.includes(sel) || css.includes(sel.replace('{display:none}', '')), sel);
