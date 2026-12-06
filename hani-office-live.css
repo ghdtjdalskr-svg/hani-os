@@ -155,9 +155,9 @@
 @keyframes hani-desk-gift-glow{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.hani-office-desk-gift::before{animation:none;opacity:.8}}
 /* S3 (12/6): 5F studio photobooth sign and today's four-cut card */
-.hani-office-photobooth{position:absolute;z-index:2;container-type:size;box-sizing:border-box;padding:0;border:0;border-radius:22%;background:rgba(255,255,255,.85);box-shadow:0 2px 8px rgba(60,30,80,.35),0 0 0 2px #ffc9e3;cursor:pointer}
+.hani-office-photobooth{position:absolute;z-index:2;display:grid;place-items:center;box-sizing:border-box;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
 .hani-office-photobooth[hidden],.login-locked .hani-office-photobooth,.login-locked .hani-office-photobooth-card,.hani-office-photobooth-card[hidden]{display:none}
-.hani-office-photobooth-emoji{display:grid;place-items:center;width:100%;height:100%;font-size:62cqw;line-height:1;pointer-events:none}
+.hani-office-photobooth-emoji{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 6px rgba(60,30,80,.35),0 0 0 2px #ffc9e3;font-size:14px;line-height:1;pointer-events:none}
 .hani-office-photobooth-card{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;box-sizing:border-box;padding:16px;background:rgba(40,24,52,.48)}
 .hani-office-photobooth-sheet{position:relative;box-sizing:border-box;width:min(360px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:16px 14px 12px;border-radius:20px;background:#fffaf3;box-shadow:0 18px 40px rgba(40,20,60,.35);color:#3f2d4b;text-align:center}
 .hani-office-photobooth-sheet>b{display:block;font-size:17px;line-height:1.3}

@@ -5641,8 +5641,8 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   const booth=document.createElement('button'),boothEmoji=document.createElement('span');
   booth.type='button';booth.className='hani-office-photobooth';booth.hidden=true;booth.setAttribute('aria-label','5층 스튜디오 · 오늘의 4컷 포토부스');
   boothEmoji.className='hani-office-photobooth-emoji';boothEmoji.setAttribute('aria-hidden','true');boothEmoji.textContent='📸';booth.append(boothEmoji);
-  // On the studio green screen, right of centre (5F art 1672x941), 64px touch box centred at (485,207); the 4-cut spot below stays clear.
-  booth.style.left=(453/(building.art?.width||1672)*100)+'%';booth.style.top=(175/(building.art?.height||941)*100)+'%';booth.style.width=(64/(building.art?.width||1672)*100)+'%';booth.style.height=(64/(building.art?.height||941)*100)+'%';map.append(booth);
+  // Upper-left of the studio green screen (5F art 1672x941), 64px touch box centred at (318,132); staff heads and the 4-cut spot stay clear.
+  booth.style.left=(286/(building.art?.width||1672)*100)+'%';booth.style.top=(100/(building.art?.height||941)*100)+'%';booth.style.width=(64/(building.art?.width||1672)*100)+'%';booth.style.height=(64/(building.art?.height||941)*100)+'%';map.append(booth);
   const boothCard=document.createElement('div'),boothSheet=document.createElement('div'),boothTitle=document.createElement('b'),boothDate=document.createElement('small'),boothClose=document.createElement('button'),boothGrid=document.createElement('div'),boothNote=document.createElement('small');
   boothCard.className='hani-office-photobooth-card';boothCard.hidden=true;boothCard.setAttribute('role','dialog');boothCard.setAttribute('aria-modal','true');boothCard.setAttribute('aria-label','오늘의 4컷');
   boothSheet.className='hani-office-photobooth-sheet';boothTitle.textContent='📸 오늘의 4컷';boothDate.className='hani-office-photobooth-date';boothClose.type='button';boothClose.className='hani-office-photobooth-close';boothClose.textContent='✕';boothClose.setAttribute('aria-label','닫기');
