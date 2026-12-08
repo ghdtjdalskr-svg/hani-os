@@ -211,6 +211,25 @@
 .hani-office-poll-name{font-size:12.5px;line-height:1.3;color:#3d2a4a}
 .hani-office-poll-line{font-size:12px;line-height:1.35;color:#6b5577;word-break:keep-all}
 .hani-office-poll-note{display:block;color:#a08aab;font-size:11px}
+/* S5 (12/8): kids' treasure hunt button, sparkle and card */
+.hani-office-treasure[hidden],.login-locked .hani-office-treasure,.hani-office-treasure-spot[hidden],.login-locked .hani-office-treasure-spot,.login-locked .hani-office-treasure-card,.hani-office-treasure-card[hidden],.hani-office-treasure-kid[hidden],.hani-office-treasure-prize[hidden],.hani-office-treasure-go[hidden],.hani-office-treasure-chibi[hidden]{display:none}
+.hani-office-treasure-spot{position:absolute;z-index:5;display:grid;place-items:center;box-sizing:border-box;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.hani-office-treasure-spark{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,248,214,.94);box-shadow:0 0 0 2px #ffd36b,0 0 12px 4px rgba(255,214,90,.7);font-size:15px;line-height:1;pointer-events:none;animation:hani-treasure-twinkle 1.6s ease-in-out infinite}
+@keyframes hani-treasure-twinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.78}}
+@media (prefers-reduced-motion:reduce){.hani-office-treasure-spark{animation:none}}
+.hani-office-treasure-card{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;box-sizing:border-box;padding:16px;background:rgba(40,24,52,.48)}
+.hani-office-treasure-sheet{position:relative;box-sizing:border-box;width:min(360px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:16px 14px 12px;border-radius:20px;background:#fffaf0;box-shadow:0 18px 40px rgba(40,20,60,.35);color:#3f2d4b;text-align:center}
+.hani-office-treasure-sheet>b{display:block;font-size:17px;line-height:1.3}
+.hani-office-treasure-close{position:absolute;right:10px;top:10px;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:#f7ecd6;color:#7a5a2c;font-size:15px;cursor:pointer}
+.hani-office-treasure-prize{margin:12px 6px 4px;padding:10px;border-radius:14px;background:#fff1c9;color:#5a4320;font-size:16px;font-weight:700;line-height:1.4;word-break:keep-all}
+.hani-office-treasure-list{display:grid;gap:8px;margin:12px 0 10px}
+.hani-office-treasure-kid{display:grid;grid-template-columns:72px 1fr;align-items:end;gap:8px;text-align:left}
+.hani-office-treasure-chibi{display:block;width:72px;aspect-ratio:var(--chibi-ratio,1);background-repeat:no-repeat}
+.hani-office-treasure-talk{position:relative;margin:0 0 14px;padding:9px 11px;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(80,50,30,.12)}
+.hani-office-treasure-name{display:block;font-size:12.5px;line-height:1.3;color:#b0603a}
+.hani-office-treasure-line{display:block;font-size:13.5px;line-height:1.45;color:#3d2a4a;word-break:keep-all}
+.hani-office-treasure-go{display:block;width:100%;min-height:44px;margin:4px 0 8px;border:0;border-radius:14px;background:#ffcf6b;color:#4a3214;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.hani-office-treasure-note{display:block;color:#a08a6b;font-size:11.5px;line-height:1.4}
 .hani-office-barista-night{position:absolute;z-index:2;display:block;pointer-events:none;background-image:url("./assets/office-season/barista-night.webp");background-size:300% 100%;background-repeat:no-repeat;animation:none}
 .hani-office-barista-night[hidden]{display:none}
 .hani-office-queen-frame{position:absolute;z-index:2;box-sizing:border-box;display:block;margin:0;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer;pointer-events:auto}
