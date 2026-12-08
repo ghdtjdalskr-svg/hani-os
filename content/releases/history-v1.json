@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.368",
+      "date": "2026-12-04",
+      "status": "released",
+      "title": "아이들 보물찾기",
+      "category": "office",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.368 아이들 보물찾기"
+      }
+    },
+    {
       "id": "v2.9.367",
       "date": "2026-12-04",
       "status": "released",
