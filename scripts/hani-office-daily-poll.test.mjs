@@ -72,7 +72,7 @@ test('wiring: one 2F board and one card, shared click path, Escape and floor cha
   assert.match(block, /if\(hidden\)closeDailyPoll\(false\)/);
   assert.match(js, /if\(pollCard\.contains\(event\.target\)\)\{if\(!dismissOnly\)\{const pick=event\.target\.closest\?\.\('\[data-poll-side\]'\);if\(pick&&pollChoices\.contains\(pick\)\)voteDailyPoll\(pick\.dataset\.pollSide\);else if\(event\.target===pollCard\|\|event\.target\.closest\?\.\('\.hani-office-poll-close'\)===pollClose\)closeDailyPoll\(\)\}return\}/);
   assert.match(js, /if\(event\.target\.closest\?\.\('\.hani-office-poll'\)===pollBoard\)\{if\(!dismissOnly\)openDailyPoll\(\);return\}/);
-  assert.match(js, /else if\(event\.key==='Escape'\)\{closeDailyPoll\(\);closePhotobooth\(\);closeBubble\(true,true\)\}/);
+  assert.match(js, /else if\(event\.key==='Escape'\)\{(?:closeTreasure\(\);)?closeDailyPoll\(\);closePhotobooth\(\);closeBubble\(true,true\)\}/);
   assert.equal(js.split('updateDailyPoll(').length - 1, 1 + 3, 'definition + three refresh points');
   assert.match(block, /pollVoters=\[0,1,2,3,4,5\]\.map/);
   for (const sel of ['.hani-office-poll{position:absolute;', '.hani-office-poll-card{position:fixed;inset:0;', '.hani-office-poll-card[hidden]{display:none}', '.hani-office-poll-choices{display:grid;grid-template-columns:1fr 1fr;', '.hani-office-poll-choice[aria-pressed="true"]{']) assert.ok(css.includes(sel) || css.includes(sel.replace('{display:none}', '')), sel);
