@@ -5400,9 +5400,11 @@
   }
   function activateActor(event,dismissOnly=false){
     if(!dismissOnly&&ctlToggle.contains(event.target)){if(ctl.on)ctlReturn();else ctlStart();return}
+    if(!dismissOnly&&treasureButton.contains(event.target)){openTreasure();return}
     if(!dismissOnly&&nearBar.contains(event.target)){const b=event.target.closest?.('[data-near]');if(b)ctlNearAction(b.dataset.near,event);return}
     if(!dismissOnly&&liftPicker.contains(event.target)){const b=event.target.closest?.('[data-lift-floor]');if(b&&!b.disabled)ctlRide(b.dataset.liftFloor);return}
     if(boothCard.contains(event.target)){if(!dismissOnly&&(event.target===boothCard||event.target.closest?.('.hani-office-photobooth-close')===boothClose))closePhotobooth();return}
+    if(treasureCard.contains(event.target)){if(!dismissOnly){if(event.target.closest?.('.hani-office-treasure-go')===treasureGo)goTreasure();else if(event.target===treasureCard||event.target.closest?.('.hani-office-treasure-close')===treasureClose)closeTreasure()}return}
     if(pollCard.contains(event.target)){if(!dismissOnly){const pick=event.target.closest?.('[data-poll-side]');if(pick&&pollChoices.contains(pick))voteDailyPoll(pick.dataset.pollSide);else if(event.target===pollCard||event.target.closest?.('.hani-office-poll-close')===pollClose)closeDailyPoll()}return}
     if(!eventPanel.hidden&&!eventPanel.contains(event.target)&&!eventButton.contains(event.target))closeEventPanel();
     if(eventPanel.contains(event.target)||eventButton.contains(event.target)){if(dismissOnly&&!actorBubble.hidden)closeBubble(true,true);return}
@@ -5426,11 +5428,12 @@
     if(event.target.closest?.('.hani-office-desk-gift')===deskGift){if(!dismissOnly)openDeskGift();return}
     if(event.target.closest?.('.hani-office-barista')===baristaButton){if(!dismissOnly)openBaristaBubble(event);return}
     if(event.target.closest?.('.hani-office-poll')===pollBoard){if(!dismissOnly)openDailyPoll();return}
+    if(event.target.closest?.('.hani-office-treasure-spot')===treasureSpot){if(!dismissOnly)findTreasure();return}
     if(!dismissOnly||actorBubble.contains(event.target)||[...actors.values()].some(a=>a.officeRow.contains(event.target)))return;
     if(!actorBubble.hidden||kidsVisits.current()||staffChats?.current())closeBubble(true,true);
   }
   root.addEventListener('click',activateActor);
-  root.addEventListener('keydown',event=>{if(event.target.closest?.('[data-room-view]'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();activateActor(event)}else if(event.key==='Escape'){closeDailyPoll();closePhotobooth();closeBubble(true,true)}});
+  root.addEventListener('keydown',event=>{if(event.target.closest?.('[data-room-view]'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();activateActor(event)}else if(event.key==='Escape'){closeTreasure();closeDailyPoll();closePhotobooth();closeBubble(true,true)}});
   profileLink.addEventListener('click',event=>{if(typeof showView==='function'){event.preventDefault();showView('organization/people/'+bubblePerson)}});
   // The existing roster is also a touch-sized entry to the same bubble.
   for(const actor of actors.values()){actor.officeRow.setAttribute('role','button');actor.officeRow.tabIndex=0;actor.officeRow.addEventListener('click',event=>tapActor(actor,event));actor.officeRow.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();tapActor(actor,event)}})}
@@ -5715,6 +5718,51 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     closeBubble();lastBubbleTap=Date.now();autoBubbleEntry=false;renderDailyPoll();pollCard.hidden=false;pollClose.focus?.();
   }
   function closeDailyPoll(refocus=true){if(pollCard.hidden)return;pollCard.hidden=true;if(refocus&&!pollBoard.hidden)pollBoard.focus?.()}
+  // S5 (12/8): the kids' treasure hunt. One hiding spot per KST day from the date only; weekends 9-21 and weekday evenings 18-21 KST. The teller alternates by day. Found state lives in memory only and is gone on reload. Nothing stored.
+  const TREASURE_SPOTS=Object.freeze([Object.freeze({id:"lobby-lounge",floor:"1f",label:"1층",place:"1층 로비 라운지 동그란 탁자",emoji:"🍪",item:"이슬 언니가 구운 쿠키",x:1390,y:385,hint:Object.freeze({"kid-suyeon":"아빠아! 1층 로비 동그란 탁자에 달콤한 거 놨어!","kid-suhyeon":"…1층 로비 라운지 동그란 탁자 쪽, 가 봐."}),found:Object.freeze({"kid-suyeon":"이슬 언니가 구워 준 쿠키야! 아빠랑 같이 먹을래🍪","kid-suhyeon":"…바삭한 쿠키야. 아빠 먹으라고 둔 거야."})}),Object.freeze({id:"store-shelf",floor:"1f",label:"1층",place:"1층 편의점 과자 선반",emoji:"🍬",item:"딸기 사탕 한 봉지",x:275,y:530,hint:Object.freeze({"kid-suyeon":"아빠! 1층 편의점 과자 선반 사이를 잘 봐 봐!","kid-suhyeon":"…1층 편의점 과자 선반에 몰래 숨겼대."}),found:Object.freeze({"kid-suyeon":"달콤한 딸기 사탕 찾았다! 하나씩 나눠 먹자🍬","kid-suhyeon":"…딸기 맛 사탕이야. 수연이가 고른 거야."})}),Object.freeze({id:"notice-board",floor:"1f",label:"1층",place:"1층 로비 게시판",emoji:"💌",item:"아빠한테 쓴 쪽지",x:1258,y:118,hint:Object.freeze({"kid-suyeon":"아빠! 1층 로비 게시판에 꼭 봐야 할 거 붙여 놨어!","kid-suhyeon":"…1층 로비 게시판 구석, 아빠 거 있어."}),found:Object.freeze({"kid-suyeon":"아빠한테 쓴 비밀 쪽지야! 오빠도 같이 썼어💌","kid-suhyeon":"…아빠한테 쓴 쪽지야. 별일 아니야, 그냥."})}),Object.freeze({id:"lounge-2f",floor:"2f",label:"2층",place:"2층 휴게실 소파 앞 탁자",emoji:"🧸",item:"작은 곰 인형",x:1250,y:300,hint:Object.freeze({"kid-suyeon":"아빠아! 2층 휴게실 소파 앞 탁자에 귀여운 친구 있어!","kid-suhyeon":"…2층 휴게실 소파 앞 탁자 위에 두고 왔어."}),found:Object.freeze({"kid-suyeon":"우와, 작은 곰 인형이다! 아빠 닮아서 포근해🧸","kid-suhyeon":"…작은 곰 인형이야. 수연이가 아빠 준대."})}),Object.freeze({id:"lounge-4f",floor:"4f",label:"4층",place:"4층 라운지 소파 앞 탁자",emoji:"🎁",item:"리본 묶은 선물 상자",x:340,y:815,hint:Object.freeze({"kid-suyeon":"아빠! 4층 라운지 소파 앞 탁자 위에 반짝이는 거!","kid-suhyeon":"…4층 라운지 소파 앞 탁자. 수연이가 숨겼어."}),found:Object.freeze({"kid-suyeon":"예쁜 리본 묶은 선물 상자야! 아빠 얼른 열어 봐🎁","kid-suhyeon":"…리본 묶은 선물 상자야. 매듭은 내가 묶었어."})}),Object.freeze({id:"globe-4f",floor:"4f",label:"4층",place:"4층 회장실 지구본 옆",emoji:"⭐",item:"반짝이 별 스티커",x:555,y:175,hint:Object.freeze({"kid-suyeon":"아빠아! 4층 회장실 지구본 옆을 살짝 들여다봐!","kid-suhyeon":"…4층 회장실 지구본 옆에 작은 거 붙여 뒀어."}),found:Object.freeze({"kid-suyeon":"아빠 칭찬하는 반짝이 별 스티커야! 제일 큰 거⭐","kid-suhyeon":"…반짝이 별 스티커. 아빠 수첩에 붙이래."})}),Object.freeze({id:"library-5f",floor:"creative",label:"5층",place:"5층 서재 책장",emoji:"📕",item:"아빠가 찾던 책",x:1190,y:150,hint:Object.freeze({"kid-suyeon":"아빠! 5층 서재 책장 앞에 보물 숨겨 놨어!","kid-suhyeon":"…5층 서재 책장 가운데 칸, 아빠가 찾던 거."}),found:Object.freeze({"kid-suyeon":"아빠가 찾던 책 여기 있지롱! 윤슬 언니가 도와줬어📕","kid-suhyeon":"…아빠가 찾던 책, 내가 먼저 꽂아 뒀어."})}),Object.freeze({id:"kids-tent-5f",floor:"creative",label:"5층",place:"5층 키즈룸 텐트",emoji:"🖍️",item:"크레파스로 그린 가족 그림",x:1460,y:640,hint:Object.freeze({"kid-suyeon":"아빠아! 5층 키즈룸 텐트 안에 우리 비밀 보물 있어!","kid-suhyeon":"…5층 키즈룸 텐트 안. 수연이가 깔아 놨어."}),found:Object.freeze({"kid-suyeon":"크레파스로 그린 가족 그림이야! 아빠 멋있지?🖍️","kid-suhyeon":"…가족 그림이야. 테두리는 내가 그려 줬어."})}),Object.freeze({id:"gym-5f",floor:"creative",label:"5층",place:"5층 헬스장 짐볼 옆",emoji:"🏀",item:"말랑한 공",x:612,y:690,hint:Object.freeze({"kid-suyeon":"아빠! 5층 헬스장 짐볼 옆에서 통통 튀는 거 찾아봐!","kid-suhyeon":"…5층 헬스장 짐볼 옆 구석에 굴러갔어."}),found:Object.freeze({"kid-suyeon":"말랑한 공이다! 아빠랑 나랑 이따 같이 굴리자🏀","kid-suhyeon":"…말랑한 공이야. 아빠한테 안 아픈 걸로 골랐어."})})]);
+  function treasureFor(now,spots){
+    const k=new Date(new Date(now).getTime()+32400000),n=Math.floor(k.getTime()/86400000),dow=k.getUTCDay(),hour=k.getUTCHours(),weekend=dow===0||dow===6;
+    return {day:k.toISOString().slice(0,10),active:weekend?hour>=9&&hour<21:hour>=18&&hour<21,spot:spots[(n*4)%spots.length],teller:n%2?'kid-suyeon':'kid-suhyeon'};
+  }
+  let treasureFound=null;
+  const treasureButton=document.createElement('button');treasureButton.type='button';treasureButton.id='haniOfficeTreasure';treasureButton.className='btn hani-office-treasure';treasureButton.textContent='🗺️ 보물찾기';treasureButton.hidden=true;
+  const treasureSpot=document.createElement('button'),treasureSpark=document.createElement('span');
+  treasureSpot.type='button';treasureSpot.className='hani-office-treasure-spot';treasureSpot.hidden=true;treasureSpark.className='hani-office-treasure-spark';treasureSpark.setAttribute('aria-hidden','true');treasureSpark.textContent='✨';treasureSpot.append(treasureSpark);
+  treasureSpot.style.width=(64/(building.art?.width||1672)*100)+'%';treasureSpot.style.height=(64/(building.art?.height||941)*100)+'%';map.append(treasureSpot);
+  const treasureCard=document.createElement('div'),treasureSheet=document.createElement('div'),treasureTitle=document.createElement('b'),treasureClose=document.createElement('button'),treasurePrize=document.createElement('p'),treasureList=document.createElement('div'),treasureGo=document.createElement('button'),treasureNote=document.createElement('small');
+  treasureCard.className='hani-office-treasure-card';treasureCard.hidden=true;treasureCard.setAttribute('role','dialog');treasureCard.setAttribute('aria-modal','true');treasureCard.setAttribute('aria-label','아이들 보물찾기');
+  treasureSheet.className='hani-office-treasure-sheet';treasureClose.type='button';treasureClose.className='hani-office-treasure-close';treasureClose.textContent='✕';treasureClose.setAttribute('aria-label','닫기');treasurePrize.className='hani-office-treasure-prize';treasureList.className='hani-office-treasure-list';treasureGo.type='button';treasureGo.className='hani-office-treasure-go';treasureNote.className='hani-office-treasure-note';
+  const treasureKids=[0,1].map(()=>{const row=document.createElement('div'),chibi=document.createElement('span'),talk=document.createElement('p'),name=document.createElement('b'),line=document.createElement('span');row.className='hani-office-treasure-kid';chibi.className='hani-office-treasure-chibi';chibi.setAttribute('aria-hidden','true');talk.className='hani-office-treasure-talk';name.className='hani-office-treasure-name';line.className='hani-office-treasure-line';talk.append(name,line);row.append(chibi,talk);treasureList.append(row);return {row,chibi,name,line}});
+  treasureSheet.append(treasureTitle,treasureClose,treasurePrize,treasureList,treasureGo,treasureNote);treasureCard.append(treasureSheet);root.append(treasureCard);
+  function treasureChibi(el,id,pose,side){
+    const entry=hdEntries.get(id)||spriteEntries.get(id),frame=entry?.frames?.length&&entry.cell&&entry.atlas?entry.frames.find(f=>f.name===pose+'-'+side)||entry.frames.find(f=>f.name==='standing-'+side)||entry.frames[0]:null;
+    el.hidden=!frame;if(!frame)return;
+    const [aw,ah]=entry.atlas,[cw,ch]=entry.cell;el.style.backgroundImage='url("'+HaniBuildingScene.spriteSource(id,entry)+'")';el.style.backgroundSize=(aw/cw*100)+'% '+(ah/ch*100)+'%';el.style.backgroundPosition=(frame.rect[0]/((aw-cw)||1)*100)+'% '+(frame.rect[1]/((ah-ch)||1)*100)+'%';el.style.setProperty('--chibi-ratio',String(cw/ch));
+  }
+  function updateTreasure(){
+    const t=treasureFor(Date.now(),TREASURE_SPOTS),found=treasureFound?.day===t.day&&treasureFound.id===t.spot.id,locked=!document.getElementById('app')||document.getElementById('app').classList.contains('login-locked');
+    const buttonHidden=locked||!t.active&&!found,label=found?'🗺️ 보물 찾음 ✓':'🗺️ 보물찾기';
+    if(treasureButton.hidden!==buttonHidden)treasureButton.hidden=buttonHidden;if(treasureButton.textContent!==label)treasureButton.textContent=label;
+    const spotHidden=locked||!t.active||found||activeFloor!==t.spot.floor||map.dataset.art!=='floor';
+    if(!spotHidden&&treasureSpot.dataset.spot!==t.spot.id){treasureSpot.dataset.spot=t.spot.id;treasureSpot.setAttribute('aria-label',t.spot.place+' · 반짝이는 보물');treasureSpot.style.left=((t.spot.x-32)/(building.art?.width||1672)*100)+'%';treasureSpot.style.top=((t.spot.y-32)/(building.art?.height||941)*100)+'%'}
+    if(treasureSpot.hidden!==spotHidden)treasureSpot.hidden=spotHidden;
+    if(buttonHidden)closeTreasure(false);
+  }
+  function openTreasure(){
+    updateTreasure();if(treasureButton.hidden||!sceneVisible())return;
+    const t=treasureFor(Date.now(),TREASURE_SPOTS),found=treasureFound?.day===t.day&&treasureFound.id===t.spot.id,other=t.teller==='kid-suyeon'?'kid-suhyeon':'kid-suyeon';
+    closeBubble();lastBubbleTap=Date.now();autoBubbleEntry=false;treasureCard.dataset.mode=found?'found':'hint';
+    treasureTitle.textContent=found?'🎉 보물 찾았다!':'🗺️ 오늘의 보물찾기';
+    treasurePrize.hidden=!found;treasurePrize.textContent=found?t.spot.emoji+' '+t.spot.item:'';
+    [t.teller,other].forEach((id,i)=>{const s=treasureKids[i],show=found||i===0;s.row.hidden=!show;if(!show)return;treasureChibi(s.chibi,id,found&&i===1?'standing':'wave',i?'left':'right');s.name.textContent=PHOTO_NAMES[id];s.line.textContent=(found?t.spot.found:t.spot.hint)[id]});
+    const here=activeFloor===t.spot.floor&&map.dataset.art==='floor';
+    treasureGo.hidden=found;treasureGo.textContent=here?'✨ 여기 '+t.spot.label+'에서 찾아볼게':'👣 '+t.spot.label+'으로 가기';
+    treasureNote.textContent=found?'HANI 보물찾기 · 내일 또 숨겨 둘게요 · 기록은 저장하지 않아요':t.spot.label+' 어딘가 ✨ 반짝이를 눌러 보세요';
+    treasureCard.hidden=false;(found?treasureClose:treasureGo).focus?.();
+  }
+  function goTreasure(){const t=treasureFor(Date.now(),TREASURE_SPOTS);closeTreasure(false);if(activeFloor!==t.spot.floor)selectFloor(t.spot.floor,true);else updateTreasure()}
+  function findTreasure(){if(treasureSpot.hidden)return;const t=treasureFor(Date.now(),TREASURE_SPOTS);treasureFound={day:t.day,id:t.spot.id};updateTreasure();openTreasure()}
+  function closeTreasure(refocus=true){if(treasureCard.hidden)return;treasureCard.hidden=true;if(refocus&&!treasureButton.hidden)treasureButton.focus?.()}
   // Each floor owns persistent decorative slots; positions are desk anchor + art offset.
   const deskProps=[];
   for(const floor of building.floors)for(const entry of building.art?.floors[floor.id].deskProps||[]){
@@ -5954,7 +6002,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   // Phase 5 chairman control. Session memory only: nothing is stored, the scheduler is untouched,
   // and switching it off hands the chairman straight back to the normal day plan.
   const ctl={on:false,floor:null,pos:null,path:null,facing:'',last:0,returning:false,talk:null,lift:false,keys:new Set(),greeted:new Map(),greet:new Map(),auto:null,step:0};
-  const ctlToggle=document.createElement('button');ctlToggle.type='button';ctlToggle.id='haniOfficeControlToggle';ctlToggle.className='btn hani-office-walk';ctlToggle.textContent='🐸 직접 걷기';ctlToggle.hidden=true;ctlToggle.setAttribute('aria-pressed','false');caption.append(ctlToggle);
+  const ctlToggle=document.createElement('button');ctlToggle.type='button';ctlToggle.id='haniOfficeControlToggle';ctlToggle.className='btn hani-office-walk';ctlToggle.textContent='🐸 직접 걷기';ctlToggle.hidden=true;ctlToggle.setAttribute('aria-pressed','false');caption.append(ctlToggle);caption.append(treasureButton);
   const ctlHint=document.createElement('span');ctlHint.className='hani-office-walk-hint';ctlHint.hidden=true;ctlHint.setAttribute('aria-live','polite');caption.append(ctlHint);
   const destRing=document.createElement('span');destRing.className='hani-office-dest-ring';destRing.hidden=true;destRing.setAttribute('aria-hidden','true');map.append(destRing);
   const liftButton=document.createElement('button');liftButton.type='button';liftButton.className='hani-office-lift';liftButton.hidden=true;liftButton.textContent='🛗';liftButton.setAttribute('aria-label','엘리베이터 타기');map.append(liftButton);
@@ -6219,7 +6267,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       map.dataset.mask='none';
       for(const entry of plates)entry.plate.hidden=entry.floor!==floor.id||!isFloor;
       for(const entry of deskProps){entry.prop.hidden=entry.floor!==floor.id||!isFloor;if(!entry.prop.hidden&&!entry.prop.src)entry.prop.src=entry.src}
-      updatePhotobooth();updateDailyPoll();updateLiveProps(floor,background,isFloor);updateQueenFrame();updateMuseum();updateBarista();updateDeskGift();
+      updatePhotobooth();updateDailyPoll();updateTreasure();updateLiveProps(floor,background,isFloor);updateQueenFrame();updateMuseum();updateBarista();updateDeskGift();
       updateAtmosphere(Date.now());
       scheduleFloorBubble();
     });
@@ -6286,7 +6334,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     const entries=selected?building.assignSeats(activeFloor,selected.map(id=>({id,activity:"meeting"}))):meeting&&activeFloor==='4f'&&selectedAgents().includes('mir')?building.assignSeats(activeFloor,[...floor.visible.filter(p=>p.id!=='mir'),{id:'mir',activity:'meeting'}]):[...floor.visible,...(meeting?[]:(floorSnapshot.visitors||[]).filter(v=>v.floor===activeFloor))];
     const nextKey=floorSnapshot.day+":"+activeFloor+":"+entries.map(p=>p.id+"/"+p.activity+"/"+p.seat?.id+"/"+p.actionId+"/"+p.eventId+"/"+p.outingId+"/"+p.line+"/"+p.state+"/"+(p.walking?'walk':p.pose)).join(",")+":"+Boolean(selected)+":"+Math.floor(floorSnapshot.minutes/5);
     updateQueenFrame(now.getTime());updateMuseum(now.getTime());updateBarista();
-    updateDeskGift(now);updatePhotobooth();updateDailyPoll();if(!force&&nextKey===layoutKey){updateGroupSceneBubble();return}
+    updateDeskGift(now);updatePhotobooth();updateDailyPoll();updateTreasure();if(!force&&nextKey===layoutKey){updateGroupSceneBubble();return}
     const sameFloor=displayedFloor===activeFloor;displayedFloor=activeFloor;
     for(const [id,list] of roomLabels)list.hidden=id!==activeFloor;
     layoutKey=nextKey;map.dataset.floor=activeFloor;map.style.setProperty("--floor-tint",floor.tint);map.setAttribute("aria-labelledby",floorButtons.get(activeFloor).id);map.setAttribute("aria-label",floor.label);floorLabel.textContent=floor.label;
@@ -6294,7 +6342,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     for(const entry of plates)entry.plate.hidden=entry.floor!==activeFloor||map.dataset.art!=='floor';
     if(!sameFloor)for(const entry of deskProps)entry.prop.hidden=true;
     if(!sameFloor)foregrounds.forEach(img=>{img.hidden=true});
-    setBackground(floor);updatePhotobooth();updateDailyPoll();updateQueenFrame(now.getTime());updateMuseum(now.getTime());updateBarista();updateDeskGift(now);
+    setBackground(floor);updatePhotobooth();updateDailyPoll();updateTreasure();updateQueenFrame(now.getTime());updateMuseum(now.getTime());updateBarista();updateDeskGift(now);
     for(const entry of plannedRows)entry.row.hidden=entry.floor!==activeFloor;
     // Reuse the scheduler's exact formal/outing legs; never predict a route.
     const formal=building.scheduler&&!meeting?building.scheduler.plan(day,presence):[];
