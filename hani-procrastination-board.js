@@ -490,9 +490,10 @@
     if (!releaseAsked && catalog && typeof catalog.load === 'function') {
       releaseAsked = true;
       Promise.resolve().then(() => catalog.load()).then(value => {
-        const entries = value && Array.isArray(value.entries) ? value.entries : [];
-        const top = entries.find(entry => entry && entry.status === 'released' && typeof entry.date === 'string');
-        releaseInfo = top ? {date: top.date} : null;
+        // The catalog resolves to the validated entry array (older shape: {entries}); newest date wins.
+        const entries = Array.isArray(value) ? value : value && Array.isArray(value.entries) ? value.entries : [];
+        const dates = entries.filter(entry => entry && ['released','pages'].includes(entry.status) && /^\d{4}-\d{2}-\d{2}$/.test(entry.date)).map(entry => entry.date).sort();
+        releaseInfo = dates.length ? {date: dates[dates.length - 1]} : null;
         render(lastState);
       }).catch(() => {});
     }
