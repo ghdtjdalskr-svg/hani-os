@@ -334,8 +334,8 @@ node scripts/hani-one-pass-release.mjs --package scripts/release-pkg.json --prod
    - **Codex (도연 선임님):** GPT 계정이 2개(주력/보조) 제공되므로, 모든 무거운 구현, 리팩터링, 테스트 반복 실행, 버그 수정 등 실무 작업(Heavy Work)을 전담한다.
    - **Antigravity CLI (세린 연구원님):** 구글 AI 프로 구독 기반의 여유 있는 쿼터를 보유하고 있으므로 문서 작성, PR 본문 초안, 노션 정리, 1차 코드 리뷰, 로그 분석을 전담한다.
 2. **도연 선임님 계정 2개 운용:**
-   - **주력 계정 (`ghdtjdalskr@`):** `CODEX_HOME = ~\.codex-2`
-   - **보조 계정 (`ghdtjdalskr2@`):** 기본 `CODEX_HOME = ~\.codex` (추후 해지 예정 확인 필요)
+   - **주력 계정:** `CODEX_HOME = ~\.codex-2`
+   - **보조 계정:** 기본 `CODEX_HOME = ~\.codex` (추후 해지 예정 확인 필요)
    - 병렬 작업 시 `CODEX_HOME` 환경 변수를 교대 지정하여 토큰 한도를 분산한다.
 3. **잔여 쿼터 확인 명령어:**
    - Codex 잔여량 점검:

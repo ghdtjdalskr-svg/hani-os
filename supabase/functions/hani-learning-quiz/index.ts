@@ -289,7 +289,8 @@ function systemPrompt(quizSize: number, weaknessCount: number, category: string,
     "단순 숫자 암기보다 사건→경제 원리→시장·기업·투자 판단의 연결을 묻고, 해설에 그 연결을 설명하세요.",
     "PER, PBR, EPS 등 전문 용어는 처음 등장할 때 쉬운 한국어 뜻을 함께 풀어 쓰세요(예: PER은 주가가 주당순이익의 몇 배인지 나타내는 지표).",
     "거시경제·금리·환율 등 인과관계(Cause & Effect) 문항은 발문에 '다른 조건이 일정할 때' 또는 '다른 조건이 일정하다고 가정할 때(ceteris paribus)'라는 전제를 명시하세요.",
-    "오답 선택지는 흔한 오개념을 반영하되 정답 및 다른 오답과 명확히 구분되고 4개가 상호 배타적이어야 합니다. '모두 정답/모두 틀림' 선지는 금지합니다.",
+    "오답 선택지 3개는 모두 '그럴듯한 함정'이어야 합니다. 실제 투자자·학습자가 자주 하는 오개념(방향을 반대로 적용, 단기와 장기 효과 혼동, 명목과 실질 혼동, 원인과 결과 뒤바꿈, 일부 조건만 맞는 설명)을 정답과 비슷한 길이·말투·전문성으로 쓰세요.",
+    "상식만으로 바로 지워지는 보기(무관한 주제, 극단적 단정, 말이 안 되는 수치, 장난스러운 표현)는 금지합니다. 정답은 하나로 확정되되, 개념을 정확히 알아야만 고를 수 있게 하세요. 4개 보기는 상호 배타적이어야 하며 '모두 정답/모두 틀림' 선지는 금지합니다.",
     "해설은 3~4문장으로 정답의 핵심 경제 메커니즘과 가장 매력적인 오답 선지가 왜 틀렸는지를 반드시 설명하세요.",
     "단기 주가·환율의 등락을 단정하는 예측형 질문은 금지하며 이론적 전이 경로(상방/하방 압력, 할인율 변화)를 물으세요. PER·PBR 단일 지표 만능론을 피하고 업종 특성·ROE·성장률을 고려하되 기초 과정은 개념 확인과 단일 인과부터 구성하세요.",
     sourceCount > 0 ? "Current Issue의 구체적 사실은 제공된 Newsroom source에 근거하고, 출처에 없는 수치·사건은 만들지 마세요." : "검증된 Newsroom source가 없으므로 최신 사건인 것처럼 꾸미지 말고, 시점에 덜 민감한 원리와 명시적인 가상 시나리오를 사용하세요.",
@@ -382,7 +383,7 @@ Deno.serve(async (req) => {
   const startedAt = Date.now();
   const res = await fetch("https://api.openai.com/v1/responses", {
     method: "POST", headers: { "Authorization": `Bearer ${openaiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ model: "gpt-5.6-luna", instructions: systemPrompt(quizSize, weaknessQuestionCount, category, sources.length, attempt > 1 || acceptedPrompts.length > 0, newsMinimum, basicLevel), input, max_output_tokens: Math.max(1800, Math.min(7000, quizSize * 350)), reasoning: { effort: "none" }, text: { verbosity: "low", format: { type: "json_schema", name: "hani_daily_learning_quiz", strict: true, schema: quizSchema(quizSize) } }, store: false }),
+    body: JSON.stringify({ model: "gpt-5.6-luna", instructions: systemPrompt(quizSize, weaknessQuestionCount, category, sources.length, attempt > 1 || acceptedPrompts.length > 0, newsMinimum, basicLevel), input, max_output_tokens: Math.max(1800, Math.min(7000, quizSize * 350)) + (category === "jlpt" ? 0 : 1500), reasoning: { effort: category === "jlpt" ? "none" : "low" }, text: { verbosity: "low", format: { type: "json_schema", name: "hani_daily_learning_quiz", strict: true, schema: quizSchema(quizSize) } }, store: false }),
   });
   const ai = await res.json().catch(() => ({}));
   if (!res.ok) return json({ ok:false, error:"QUIZ_MODEL_FAILED", message:ai?.error?.message || `OpenAI ${res.status}`, db_write:false, hani_state_touched:false }, 502);

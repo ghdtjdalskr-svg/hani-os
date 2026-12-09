@@ -7623,6 +7623,16 @@ function dataHubLifeCardPresentation(metric){
     quality:valid&&(row.status==="PARTIAL"||c?.baseline?.status==="PARTIAL")?"기록 일부만 있어요":"",
     qualityDetail:c?.baseline?.status==="PARTIAL"?`전월 ${c.baseline.month} 기록도 일부만 있어요.`:""};
 }
+// Phase 1 (display only): a verified month with no weight/completed book shows the latest earlier record instead of a bare 기록 없음.
+function dataHubRecentFallback(key,month){
+  const md=d=>`${Number(d.slice(5,7))}/${Number(d.slice(8,10))}`;
+  if(key==="ne100"){const last=(Array.isArray(state.body)?state.body:[]).filter(r=>r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date||"")&&r.date.slice(0,7)<month&&Number(r.weight)>0).sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
+    return last?{value:`${num(last.weight)}kg`,basis:`이번 달 기록 전 · 마지막 ${md(last.date)}`}:null}
+  if(key==="hinaJones"){const dateOf=b=>String(b.readDate||b.completedDate||"").slice(0,10);
+    const last=(Array.isArray(state.books)?state.books:[]).filter(b=>b&&b.status==="read"&&/^\d{4}-\d{2}-\d{2}$/.test(dateOf(b))&&dateOf(b).slice(0,7)<month).sort((a,b)=>dateOf(a).localeCompare(dateOf(b))).at(-1);
+    return last?{value:"완독 전",basis:`마지막 완독 《${String(last.title||"").slice(0,18)}》 ${md(dateOf(last))}`}:null}
+  return null;
+}
 function dataHubRenderDashboard(){
   window.HANI_GOAL_PROGRESS?.render();
   const api=window.HANI_DATA_HUB,view=dataHubRuntime?.peek()||{status:"OWNER_BINDING_BLOCKED",metrics:[],cache:"DISABLED"};
@@ -7652,6 +7662,7 @@ function dataHubRenderDashboard(){
   }
   for(const [key,,valueId,metaId] of slots){
     const metric=view.metrics.find(m=>m.key===key),display=text(metric);
+    if(view.status==="VERIFIED"&&metric&&metric.row&&metric.row.value===null){const fb=dataHubRecentFallback(key,view.month||month);if(fb){display.value=fb.value;display.basis=fb.basis}}
     if($(valueId)){if(window.HaniMotion)window.HaniMotion.countUp($(valueId),display.value,valueId);else $(valueId).textContent=display.value;}
     if(metric?.goal?.status==="RESOLVED")window.HaniMotion?.trackGoal([metric.goal.goal_id,metric.goal.goal_revision,metric.row.month].join(":"),metric.comparison.achievement_rate,$(valueId)?.getBoundingClientRect(),"home");
     const presentation=dataHubLifeCardPresentation(metric),detail=[display.detail||display.comparison,presentation.qualityDetail].filter(Boolean).join(" · ");
