@@ -100,3 +100,34 @@ test('a new stock whose full name is a prefix of a known stock is never auto-mat
   assert.equal(meta.knownMatch,undefined);
   assert.equal(api.matchKnownHoldings({name:'삼성전자',market:'KR'},[{ticker:'005935',name:'삼성전자우',market:'KR'}]).length,0);
 });
+const ev=(field,raw,label,visible=true)=>({field,visible,raw,label,confidence:.97,alternatives:[]});
+const tossAccount=(extra=[])=>['balance','withdrawable','purchase','pnl','returnRate'].map(k=>ev(k,null,'',false)).concat(extra);
+test('Toss "내 투자 ⓘ" label is accepted as the investment total',async()=>{
+  const api=fixture(),d=api.normalize({financialInstitution:'토스증권',layout:'toss_pc',amountCurrency:'KRW',section:'all',holdingsComplete:true,valuationAmount:1000,accountEvidence:tossAccount([ev('currentAsset',null,'',false),ev('evaluation','1,000원','내 투자 ⓘ')]),holdings:[]});
+  assert.equal(d.evaluation,1000);
+  assert.equal(api.exceptionReview(d,account).fields.some(f=>f.key==='evaluation'),false);
+});
+test('the same "내 투자" number reported as both total and evaluation is one reading, not a conflict',async()=>{
+  const api=fixture(),d=api.normalize({financialInstitution:'토스증권',layout:'toss_pc',amountCurrency:'KRW',section:'all',holdingsComplete:true,currentAsset:1000,valuationAmount:1000,accountEvidence:tossAccount([ev('currentAsset','1,000원','내 투자'),ev('evaluation','1,000원','내 투자')]),holdings:[]});
+  assert.equal(d.evaluation,1000);
+  assert.equal(api.exceptionReview(d,account).fields.some(f=>f.key==='evaluation'),false);
+});
+test('two different numbers for one field stay unresolved (strict on real conflicts)',async()=>{
+  const api=fixture(),d=api.normalize({financialInstitution:'토스증권',layout:'toss_pc',amountCurrency:'KRW',section:'all',holdingsComplete:true,currentAsset:1000,valuationAmount:900,accountEvidence:tossAccount([ev('currentAsset','1,000원','내 투자'),ev('evaluation','900원','내 투자')]),holdings:[]});
+  assert.equal(d.evaluation,null);
+});
+test('alias stocks are searched by code because catalog names are Korean',async()=>{
+  const api=fixture(),d=api.normalize({currentAsset:700,holdings:[{name:'아마존',market:'US',quantity:1}]});
+  const calls=[],row={symbol:'AMZN',name:'아마존닷컴',market:'NASDAQ',currency:'USD'};
+  await api.resolveIntakeHoldings(d.holdings,async(q,m)=>{calls.push(q);return q==='AMZN'?[row]:[];},[]);
+  assert.equal(d.holdings[0].ticker,'AMZN');
+  assert.equal(calls[0],'AMZN');
+});
+test('a tickerHint whose catalog row carries the screen name is applied; others stay one tap',async()=>{
+  const api=fixture(),d=api.normalize({currentAsset:700,holdings:[{name:'팔란티어',market:'US',tickerHint:'PLTR',quantity:1},{name:'테슬라',market:'US',tickerHint:'TSLL',quantity:1}]});
+  const rows={PLTR:{symbol:'PLTR',name:'팔란티어 테크',market:'NASDAQ',currency:'USD'},TSLL:{symbol:'TSLL',name:'디렉시온 테슬라 2배',market:'NASDAQ',currency:'USD'}};
+  await api.resolveIntakeHoldings(d.holdings,async q=>rows[q]?[rows[q]]:[],[]);
+  assert.equal(d.holdings[0].ticker,'PLTR');
+  assert.equal(d.holdings[1].ticker,'');
+  assert.equal(api.holdingCheck(d.holdings[1]).resolution.candidates[0].symbol,'TSLL');
+});
