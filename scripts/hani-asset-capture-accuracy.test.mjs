@@ -1,0 +1,102 @@
+// Synthetic observations only. No OCR/network or real user storage.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import test from 'node:test';
+import qaSupport from './qa-1st-test-support.cjs';
+const source=fs.readFileSync(new URL('../hani-asset-update-v1.js',import.meta.url),'utf8');
+const main=fs.readFileSync(new URL('../hani-main.js',import.meta.url),'utf8');
+function fixture(){let writes=0;const ctx={window:{},document:{getElementById:()=>null},console,structuredClone,today:()=> '2026-10-24',uid:()=> 'synthetic',nullableNum:v=>v==null||v===''?null:Number(v),inferMarket:(t,m)=>m||'KR',localStorage:{setItem(){writes++},removeItem(){writes++},clear(){writes++}}};vm.createContext(ctx);qaSupport.loadInputHelpers(ctx);vm.runInContext(main.split(/\r?\n/).find(l=>l.startsWith('function normalizeBrokerHolding(')),ctx);vm.runInContext(source,ctx);return {...ctx.window.HANI_ASSET_UPDATE_V1,writes:()=>writes};}
+const account={id:'synthetic',type:'위탁'};
+test('known stock matches Korean-named US holding via verified catalog lookup',async()=>{
+  const api=fixture(),d=api.normalize({financialInstitution:'토스증권',layout:'toss_app',amountCurrency:'KRW',currentAsset:700,holdings:[{name:'애플',market:'US',quantity:2}]});
+  const calls=[];
+  const lookup=async(q,m)=>{calls.push([q,m]);return q==='AAPL'?[{symbol:'AAPL',name:'Apple Inc',market:'NASDAQ',currency:'USD'}]:[];};
+  await api.resolveIntakeHoldings(d.holdings,lookup,[{ticker:'AAPL',name:'애플',market:'US'}]);
+  const h=d.holdings[0],meta=api.holdingCheck(h);
+  assert.equal(h.ticker,'AAPL');
+  assert.equal(h.market,'US');
+  assert.equal(meta.knownMatch,true);
+  assert.equal(meta.autoMatched,true);
+  assert.equal(meta.resolution.status,'matched');
+  assert.equal(api.exceptionReview(d,account).autoMatched,1);
+  assert.equal(api.exceptionReview(d,account).count,0);
+  assert.deepEqual(calls,[['AAPL','US']]);
+  assert.equal(api.writes(),0);
+});
+test('known stock matches truncated KR ETF name',async()=>{
+  const api=fixture(),d=api.normalize({financialInstitution:'토스증권',layout:'toss_app',amountCurrency:'KRW',currentAsset:700,holdings:[{name:'TIGER 미국S&P…',market:'KR',quantity:3}]});
+  const lookup=async(q,m)=>q==='360750'?[{symbol:'360750',name:'TIGER 미국S&P500',market:'KOSPI',currency:'KRW'}]:[];
+  await api.resolveIntakeHoldings(d.holdings,lookup,[{ticker:'360750',name:'TIGER 미국S&P500',market:'KR'}]);
+  const h=d.holdings[0],meta=api.holdingCheck(h);
+  assert.equal(h.ticker,'360750');
+  assert.equal(h.market,'KR');
+  assert.equal(meta.knownMatch,true);
+  assert.equal(meta.resolution.status,'matched');
+});
+test('two known stocks sharing prefix are not auto-matched and normal flow uses de-truncated query',async()=>{
+  const api=fixture(),d=api.normalize({currentAsset:700,holdings:[{name:'TIGER 미국S&P…',market:'KR',quantity:3}]});
+  const queries=[];
+  const lookup=async(q,m)=>{queries.push([q,m]);return [{symbol:'360750',name:'TIGER 미국S&P500',market:'KOSPI',currency:'KRW'},{symbol:'143850',name:'TIGER 미국S&P500선물(H)',market:'KOSPI',currency:'KRW'}];};
+  await api.resolveIntakeHoldings(d.holdings,lookup,[{ticker:'360750',name:'TIGER 미국S&P500',market:'KR'},{ticker:'143850',name:'TIGER 미국S&P500선물(H)',market:'KR'}]);
+  const h=d.holdings[0],meta=api.holdingCheck(h);
+  assert.equal(h.ticker,'');
+  assert.notEqual(meta.resolution.status,'matched');
+  assert.equal(meta.knownMatch,undefined);
+  assert.deepEqual(queries,[['TIGER 미국S&P','KR']]);
+  assert.equal(api.exceptionReview(d,account).autoMatched,0);
+});
+test('known match with empty catalog is not applied and puts known stock first in candidates',async()=>{
+  const api=fixture(),d=api.normalize({currentAsset:700,holdings:[{name:'애플',market:'US',quantity:2}]});
+  await api.resolveIntakeHoldings(d.holdings,async()=>[],[{ticker:'AAPL',name:'애플',market:'US'}]);
+  const h=d.holdings[0],meta=api.holdingCheck(h);
+  assert.equal(h.ticker,'');
+  assert.equal(meta.knownMatch,undefined);
+  assert.equal(meta.autoMatched,undefined);
+  assert.equal(meta.resolution.status,'unresolved');
+  assert.deepEqual({...meta.resolution.candidates[0]},{symbol:'AAPL',name:'애플',market:'US'});
+  assert.match(api.exceptionSummary(d,account),/애플 · AAPL · US 맞아요/);
+});
+test('tickerHint promotes single verified catalog row first without auto-applying or polluting holding',async()=>{
+  const api=fixture(),d=api.normalize({currentAsset:700,holdings:[{name:'테슬라',market:'US',tickerHint:'TSLA',quantity:1}]});
+  const h=d.holdings[0];
+  assert.equal(Object.hasOwn(h,'tickerHint'),false);
+  assert.equal('tickerHint' in h,false);
+  const tsla={symbol:'TSLA',name:'Tesla Inc',market:'NASDAQ',currency:'USD'};
+  const other={symbol:'TSLL',name:'Direxion TSLA Bull',market:'NASDAQ',currency:'USD'};
+  const lookup=async(q,m)=>q==='TSLA'?[other,tsla]:[other];
+  await api.resolveIntakeHoldings(d.holdings,lookup,[]);
+  const meta=api.holdingCheck(h);
+  assert.equal(h.ticker,'');
+  assert.equal(Object.hasOwn(h,'tickerHint'),false);
+  assert.equal(meta.tickerHint,'TSLA');
+  assert.equal(meta.autoMatched,undefined);
+  assert.equal(meta.resolution.status,'unresolved');
+  assert.deepEqual(meta.resolution.candidates[0],tsla);
+  assert.equal(meta.resolution.candidates.length,2);
+  assert.match(api.exceptionSummary(d,account),/Tesla Inc · TSLA · NASDAQ 맞아요/);
+});
+test('holding that already has a ticker skips known-stock pass and keeps existing behaviour',async()=>{
+  const api=fixture(),d=api.normalize({currentAsset:700,holdings:[{name:'애플',ticker:'MSFT',market:'US',quantity:2}]});
+  const calls=[];
+  const lookup=async(q,m)=>{calls.push([q,m]);return q==='애플'||q==='MSFT'?[{symbol:'MSFT',name:'Microsoft Corp',market:'NASDAQ',currency:'USD'}]:[];};
+  await api.resolveIntakeHoldings(d.holdings,lookup,[{ticker:'AAPL',name:'애플',market:'US'}]);
+  const h=d.holdings[0],meta=api.holdingCheck(h);
+  assert.equal(h.ticker,'MSFT');
+  assert.equal(meta.knownMatch,undefined);
+  assert.equal(meta.autoMatched,true);
+  assert.equal(meta.resolution.status,'matched');
+  assert.deepEqual(calls,[['애플','US']]);
+  assert.equal(api.detruncateName('TIGER 미국S&P...'),'TIGER 미국S&P');
+  assert.deepEqual({...api.parseIntakeName('TIGER 미국S&P..')},{name:'tiger미국s&p',truncated:true});
+  assert.equal(api.matchKnownHoldings({name:'애플',market:'US'},[{ticker:'AAPL',name:'애플',market:'US'},{ticker:'APLE',name:'애플인컴',market:'US'}]).length,1);
+});
+test('a new stock whose full name is a prefix of a known stock is never auto-matched to it',async()=>{
+  const api=fixture(),d=api.normalize({currentAsset:700,holdings:[{name:'삼성전자',market:'KR',quantity:1}]});
+  const pref={symbol:'005935',name:'삼성전자우',market:'KOSPI',currency:'KRW'};
+  await api.resolveIntakeHoldings(d.holdings,async q=>q==='005935'?[pref]:[],[{ticker:'005935',name:'삼성전자우',market:'KR'}]);
+  const h=d.holdings[0],meta=api.holdingCheck(h);
+  assert.equal(h.ticker,'');
+  assert.equal(meta.knownMatch,undefined);
+  assert.equal(api.matchKnownHoldings({name:'삼성전자',market:'KR'},[{ticker:'005935',name:'삼성전자우',market:'KR'}]).length,0);
+});
