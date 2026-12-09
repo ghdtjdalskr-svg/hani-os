@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.370",
+      "date": "2026-12-10",
+      "status": "released",
+      "title": "투자 캡처 자동 인식 개선",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.370 투자 캡처 자동 인식 개선"
+      }
+    },
+    {
       "id": "v2.9.369",
       "date": "2026-12-09",
       "status": "released",
