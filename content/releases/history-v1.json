@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.369",
+      "date": "2026-12-09",
+      "status": "released",
+      "title": "미룬 일·대시보드 빠른 수리",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.369 미룬 일·대시보드 빠른 수리"
+      }
+    },
+    {
       "id": "v2.9.368",
       "date": "2026-12-04",
       "status": "released",
