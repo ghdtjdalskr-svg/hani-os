@@ -3,7 +3,7 @@
  "layer": "release-span",
  "pins": "3505822d25ea6542a040a9f95ffd55b062876ec2",
  "base": "cb393fb03f5110e7c51e6f318c888719ed6a0b15",
- "release": "98af953ebb48f67a1183a64e97d6a89ef39c2753",
+ "release": "30d4a6a5f52b388b9ac1783157db829dcb86b3e2",
  "files": {
   ".github/workflows/hani-dev-center-gate.yml": {
    "afterSha256": "e030af3ca69992ccda22aa15384c2e6c7cefb42df217e836cb03e910f1e4d261",
@@ -22,7 +22,7 @@
    "beforeSha256": "bf20bb9b1f50a6df87dea7ec0276b1c1d5d81e22d25bffd8f002fc3b9645a60c"
   },
   "assets/data/hani-history-releases-v1.json": {
-   "afterSha256": "b80fc36310121539842cd4fa6a141db6d2911f95a52c9320ef1c433a112879a9",
+   "afterSha256": "29dab153c99021045241bf9a555795f6ba001f968254eafac8c37eaa23b52816",
    "beforeSha256": "c717f5b6f185f498ac6087613fe9639e3f40ab12ac2f7090cfb74bb20d772853"
   },
   "assets/office-companions/companions-v1.webp": {
@@ -246,7 +246,7 @@
    "beforeSha256": "c6d5d7775d724178e5a34873db89fc8c0cab4bd3bd5466b91b819c700942ee0a"
   },
   "hani-asset-update-v1.js": {
-   "afterSha256": "2c6c506299edb08f17c5efdf0de1cacbe567312cf8561d8ca0e61bac4e6cb5f1",
+   "afterSha256": "144f1d438f47ea8af107530f38cf019d14586eab3528efff94ed35a3d61f60f4",
    "beforeSha256": "31315eb0d0098f9c08920eaca8e3b81da85c1b36c027bde05ae611d8de22ae36"
   },
   "hani-board.js": {
@@ -270,7 +270,7 @@
    "beforeSha256": "69c36af964e17ed3b1ddcd7351772b9cce5e47e0b66fae964b45ebcc47e792a8"
   },
   "hani-main.js": {
-   "afterSha256": "471b4ec91a57a16cf02812c241bc11e31e138fa7ac58303f9ca1be757216028b",
+   "afterSha256": "b1df2de135e659c9300cc708429ec34fde0ef367511e76c45eb43c85411b7b83",
    "beforeSha256": "9d4db7e6023199d8bd8859a3b17d3dba6fca9c952f5c4fb50ed029706f29f853"
   },
   "hani-newsroom-4cut.js": {
@@ -302,7 +302,7 @@
    "beforeSha256": "cd11482ba9f08427ce1a23678f93f92d515db3bddc5a12798e76b311d311eb62"
   },
   "index.html": {
-   "afterSha256": "70e0926af8b4a82e7e7aa079a6bcdd4ca425375099f6d8c46b9acfc08fe493b4",
+   "afterSha256": "b5c7826125eeb19044eef52b996c8512be0bf8b080065a38a9d516ed623697a2",
    "beforeSha256": "8a4c2a3483f5f1c9ff2eb48f822867cffbf6fb740523bc386ba4a5b8410fa0e3"
   },
   "scripts/check-organization-hub.mjs": {
@@ -442,7 +442,7 @@
    "beforeSha256": "38e04d953e6eece3a52848bf3972174340556f239fe038fdd9c4d0a4dbe2e297"
   },
   "supabase/functions/hani-agent-orchestrator/index.ts": {
-   "afterSha256": "34846003fba4718a6099fb9957ca873634d4b3f6858ca5963af6b173909f4c49",
+   "afterSha256": "730e1d6d95ad269c8da45a24fd8f190917aedaad41807d2b294d148568c2a703",
    "beforeSha256": "58686bcfe8cfb5067c99d2569f8af5bfdeea6847c468c0216247aa3440ef4f7b"
   },
   "supabase/functions/hani-learning-quiz/index.ts": {
@@ -456,7 +456,7 @@
  },
  "added": {
   "scripts/fixtures/dev-report-editorial-v281-347.json": "09fcba3e11b2bddb3cf556b0cc41d3620fa1d7e9a07973a9c8cbf3972ca32ef3",
-  "scripts/hani-asset-capture-accuracy.test.mjs": "05480c1abe7cc966636bebe0fc64f24c5130ef591cbb730ff8cf8c60703a20a6",
+  "scripts/hani-asset-capture-accuracy.test.mjs": "1897fcc9beea0a640011b8518602c4c394b13def29ff0d478469801f5ba8f2f8",
   "scripts/hani-boards-336.test.mjs": "97db162d3af13ea6fe0f94dd53ed92d429796bd8aa2cad7860bcbc86d3efdd8c",
   "scripts/hani-chibi-pack-4.test.mjs": "ddab3352c494650b4cd233ce3ccf2748a23962b8ce2533de769c047707af619f",
   "scripts/hani-conference-call-store.test.mjs": "adceeb6fd4a104397cf07f20982cc202711f86911491c91831944d22d0040dd9",
