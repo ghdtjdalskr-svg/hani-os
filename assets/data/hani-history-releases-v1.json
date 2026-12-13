@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.373",
+      "date": "2026-12-13",
+      "status": "released",
+      "title": "인포데스크 새 문장 인식·실패 이유 안내",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.373 인포데스크 새 문장 인식·실패 이유 안내"
+      }
+    },
+    {
       "id": "v2.9.372",
       "date": "2026-12-13",
       "status": "released",

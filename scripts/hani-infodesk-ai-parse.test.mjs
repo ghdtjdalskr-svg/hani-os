@@ -285,3 +285,24 @@ test('aiTextDraft normalizes reading book status, clamps rating, and rejects >60
   });
   assert.equal(await helpdesk.aiTextDraft('긴 제목 책 읽었어', 'book'), null);
 });
+
+test('aiTextDraft accepts a wishlist-shaped reply (name) as the book title', async () => {
+  intake.agentApi = async () => ({ extraction: { confidence: 0.9, structured_json: JSON.stringify([{ target: 'wishlist', data: { name: '반도체 삼국지', author: '권석준', rating: 3.5, status: 'read', completedDate: '2026-10-12' } }]) } });
+  const d = JSON.parse(JSON.stringify(await intake.window.HANI_YUNA_HELPDESK.aiTextDraft('오늘 반도체 삼국지라는 책 읽었고, 권석준 작가가 쓴 책이야. 평점 3.5', 'book')));
+  assert.equal(d.data.title, '반도체 삼국지');
+  assert.equal(d.data.rating, 3.5);
+});
+
+test('send path: a full new record sentence is not eaten as the answer to a pending question', () => {
+  const src = read('hani-yuna-helpdesk.js');
+  assert.match(src, /newRecord=text\.length>20&&\["book","movie","task"\]\.includes\(kindAuto\)/);
+  assert.match(src, /const pendingMissing=!newRecord&&/);
+  assert.match(src, /const pendingEdit=!newRecord&&/);
+  assert.match(src, /if\(newRecord&&model\.draft\?\.mode==="draft"\)\{model\.draft=null;model\.editing=false\}processText/);
+});
+
+test('fallback tells the owner why AI splitting was skipped', async () => {
+  intake.agentApi = async () => ({ extraction: { confidence: 0.2, structured_json: '[]' } });
+  assert.equal(await intake.window.HANI_YUNA_HELPDESK.aiTextDraft('반도체 삼국지 다 읽었어 평점 4', 'book'), null);
+  assert.match(read('hani-yuna-helpdesk.js'), /AI 문장 나누기가 이번엔 안 돼서 기본 방식으로 읽었어요/);
+});
