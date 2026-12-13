@@ -6423,7 +6423,38 @@ function renderHomeBirthday(date=new Date(),birthdays=CHIBI_STAFF_BIRTHDAYS){
   }
   for(const face of portraits.children)face.hidden=!people.some(row=>row[0]===face.dataset.person);
 }
+function homeTodayModel(now=new Date()){
+  const day=today(),diff=d=>Math.round((new Date(d+"T00:00:00")-new Date(day+"T00:00:00"))/86400000);
+  let pb=[];try{pb=window.HaniProcrastination?.project?window.HaniProcrastination.project(state):[]}catch(e){pb=[]}
+  const waiting=pb.filter(i=>Number.isInteger(i.level)&&i.level>0&&i.id!=="release").sort((a,b)=>b.level-a.level||(b.days||0)-(a.days||0)),seen=new Set(),picks=[];
+  for(const i of waiting){if(seen.has(i.owner))continue;seen.add(i.owner);picks.push(i);if(picks.length===3)break}
+  const own=(state.tasks||[]).filter(t=>!taskIsDerived(t)&&!t.done),dues=own.map(t=>({t,d:taskDueDay(t)})).filter(x=>x.d);
+  const todayCount=dues.filter(x=>x.d===day).length+taskReadModel(day).actionable.length,weekCount=dues.filter(x=>{const k=diff(x.d);return k>=0&&k<=6}).length;
+  const ddays=[],near=(rows,label)=>{const r=rows.filter(x=>x.d&&diff(x.d)>=0).sort((a,b)=>diff(a.d)-diff(b.d))[0];if(r)ddays.push({k:diff(r.d),label,name:r.name})};
+  near(dues.map(x=>({d:x.d,name:x.t.text})),"할 일 마감");
+  near(campusSemestersSorted().filter(s=>s.status!=="archived").flatMap(s=>(s.events||[]).filter(e=>!e.done&&/^\d{4}-\d{2}-\d{2}$/.test(String(e.date||""))).map(e=>({d:e.date,name:e.title}))),"대학교");
+  near((state.certificates||[]).filter(c=>/^\d{4}-\d{2}-\d{2}/.test(String(c.examDate||""))).map(c=>({d:String(c.examDate).slice(0,10),name:c.name})),"자격증");
+  ddays.sort((a,b)=>a.k-b.k);
+  const nextDay=m=>m.find(x=>x.label!=="할 일 마감"),quiz=pb.find(i=>i.id==="quiz"),quizN=quiz&&Number.isInteger(quiz.pending)?quiz.pending:0,first=picks[0];
+  const brief=[
+    first?`제일 오래 미룬 건 <b>${esc(first.title)} ${first.days}일째</b>예요.`:"미룬 일이 하나도 없어요. 멋져요!",
+    todayCount||weekCount?`오늘 마감 할 일 <b>${todayCount}개</b>, 이번 주 <b>${weekCount}개</b> 남았어요.`:"이번 주 마감 할 일은 없어요.",
+    quizN?`히나 과장님 퀴즈 <b>${quizN}개</b>가 기다려요.`:nextDay(ddays)?(x=>x.k?`${esc(x.name||x.label)}까지 <b>${x.k}일</b> 남았어요.`:`오늘은 <b>${esc(x.name||x.label)}</b> 날이에요.`)(nextDay(ddays)):"오늘은 기록 하나면 충분해요."
+  ];
+  return {day,picks,ddays,brief};
+}
+function renderHomeToday(){
+  const root=$("homeToday");if(!root)return;const m=homeTodayModel(),d=new Date(m.day+"T00:00:00"),h=new Date().getHours();
+  $("homeTodayDate").textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
+  $("homeTodayPart").textContent=h<11?"아침":h<17?"낮":h<22?"저녁":"밤";
+  $("homeTodayBrief").innerHTML=m.brief.map(x=>`<li>${x}</li>`).join("");
+  $("homeTodayNow").innerHTML=m.picks.length?m.picks.map(i=>`<button type="button" class="home-today-item" data-today-go="${esc(i.route)}"><img src="./assets/profiles/thumb/hani-profile-${esc(i.owner)}-128.webp" alt="" width="46" height="46" loading="lazy"><span><b>${esc(i.title)}</b><small>${esc(i.staff?.name||"")} · ${i.date?"마지막 기록 "+esc(i.date.slice(5).replace("-","/")):"기록 없음"}</small></span><em data-level="${Math.min(3,i.level)}">${i.days}일</em></button>`).join(""):`<p class="home-today-clear">이번 주 필수 행동 없음 ✓</p>`;
+  $("homeTodayDdayHead").hidden=$("homeTodayDday").hidden=!m.ddays.length;
+  $("homeTodayDday").innerHTML=m.ddays.map(x=>`<div><b>${x.k?"D-"+x.k:"D-DAY"}</b><small>${esc(x.label)}</small><span>${esc(x.name||"")}</span></div>`).join("");
+  if(!root.dataset.bound){root.dataset.bound="1";$("homeTodayNow").addEventListener("click",e=>{const b=e.target.closest("[data-today-go]");if(b)showView(b.dataset.todayGo)});$("homeTodayYuna").addEventListener("click",()=>$("homeYunaQuick")?.click())}
+}
 function renderHome(){
+  renderHomeToday();
   renderHomeBirthday();
   window.HaniAttendanceBoard?.render();
   syncThemeCollections();
@@ -8704,7 +8735,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.375";
+const HANI_DISPLAY_VERSION="2.9.376";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
