@@ -10,7 +10,7 @@ const outerFiles=new Map([
  ['scripts/hani-release-span-reviewed-input.cjs','17ab2adc0bb6b502f4c027d2a87f0f17f03ee60579c541dbf7b38a7a779ba86f'],
  ['scripts/hani-release-span-update.cjs','e9b9d4fff9ac4f194aa45d8a2496613f63da05f3f4f970d8d5988c47fbbb9b14'],
  ['scripts/hani-release-span.test.mjs','7114c7e4a8bc8ed05375e5fe73e93de0e7690f88f6ff44911be7034a446cd362'],
- ['scripts/fixtures/release-span-layer.json','8a2aa1b3c185ca5cfcf480baaaff5e6b2e9ece124e0b84c7f0ec77ece3dba84d'],
+ ['scripts/fixtures/release-span-layer.json','d1ae19b754814bf01963d88e86fbbbb5b857292f9b1cf57c4f42c5e59574aad5'],
  // release-span outer boundaries end
  // tooling328 outer boundaries
  ['scripts/hani-release-328-source.cjs','1850cc844d6e132f59e425549141201f97ac9a7c2c122ee197323ec6fb77c581'],
