@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.375",
+      "date": "2026-12-13",
+      "status": "released",
+      "title": "가계부 붙여넣기 오류 안내",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.375 가계부 붙여넣기 오류 안내"
+      }
+    },
+    {
       "id": "v2.9.374",
       "date": "2026-12-13",
       "status": "released",
