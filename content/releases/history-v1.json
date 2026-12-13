@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.376",
+      "date": "2026-12-14",
+      "status": "released",
+      "title": "Today 첫 화면",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.376 Today 첫 화면"
+      }
+    },
+    {
       "id": "v2.9.375",
       "date": "2026-12-13",
       "status": "released",
