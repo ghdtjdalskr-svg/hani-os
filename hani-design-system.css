@@ -4934,3 +4934,38 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 .home-today-quick button.is-main{background:#2E2723;color:#FFF7EE}
 .home-today-quick button:focus-visible{outline:3px solid #C2552F;outline-offset:2px}
 @media (min-width:900px){.home-today-quick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 주간 한 장 리뷰 (2.9.377) */
+.home-today-sh[hidden],.home-today-dday[hidden]{display:none}
+.home-today-week-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#FFF1E2;border:2px solid #F2C9A8;color:#2A2320;border-radius:16px;padding:12px 14px;min-height:52px;font-size:15px;font-weight:800}
+.home-today-week-btn[hidden]{display:none}.home-today-week-btn b{color:#C2552F}
+.home-today-week-btn:focus-visible,.home-week-close:focus-visible{outline:3px solid #C2552F;outline-offset:2px}
+.home-week{border:0;padding:16px;width:min(390px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;border-radius:26px;background:#F6F1EA;color:#2A2320}
+.home-week[open]{display:flex;flex-direction:column;gap:12px}
+.home-week::backdrop{background:rgba(30,24,20,.55)}
+.home-week h2{margin:0;font-size:26px;font-weight:900;line-height:1.2;color:#FFF7EE}
+.home-week-hero{background:#2E2723;color:#FFF7EE;border-radius:22px;padding:18px 16px;display:flex;flex-direction:column;gap:14px}
+.home-week-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.home-week-eyebrow{display:block;font-size:12px;font-weight:800;letter-spacing:1.5px;color:#D9C8B8}
+.home-week-days{display:flex;flex-direction:column;align-items:center;background:#FFC58A;color:#2E2723;border-radius:16px;padding:8px 12px}
+.home-week-days b{font-size:22px;font-weight:900;line-height:1}.home-week-days small{font-size:11px;font-weight:800}
+.home-week-dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.home-week-dots span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.home-week-dots i{width:30px;height:30px;border-radius:50%;border:2px solid #6E5A4D;box-sizing:border-box}
+.home-week-dots .is-on i{background:#FFC58A;border-color:#FFC58A}.home-week-dots small{font-size:11px;color:#D9C8B8}
+.home-week-quote{background:#3D342F;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.home-week-quote img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;background:#F2C9A8}
+.home-week-quote p{margin:0;font-size:15px;line-height:1.45;color:#FFF7EE}
+.home-week-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.home-week-tiles div{background:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.home-week-tiles small{font-size:12px;font-weight:800;color:#7A4E2D}
+.home-week-tiles [data-tone="health"] small{color:#1F5A37}.home-week-tiles [data-tone="study"] small{color:#28407A}
+.home-week-tiles b{font-size:24px;font-weight:900;color:#2A2320}.home-week-tiles em{font-style:normal;font-size:13px;font-weight:700}
+.home-week-tiles span{font-size:12px;color:#6E5A4D}
+.home-week-best{background:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.home-week-best small{font-size:12px;font-weight:800;color:#8A6B55;letter-spacing:1px}.home-week-best b{font-size:17px;line-height:1.4;color:#2A2320}
+.home-week-next{background:#FFF1E2;border:2px solid #F2C9A8;border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px}
+.home-week-next[hidden]{display:none}
+.home-week-next img{width:46px;height:46px;border-radius:14px;object-fit:cover;flex:none;background:#F7E6D6}
+.home-week-next span{display:flex;flex-direction:column;gap:2px;min-width:0}.home-week-next small{font-size:12px;font-weight:800;color:#C2552F}
+.home-week-next b{font-size:16px;color:#2A2320}.home-week-next em{font-style:normal;font-size:13px;color:#6E5A4D}
+.home-week-close{min-height:48px;border:0;border-radius:16px;background:#2E2723;color:#FFF7EE;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}

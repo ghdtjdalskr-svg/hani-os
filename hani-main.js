@@ -6443,6 +6443,51 @@ function homeTodayModel(now=new Date()){
   ];
   return {day,picks,ddays,brief};
 }
+function homeWeekModel(now=new Date()){
+  const ymd=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`,day0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),mon=new Date(day0);mon.setDate(day0.getDate()-((day0.getDay()+6)%7));
+  const span=off=>{const s=new Date(mon);s.setDate(mon.getDate()+off);return Array.from({length:7},(_,k)=>{const x=new Date(s);x.setDate(s.getDate()+k);return ymd(x)})},cur=span(0),prev=span(-7);
+  const dOf=v=>{const s=String(v||"");if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;const at=Date.parse(s);return Number.isFinite(at)?ymd(new Date(at)):""};
+  const pick=days=>{const set=new Set(days),inn=v=>set.has(dOf(v)),ex=(state.exercise||[]).filter(r=>inn(r.date));
+    const steps=ex.filter(r=>n(r.steps)>0),body=(state.body||[]).filter(r=>inn(r.date)&&n(r.weight)>0).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    const books=(state.books||[]).filter(b=>b.status==="read"&&inn(b.readDate||b.completedDate)),movies=(state.movies||[]).filter(m=>m.status==="watched"&&inn(m.watchedDate));
+    const quizzes=(state.learningQuizzes||[]).filter(q=>q.status==="completed"&&inn(q.completedAt)),qTotal=quizzes.reduce((s,q)=>s+n(q.total),0),qOk=quizzes.reduce((s,q)=>s+n(q.correctCount),0);
+    const diaries=(state.diaries||[]).filter(r=>inn(r.date)&&String(r.content||"").trim());
+    const workoutDays=new Set(ex.filter(r=>r.strength).map(r=>dOf(r.date))),diaryDays=new Set(diaries.map(r=>dOf(r.date)));
+    const rec=new Set([...steps.map(r=>dOf(r.date)),...workoutDays,...body.map(r=>dOf(r.date)),...books.map(b=>dOf(b.readDate||b.completedDate)),...movies.map(m=>dOf(m.watchedDate)),...quizzes.map(q=>dOf(q.completedAt)),...diaryDays]);
+    return {rec,stepsAvg:steps.length?Math.round(steps.reduce((s,r)=>s+n(r.steps),0)/steps.length):null,workouts:workoutDays.size,weight:body.length>1?Math.round((n(body.at(-1).weight)-n(body[0].weight))*10)/10:null,books:books.length,movies:movies.length,quizN:quizzes.length,qTotal,qOk,quizRate:qTotal?Math.round(qOk/qTotal*100):null,diary:diaryDays.size}};
+  const c=pick(cur),p=pick(prev),md=s=>`${+s.slice(5,7)}/${+s.slice(8,10)}`;
+  const gains=[
+    {key:"steps",v:c.stepsAvg!==null&&p.stepsAvg!==null?(c.stepsAvg-p.stepsAvg)/Math.max(p.stepsAvg,1):-1,text:"걸음 평균이 지난주보다 늘었어요 ▲"},
+    {key:"workout",v:(c.workouts-p.workouts)/Math.max(p.workouts,1),text:`운동을 지난주보다 ${c.workouts-p.workouts}번 더 했어요 ▲`},
+    {key:"diary",v:(c.diary-p.diary)/Math.max(p.diary,1),text:`일기를 지난주보다 ${c.diary-p.diary}일 더 썼어요 ▲`},
+    {key:"culture",v:(c.books+c.movies-p.books-p.movies)/Math.max(p.books+p.movies,1),text:`책·영화를 지난주보다 ${c.books+c.movies-p.books-p.movies}편 더 봤어요 ▲`},
+    {key:"quiz",v:c.quizRate!==null&&p.quizRate!==null?(c.quizRate-p.quizRate)/100:-1,text:`퀴즈 정답률이 ${c.quizRate-(p.quizRate||0)}%p 올랐어요 ▲`}
+  ].filter(g=>g.v>0).sort((a,b)=>b.v-a.v);
+  const has={steps:c.stepsAvg!==null,workout:c.workouts>0,diary:c.diary>0,culture:c.books+c.movies>0,quiz:c.quizN>0};
+  const word={steps:"걷기",workout:"운동",diary:"일기",culture:"책·영화",quiz:"퀴즈"},topic={steps:"걷기는",workout:"운동은",diary:"일기는",culture:"책·영화는",quiz:"퀴즈는"};
+  const strong=gains[0]?.key||Object.keys(has).find(k=>has[k]),weak=Object.keys(has).find(k=>!has[k]&&k!==strong);
+  const quote=strong&&weak?`「${topic[strong]} 꾸준했고, ${topic[weak]} 잠깐 쉬어 간 한 주예요.」`:strong?`「${word[strong]}까지 고르게 챙긴 한 주예요.」`:"「조용히 쉬어 간 한 주예요. 다음 주엔 한 칸부터 채워 봐요.」";
+  const best=gains[0]?.text||(c.rec.size?"이번 주도 기록을 이어 갔어요":"다음 주엔 한 칸부터 채워 봐요");
+  const fmt=v=>v===null?"—":Number(v).toLocaleString("ko-KR"),sign=v=>v===null?"—":(v>0?"+":v<0?"−":"")+Math.abs(v);
+  const tiles=[
+    {tone:"health",who:"걸음 · 나은",val:fmt(c.stepsAvg),unit:c.stepsAvg===null?"":" 보/일",sub:c.stepsAvg!==null&&p.stepsAvg!==null?`지난주보다 ${c.stepsAvg>=p.stepsAvg?"▲":"▼"} ${Math.abs(c.stepsAvg-p.stepsAvg).toLocaleString("ko-KR")}`:"하루 평균"},
+    {tone:"health",who:"운동 · 나은",val:c.workouts?String(c.workouts):"—",unit:c.workouts?" 번":"",sub:"근력 기록한 날"},
+    {tone:"health",who:"체중 · 나은",val:sign(c.weight),unit:c.weight===null?"":" kg",sub:"주 첫 기록 → 마지막 기록"},
+    {tone:"culture",who:"책·영화 · 민지",val:c.books+c.movies?`${c.books} · ${c.movies}`:"—",unit:c.books+c.movies?" 편":"",sub:"완독 · 시청"},
+    {tone:"study",who:"퀴즈 · 히나",val:c.quizRate===null?"—":String(c.quizRate),unit:c.quizRate===null?"":" %",sub:c.quizN?`${c.quizN}회 · ${c.qTotal}문제 중 ${c.qOk}개`:"푼 퀴즈 정답률"},
+    {tone:"culture",who:"일기 · 하니",val:c.diary?String(c.diary):"—",unit:c.diary?" 일":"",sub:"한 줄이라도 쓴 날"}
+  ];
+  const wk=Math.ceil((mon.getDate()+((new Date(mon.getFullYear(),mon.getMonth(),1).getDay()+6)%7))/7);
+  return {label:`WEEKLY · ${mon.getMonth()+1}월 ${wk}주차`,range:`${md(cur[0])} ~ ${md(cur[6])}`,days:cur.map((d,k)=>({on:c.rec.has(d),name:"월화수목금토일"[k]})),recN:c.rec.size,quote,best,tiles};
+}
+function renderHomeWeekly(){
+  const dlg=$("homeWeekly");if(!dlg)return;const m=homeWeekModel(),next=homeTodayModel().picks[0];
+  $("homeWeekLabel").textContent=m.label;$("homeWeekRange").textContent=m.range;$("homeWeekDaysN").textContent=`${m.recN}/7`;
+  $("homeWeekDots").innerHTML=m.days.map(d=>`<span class="${d.on?"is-on":""}"><i aria-hidden="true"></i><small>${d.name}</small></span>`).join("");
+  $("homeWeekQuote").textContent=m.quote;$("homeWeekBest").textContent=m.best;
+  $("homeWeekTiles").innerHTML=m.tiles.map(x=>`<div data-tone="${x.tone}"><small>${esc(x.who)}</small><b>${esc(x.val)}<em>${esc(x.unit)}</em></b><span>${esc(x.sub)}</span></div>`).join("");
+  const nx=$("homeWeekNext");nx.hidden=!next;nx.innerHTML=next?`<img src="./assets/profiles/thumb/hani-profile-${esc(next.owner)}-128.webp" alt="" width="46" height="46" loading="lazy"><span><small>다음 주 하나만</small><b>${esc(next.title)}</b><em>${esc(next.staff?.name||"")} · 미룬 일에서 제일 급한 것</em></span>`:"";
+}
 function renderHomeToday(){
   const root=$("homeToday");if(!root)return;const m=homeTodayModel(),d=new Date(m.day+"T00:00:00"),h=new Date().getHours();
   $("homeTodayDate").textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
@@ -6451,7 +6496,8 @@ function renderHomeToday(){
   $("homeTodayNow").innerHTML=m.picks.length?m.picks.map(i=>`<button type="button" class="home-today-item" data-today-go="${esc(i.route)}"><img src="./assets/profiles/thumb/hani-profile-${esc(i.owner)}-128.webp" alt="" width="46" height="46" loading="lazy"><span><b>${esc(i.title)}</b><small>${esc(i.staff?.name||"")} · ${i.date?"마지막 기록 "+esc(i.date.slice(5).replace("-","/")):"기록 없음"}</small></span><em data-level="${Math.min(3,i.level)}">${i.days}일</em></button>`).join(""):`<p class="home-today-clear">이번 주 필수 행동 없음 ✓</p>`;
   $("homeTodayDdayHead").hidden=$("homeTodayDday").hidden=!m.ddays.length;
   $("homeTodayDday").innerHTML=m.ddays.map(x=>`<div><b>${x.k?"D-"+x.k:"D-DAY"}</b><small>${esc(x.label)}</small><span>${esc(x.name||"")}</span></div>`).join("");
-  if(!root.dataset.bound){root.dataset.bound="1";$("homeTodayNow").addEventListener("click",e=>{const b=e.target.closest("[data-today-go]");if(b)showView(b.dataset.todayGo)});$("homeTodayYuna").addEventListener("click",()=>$("homeYunaQuick")?.click())}
+  {const dow=new Date().getDay(),btn=$("homeTodayWeekBtn");if(btn)btn.hidden=!(dow===5||dow===6||dow===0)}
+  if(!root.dataset.bound){root.dataset.bound="1";$("homeTodayWeekBtn")?.addEventListener("click",()=>{renderHomeWeekly();const d=$("homeWeekly");if(d?.showModal)d.showModal();else if(d)d.setAttribute("open","")});$("homeWeekClose")?.addEventListener("click",()=>$("homeWeekly")?.close?.());$("homeWeekly")?.addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close?.()});$("homeTodayNow").addEventListener("click",e=>{const b=e.target.closest("[data-today-go]");if(b)showView(b.dataset.todayGo)});$("homeTodayYuna").addEventListener("click",()=>$("homeYunaQuick")?.click())}
 }
 function renderHome(){
   renderHomeToday();
@@ -8735,7 +8781,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.376";
+const HANI_DISPLAY_VERSION="2.9.377";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
