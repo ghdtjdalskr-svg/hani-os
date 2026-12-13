@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.377",
+      "date": "2026-12-14",
+      "status": "released",
+      "title": "주간 한 장 리뷰",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.377 주간 한 장 리뷰"
+      }
+    },
+    {
       "id": "v2.9.376",
       "date": "2026-12-14",
       "status": "released",
