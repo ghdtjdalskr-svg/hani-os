@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.374",
+      "date": "2026-12-13",
+      "status": "released",
+      "title": "뉴스룸 시황 4컷 5호",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.374 뉴스룸 시황 4컷 5호"
+      }
+    },
+    {
       "id": "v2.9.373",
       "date": "2026-12-13",
       "status": "released",
