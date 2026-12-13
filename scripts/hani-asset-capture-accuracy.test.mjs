@@ -130,4 +130,21 @@ test('a tickerHint whose catalog row carries the screen name is applied; others 
   assert.equal(d.holdings[0].ticker,'PLTR');
   assert.equal(d.holdings[1].ticker,'');
   assert.equal(api.holdingCheck(d.holdings[1]).resolution.candidates[0].symbol,'TSLL');
+});test('one misread syllable gets one-tap candidates, never an automatic match',async()=>{
+  const api=fixture(),d=api.normalize({currentAsset:700,holdings:[{name:'엔트로픽',market:'US',quantity:1}]});
+  const row={symbol:'ANTH',name:'앤트로픽',market:'NASDAQ',currency:'USD'},queries=[];
+  await api.resolveIntakeHoldings(d.holdings,async q=>{queries.push(q);return q==='트로픽'?[row]:[];},[]);
+  const h=d.holdings[0],meta=api.holdingCheck(h);
+  assert.equal(h.ticker,'');
+  assert.equal(meta.resolution.status,'unresolved');
+  assert.equal(meta.resolution.candidates[0].symbol,'ANTH');
+  assert.ok(queries.includes('트로픽'));
+  assert.match(api.exceptionSummary(d,account),/앤트로픽 · ANTH · NASDAQ 맞아요/);
+});
+test('typo retry does not run when the name already has candidates or a match',async()=>{
+  const api=fixture(),d=api.normalize({currentAsset:700,holdings:[{name:'삼성전자',market:'KR',quantity:1}]});
+  const queries=[];
+  await api.resolveIntakeHoldings(d.holdings,async q=>{queries.push(q);return q==='삼성전자'?[{symbol:'005930',name:'삼성전자',market:'KOSPI',currency:'KRW'}]:[];},[]);
+  assert.equal(d.holdings[0].ticker,'005930');
+  assert.deepEqual([...queries],['삼성전자']);
 });
