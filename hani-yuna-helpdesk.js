@@ -294,7 +294,22 @@ function submitText(retry=null){
        if(!draft){model.status="확인 필요";say("yuna","사진 내용을 정확히 확인하기 어려워요. 종류와 이름을 텍스트로 알려주세요.")}
        else if(draft.mode==="route"){model.status="확인 필요";say("yuna",draft.reason||"전문 탭에서 안전하게 이어갈게요.")}
        else if(draft.missing.length)askNext();else{model.status="Preview 준비 완료";say("yuna","사진에서 읽은 내용으로 Preview를 준비했어요. 확인 후 저장해 주세요.")}
-     }else{removeTyping();processText(rawText,text)}
+     }else{
+       const pendingMissing=model.draft?.mode==="draft"&&model.draft.missing.length&&!model.editing;
+       const pendingEdit=(model.editing||model.draft?.target==="book"&&bookCorrectionIntent(rawText))&&["draft","schedule-preview"].includes(model.draft?.mode);
+       const kind=inferKind(text,model.category);
+       let aiDraft=null;
+       if(!pendingMissing&&!pendingEdit&&!routeIntent(text,model.draft?.target==="book"?"book":model.category)&&!routeIntent(text,model.category)&&!scheduleIntent(text,model.category)&&["book","movie","task"].includes(kind)){
+         try{aiDraft=await bounded(()=>aiTextDraft(text,kind))}catch(_){aiDraft=null}
+         if(operation!==current)return;
+       }
+       removeTyping();
+       if(aiDraft){
+         model.draft=aiDraft;
+         if(model.draft.missing.length)askNext();
+         else{model.status="Preview 준비 완료";say("yuna",model.draft.target==="book"?"기기에서 독서 기록으로 읽었어요. 제목·지은이·상태·날짜를 확인하고, 틀린 부분은 수정한 뒤 저장해 주세요.":"필요한 정보가 모두 있어요. 저장 전 Preview를 확인해 주세요.")}
+       }else{processText(rawText,text)}
+     }
    }catch(e){if(operation!==current)return;model.draft=structuredClone(snapshot.draft);model.editing=snapshot.editing;model.image=snapshot.image;failReply({kind:"send",rawText,snapshot})}
    finally{if(operation===current){operation=null;persist();render();scrollLatest()}}
  },40);
@@ -326,6 +341,74 @@ function visionDraft(extraction,userText="",hint="auto",conversationContext=""){
   return combinedEvidence?parse(combinedEvidence,kind||hint):null;
 }
 
+function normalizeAiRating(val){
+  if(val===null||val===undefined||typeof val==="boolean")return null;
+  const s=clean(val);
+  if(!s)return null;
+  const n=Number(s);
+  if(Number.isFinite(n))return Math.max(0.1,Math.min(5,Math.round(n*10)/10));
+  return ratingFrom(s);
+}
+function normalizeAiDate(val){
+  const s=clean(val);
+  if(!s)return "";
+  const iso=s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/);
+  if(iso)return `${iso[1]}-${iso[2].padStart(2,"0")}-${iso[3].padStart(2,"0")}`;
+  return explicitDate(s);
+}
+async function aiTextDraft(text,kind){
+  if(!["book","movie","task"].includes(kind))return null;
+  const trimmedInput=String(text??"").trim(),cleanedInput=clean(text);
+  if(!cleanedInput||typeof agentApi!=="function")return null;
+  let result,extraction;
+  try{
+    result=await agentApi("extract_intake_text",{source_text:text,target_hint:kind});
+    extraction=typeof agentObj==="function"?agentObj(result?.extraction):result?.extraction;
+  }catch(_){return null}
+  if(!extraction||typeof extraction!=="object")return null;
+  const confidence=Number(extraction.confidence);
+  if(!Number.isFinite(confidence)||confidence<0.6)return null;
+  let items=[];
+  try{
+    const rawJson=extraction.structured_json;
+    const parsed=typeof rawJson==="string"?JSON.parse(rawJson.trim()||"[]"):rawJson;
+    items=Array.isArray(parsed)?parsed:(parsed?[parsed]:[]);
+  }catch(_){items=[]}
+  const item=items.find(Boolean);
+  if(!item||typeof item!=="object")return null;
+  if("data" in item&&(!item.data||typeof item.data!=="object"))return null;
+  const payload=item.data&&typeof item.data==="object"?item.data:item;
+  if(!payload||typeof payload!=="object")return null;
+  if(kind==="book"){
+    const rawTitle=String(payload.title??"").trim(),title=clean(rawTitle);
+    if(!title||title.length>60||title===cleanedInput||rawTitle===trimmedInput)return null;
+    const aiStatus=clean(payload.status).toLowerCase(),status=aiStatus==="read"?"read":"wish";
+    const readingDate=normalizeAiDate(payload.readingDate),completedDate=status==="read"?normalizeAiDate(payload.completedDate):"";
+    const aiReview=clean(payload.review),review=aiReview||(status==="read"?"":(aiStatus==="reading"?"읽는 중":"읽기 시작"));
+    const data={status,title,author:clean(payload.author),topic:"교양",rating:normalizeAiRating(payload.rating),completedDate,review};
+    return {mode:"draft",source:"AI_TEXT",target:"book",data,entities:{readingDate},missing:[!title&&"title",status==="read"?(!completedDate&&"completedDate"):(!readingDate&&"readingDate")].filter(Boolean)};
+  }
+  if(kind==="movie"){
+    const rawTitle=String(payload.title??"").trim(),title=clean(rawTitle);
+    if(!title||title.length>60||title===cleanedInput||rawTitle===trimmedInput)return null;
+    const seasonRaw=clean(payload.season),episodeRaw=clean(payload.episode);
+    const season=seasonRaw&&seasonRaw!=="0"?(firstMatch(seasonRaw,/(\d+)/)||""):"";
+    const episode=episodeRaw&&episodeRaw!=="0"?(firstMatch(episodeRaw,/(\d+)/)||""):"";
+    const rawType=clean(payload.contentType||payload.content_type);
+    const typeMap={series:"시리즈",drama:"드라마",movie:"영화",film:"영화",animation:"애니",anime:"애니",documentary:"다큐",variety:"예능"};
+    const contentType=typeMap[rawType.toLowerCase()]||rawType||(season||episode?"시리즈":/드라마/.test(cleanedInput)?"드라마":"영화");
+    const watchedDate=normalizeAiDate(payload.watchedDate||payload.watched_date||payload.date);
+    const progressReview=[season&&`시즌 ${season}`,episode&&`${episode}화까지`].filter(Boolean).join(" · ");
+    const aiReview=clean(payload.review),review=[progressReview,aiReview].filter(Boolean).join(" · ");
+    const data={status:"watched",contentType,origin:"",title,director:"",actors:"",rating:normalizeAiRating(payload.rating),watchedDate,review};
+    return {mode:"draft",source:"AI_TEXT",target:"movie",data,entities:{season,episode},missing:[!title&&"title",!watchedDate&&"watchedDate"].filter(Boolean)};
+  }
+  const taskText=clean(payload.text);
+  if(!taskText||taskText.length>60)return null;
+  const due=normalizeAiDate(payload.due);
+  const daypart=/오전/.test(cleanedInput)?"오전":/오후/.test(cleanedInput)?"오후":/저녁/.test(cleanedInput)?"저녁":"";
+  return {mode:"draft",source:"AI_TEXT",target:"task",data:{text:taskText,due,done:false},entities:{daypart},missing:[!taskText&&"title",!due&&"due"].filter(Boolean)};
+}
 async function analyzeImage(userText,snapshot){
   const file=snapshot.image,imageDataUrl=await intakeImageToDataUrl(file);
   const result=await agentApi("extract_intake_image",{image_data_url:imageDataUrl,target_hint:snapshot.category,file_name:file.name}),extraction=agentObj(result.extraction);
@@ -370,6 +453,6 @@ function startVoice(){const Recognition=window.SpeechRecognition||window.webkitS
 
 function init(){if(root)return;root=document.getElementById("intake");if(!root)return;root.classList.add("yuna-helpdesk");const nav=document.querySelector('[data-view="intake"] .txt');if(nav)nav.textContent="유나 인포데스크";const saved=loadPersisted();if(saved)model.resume=saved;render();if(window.visualViewport){window.visualViewport.addEventListener("resize",adjustViewport);window.visualViewport.addEventListener("scroll",adjustViewport);adjustViewport();}}
 
-window.HANI_YUNA_HELPDESK={parse,hydrateMissing,patchPlaceDraft,parseBookCorrection,patchBookDraft,bookCorrectionIntent,routeIntent,saveData,visionDraft,getDraftKey:()=>DRAFT_KEY,init};
+window.HANI_YUNA_HELPDESK={parse,hydrateMissing,patchPlaceDraft,parseBookCorrection,patchBookDraft,bookCorrectionIntent,routeIntent,saveData,visionDraft,aiTextDraft,getDraftKey:()=>DRAFT_KEY,init};
 init();
 })();

@@ -3156,6 +3156,11 @@ async function extractIntakeText(openaiKey: string, sourceText: string, targetHi
     "당신은 PROJECT HANI의 Conversation Intake Extractor입니다.",
     "사용자가 붙여넣은 대화/메모에서 HANI OS Preview 후보만 구조화하세요. 저장이나 DB 쓰기는 절대 하지 않습니다.",
     "현재 주 목적은 wishlist입니다. target_hint가 wishlist이면 구매할 것, 읽고 싶은 책, 해보고 싶은 경험 후보를 추출하세요.",
+    "target_hint가 book·movie·task·travelWish·diary이면 wishlist 규칙은 무시하고, 사용자가 한 문장에 섞어 말한 기록 1건을 해당 target으로 나누세요. structured_json은 [{\"target\":\"<target_hint>\",\"data\":{...}}] 1개 항목입니다.",
+    "기록 공통: 원문에 실제로 있는 값만 넣고 추측하지 마세요. 모르는 값은 빈 문자열 또는 null입니다. 오늘/어제/그제/요일 같은 상대 날짜는 source_text의 today(YYYY-MM-DD) 기준으로 YYYY-MM-DD로 바꾸세요.",
+    "book: title(책 제목만. '~라는 책', '읽었고', 저자·평점·감상 문구 제외), author(작가/저자/지은이 이름만), status(read=읽었다/완독, reading=읽는 중/읽기 시작, wish=읽고 싶다), rating(0.1~5 숫자, 원문에 있을 때만), completedDate(read일 때), readingDate(reading일 때), review(한줄평·감상 원문 그대로, 없으면 빈 문자열).",
+    "movie(영화·드라마·시리즈·애니·다큐·예능): title(작품 제목만. 넷플릭스·티빙 등 플랫폼명과 '봤고' 같은 동사 제외), contentType(영화/드라마/시리즈/애니/다큐/예능), season, episode(숫자), status(watched/watching/wish), rating(0.1~5), watchedDate, review(감상 원문, 없으면 빈 문자열), platform.",
+    "task: text(할 일 내용만, 날짜 표현 제외), due(마감 YYYY-MM-DD, 원문에 날짜/요일/기한이 있을 때만). travelWish: destination, reason, expectedDate, places, foods, note. diary: date, mood, title, content.",
     "단순 언급과 실제 관심/추천 후보를 구분하세요. 사용자가 '이 대화 바탕으로 Wish-list 후보 정리'처럼 명시하면 대화에서 추천된 유력 후보를 포함할 수 있습니다.",
     "사용자가 이미 샀다고 명확히 말하지 않는 한 status는 consider로 두세요. 살지 말지 고민 중인 것은 consider, 구매/실행을 확정했다고 명확히 말한 경우만 planned입니다.",
     "가격은 원문에 명시된 경우에만 estimatedPrice에 숫자로 넣고, 모르면 null 또는 빈 값으로 두세요. 가격·저자·모델명을 추측하지 마세요.",
@@ -3173,7 +3178,7 @@ async function extractIntakeText(openaiKey: string, sourceText: string, targetHi
     "hani_intake_text",
     INTAKE_VISION_SCHEMA,
     instructions,
-    JSON.stringify({ target_hint: targetHint || "wishlist", source_text: sourceText }),
+    JSON.stringify({ target_hint: targetHint || "wishlist", source_text: sourceText, today: new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10) }),
     1800,
   );
   return { parsed: result.parsed, model: result.model, response_id: result.response_id, usage: result.usage };
