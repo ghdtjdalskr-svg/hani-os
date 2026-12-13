@@ -12,6 +12,13 @@ const css = fs.readFileSync(CSS_PATH, 'utf8');
 const LIGHT_FIX_MARKER = '/* light finish fix 1 */';
 const LIGHT_PREFIX = ':root:not([data-finish="midnight-black"]):not([data-finish="titanium-graphite"])';
 
+// The light-fix section ends where a later release block begins, marked by a comment like /* ... (2.9.376) */.
+function lightSlice(start) {
+  const rest = css.slice(start);
+  const m = rest.slice(LIGHT_FIX_MARKER.length).match(/\/\*[^*]*\(2\.9\.\d+\)\s*\*\//);
+  return m ? rest.slice(0, LIGHT_FIX_MARKER.length + m.index) : rest;
+}
+
 function stripCssComments(source) {
   return source.replace(/\/\*[\s\S]*?\*\//g, '');
 }
@@ -137,7 +144,7 @@ test('light finish fix 1 section exists after existing dark finish sections and 
     assert.ok(darkIdx < lightStart, `Expected ${darkMarker} to appear before ${LIGHT_FIX_MARKER}`);
   }
 
-  const lightSection = css.slice(lightStart);
+  const lightSection = lightSlice(lightStart);
   const stripped = stripCssComments(lightSection);
   const balance = checkBalancedBraces(stripped);
   assert.equal(balance.balanced, true, `Unbalanced braces in light finish fix 1 (final depth: ${balance.depth})`);
@@ -146,7 +153,7 @@ test('light finish fix 1 section exists after existing dark finish sections and 
 test('all selectors in light finish fix 1 are strictly gated away from dark finishes', () => {
   const lightStart = css.indexOf(LIGHT_FIX_MARKER);
   assert.ok(lightStart !== -1);
-  const stripped = stripCssComments(css.slice(lightStart));
+  const stripped = stripCssComments(lightSlice(lightStart));
   const rules = extractStyleRules(stripped);
   assert.ok(rules.length > 0, 'Expected at least one CSS rule inside light finish fix 1');
 
@@ -170,7 +177,7 @@ test('all selectors in light finish fix 1 are strictly gated away from dark fini
 test('light finish fix 1 declarations use design tokens without hardcoded hex or rgb/rgba colors', () => {
   const lightStart = css.indexOf(LIGHT_FIX_MARKER);
   assert.ok(lightStart !== -1);
-  const stripped = stripCssComments(css.slice(lightStart));
+  const stripped = stripCssComments(lightSlice(lightStart));
   const rules = extractStyleRules(stripped);
 
   for (const rule of rules) {
@@ -192,7 +199,7 @@ test('light finish fix 1 declarations use design tokens without hardcoded hex or
 test('light finish fix 1 covers required L1-L4 selectors without touching storage/runtime symbols', () => {
   const lightStart = css.indexOf(LIGHT_FIX_MARKER);
   assert.ok(lightStart !== -1);
-  const lightSection = css.slice(lightStart);
+  const lightSection = lightSlice(lightStart);
 
   for (const forbidden of ['hani_os_life_v23', 'localStorage', 'supabase']) {
     assert.equal(lightSection.includes(forbidden), false, `Unexpected token in CSS patch: ${forbidden}`);
@@ -253,7 +260,7 @@ function stripNotPseudo(selectorText) {
 test('light finish fix 1 removes Deployment Center, protected views, primary buttons, and #home Pilot 2 conflicts', () => {
   const lightStart = css.indexOf(LIGHT_FIX_MARKER);
   assert.ok(lightStart !== -1);
-  const lightSection = css.slice(lightStart);
+  const lightSection = lightSlice(lightStart);
 
   for (const removed of [
     '/* L1 - Deployment Center */',
