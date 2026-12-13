@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.372",
+      "date": "2026-12-13",
+      "status": "released",
+      "title": "유나 인포데스크 AI 문장 나누기",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.372 유나 인포데스크 AI 문장 나누기"
+      }
+    },
+    {
       "id": "v2.9.371",
       "date": "2026-12-13",
       "status": "released",
