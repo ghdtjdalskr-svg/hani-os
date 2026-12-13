@@ -295,20 +295,21 @@ function submitText(retry=null){
        else if(draft.mode==="route"){model.status="확인 필요";say("yuna",draft.reason||"전문 탭에서 안전하게 이어갈게요.")}
        else if(draft.missing.length)askNext();else{model.status="Preview 준비 완료";say("yuna","사진에서 읽은 내용으로 Preview를 준비했어요. 확인 후 저장해 주세요.")}
      }else{
-       const pendingMissing=model.draft?.mode==="draft"&&model.draft.missing.length&&!model.editing;
-       const pendingEdit=(model.editing||model.draft?.target==="book"&&bookCorrectionIntent(rawText))&&["draft","schedule-preview"].includes(model.draft?.mode);
+       aiTextFailure="";const kindAuto=inferKind(text,"auto"),newRecord=text.length>20&&["book","movie","task"].includes(kindAuto)&&/(?:읽었|읽고|읽기|완독|봤|보고\s*있|시청|까지)/.test(text);
+       const pendingMissing=!newRecord&&model.draft?.mode==="draft"&&model.draft.missing.length&&!model.editing;
+       const pendingEdit=!newRecord&&(model.editing||model.draft?.target==="book"&&bookCorrectionIntent(rawText))&&["draft","schedule-preview"].includes(model.draft?.mode);
        const kind=inferKind(text,model.category);
        let aiDraft=null;
        if(!pendingMissing&&!pendingEdit&&!routeIntent(text,model.draft?.target==="book"?"book":model.category)&&!routeIntent(text,model.category)&&!scheduleIntent(text,model.category)&&["book","movie","task"].includes(kind)){
-         try{aiDraft=await bounded(()=>aiTextDraft(text,kind))}catch(_){aiDraft=null}
+         try{aiDraft=await bounded(()=>aiTextDraft(text,kind))}catch(_){aiDraft=null;aiTextFailure="시간 초과"}
          if(operation!==current)return;
        }
        removeTyping();
        if(aiDraft){
          model.draft=aiDraft;
          if(model.draft.missing.length)askNext();
-         else{model.status="Preview 준비 완료";say("yuna",model.draft.target==="book"?"기기에서 독서 기록으로 읽었어요. 제목·지은이·상태·날짜를 확인하고, 틀린 부분은 수정한 뒤 저장해 주세요.":"필요한 정보가 모두 있어요. 저장 전 Preview를 확인해 주세요.")}
-       }else{processText(rawText,text)}
+         else{model.status="Preview 준비 완료";say("yuna",model.draft.target==="book"?"말씀을 칸별로 나눠 독서 기록으로 정리했어요. 제목·지은이·평점·한줄평을 확인하고 저장해 주세요.":"필요한 정보가 모두 있어요. 저장 전 Preview를 확인해 주세요.")}
+       }else{if(newRecord&&model.draft?.mode==="draft"){model.draft=null;model.editing=false}processText(rawText,text);if(aiTextFailure&&model.draft?.mode==="draft"&&model.draft.source!=="AI_TEXT")say("yuna","AI 문장 나누기가 이번엔 안 돼서 기본 방식으로 읽었어요("+aiTextFailure+"). 틀린 칸은 수정해 주세요.")}
      }
    }catch(e){if(operation!==current)return;model.draft=structuredClone(snapshot.draft);model.editing=snapshot.editing;model.image=snapshot.image;failReply({kind:"send",rawText,snapshot})}
    finally{if(operation===current){operation=null;persist();render();scrollLatest()}}
@@ -356,7 +357,9 @@ function normalizeAiDate(val){
   if(iso)return `${iso[1]}-${iso[2].padStart(2,"0")}-${iso[3].padStart(2,"0")}`;
   return explicitDate(s);
 }
-async function aiTextDraft(text,kind){
+let aiTextFailure="";
+async function aiTextDraft(text,kind){aiTextFailure="";const draft=await aiTextDraftInner(text,kind);if(!draft&&!aiTextFailure)aiTextFailure="결과 확인 실패";return draft}
+async function aiTextDraftInner(text,kind){
   if(!["book","movie","task"].includes(kind))return null;
   const trimmedInput=String(text??"").trim(),cleanedInput=clean(text);
   if(!cleanedInput||typeof agentApi!=="function")return null;
@@ -364,10 +367,10 @@ async function aiTextDraft(text,kind){
   try{
     result=await agentApi("extract_intake_text",{source_text:text,target_hint:kind});
     extraction=typeof agentObj==="function"?agentObj(result?.extraction):result?.extraction;
-  }catch(_){return null}
+  }catch(_){aiTextFailure="연결 실패";return null}
   if(!extraction||typeof extraction!=="object")return null;
   const confidence=Number(extraction.confidence);
-  if(!Number.isFinite(confidence)||confidence<0.6)return null;
+  if(!Number.isFinite(confidence)||confidence<0.6){aiTextFailure="신뢰도 낮음";return null}
   let items=[];
   try{
     const rawJson=extraction.structured_json;
@@ -380,7 +383,7 @@ async function aiTextDraft(text,kind){
   const payload=item.data&&typeof item.data==="object"?item.data:item;
   if(!payload||typeof payload!=="object")return null;
   if(kind==="book"){
-    const rawTitle=String(payload.title??"").trim(),title=clean(rawTitle);
+    const rawTitle=String(payload.title??payload.name??"").trim(),title=clean(rawTitle);
     if(!title||title.length>60||title===cleanedInput||rawTitle===trimmedInput)return null;
     const aiStatus=clean(payload.status).toLowerCase(),status=aiStatus==="read"?"read":"wish";
     const readingDate=normalizeAiDate(payload.readingDate),completedDate=status==="read"?normalizeAiDate(payload.completedDate):"";
@@ -389,7 +392,7 @@ async function aiTextDraft(text,kind){
     return {mode:"draft",source:"AI_TEXT",target:"book",data,entities:{readingDate},missing:[!title&&"title",status==="read"?(!completedDate&&"completedDate"):(!readingDate&&"readingDate")].filter(Boolean)};
   }
   if(kind==="movie"){
-    const rawTitle=String(payload.title??"").trim(),title=clean(rawTitle);
+    const rawTitle=String(payload.title??payload.name??"").trim(),title=clean(rawTitle);
     if(!title||title.length>60||title===cleanedInput||rawTitle===trimmedInput)return null;
     const seasonRaw=clean(payload.season),episodeRaw=clean(payload.episode);
     const season=seasonRaw&&seasonRaw!=="0"?(firstMatch(seasonRaw,/(\d+)/)||""):"";
