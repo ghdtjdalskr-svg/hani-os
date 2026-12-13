@@ -1,0 +1,231 @@
+{
+  "title": "이번 주 시장 4컷 · 12월 1~2주차 · 수출 1조 넘고 금리·AI 빚에 출렁",
+  "week": "2026-11-30~12-11",
+  "publishDate": "2026-12-13",
+  "web_access": true,
+  "facts": [
+    {
+      "item": "코스피 금요일 종가 및 두 주 등락 (11/27 금 → 12/4 금 → 12/11 금)",
+      "value": "12/11 종가 5,064.32 (11/27 4,915.68 대비 두 주 합산 +148.64p, +3.02%; 12/4 종가 5,241.55는 11/27 대비 +325.87p, +6.63%; 12/4 장중 5,682.55 고점; 12/11 하루 등락 -286.77p, -5.36%와 구분)",
+      "date": "2026-12-04·12-11 15:30 KST 정규장 마감; 웹 교차 확인 2026-12-13 KST",
+      "source": "뉴스1(news1.kr) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHi26KLg4HDKa988bGgeQz3G1CZ4OEBmXjEaKIP7LOAPF-rpiXbtTc3HdOy0Jnax_dKJG4uq7gDXearFLqiafkinCkYY9jHEYRAbqKLHFXyHRoNZAoxCPNc / 한국경제(hankyung.com) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH3iiqY4StvQ9BE6Lv3FgFiAeXFzkdT-DO9OZKLmCC2FXPjJYt_-orFXV3bn2oD3-YZpLrttVdcbpR0Uxr-jI69iGiP9bAZb9F4PtwG2Xyj91AZWc7UVH3f7TEGLEcRiDMBle9k / 뉴스핌(newspim.com) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEYDJbvtlJnA6V71YHPQm8bPBgwAJXB6SDd40WqyCTOcwMLnj_yTMVg65R6h4-IC3GF5ASphgj6IY-LxbjyC2-YGLSDzQoYK3_mxVlW1FrfTU1h_ZKWuaOwipTzpuZZhCEZmGtWEnw= / 12/4 뉴스1 https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFhEofEFybMh84zsoXO2J2JaQekroWkjJSp_GhU6ssKmwVoYrv-lOJKMst2Xy35wJquJOrpge-OgWLCmVumiKke3AX7AVeXiKCq3ZMVrmN1yrmMwQxNT4IcyB-ldAMW1uD1u8XFdg== / 12/4 한국경제 https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGCJg2-Fd85YwciK536fUO9jQA0BuFkuIQSGQGC7B6XnHYXJrOrzRPjnKa1IiYwzOZLGSiZA4jSmrg13crGQIMCjvBMyc7SZIcfTip0vMRWDwOOs9llETreSp_a8dXvnZRXE9A= (12/11 종가 5,064.32·일간 -5.36% 및 12/4 종가 5,241.55·장중 5,682.55 복수 일치). 직접 검산: (5,064.32 / 4,915.68 - 1) × 100 = +3.02379...% (+3.02%), (5,241.55 / 4,915.68 - 1) × 100 = +6.62919...% (+6.63%)."
+    },
+    {
+      "item": "코스닥 금요일 종가 및 두 주 등락 (11/27 금 → 12/4 금 → 12/11 금)",
+      "value": "12/11 종가 707.88 (11/27 708.99 대비 두 주 합산 -1.11p, -0.16%; 12/4 종가 711.39는 11/27 대비 +2.40p, +0.34%; 12/11 하루 등락 -25.90p, -3.53%와 구분)",
+      "date": "2026-12-04·12-11 15:30 KST 정규장 마감; 웹 교차 확인 2026-12-13 KST",
+      "source": "뉴시스(newsis.com) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEJKAIkFy_r-oGdYUr7zIuNZ1EKb4oIPQ__dzp_zVQ-KWQ0IX7yCLC2ptft_5n8IS_Fl5NbYWzs5G6uZg9ow5naJfUGg4j3jLeV2931kAlsD6gbqos2JsH_KOLfbE7idvCi7g3vNmJJadlHCI4= / 뉴스핌(newspim.com) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEYDJbvtlJnA6V71YHPQm8bPBgwAJXB6SDd40WqyCTOcwMLnj_yTMVg65R6h4-IC3GF5ASphgj6IY-LxbjyC2-YGLSDzQoYK3_mxVlW1FrfTU1h_ZKWuaOwipTzpuZZhCEZmGtWEnw= / 12/4 한국경제 https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGnvzwnCBFqN4LgZwA9LLHDgFBTBA0mbP342IX9ivo_5fPa0TfJ6wffIEgerXo2PL0dUiqmoWqSqTwxVprWZfmSu408YXB5HptZtZBhZ6iTxsqecRueY2zv01_MhuA02-ysCobK / 12/4 이코노미스트 https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGftzg5fyv5iGRYDRa7lPt5EOLOPLyw7ecUBKadtm7ZDuYg3iH8Wla4xcVNkEz35Eos-d_V225y5SbC9UAiTZ3Xv79-KSTRTgCCuvRPEIwfR11c2VFbRBs9f3Otny7w0jCXRCjEOpkDJDQK (12/11 종가 707.88·일간 -3.53% 및 12/4 종가 711.39·일간 -5.92% 복수 일치). 직접 검산: (707.88 / 708.99 - 1) × 100 = -0.15656...% (-0.16%), (711.39 / 708.99 - 1) × 100 = +0.33850...% (+0.34%)."
+    },
+    {
+      "item": "S&P500 금요일 확정 종가 및 두 주 등락 (11/27 금 → 12/4 금 → 12/11 금)",
+      "value": "12/11 종가 7,066.17 (11/27 7,297.49 대비 두 주 합산 -231.32p, -3.17%; 12/4 종가 7,297.07은 11/27 대비 -0.42p, -0.01%; 12/11 하루 +19.60p, +0.28%와 구분)",
+      "date": "2026-12-04·12-11 16:00 EST (12-05·12-12 06:00 KST) 정규장 확정 마감; 웹 교차 확인 2026-12-13 KST",
+      "source": "뉴스핌(newspim.com) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGZqe78IFsjES9kwm2P2TgDNc3HsW_lMP5TLlrO4iAJkLWnR7A9VnQ0DFDXuI4CoNiBTD7GH1pEMsBtp9XwKVlBnA8Ut6hCTeFBcINp0HssuavQGXNRGjzlwFCmusvR7nsMIm-eXks= / Investing.com https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH79aBjgNXJZjMPSZMaC947q59NT_Ns1u5UIx07lWhEx8RzmFnRfmO56XWLYV4kLyKOJ8NC20w45w8rYp9D0hu2NlU19J4daByr82aC-Xz8a-zdOfjkCcmsucEKqGQ2Mv5c / CEO Economy https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEqPHbk6jaLIoPuG-c8laSe-QMuXMQrlSS90v9mCqGNp2eGKGCmEz1qRWT7MvurlA7xjXPm88o4fBHWR_hCIAbpql7L5ygTMYEsqRAFU56sFJpAlAF1I-36jofCNH7nHBWMuaqhVA5pxYmn9cjbzWZrmA== / 12/4 XTB https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGN5XMcLiT9CbNLUYhpUuX6vdLYaBVn55cnLq6iHAR8txiuyft_Y6XCgJRMXObFZNKwuSVtwDD6Bb4TfpKRRuRNmMCR8msjErAhrID3Mxz30YQ2unnLQniO1yk1tJ4ms3usjVR79lvEoFyGxBdgu5eFU6VGJ29KipU0NQZgtdSM35hn7CwZLo0mfdXeXyPvCi9qhLw1PE21HrDwBn6KZC_0eKU2h3EBuY60m6SEFd1SWnUJegug01eAdaZIDhVxkn3ljB8LH2juJhSTY8E= / 12/4 Portfolio Terminal https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFlAk7nhBhVEKRJQVapkoV86Se0DlP8V8qApbGGO4jXW66ZnuRvkbvqQZWm2DTw3VwoHLnfbBPTYGEPtpLCM8qkHRF-nuBp0Uo3-Nwa-kppKwiEHeSEnAdGMhOuYqeNz466HXEkbMcianvSV0I6ErdkNMemTM0K62HLZ8q3PAq2 (12/11 종가 7,066.17 및 12/4 종가 7,297.07 복수 일치). 직접 검산: (7,066.17 / 7,297.49 - 1) × 100 = -3.16985...% (-3.17%), (7,297.07 / 7,297.49 - 1) × 100 = -0.00575...% (-0.01%)."
+    },
+    {
+      "item": "나스닥 종합지수 금요일 확정 종가 및 두 주 등락 (11/27 금 → 12/4 금 → 12/11 금)",
+      "value": "12/11 종가 23,587.96 (11/27 24,129.50 대비 두 주 합산 -541.54p, -2.24%; 12/4 종가 24,186.78은 11/27 대비 +57.28p, +0.24%; 12/11 하루 +253.62p, +1.09%와 구분; 나스닥100 아님)",
+      "date": "2026-12-04·12-11 16:00 EST (12-05·12-12 06:00 KST) 정규장 확정 마감; 웹 교차 확인 2026-12-13 KST",
+      "source": "뉴스핌(newspim.com) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGZqe78IFsjES9kwm2P2TgDNc3HsW_lMP5TLlrO4iAJkLWnR7A9VnQ0DFDXuI4CoNiBTD7GH1pEMsBtp9XwKVlBnA8Ut6hCTeFBcINp0HssuavQGXNRGjzlwFCmusvR7nsMIm-eXks= / BBN Times https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG7P9TkAhunPVb3Ci9Rtr62Xu4tZuWl2e_SfWKQydW6gw1Un1vqm9wWD_gIE-OsYH2tsQbyZ7DOUVkj5DPzgZjIOhnCDvF-leUfUYXMOn_LxzjAVTu4BEbLHvNv0Zf7P3yAZOo5Yc7NkJLgio99VtBvpArTgHKWDedCPflGgFPF5zSuzAyF4Iht-dj479J1cJhz6muv8R7dUHrtuxkS_g4aTuw7VJDRsw== / CEO Economy https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEqPHbk6jaLIoPuG-c8laSe-QMuXMQrlSS90v9mCqGNp2eGKGCmEz1qRWT7MvurlA7xjXPm88o4fBHWR_hCIAbpql7L5ygTMYEsqRAFU56sFJpAlAF1I-36jofCNH7nHBWMuaqhVA5pxYmn9cjbzWZrmA== / 12/4 XTB https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGN5XMcLiT9CbNLUYhpUuX6vdLYaBVn55cnLq6iHAR8txiuyft_Y6XCgJRMXObFZNKwuSVtwDD6Bb4TfpKRRuRNmMCR8msjErAhrID3Mxz30YQ2unnLQniO1yk1tJ4ms3usjVR79lvEoFyGxBdgu5eFU6VGJ29KipU0NQZgtdSM35hn7CwZLo0mfdXeXyPvCi9qhLw1PE21HrDwBn6KZC_0eKU2h3EBuY60m6SEFd1SWnUJegug01eAdaZIDhVxkn3ljB8LH2juJhSTY8E= / 12/4 Pluang https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEnBvUVJa81wgmxNDTcgo09nt3GUiYn__tJkPRA9T0gkdmtTj6hvqijC6sq8gnlEZ7NJsF1TRh8i2ozipXI1kZ1JmwZz41tXkOYr1DThTYEzdyFRk8x3OtgOVxgH8e6eVRjndWiOCpD7BBK8VVDPPeO7jz1mdFEEE4CdcBZvpBy6-EM1byq8AUhIIwunGY= (12/11 종가 23,587.96 및 12/4 종가 24,186.78 복수 일치). 직접 검산: (23,587.96 / 24,129.50 - 1) × 100 = -2.24430...% (-2.24%), (24,186.78 / 24,129.50 - 1) × 100 = +0.23738...% (+0.24%)."
+    },
+    {
+      "item": "원/달러 환율 서울 주간거래 종가 (12/4 및 12/11)",
+      "value": "12/11 종가 1,327.7원(1,327.70원, 직전 거래일 대비 +6.5원; 4호 11/27 1,337.9원 대비 두 주 -10.2원); 중간 기준 12/4 종가 1,322.7원",
+      "date": "2026-12-04·12-11 15:30 KST 서울외환시장 주간거래 마감; 웹 교차 확인 2026-12-13 KST",
+      "source": "조선일보(chosun.com) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG6Hx-rBX8eucAy6cQNsflzm_NjE0X9odynFKoWuAi4qZEheXcJTIwoNM6beSGK_InKWz-R6yIeuPzMVhXgdHnUTC33nMvAJ-YmgltSvgnx8yTmEL9ge4QiiwYsOscKfrfpuTMhZwYAKXzp23ys1XrS0706KL36eoeO_HnJOt0pi-jtq9I= / 신소재경제신문(snmnews.com) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGKxQPEZuhBw2fFlvxtMqxiexb1jaw4vSG1rLhwKA_N10c_3k6p3MTebgYo9dBB9Mx8yXwJZtS0SQvjvGWT3ie4GsJ3qbaBhKATWeYNAq61DeMpPxOjRU-pg9XVfV1S6WerCxHoAHQB9ZYq46qGlZA= / CBC뉴스(cbci.co.kr) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHFrLHBgk81ZXKHKpJsCnvCzKxg6dDGDBbqOoiZagnFDwQK-t5nzsKMFSYILBAPBYHzMwhhj99LSeZvu7xNnIVc8H6tMNApAHUmkRUDwjuj7aqnsCIbKItzbPa41l4CW2-7XOQUDnvajTvBsoB4lw== / 12/4 서울외국환중개(smbs.biz) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFrH5F812ADjfbEVHx7td6xGhHsIZGqakKhntY3ShMZuXnilFZI4-He_4WqwUJsckdU4lF5jgRQ-jHB_SAL9X57YMUqMf2PDc8X5p0qKAV8uwdgU1cy0J8pHVpM93u5 / 12/4 파이낸셜뉴스(fnnews.com) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGHEhkrJrqb2rFY8MVz6G0gXiJXoH8ZPXiDdw-bU-zhrCyzsyfR5Zf4RP8wgNMVbKrc2t8STox4styTGrX6gjYatC_TyHG04qPECtPA60RaBL00AsztR5NEzEO9e-g7snj_bJbO (12/11 1,327.7원·15:30 마감 및 12/4 1,322.7원 복수 일치)."
+    },
+    {
+      "item": "핵심 이슈 1 (발표 완료): 12/1 한국 11월 수출 역대 최대(1,216.4억 달러) 및 연간 누적 1조 달러 돌파",
+      "value": "12/1 산업통상자원부 발표 결과 11월 수출은 1,216억 4,000만 달러(전년 동월 대비 +100.2%)로 월간 역대 최대를 경신했고, 수입 730억 3,000만 달러(+42.4%), 무역수지 486억 1,000만 달러 흑자를 기록했다. 1~11월 누적 수출 1조 518억 달러로 사상 최초·세계 4번째 연간 수출 1조 달러를 돌파했으며 반도체 수출은 629억 8,000만 달러(+264.9%)를 기록했다. 발표 완료된 실적.",
+      "date": "2026-12-01 KST 발표 완료; 확인 2026-12-13 KST",
+      "source": "산업통상자원부(motir.go.kr) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGw6LCYoZ0l75VMP2Np5FNJLBu8KzjtouvDEIcadr29kUlX0Y8p2nhGE_Hpv5TTnvCV8hOhlFKDBMxtkRB5qwhkA6be0droo_2NG4xz2mWo8WbYIqTWmjwgw-f7C27Ie9qbu9B5-guscrdvTeQ0O0cdwG9x / 머니투데이(mt.co.kr) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEqmavagT2nK3dBWwb_5ETicHrH7fIe4Prtw0RRLKno8fXUAmJtqE4_BKnGvIoKQ1hUyMkTdqf7RfXLRI1EsyP7P1Av9R-yBUPrfdLByJgQRNAJIuHmIXovLk7kWAXG4gsAZX9KqX10_5ctk-8gbnS2Pg== / 산업저널(industryjournal.co.kr) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEpKkWamtXTAXJ2-h38Ep8dZIlMsgmSVaoap58iTTVIJHPQmu0DHh-pdbDUAEkGgJy6xv8RD_zjq1zjGg5BkBP6LMP1Qj0NdeuTy8xN4qVe5hKHk40dYZxRwxoiU7jgVg== (수출 1,216억 4,000만 달러·+100.2%·누적 1조 518억 달러·반도체 629억 8,000만 달러 일치)."
+    },
+    {
+      "item": "핵심 이슈 2 (발표 완료): 12/4 미국 11월 비농업 고용 -6,000명(고용 쇼크)·실업률 4.0% 및 국내 장중 5,682 돌파 뒤 첫 매도 사이드카",
+      "value": "12/4(현지시간) BLS가 발표한 11월 비농업 고용은 전월 대비 6,000명 감소(-6,000명)로 예상치를 크게 밑돌았고, 실업률은 경제활동참가율 하락 속 4.0%(전월 4.1% 대비 -0.1%p)로 집계됐으며 9~10월 수치도 합산 78,000명 하향 조정됐다. 같은 날 국내 증시는 장중 코스피 5,682.55까지 올랐다가 오픈AI 매출 둔화 등 AI 수익성 우려로 급락해 코스피·코스닥 모두 매도 사이드카가 발동됐다. 모두 발생·발표 완료.",
+      "date": "2026-12-04 EST·KST 발생 및 발표 완료; 확인 2026-12-13 KST",
+      "source": "BLS(bls.gov) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH7wsSBaixpBqin75L9iJEc2aTDQz5-BQLN_XDp3n81OK0cz-xuHRw6hxnDZshI5wcBCMEgVZzZwVCtJrjSXY7LYYeU-66e7Epltjqds7PiagUQmcCoIZngeChF4f2wDBdzkJjgIg== / KB의 생각(kbthink.com) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEN4IX8BFnvNPA6k5C_24UVvL4TZJfOewI_-bPKUmQG0ARKKpknIJBXP0823SmxkRRGop4aCVMgeIYAnpG_Kl4CcEQSRBc6TP61_I4i3M1b82qhKHaMPeBhTE7hNxmGG22hsQ1H6RIEShW-QExpd_Ihu9uJCds= / 머니투데이(mt.co.kr) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHHvDJKoS1A6cmCZHa-OKZTSCGMkeOifv_twI1MlPEa4U2xqBQ-eSAUWbrkxA_XmN57uuOyjU976PQW6oCYxIpTx1d5pnjvJmj7DcbLpQuwHvSIAvWL1ULqqLLu2UhfgXFewzEBdn-Yz7MZ-OmHYw== / 한국경제(12/4 코스피·사이드카) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGCJg2-Fd85YwciK536fUO9jQA0BuFkuIQSGQGC7B6XnHYXJrOrzRPjnKa1IiYwzOZLGSiZA4jSmrg13crGQIMCjvBMyc7SZIcfTip0vMRWDwOOs9llETreSp_a8dXvnZRXE9A="
+    },
+    {
+      "item": "핵심 이슈 3 (발표 완료): 12/8~9 FOMC 기준금리 연 4.00~4.25%로 0.25%p 인상 (만장일치 12-0)",
+      "value": "미국 연준(Fed)은 12/8~9(현지시간, 한국시간 12/10 새벽) FOMC에서 기준금리를 3.75~4.00%에서 4.00~4.25%로 0.25%p 인상했다(12-0 만장일치). 한국 기준금리(연 3.25%)와의 상단 격차는 1.00%p로 확대됐다. 12/10(현지시간) 발표된 미국 11월 CPI는 전년 대비 +3.7%, 전월 대비 -0.1%(근원 +2.9%)로 예상에 부합했다. 모두 발표 완료.",
+      "date": "2026-12-09 EST (2026-12-10 KST) 발표 완료; 확인 2026-12-13 KST",
+      "source": "미 연준(federalreserve.gov) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHj3dLDb1Tf05gvisMQy1CHi5LMETm7eAX3H_YmWjrpnD9k_QHhPnoobLZqqpUyX0rnMFr0Zz71YM_2oGT3sSL19J8xYxGR62kl-o4zoJa4DA-p-MymIDo2BcQGMZxH0laPjVTi6x0nOdXcotA4OCupNMG5bJimPvUUmc-BO46rxw== / KPMG https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHzoN6LQiRH9nemjC_8wLrdvBHMuAK0aOybY83j5bCPrjKKwCw8_Qrfbr7Ikuneu4dKHYZg2R0I1Om7Q2l-3guXyyeVcrNu01XPpfBvHGlQm87_GFqOCYDlXxT9sfjusOZasxfpviFyQPupRrrj9j6k7aSxNpXTdvKdiA== / 데일리이코노미 https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEvhHtlU1IiyNl1IREBGaPiOHyqRiz5vI7BWxngiAjrF4MuCb3dgcu1EB_jVxdFxjtLkGvEViHyeY63YBEfrbjYh6pymt_ry4-XdRIULPiOdrqF7c3-bhGufNuhI1gQrMthZ1ZPYuvIqA93NO1-L0qDgTWOqGA= / 시사저널e https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGvnylUqEVVgskbWd4Nhn9xNG7NXPi2S3KnzXgOplHBHEbcDZUBCELYhrJmDtuaXVrPtBua8jC-A6tmNY1ZQUghAwYqpcdWxLKS273wXlSSOJNL2JY8jhT8bxBoU_nDHZ33B5QmelduinxAwWby9QtTdjGoH6pZ (4.00~4.25%·+0.25%p·12-0 만장일치·한미 금리차 1.00%p 일치)."
+    },
+    {
+      "item": "핵심 이슈 4 (발생 완료 vs 다음 주 예정 구분): 12/11 AI 인프라 부채 우려에 두 번째 코스피 매도 사이드카 발동 & 12/14~18 예정 일정",
+      "value": "발생 완료: 미국 AI 인프라 기업의 자금조달·부채 우려 여파로 12/11(금) 개장 직후 09:07 코스피 매도 사이드카가 발동되며 5,064.32(-5.36%)로 마감했다. 예정(미발표): 12/15(화) 한국은행 물가안정목표 운영상황 점검 설명회 및 미국 11월 PPI, 12/16(수) 미국 11월 소매판매, 12/17~18 ECB·BOE·BOJ 통화정책회의가 예정돼 있다.",
+      "date": "완료: 2026-12-11 KST / 예정: 2026-12-14~12-18; 확인 2026-12-13 KST",
+      "source": "조선일보(chosun.com) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG390UrNR7Ozsf5WTentgjHsCqk1-U2VuHoUNZbAaIYski8vTjotUy-6bD0s0gSsfog_dGgtaiVhxwiwO_BPXO4m9DRo0NL81C-BXu0pf4EG4kBEyKMrdZtNqWJdTERcmb28xHOLkgzRy9GFifnt7yPYcDw4HTpoY2WXtVjzQdc8EFjGrGV7J0dvQ== / 이비씨(ebc.com) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEua0Pe5Mx1M-mS6jzGw9qDs6af1pO67WJLLsfxaXjMo24_OuPPCD2JVokSIGU4c0Ma-HjB7QoakkNdDgkKcbtfk4gP5-DaEzUL3Qfn_oqlN_9i_bsrAKbCzLJpDKB0 / 연합뉴스(다음 주 일정) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJfzTOaqM-boiRZsXSoOX0pBgZEZAkH1orD5YB8UkcjhhnHRrIlWRXNc4wH4Bw8RvTCSwE571gs4VAH5IOSayYXPGzYbMOXSsp1vm20xfLy-TscmXM8K2xc2r5v8apnT4TkxbRDg== / 연합인포맥스(한은 일정) https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE81LJdM80GGQfKhjb4ZeabWkMbai2BsxiDu8vaG8GNxGTJwHtqaPVz4QO-rX-Szvnw_kp6kEmNRclQoGAYN6pKZ8HXVzCBFO_wI7rhXcPx1UKnBTon0e29UuEiNR_Jvkzg2u1X_5HdLXpN3MdIDWFoHc-h2Hs="
+    }
+  ],
+  "missing": [
+    "두 주 합산 등락률(11/27 → 12/11: 코스피 +3.02%, 코스닥 -0.16%, S&P500 -3.17%, 나스닥 -2.24%) 및 12/4 기준 11/27 대비 등락률(코스피 +6.63%, 코스닥 +0.34%, S&P500 -0.01%, 나스닥 +0.24%): 기사들이 주로 일간 또는 단일 주간 등락만 표기하므로, 2곳 이상에서 교차 확인된 각 금요일 종가(11/27, 12/4, 12/11)로 직접 검산해 채택함.",
+    "12/10 발표 미국 11월 CPI 세부 항목(주거비·에너지 품목별 등락 등): 2곳 이상 교차 확인된 헤드라인(+3.7% YoY, -0.1% MoM)·근원(+2.9% YoY) 외 세부 항목은 컷에서 제외함."
+  ],
+  "panels": [
+    {
+      "scene": "수평 측면 미디엄-풀 전신 샷. 보라색 테두리의 4컷 만화 1단. 4호 2컷의 '4,915' 난간 표지를 발판 삼아 부두에 세워진 '5,000선' 관문 아치를 훌쩍 뛰어넘은 장면. 항구 부두 뒤편으로 '수출 1조 달러($1.05T)'가 적힌 대형 컨테이너 화물선이 실제 회사 로고·상표 없는 범용 반도체 칩 상자들을 싣고 힘차게 들어오고, 부두 전광판에는 '11월 수출 1,216.4억$ (+100.2%) · 장중 5,682'가 반짝인다. 오른쪽 전경에서 지은이 두 팔을 번쩍 들며 환호하고, 왼쪽에서 하니가 마이크를 들고 중계한다(두 사람 모두 발끝까지 전신). 회장님은 등장하지 않는다. 말풍선 2개.",
+      "balloons": [
+        "지은: 수출 1조 돌파!\n5천선 넘었어요!",
+        "하니: 장중 5,682까지\n단숨에 올랐죠!"
+      ],
+      "caption": "12/1 11월 수출 1,216.4억$(+100.2%) · 누적 1조 518억$\n12/4(11/27 대비) 코스피 5,241.55 (+6.63%) · 코스닥 711.39 (+0.34%)"
+    },
+    {
+      "scene": "상반신 클로즈업(계기판 콘솔 중심). 4호 3컷의 서류·탁상시계 데스크와 달리, 거대한 이중 계기판 콘솔 앞에 민지 혼자 서서 양손으로 서로 반대 방향을 가리키는 두 계기를 짚는다. 왼쪽 '美 고용 냉각계' 유리관에는 얼음 결정과 함께 수은주가 '-6,000명 (실업률 4.0%)' 아래로 떨어져 있고, 오른쪽 'FOMC 금리 게이지' 계기판에는 바늘이 빨간 눈금 '3.75~4.00% → 4.00~4.25% (+0.25%p · 12-0 만장일치)'까지 찰칵 올라가 있다. 콘솔 중앙 하단에는 '한미 금리차 1.00%p' 램프와 '12/4 S&P 7,297.07 · 나스닥 24,186.78' 보조 표시창이 보인다. 민지는 안경을 살짝 올리며 진지하고 집중된 표정. 실제 회사 로고·상표 없음. 회장님은 등장하지 않는다. 말풍선 1개.",
+      "balloons": [
+        "민지: 美 고용 -6천명,\n연준은 4.25% 인상!"
+      ],
+      "caption": "12/4 美 고용 -6,000명(실업률 4.0%) · 12/9 FOMC 4.00~4.25% (+0.25%p)\n12/4 S&P500 7,297.07 (-0.01%) · 나스닥 24,186.78 (+0.24%)"
+    },
+    {
+      "scene": "높은 곳에서 내려다보는 하이 앵글 부감. 4호 1컷의 롤러코스터가 아닌 'AI 인프라 부채 공사장' 전경. 화면 위쪽에서 실제 회사 로고·상표 없는 범용 서버 랙과 'AI 부채(차입)' 영수증 더미가 기우뚱하게 쌓인 탑이 흔들리자, 중앙 곡선 슬로프에 '매도 사이드카(12/4 · 12/11)' 빨간 차단봉 두 개가 쾅 내려와 경고등을 깜박인다. 슬로프를 타고 '5,682 → 5,241 → 5,064.32' 표지를 지나 내려온 지은이 '5,000선' 안전 울타리 바로 안쪽에 발을 딛고 진땀을 흘리며 멈춰 서 있고, 위쪽 안전모 차림의 민지가 'AI 부채 영수증' 두루마리와 '코스닥 707.88 · 원/달러 1,327.7원' 현황판을 보고 놀란다. 회장님은 등장하지 않는다. 말풍선 2개.",
+      "balloons": [
+        "지은: 빚 탑 흔들리자\n사이드카 또 발동!",
+        "민지: 두 주 사이 두 번,\n5천선은 지켰어요."
+      ],
+      "caption": "12/11(11/27 대비) 코스피 5,064.32 (+3.02%) · 코스닥 707.88 (-0.16%)\n12/11 원/달러 1,327.7원 (15:30 종가) · 매도 사이드카(12/4·11)"
+    },
+    {
+      "scene": "세 기자의 정면 미디엄 샷(코미디 마무리). 4호 4컷의 뒷모습 현황판과 다른 구도로, 밝은 보도국 테이블 앞 정면에서 세 기자가 독자를 향한다. 왼쪽 하니는 '2주 합산 성적표' 칠판(코스피 5,064.32 +3.02% · 코스닥 707.88 -0.16% · S&P500 7,066.17 -3.17% · 나스닥 23,587.96 -2.24% · 원/달러 1,327.7원)을 짚으며 밝게 웃고, 가운데 지은은 안전모 위에 작은 반창고를 붙이고 약간 산발이 된 머리로 커피잔을 꼭 쥔 채 지친 웃음을 짓는다. 오른쪽 민지는 '다음 주 예정(미발표)' 긴 두루마리 일정표(12/15 韓 물가설명회·美 PPI, 12/16 美 소매판매, 12/17~18 ECB·BOE·BOJ)를 바닥까지 주르륵 펼치며 능청스럽게 웃고, 하니·지은이 살짝 움찔하는 유쾌한 마무리. 실제 회사 로고·상표 없음. 회장님은 등장하지 않는다. 말풍선 3개.",
+      "balloons": [
+        "하니: 두 주 합산하면\n코스피 +3.02%!",
+        "지은: 5,682 다녀오느라\n기운 다 빠졌어요…",
+        "민지: 잠깐, 다음 주\n일정표가 더 길어요!"
+      ],
+      "caption": "12/11 S&P500 7,066.17 (-3.17%) · 나스닥 23,587.96 (-2.24%, 11/27 대비)\n※ 정보 정리용이며 투자 권유가 아닙니다."
+    }
+  ],
+  "issueEntry": {
+    "number": 5,
+    "publishDate": "2026-12-13",
+    "week": "2026-11-30~12-11",
+    "image": "005",
+    "title": "수출 1조·5천선 돌파 뒤 금리·AI 빚에 출렁인 두 주",
+    "alt": "12월 1~2주차 합본(2026-11-30~12-11) 시황 4컷. 12/1 발표된 한국 11월 수출이 전년 동월 대비 100.2% 늘어난 1,216억 4,000만 달러로 역대 최대를 경신하고 연간 누적 수출 1조 518억 달러로 1조 달러를 돌파하면서 코스피가 5,000선을 넘어 12/4 장중 5,682.55까지 치솟았다. 그러나 12/4 미국 11월 비농업 고용이 6,000명 감소(실업률 4.0%)하며 고용 쇼크가 나타난 데다 AI 수익성 우려로 12/4 코스피·코스닥 매도 사이드카가 발동됐고, 12/8~9 FOMC가 기준금리를 연 4.00~4.25%로 0.25%p 만장일치 인상하며 한미 금리차가 1.00%p로 벌어졌다. 이어 미국 AI 인프라 부채·자금조달 우려 속에 12/11 개장 직후 코스피 매도 사이드카가 다시 발동됐다. 4호(11/27) 종가 대비 12/4 종가는 코스피 5,241.55(+6.63%)·코스닥 711.39(+0.34%)·S&P500 7,297.07(-0.01%)·나스닥 종합 24,186.78(+0.24%)이며, 두 주 합산 12/11 최종 종가는 코스피 5,064.32(+3.02%)·코스닥 707.88(-0.16%)·S&P500 7,066.17(-3.17%)·나스닥 종합 23,587.96(-2.24%)이다. 원/달러 환율은 12/11 서울 15:30 주간거래 종가 1,327.7원으로 4호(1,337.9원) 대비 10.2원 내렸다(12/4 종가 1,322.7원). 5,000선 관문과 수출 1조 달러 화물선 앞에서 환호하는 지은·하니 전신 장면, 미국 고용(-6,000명) 얼음 온도계와 FOMC 4.00~4.25% 금리 게이지를 짚는 민지 클로즈업, AI 부채 탑 흔들림과 두 번의 매도 사이드카 속 5,000선 울타리 안에 멈춘 지은·민지 부감 장면, 2주 합산 성적표와 다음 주 예정(미발표) 일정(12/15 韓 물가설명회·美 PPI, 12/16 美 소매판매, 12/17~18 ECB·BOE·BOJ) 긴 두루마리를 펼치며 웃는 세 기자 정면 장면이다. 회장님은 등장하지 않는다. 정보 정리용이며 투자 권유가 아니다.",
+    "facts": [
+      {
+        "label": "원/달러",
+        "value": "1,327.7원",
+        "note": "12/11 서울 15:30 주간거래 종가 (12/4 1,322.7원)"
+      },
+      {
+        "label": "원/달러 (4호 대비)",
+        "value": "1,337.9 → 1,327.7원"
+      },
+      {
+        "label": "한국 11월 수출",
+        "value": "1,216.4억 달러 (+100.2%)",
+        "note": "12/1 발표 완료 · 누적 1조 518억 달러 돌파"
+      },
+      {
+        "label": "미국 11월 비농업 고용",
+        "value": "-6,000명 (실업률 4.0%)",
+        "note": "12/4 BLS 발표 완료"
+      },
+      {
+        "label": "미국 기준금리 (FOMC)",
+        "value": "연 4.00~4.25%",
+        "note": "12/9(KST 12/10) +0.25%p 만장일치 인상 (발표 완료)"
+      },
+      {
+        "label": "다음 주 주요 일정 (예정)",
+        "value": "12/15 韓 물가설명회·美 PPI · 12/16 美 소매판매 · 12/17~18 ECB·BOE·BOJ",
+        "note": "미발표 예정 일정"
+      }
+    ],
+    "cuts": [
+      {
+        "reporter": "지은 · 하니",
+        "scene": "수출 1조 달러 화물선과 5,000선 관문 아치를 뛰어넘어 5,682 돌파를 전하는 항구 부두 전신"
+      },
+      {
+        "reporter": "민지",
+        "scene": "미국 고용(-6,000명) 얼음 온도계와 FOMC 4.00~4.25% 금리 게이지가 엇갈린 이중 계기판 클로즈업"
+      },
+      {
+        "reporter": "지은 · 민지",
+        "scene": "AI 부채 탑 흔들림과 두 번의 매도 사이드카(12/4·11) 속 5,000선 울타리 안에 멈춘 부감"
+      },
+      {
+        "reporter": "하니 · 지은 · 민지",
+        "scene": "2주 합산 성적표(코스피 +3.02%)와 다음 주 예정 긴 일정표 두루마리를 펼치며 웃는 정면 마무리"
+      }
+    ],
+    "sources": [
+      {
+        "label": "뉴스1 · 12/11 코스피 5,064.32·코스닥 707.88 마감 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHi26KLg4HDKa988bGgeQz3G1CZ4OEBmXjEaKIP7LOAPF-rpiXbtTc3HdOy0Jnax_dKJG4uq7gDXearFLqiafkinCkYY9jHEYRAbqKLHFXyHRoNZAoxCPNc"
+      },
+      {
+        "label": "한국경제 · 12/11 코스피 5,064.32(-5.36%)·매도 사이드카 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH3iiqY4StvQ9BE6Lv3FgFiAeXFzkdT-DO9OZKLmCC2FXPjJYt_-orFXV3bn2oD3-YZpLrttVdcbpR0Uxr-jI69iGiP9bAZb9F4PtwG2Xyj91AZWc7UVH3f7TEGLEcRiDMBle9k"
+      },
+      {
+        "label": "뉴시스 · 12/11 코스닥 707.88(-3.53%) 마감 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEJKAIkFy_r-oGdYUr7zIuNZ1EKb4oIPQ__dzp_zVQ-KWQ0IX7yCLC2ptft_5n8IS_Fl5NbYWzs5G6uZg9ow5naJfUGg4j3jLeV2931kAlsD6gbqos2JsH_KOLfbE7idvCi7g3vNmJJadlHCI4="
+      },
+      {
+        "label": "뉴스1 · 12/4 코스피 5,241.55·코스닥 711.39 마감 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFhEofEFybMh84zsoXO2J2JaQekroWkjJSp_GhU6ssKmwVoYrv-lOJKMst2Xy35wJquJOrpge-OgWLCmVumiKke3AX7AVeXiKCq3ZMVrmN1yrmMwQxNT4IcyB-ldAMW1uD1u8XFdg=="
+      },
+      {
+        "label": "한국경제 · 12/4 코스피 장중 5,682.55·매도 사이드카 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGCJg2-Fd85YwciK536fUO9jQA0BuFkuIQSGQGC7B6XnHYXJrOrzRPjnKa1IiYwzOZLGSiZA4jSmrg13crGQIMCjvBMyc7SZIcfTip0vMRWDwOOs9llETreSp_a8dXvnZRXE9A="
+      },
+      {
+        "label": "조선일보 · 12/11 원/달러 1,327.70원 15:30 주간거래 종가 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG6Hx-rBX8eucAy6cQNsflzm_NjE0X9odynFKoWuAi4qZEheXcJTIwoNM6beSGK_InKWz-R6yIeuPzMVhXgdHnUTC33nMvAJ-YmgltSvgnx8yTmEL9ge4QiiwYsOscKfrfpuTMhZwYAKXzp23ys1XrS0706KL36eoeO_HnJOt0pi-jtq9I="
+      },
+      {
+        "label": "신소재경제신문 · 12/11 원/달러 1,327.70원 교차 확인 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGKxQPEZuhBw2fFlvxtMqxiexb1jaw4vSG1rLhwKA_N10c_3k6p3MTebgYo9dBB9Mx8yXwJZtS0SQvjvGWT3ie4GsJ3qbaBhKATWeYNAq61DeMpPxOjRU-pg9XVfV1S6WerCxHoAHQB9ZYq46qGlZA="
+      },
+      {
+        "label": "서울외국환중개 · 12/4 원/달러 1,322.7원 15:30 종가 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFrH5F812ADjfbEVHx7td6xGhHsIZGqakKhntY3ShMZuXnilFZI4-He_4WqwUJsckdU4lF5jgRQ-jHB_SAL9X57YMUqMf2PDc8X5p0qKAV8uwdgU1cy0J8pHVpM93u5"
+      },
+      {
+        "label": "뉴스핌 · 12/11 미국 증시 S&P500 7,066.17·나스닥 23,587.96 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGZqe78IFsjES9kwm2P2TgDNc3HsW_lMP5TLlrO4iAJkLWnR7A9VnQ0DFDXuI4CoNiBTD7GH1pEMsBtp9XwKVlBnA8Ut6hCTeFBcINp0HssuavQGXNRGjzlwFCmusvR7nsMIm-eXks="
+      },
+      {
+        "label": "Investing.com · 12/11 S&P500 7,066.17 교차 확인 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH79aBjgNXJZjMPSZMaC947q59NT_Ns1u5UIx07lWhEx8RzmFnRfmO56XWLYV4kLyKOJ8NC20w45w8rYp9D0hu2NlU19J4daByr82aC-Xz8a-zdOfjkCcmsucEKqGQ2Mv5c"
+      },
+      {
+        "label": "BBN Times · 12/11 나스닥 종합 23,587.96 교차 확인 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG7P9TkAhunPVb3Ci9Rtr62Xu4tZuWl2e_SfWKQydW6gw1Un1vqm9wWD_gIE-OsYH2tsQbyZ7DOUVkj5DPzgZjIOhnCDvF-leUfUYXMOn_LxzjAVTu4BEbLHvNv0Zf7P3yAZOo5Yc7NkJLgio99VtBvpArTgHKWDedCPflGgFPF5zSuzAyF4Iht-dj479J1cJhz6muv8R7dUHrtuxkS_g4aTuw7VJDRsw=="
+      },
+      {
+        "label": "XTB · 12/4 S&P500 7,297.07·나스닥 24,186.78 마감 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGN5XMcLiT9CbNLUYhpUuX6vdLYaBVn55cnLq6iHAR8txiuyft_Y6XCgJRMXObFZNKwuSVtwDD6Bb4TfpKRRuRNmMCR8msjErAhrID3Mxz30YQ2unnLQniO1yk1tJ4ms3usjVR79lvEoFyGxBdgu5eFU6VGJ29KipU0NQZgtdSM35hn7CwZLo0mfdXeXyPvCi9qhLw1PE21HrDwBn6KZC_0eKU2h3EBuY60m6SEFd1SWnUJegug01eAdaZIDhVxkn3ljB8LH2juJhSTY8E="
+      },
+      {
+        "label": "산업통상자원부 · 11월 수출 1,216.4억 달러·누적 1조 달러 돌파 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGw6LCYoZ0l75VMP2Np5FNJLBu8KzjtouvDEIcadr29kUlX0Y8p2nhGE_Hpv5TTnvCV8hOhlFKDBMxtkRB5qwhkA6be0droo_2NG4xz2mWo8WbYIqTWmjwgw-f7C27Ie9qbu9B5-guscrdvTeQ0O0cdwG9x"
+      },
+      {
+        "label": "미국 노동통계국(BLS) · 11월 비농업 고용 -6,000명·실업률 4.0% (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH7wsSBaixpBqin75L9iJEc2aTDQz5-BQLN_XDp3n81OK0cz-xuHRw6hxnDZshI5wcBCMEgVZzZwVCtJrjSXY7LYYeU-66e7Epltjqds7PiagUQmcCoIZngeChF4f2wDBdzkJjgIg=="
+      },
+      {
+        "label": "미 연준(Federal Reserve) · 12/9 FOMC 기준금리 4.00~4.25% 인상 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHj3dLDb1Tf05gvisMQy1CHi5LMETm7eAX3H_YmWjrpnD9k_QHhPnoobLZqqpUyX0rnMFr0Zz71YM_2oGT3sSL19J8xYxGR62kl-o4zoJa4DA-p-MymIDo2BcQGMZxH0laPjVTi6x0nOdXcotA4OCupNMG5bJimPvUUmc-BO46rxw=="
+      },
+      {
+        "label": "조선일보 · 12/11 AI 인프라 부채 우려 및 코스피 매도 사이드카 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG390UrNR7Ozsf5WTentgjHsCqk1-U2VuHoUNZbAaIYski8vTjotUy-6bD0s0gSsfog_dGgtaiVhxwiwO_BPXO4m9DRo0NL81C-BXu0pf4EG4kBEyKMrdZtNqWJdTERcmb28xHOLkgzRy9GFifnt7yPYcDw4HTpoY2WXtVjzQdc8EFjGrGV7J0dvQ=="
+      },
+      {
+        "label": "연합뉴스 · 다음 주(12/14~18) 美 PPI·소매판매 등 주요 일정 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJfzTOaqM-boiRZsXSoOX0pBgZEZAkH1orD5YB8UkcjhhnHRrIlWRXNc4wH4Bw8RvTCSwE571gs4VAH5IOSayYXPGzYbMOXSsp1vm20xfLy-TscmXM8K2xc2r5v8apnT4TkxbRDg=="
+      },
+      {
+        "label": "연합인포맥스 · 12/15 한은 물가안정목표 점검 설명회 등 국내 일정 (검색 리다이렉트)",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE81LJdM80GGQfKhjb4ZeabWkMbai2BsxiDu8vaG8GNxGTJwHtqaPVz4QO-rX-Szvnw_kp6kEmNRclQoGAYN6pKZ8HXVzCBFO_wI7rhXcPx1UKnBTon0e29UuEiNR_Jvkzg2u1X_5HdLXpN3MdIDWFoHc-h2Hs="
+      }
+    ]
+  }
+}
