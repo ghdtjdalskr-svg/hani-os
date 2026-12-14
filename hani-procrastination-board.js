@@ -530,8 +530,10 @@
   // 오늘의 한 컷 (2.9.384): the three most-sulking staff as a chibi strip + level sticker chips. Read-only.
   const TOON_FACE = ['😊','🥺','😤','🙅','🫣'], TOON_SHORT = ['괜찮아','서운','삐짐','흥!','웅크림'];
   function renderToon(model) {
-    const G = window.HaniGraphic, header = document.querySelector('#procrastination .pb-header');
-    if (!G || !header) return;
+    const G = window.HaniGraphic;
+    if (!G || typeof document.querySelector !== 'function') return;
+    const header = document.querySelector('#procrastination .pb-header');
+    if (!header) return;
     let slot = document.getElementById('procrastinationToon');
     if (!slot) { slot = document.createElement('div'); slot.id = 'procrastinationToon'; header.insertAdjacentElement('afterend', slot); header.classList.add('pb-has-toon'); }
     const known = model.filter(item => Number.isInteger(item.level)).sort((a, b) => b.level - a.level || (b.days || 0) - (a.days || 0));
