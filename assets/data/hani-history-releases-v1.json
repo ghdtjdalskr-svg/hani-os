@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.392",
+      "date": "2026-12-14",
+      "status": "released",
+      "title": "다이어트·운동 기록 카드",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.392 다이어트·운동 기록 카드"
+      }
+    },
+    {
       "id": "v2.9.391",
       "date": "2026-12-14",
       "status": "released",
