@@ -5038,3 +5038,27 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 .login-style-fold>summary{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,currentColor 9%,transparent);font-size:13px;font-weight:800;cursor:pointer;list-style:none}
 .login-style-fold>summary::-webkit-details-marker{display:none}
 .login-style-fold>.login-theme-block:first-of-type{margin-top:12px}
+/* HANI GROUP 건물 그래픽 (2.9.387) · 모양만 바꾸고 동작·저장은 그대로 */
+#app #agentReview #haniOfficeLive .hani-office-live-head>div:first-child{display:none}
+#app #agentReview #haniOfficeLive .hani-office-live-head{padding-bottom:6px}
+#app #agentReview #haniOfficeLive .hani-building-tabs{display:flex;flex-direction:column;gap:0;position:relative;max-width:440px;margin:34px auto 10px;width:calc(100% - 36px);padding:6px 8px 8px;background:linear-gradient(#8b6f5a,#6f5646);border:0;border-radius:4px 4px 10px 10px;box-shadow:0 6px 14px rgba(60,40,30,.25)}
+#app #agentReview #haniOfficeLive .hani-building-tabs::before{content:"HANI GROUP";position:absolute;left:-10px;right:-10px;top:-28px;height:28px;display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.18em;color:#fff;background:#5a4336;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);border-radius:6px 6px 0 0}
+#app #agentReview #haniOfficeLive .hani-building-tabs>button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:30px;margin-top:4px;padding:0 10px;border-radius:5px;background:repeating-linear-gradient(90deg,#fdf6e3 0 18px,#f1e4c7 18px 20px);cursor:pointer;color:#4a3a2f}
+#app #agentReview #haniOfficeLive .hani-building-tabs>button:focus-visible{outline:2px solid #ffd76a;outline-offset:1px}
+#app #agentReview #haniOfficeLive .hani-building-tabs>button::before{font-size:15px;width:18px;text-align:center}
+#app #agentReview #haniOfficeLive .hani-building-tabs>button:nth-child(1)::before{content:"🌳"}
+#app #agentReview #haniOfficeLive .hani-building-tabs>button:nth-child(2)::before{content:"🏛️"}
+#app #agentReview #haniOfficeLive .hani-building-tabs>button:nth-child(3)::before{content:"🎨"}
+#app #agentReview #haniOfficeLive .hani-building-tabs>button:nth-child(4)::before{content:"👔"}
+#app #agentReview #haniOfficeLive .hani-building-tabs>button:nth-child(5)::before{content:"🤖"}
+#app #agentReview #haniOfficeLive .hani-building-tabs>button:nth-child(6)::before{content:"💰"}
+#app #agentReview #haniOfficeLive .hani-building-tabs>button:nth-child(7)::before{content:"☕"}
+#app #agentReview #haniOfficeLive .hani-building-tabs>button strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:800;color:inherit}
+#app #agentReview #haniOfficeLive .hani-building-tabs>button small{margin-left:auto;font-size:11px;opacity:.75;white-space:nowrap;color:inherit}
+#app #agentReview #haniOfficeLive .hani-building-tabs>button[aria-selected="true"]{background:#ffd76a;box-shadow:0 0 0 2px #fff,0 0 12px #ffd76a;color:#3a2a1f}
+#app #agentReview #haniOfficeLive .hani-building-drama-caption{display:block;padding:7px 12px;border-radius:14px;background:#fff;color:#3a2a1f;border:2px solid #3a2a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app #agentReview #haniOfficeLive .hani-building-drama-caption>b::before{content:"📰 "}
+#app #agentReview #haniOfficeLive .hani-building-roster{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
+#app #agentReview #haniOfficeLive .hani-building-roster>li{flex:0 0 132px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;background:#fff;color:#3a2a1f;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+#app #agentReview #haniOfficeLive .hani-building-roster>li span{font-size:12px;line-height:1.35;padding:6px 8px;border-radius:10px 10px 10px 2px;background:#f6efe2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#app #agentReview #haniOfficeLive .hani-building-roster>li span:empty{display:none}
