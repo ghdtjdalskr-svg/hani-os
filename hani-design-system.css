@@ -5083,3 +5083,19 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 #app #ledger #ledgerSupportKpis>div{display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:999px;min-height:0}
 #app #ledger #ledgerSupportKpis>div span{font-size:11.5px;opacity:.75}
 #app #ledger #ledgerSupportKpis>div b{font-size:13px}
+/* 투자 한눈에 (2.9.389) · 숫자 상자 4개는 그래픽이 있을 때만 숨김 */
+#app #investment .investment-live.has-gx{display:none}
+#app #investment .investment-gx{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:6px 0 14px;padding:14px 16px;border-radius:20px;background:var(--surface-panel,#fff);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+#app #investment .investment-gx[hidden]{display:none}
+#app #investment .investment-gx-main{flex:1 1 230px;display:flex;align-items:center;gap:10px;min-width:0}
+#app #investment .investment-gx-main .hx-pb,#app #investment .investment-gx-main .hx-pb .pb-portrait{width:70px;flex:0 0 70px}
+#app #investment .investment-gx-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+#app #investment .investment-gx-copy small{font-size:12px;opacity:.7}
+#app #investment .investment-gx-copy b{font-size:24px;line-height:1.15;letter-spacing:-.02em}
+#app #investment .investment-gx-copy .hx-bubble{align-self:flex-start;white-space:normal;font-size:13px;padding:6px 11px;margin-top:3px}
+#app #investment .investment-gx-side{display:flex;align-items:center;gap:12px;flex:0 1 auto}
+#app #investment .investment-gx-side .hx-ring{width:76px}
+#app #investment .investment-gx-side .hx-ring b{font-size:15px}
+#app #investment .investment-gx-side .hx-chips,#app #investment .investment-gx-side>div:last-child{display:flex;flex-direction:column;gap:6px}
+#app #investment .investment-gx .hx-chip.is-up{color:#d6453d;background:rgba(214,69,61,.1)}
+#app #investment .investment-gx .hx-chip.is-down{color:#2f6fd0;background:rgba(47,111,208,.1)}
