@@ -240,3 +240,17 @@
 #procrastinationToon{display:flex;flex-direction:column;gap:10px;margin:0 0 20px;color:var(--pb-ink)}
 #procrastination .pb-toon-art{display:block;width:76px}
 #procrastination .pb-toon-art .pb-portrait{width:76px}
+/* 미룬 일 치비를 다른 화면에서도 (2.9.385) · .hx-pb[data-owner][data-level] */
+.hx-pb{display:block;width:76px}
+.hx-pb .pb-portrait{display:block;width:76px;aspect-ratio:1;background-image:url("./assets/procrastination/pb-chibi-sheet-v1.webp");background-repeat:no-repeat;background-size:600% 500%;background-position:var(--pb-x,100%) var(--pb-y,0%)}
+.hx-pb:is([data-owner="hani"],[data-owner="gaeun"],[data-owner="sooyeon"],[data-owner="yoonseul"],[data-owner="ieum"]) .pb-portrait{background-image:url("./assets/procrastination/pb-chibi-sheet-v2.webp")}
+.hx-pb:is([data-owner="naeun"],[data-owner="hani"]){--pb-y:0%}
+.hx-pb:is([data-owner="hina"],[data-owner="gaeun"]){--pb-y:25%}
+.hx-pb:is([data-owner="jieun"],[data-owner="sooyeon"]){--pb-y:50%}
+.hx-pb:is([data-owner="haru"],[data-owner="yoonseul"]){--pb-y:75%}
+.hx-pb:is([data-owner="minji"],[data-owner="ieum"]){--pb-y:100%}
+.hx-pb[data-level="0"]{--pb-x:0%}
+.hx-pb[data-level="1"]{--pb-x:20%}
+.hx-pb[data-level="2"]{--pb-x:40%}
+.hx-pb[data-level="3"]{--pb-x:60%}
+.hx-pb[data-level="4"]{--pb-x:80%}
