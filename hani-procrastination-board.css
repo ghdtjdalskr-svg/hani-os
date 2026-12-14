@@ -234,3 +234,9 @@
 #procrastination [data-pb-card="goals"]{--pb-bg-x:33.3333%;--pb-bg-y:50%}
 #procrastination [data-pb-card="backup"]{--pb-bg-x:0%;--pb-bg-y:50%}
 #procrastination [data-pb-card="release"]{--pb-bg-x:66.6667%;--pb-bg-y:100%}
+/* 오늘의 한 컷 (2.9.384) · 안내 두 줄과 단계 설명 줄은 그림과 칩으로 대신해요 */
+#procrastination .pb-header.pb-has-toon .pb-intro{display:none}
+#procrastination .pb-header.pb-has-toon ~ .pb-legend{display:none}
+#procrastinationToon{display:flex;flex-direction:column;gap:10px;margin:0 0 20px;color:var(--pb-ink)}
+#procrastination .pb-toon-art{display:block;width:76px}
+#procrastination .pb-toon-art .pb-portrait{width:76px}

@@ -3921,6 +3921,14 @@ function resetLedgerItemForm(){
   $("ledgerItemSave").textContent="수정 저장";
 }
 function openLedgerItemEditor(id){const rec=ledgerFind(),item=rec?.items?.find(x=>x.id===id);if(!item||ledgerEditMonth!==rec.month)return;$("ledgerItemEditId").value=item.id;$("ledgerItemDate").value=item.date||"";$("ledgerItemContent").value=item.content||"";$("ledgerItemPayment").value=item.payment||"";$("ledgerItemCategory").value=item.category||"fixed";$("ledgerItemSubcategory").value=item.subcategory||"";$("ledgerItemDetail").value=item.detail||"";$("ledgerItemAmount").value=n(item.amount);$("ledgerItemReimbursement").value=n(item.reimbursement);$("ledgerItemNote").value=item.note||"";openModal("ledgerItemModal")}
+// 그래픽 공통 부품 (2.9.384) · 화면에 그림만 그리고 저장하지 않아요
+window.HaniGraphic=Object.freeze({
+  toon(cuts,label){return `<div class="hx-toon" role="list"${label?` aria-label="${esc(label)}"`:""}>${(cuts||[]).map(c=>`<button type="button" class="hx-toon-cut${c.tone?" is-"+esc(c.tone):""}" role="listitem"${c.go?` data-hx-go="${esc(c.go)}"`:" disabled"}><span class="hx-bubble">${esc(c.say)}</span>${c.art||""}<b class="hx-toon-name">${esc(c.name||"")}</b></button>`).join("")}</div>`},
+  chips(list){return `<div class="hx-chips">${(list||[]).map(x=>`<span class="hx-chip${x.tone?" is-"+esc(x.tone):""}"${x.title?` title="${esc(x.title)}"`:""}>${x.icon?`<i aria-hidden="true">${x.icon}</i>`:""}${esc(x.text)}</span>`).join("")}</div>`},
+  ring(pct,big,small){const p=Math.max(0,Math.min(100,Math.round(Number(pct)||0)));return `<div class="hx-ring" style="--hx-p:${p}" role="img" aria-label="${esc(small||"")} ${p}%"><div><b>${esc(big??p+"%")}</b>${small?`<span>${esc(small)}</span>`:""}</div></div>`},
+  cut(art,title,sub){return `<div class="hx-cut">${art||""}<div><b>${esc(title)}</b>${sub?`<span>${esc(sub)}</span>`:""}</div></div>`},
+  bind(root){root?.querySelectorAll("[data-hx-go]").forEach(b=>b.onclick=()=>showView(b.dataset.hxGo))}
+});
 // 결산 유동비 세부 + 전월 대비 (2.9.383) · 읽기만
 function ledgerPrevMonthKey(month){const m=String(month||"").match(/^(\d{4})-(\d{2})$/);if(!m)return "";const d=new Date(Number(m[1]),Number(m[2])-2,1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`}
 function ledgerDeltaChip(now,before){if(before===null)return '<span class="ledger-delta is-new">첫 결산</span>';const d=n(now)-n(before);if(Math.abs(d)<10000)return '<span class="ledger-delta is-flat">− 같아요</span>';const rate=n(before)>0?` · ${d>0?"+":"−"}${Math.abs(d/n(before)*100).toFixed(0)}%`:"";return `<span class="ledger-delta ${d>0?"is-up":"is-down"}">${d>0?"▲":"▼"} ${esc(won(Math.abs(d)))}${rate}</span>`}
@@ -8832,7 +8840,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.383";
+const HANI_DISPLAY_VERSION="2.9.384";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
