@@ -4969,3 +4969,5 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 .home-week-next span{display:flex;flex-direction:column;gap:2px;min-width:0}.home-week-next small{font-size:12px;font-weight:800;color:#C2552F}
 .home-week-next b{font-size:16px;color:#2A2320}.home-week-next em{font-style:normal;font-size:13px;color:#6E5A4D}
 .home-week-close{min-height:48px;border:0;border-radius:16px;background:#2E2723;color:#FFF7EE;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+/* 오늘 볼 것 숨김 (2.9.379) */
+#app #home>.home-today-title.phone-only{display:none!important}

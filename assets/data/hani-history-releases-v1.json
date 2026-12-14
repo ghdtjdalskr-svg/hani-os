@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.379",
+      "date": "2026-12-14",
+      "status": "released",
+      "title": "오늘 볼 것 제목 숨김",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.379 오늘 볼 것 제목 숨김"
+      }
+    },
+    {
       "id": "v2.9.378",
       "date": "2026-12-14",
       "status": "released",
