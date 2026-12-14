@@ -5018,3 +5018,11 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 .hx-cut{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:color-mix(in srgb,currentColor 4%,transparent)}
 .hx-cut b{display:block;font-size:16px}
 .hx-cut span{font-size:12px;opacity:.7}
+/* Today 그래픽 (2.9.385) · 3줄 글은 숨김만 */
+.home-today-brief.has-graphic ol{display:none}
+.home-today-gx{display:flex;align-items:center;gap:14px;--hx-ring-hole:#2E2723}
+.home-today-gx .hx-ring{width:92px}
+.home-today-gx .hx-ring b{color:#FFF7EE}
+.home-today-gx .hx-chips{flex-direction:column;align-items:flex-start;min-width:0}
+.home-today-gx .hx-chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-today-now .hx-toon{background:#fff;border-color:#2A2320}

@@ -6474,7 +6474,7 @@ function homeTodayModel(now=new Date()){
     todayCount||weekCount?`오늘 마감 할 일 <b>${todayCount}개</b>, 이번 주 <b>${weekCount}개</b> 남았어요.`:"이번 주 마감 할 일은 없어요.",
     quizN?`히나 과장님 퀴즈 <b>${quizN}개</b>가 기다려요.`:nextDay(ddays)?(x=>x.k?`${esc(x.name||x.label)}까지 <b>${x.k}일</b> 남았어요.`:`오늘은 <b>${esc(x.name||x.label)}</b> 날이에요.`)(nextDay(ddays)):"오늘은 기록 하나면 충분해요."
   ];
-  return {day,picks,ddays,brief};
+  return {day,picks,ddays,brief,todayCount,weekCount,quizN};
 }
 function homeWeekModel(now=new Date()){
   const ymd=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`,day0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),mon=new Date(day0);mon.setDate(day0.getDate()-((day0.getDay()+6)%7));
@@ -6547,12 +6547,16 @@ function renderHomeWeekly(){
   $("homeWeekTiles").innerHTML=m.tiles.map(x=>`<div data-tone="${x.tone}"><small>${esc(x.who)}</small><b>${esc(x.val)}<em>${esc(x.unit)}</em></b><span>${esc(x.sub)}</span></div>`).join("");
   const nx=$("homeWeekNext");nx.hidden=!next;nx.innerHTML=next?`<img src="./assets/profiles/thumb/hani-profile-${esc(next.owner)}-128.webp" alt="" width="46" height="46" loading="lazy"><span><small>다음 주 하나만</small><b>${esc(next.title)}</b><em>${esc(next.staff?.name||"")} · 미룬 일에서 제일 급한 것</em></span>`:"";
 }
+// Today 그래픽 (2.9.385) · 동그라미 + 스티커 칩 + 치비툰 · 읽기만
+const HOME_TOON_FACE=["😊","🥺","😤","🙅","🫣"];
+function renderHomeTodayGraphic(m){const G=window.HaniGraphic,list=$("homeTodayBrief");if(!G||!list)return;let gx=$("homeTodayGraphic");if(!gx){gx=document.createElement("div");gx.id="homeTodayGraphic";gx.className="home-today-gx";list.insertAdjacentElement("beforebegin",gx);list.parentElement?.classList.add("has-graphic")}let wk=null;try{wk=homeWeekModel()}catch(e){wk=null}const first=m.picks[0],dd=m.ddays.find(x=>x.label!=="할 일 마감"),chips=[first?{icon:HOME_TOON_FACE[Math.min(4,first.level)],text:`${first.title} ${first.days}일`,tone:first.level>=3?"hot":"warm"}:{icon:"🎉",text:"미룬 일 0",tone:"good"},{icon:"📋",text:`오늘 ${m.todayCount} · 주 ${m.weekCount}`,tone:m.todayCount?"warm":""},m.quizN?{icon:"📝",text:`퀴즈 ${m.quizN}`,tone:"warm"}:dd?{icon:"📅",text:`${dd.name||dd.label} ${dd.k?"D-"+dd.k:"D-DAY"}`}:{icon:"✨",text:"기록 하나면 충분",tone:"good"}];const rec=wk?wk.recN:0,html=G.ring(rec/7*100,`${rec}/7`,"이번 주 기록")+G.chips(chips);if(gx.dataset.html!==html){gx.dataset.html=html;gx.innerHTML=html}}
+function homeTodayToon(m){const G=window.HaniGraphic,box=$("homeTodayNow");if(!G||!box||!m.picks.length)return false;const html=G.toon(m.picks.map(i=>({go:i.route,name:i.title,tone:i.level>=3?"hot":"warm",say:`${i.days}일째 ${HOME_TOON_FACE[Math.min(4,i.level)]}`,art:`<span class="hx-pb" data-owner="${esc(i.owner)}" data-level="${Math.min(4,i.level)}"><span class="pb-portrait" aria-hidden="true"></span></span>`})),"지금 할 일");if(box.dataset.html!==html){box.dataset.html=html;box.innerHTML=html}G.bind(box);return true}
 function renderHomeToday(){
   const root=$("homeToday");if(!root)return;const m=homeTodayModel(),d=new Date(m.day+"T00:00:00"),h=new Date().getHours();
   $("homeTodayDate").textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
   $("homeTodayPart").textContent=h<11?"아침":h<17?"낮":h<22?"저녁":"밤";
   $("homeTodayBrief").innerHTML=m.brief.map(x=>`<li>${x}</li>`).join("");
-  $("homeTodayNow").innerHTML=m.picks.length?m.picks.map(i=>`<button type="button" class="home-today-item" data-today-go="${esc(i.route)}"><img src="./assets/profiles/thumb/hani-profile-${esc(i.owner)}-128.webp" alt="" width="46" height="46" loading="lazy"><span><b>${esc(i.title)}</b><small>${esc(i.staff?.name||"")} · ${i.date?"마지막 기록 "+esc(i.date.slice(5).replace("-","/")):"기록 없음"}</small></span><em data-level="${Math.min(3,i.level)}">${i.days}일</em></button>`).join(""):`<p class="home-today-clear">이번 주 필수 행동 없음 ✓</p>`;
+  renderHomeTodayGraphic(m);if(!homeTodayToon(m)){$("homeTodayNow").dataset.html="";$("homeTodayNow").innerHTML=m.picks.length?m.picks.map(i=>`<button type="button" class="home-today-item" data-today-go="${esc(i.route)}"><img src="./assets/profiles/thumb/hani-profile-${esc(i.owner)}-128.webp" alt="" width="46" height="46" loading="lazy"><span><b>${esc(i.title)}</b><small>${esc(i.staff?.name||"")} · ${i.date?"마지막 기록 "+esc(i.date.slice(5).replace("-","/")):"기록 없음"}</small></span><em data-level="${Math.min(3,i.level)}">${i.days}일</em></button>`).join(""):`<p class="home-today-clear">이번 주 필수 행동 없음 ✓</p>`;}
   $("homeTodayDdayHead").hidden=$("homeTodayDday").hidden=!m.ddays.length;
   $("homeTodayDday").innerHTML=m.ddays.map(x=>`<div><b>${x.k?"D-"+x.k:"D-DAY"}</b><small>${esc(x.label)}</small><span>${esc(x.name||"")}</span></div>`).join("");
   {const dow=new Date().getDay(),btn=$("homeTodayWeekBtn");if(btn)btn.hidden=!(dow===5||dow===6||dow===0)}
@@ -8840,7 +8844,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.384";
+const HANI_DISPLAY_VERSION="2.9.385";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];

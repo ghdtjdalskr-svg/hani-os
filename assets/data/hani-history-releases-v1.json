@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.385",
+      "date": "2026-12-14",
+      "status": "released",
+      "title": "Today 한눈에 · 치비툰",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.385 Today 한눈에 · 치비툰"
+      }
+    },
+    {
       "id": "v2.9.384",
       "date": "2026-12-14",
       "status": "released",
