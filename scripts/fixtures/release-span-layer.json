@@ -3,7 +3,7 @@
  "layer": "release-span",
  "pins": "3505822d25ea6542a040a9f95ffd55b062876ec2",
  "base": "cb393fb03f5110e7c51e6f318c888719ed6a0b15",
- "release": "85e788535103ebceda08d9d47cc52b2c40ed1f31",
+ "release": "357f772d2693848f53f8b923fbca21cb0296b5dd",
  "files": {
   ".github/workflows/hani-dev-center-gate.yml": {
    "afterSha256": "e030af3ca69992ccda22aa15384c2e6c7cefb42df217e836cb03e910f1e4d261",
@@ -22,7 +22,7 @@
    "beforeSha256": "bf20bb9b1f50a6df87dea7ec0276b1c1d5d81e22d25bffd8f002fc3b9645a60c"
   },
   "assets/data/hani-history-releases-v1.json": {
-   "afterSha256": "a8859b7826483b173babe80d53276534550bf45b5199ef139bec064954ec7fa3",
+   "afterSha256": "e1fbf0406d905ce03689b404005c6db6d7a998207c53876237ece4869878dee3",
    "beforeSha256": "c717f5b6f185f498ac6087613fe9639e3f40ab12ac2f7090cfb74bb20d772853"
   },
   "assets/data/newsroom-4cut/issues.json": {
@@ -278,7 +278,7 @@
    "beforeSha256": "69c36af964e17ed3b1ddcd7351772b9cce5e47e0b66fae964b45ebcc47e792a8"
   },
   "hani-main.js": {
-   "afterSha256": "468b47cd5596f46f701b41ee628e03dbf3497ec04b0dcb632e0df822e50ca834",
+   "afterSha256": "5b140e0cd20eed6d9ebed97cd910fac016e5ecbfe3d3c7f5dfd55019de68a11e",
    "beforeSha256": "9d4db7e6023199d8bd8859a3b17d3dba6fca9c952f5c4fb50ed029706f29f853"
   },
   "hani-newsroom-4cut.js": {
@@ -314,7 +314,7 @@
    "beforeSha256": "046e69878aabc6f8e02c714fb748622166a64674ed1755d73f84c65b0f74f715"
   },
   "index.html": {
-   "afterSha256": "4110a26d6651d1891367384aee01dd39f2808c6b159031954f52e18c0b576a44",
+   "afterSha256": "e5ed6b4e6d47acda520e587b4f818ab2c4bffcb1cfc6cc7fa0b027f1bfba1da2",
    "beforeSha256": "8a4c2a3483f5f1c9ff2eb48f822867cffbf6fb740523bc386ba4a5b8410fa0e3"
   },
   "scripts/check-organization-hub.mjs": {
@@ -342,7 +342,7 @@
    "beforeSha256": "3c1e5c7143953f828f76b2b992e770d63c7ffa63df6e12e1b0701b96b20097f6"
   },
   "scripts/hani-attendance-layout.test.mjs": {
-   "afterSha256": "675231c31a90bbf7f98696548f4634dc7f5b1af443f33070211b81ed067ea1bb",
+   "afterSha256": "3895ad93bb019f10c79cb9e3e22303c529a5b3cea084ca217495a6a976876ef6",
    "beforeSha256": "592d20545843b94fdba1475728936d44d47b5cb567dac1bdcf9d7298e815efa8"
   },
   "scripts/hani-banners-203-ui.test.mjs": {
@@ -444,6 +444,10 @@
   "scripts/hani-test-repository-evidence.cjs": {
    "afterSha256": "2178f6dea9e7d69c7b8675f8dafedea24838d24bfb0e2d186fd8ac316905bbc0",
    "beforeSha256": "307503906ef6437164ba9a25e89fdac9b148b8d1e48be48f82b2d0b493ce27e7"
+  },
+  "scripts/hani-theme-light-fix.test.mjs": {
+   "afterSha256": "fc716ade300d8446c970e2f8f442ce41d8f26858c96f35994dfd63597d163c7a",
+   "beforeSha256": "e10cebbf6ccc5e68c48ae3c49df422ce89855dd5897e52763b228afb6f85a7ae"
   },
   "scripts/hani-ui-203b-ui.test.mjs": {
    "afterSha256": "ab8e1f8ba9caf11a34c70103acd96f20ab9e4f1d29a68381f0cd148435a6c5be",
