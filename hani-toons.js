@@ -47,12 +47,13 @@
     return typeof value === 'string' && /^[a-z0-9-]{1,60}$/.test(value);
   }
 
-  function partUrl(name) {
-    return 'assets/toons/' + name + '.webp';
+  // Episodes 1-3 live in assets/; new episodes are published from content/toons/ without an app release.
+  function partUrl(name, base = 'assets/toons/') {
+    return base + name + '.webp';
   }
 
-  function thumbUrl(name) {
-    return 'assets/toons/thumb/' + name + '.webp';
+  function thumbUrl(name, base = 'assets/toons/') {
+    return base + 'thumb/' + name + '.webp';
   }
 
   function positiveInt(value) {
@@ -60,7 +61,7 @@
     return Number.isFinite(n) && n > 0 ? Math.round(n) : null;
   }
 
-  function parseData(raw) {
+  function parseData(raw, base) {
     if (!raw || typeof raw !== 'object' || raw.v !== 1 || !Array.isArray(raw.items)) {
       throw new Error('invalid_format');
     }
@@ -87,8 +88,8 @@
         episode,
         title,
         date,
-        parts: row.parts.map(partUrl),
-        thumb: thumbUrl(row.thumb),
+        parts: row.parts.map(name => partUrl(name, base)),
+        thumb: thumbUrl(row.thumb, base),
         width,
         height
       });
@@ -337,10 +338,20 @@
       if (!loading) {
         loading = (async () => {
           try {
-            const response = await fetch('./assets/data/hani-toons-v1.json');
-            if (!response.ok) throw new Error('fetch_failed');
-            const data = await response.json();
-            items = parseData(data);
+            const read = (url, init) => fetch(url, init).then(r => { if (!r.ok) throw new Error('fetch_failed'); return r.json(); });
+            const [base, extra] = await Promise.allSettled([
+              read('./assets/data/hani-toons-v1.json'),
+              read('./content/toons/hani-toons-v1.json', { cache: 'no-store', credentials: 'omit' })
+            ]);
+            if (base.status !== 'fulfilled' && extra.status !== 'fulfilled') throw new Error('fetch_failed');
+            const known = base.status === 'fulfilled' ? parseData(base.value) : [];
+            // content/ only adds new episode ids; a broken or missing content catalog never hides episodes 1-3.
+            let added = [];
+            if (extra.status === 'fulfilled') {
+              try { added = parseData(extra.value, 'content/toons/'); } catch { added = []; }
+            }
+            const ids = new Set(known.map(item => item.id));
+            items = known.concat(added.filter(item => !ids.has(item.id)));
             loaded = true;
             failed = false;
           } catch {
