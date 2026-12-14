@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.378",
+      "date": "2026-12-14",
+      "status": "released",
+      "title": "글 줄이기 2차",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.378 글 줄이기 2차"
+      }
+    },
+    {
       "id": "v2.9.377",
       "date": "2026-12-14",
       "status": "released",
