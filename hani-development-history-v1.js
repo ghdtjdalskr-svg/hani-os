@@ -53,14 +53,23 @@
     const slot=document.createElement("section");slot.id="haniDevelopmentSnapshot";slot.className="hani-development-snapshot card";slot.innerHTML=`<div class="hani-history-head"><div><h3>최근 개발 업데이트</h3></div><button type="button" class="btn sm" data-history-open>개발센터 전체보기 ›</button></div><div class="hani-history-compact">${entries.slice(0,4).map(row).join("")}</div><small data-history-notice role="status">${esc(historyNotice)}</small>`;
     lower.after(slot);slot.querySelector("[data-history-open]")?.addEventListener("click",openDev);
   }
+  // 최근 2주 출시 그래프 (2.9.390) · 기록을 읽어서 그리기만 해요
+  const dayKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  function pulse(){const today=new Date(),count={};entries.filter(item=>item.status==="released"&&item.date).forEach(item=>{count[item.date]=(count[item.date]||0)+1});
+    const days=[...Array(14)].map((_,i)=>{const d=new Date(today.getFullYear(),today.getMonth(),today.getDate()-13+i);return {key:dayKey(d),day:d.getDate(),n:count[dayKey(d)]||0}}),max=Math.max(1,...days.map(d=>d.n)),todayN=days[13].n,month=dayKey(today).slice(0,7),monthN=Object.entries(count).filter(([k])=>k.startsWith(month)).reduce((a,[,v])=>a+v,0);
+    let streak=0;for(let i=13;i>=0&&days[i].n>0;i--)streak++;
+    const bars=days.map((d,i)=>`<div class="hani-pulse-bar${i===13?" is-today":""}" title="${esc(d.key)} · ${d.n}개"><i style="height:${d.n?Math.max(10,Math.round(d.n/max*100)):4}%"></i><small>${d.day}</small></div>`).join("");
+    const chips=[["🚀",`오늘 ${todayN}개`],["📅",`이번 달 ${monthN}개`],...(streak>1?[["🔥",`연속 ${streak}일`]]:[])].map(([i,t])=>`<span class="hani-pulse-chip"><i>${i}</i>${esc(t)}</span>`).join("");
+    return `<div class="hani-pulse-head"><b>최근 2주 출시</b><div class="hani-pulse-chips">${chips}</div></div><div class="hani-pulse-bars" role="img" aria-label="최근 14일 운영 반영 ${days.reduce((a,d)=>a+d.n,0)}개">${bars}</div>`}
+  function pulseSlot(shell){const box=shell?.querySelector(".hani-dev-history-overview");if(!box)return;let slot=box.querySelector(".hani-history-pulse");if(!slot){slot=document.createElement("div");slot.className="hani-history-pulse";box.append(slot)}const html=pulse();if(slot.dataset.html!==html){slot.dataset.html=html;slot.innerHTML=html}}
   function mountDev(){
     const dev=document.querySelector("#dev");if(!dev)return;
-    const existing=document.querySelector("#haniDevelopmentHistory");if(existing){existing.querySelector(".hani-history-kpis").innerHTML=kpis();existing.querySelector(".hani-history-list").innerHTML=entries.map(row).join("");existing.querySelector("[data-history-notice]").textContent=historyNotice;applyFilter(existing);return;}
+    const existing=document.querySelector("#haniDevelopmentHistory");if(existing){existing.querySelector(".hani-history-kpis").innerHTML=kpis();existing.querySelector(".hani-history-list").innerHTML=entries.map(row).join("");existing.querySelector("[data-history-notice]").textContent=historyNotice;applyFilter(existing);pulseSlot(existing);return;}
     [...dev.children].filter(child=>!child.classList.contains("ds-main-character-banner")).forEach(child=>child.remove());
     const shell=document.createElement("section");shell.id="haniDevelopmentHistory";shell.className="hani-dev-history-shell";
     shell.innerHTML=`<div class="hani-dev-history-overview"><div><h3>Codex 개발 히스토리</h3><p>미리보기는 승인 전 후보입니다.</p></div><div class="hani-history-kpis">${kpis()}</div></div><div class="hani-history-toolbar" role="group" aria-label="개발 히스토리 필터"><button type="button" class="is-active" data-history-filter="all">전체</button><button type="button" data-history-filter="released">운영 반영</button><button type="button" data-history-filter="preview">미리보기</button><button type="button" data-history-filter="process">개발 절차</button></div><small data-history-notice role="status">${esc(historyNotice)}</small><div class="hani-history-list">${entries.map(row).join("")}</div>`;
     dev.append(shell);
-    shell.querySelectorAll("[data-history-filter]").forEach(button=>button.addEventListener("click",()=>{activeFilter=button.dataset.historyFilter;applyFilter(shell)}));
+    shell.querySelectorAll("[data-history-filter]").forEach(button=>button.addEventListener("click",()=>{activeFilter=button.dataset.historyFilter;applyFilter(shell)}));pulseSlot(shell);
   }
   const kpis=()=>'<div><b>'+entries.length+'</b><small>기록</small></div><div><b>'+entries.filter(item=>item.status==="released").length+'</b><small>운영 반영</small></div><div><b>'+entries.filter(item=>item.status==="preview").length+'</b><small>미리보기</small></div>';
   function applyFilter(shell){shell.querySelectorAll("[data-history-filter]").forEach(item=>item.classList.toggle("is-active",item.dataset.historyFilter===activeFilter));shell.querySelectorAll(".hani-history-row").forEach(item=>item.hidden=activeFilter!=="all"&&item.dataset.historyStatus!==activeFilter)}
