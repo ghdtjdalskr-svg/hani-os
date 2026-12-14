@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.390",
+      "date": "2026-12-14",
+      "status": "released",
+      "title": "개발센터 2주 출시 그래프",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.390 개발센터 2주 출시 그래프"
+      }
+    },
+    {
       "id": "v2.9.389",
       "date": "2026-12-14",
       "status": "released",
