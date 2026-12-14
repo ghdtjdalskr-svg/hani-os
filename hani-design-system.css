@@ -5026,3 +5026,15 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 .home-today-gx .hx-chips{flex-direction:column;align-items:flex-start;min-width:0}
 .home-today-gx .hx-chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .home-today-now .hx-toon{background:#fff;border-color:#2A2320}
+/* 로그인 그래픽 (2.9.386) · 글 머리말은 재설정 화면에서만 */
+#loginGate:not(.is-recovery) .login-card-head{display:none}
+#loginGate.is-recovery .login-welcome{display:none}
+.login-welcome{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.login-welcome:empty{display:none}
+.login-crew{display:flex;justify-content:space-around;align-items:flex-end;padding:4px 0 0;border-bottom:2px solid color-mix(in srgb,currentColor 12%,transparent)}
+.login-crew .hx-pb,.login-crew .hx-pb .pb-portrait{width:72px}
+.login-welcome .hx-bubble{align-self:flex-start;max-width:100%;padding:8px 14px;font-size:15px;white-space:normal}
+.login-style-fold{margin-top:14px}
+.login-style-fold>summary{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,currentColor 9%,transparent);font-size:13px;font-weight:800;cursor:pointer;list-style:none}
+.login-style-fold>summary::-webkit-details-marker{display:none}
+.login-style-fold>.login-theme-block:first-of-type{margin-top:12px}
