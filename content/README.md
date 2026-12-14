@@ -4,7 +4,24 @@
 
 ## 현재 상태
 
-- 현재는 0단계 CI 검사 길만 개통되어 있으며, 실제 콘텐츠 파일은 **아직 비어 있습니다.**
+- `releases/history-v1.json` — 개발 히스토리 (2.9.334부터)
+- `reports/` — 개발보고서 목록과 본문
+- `newsroom-4cut/` — 시황 4컷 **6호부터** (2.9.381부터). 1~5호는 `assets/`에 그대로 있어요.
+- `toons/` — 하니툰 **새 화부터** (2.9.381부터). 기존 화는 `assets/`에 그대로 있어요.
+
+## 시황 4컷 새 호 올리기
+
+1. 그림을 `content/newsroom-4cut/<이름>.webp`로 넣어요 (600KB 이하).
+2. `content/newsroom-4cut/issues.json`의 `issues` 배열에 한 호를 추가해요. 칸은 `assets/data/newsroom-4cut/issues.json`과 같아요 (`number`, `publishDate`, `week`, `image`, `title`, `alt`, `facts`…).
+3. 앱은 `assets` 목록에 없는 **새 번호만** 이 파일에서 더해요. `publishDate`가 되면(한국 시간) 저절로 보여요.
+
+## 하니툰 새 화 올리기
+
+1. 그림을 `content/toons/<이름>.webp`, 썸네일을 `content/toons/thumb/<이름>.webp`로 넣어요. 한 장이 600KB를 넘으면 여러 조각(`parts`)으로 나눠요.
+2. `content/toons/hani-toons-v1.json`(`{"v":1,"items":[…]}`)에 한 화를 추가해요. 칸은 `assets/data/hani-toons-v1.json`과 같아요.
+3. 앱은 `assets`에 없는 **새 id만** 더해요.
+
+두 경우 모두 이 폴더만 바꾸는 PR이라 앱 버전을 올리지 않아요. 파일이 없거나 깨져도 앱은 기존 호·화를 그대로 보여 줘요.
 
 ## 준수 규칙
 
