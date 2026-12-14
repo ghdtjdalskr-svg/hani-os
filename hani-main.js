@@ -6478,7 +6478,33 @@ function homeWeekModel(now=new Date()){
     {tone:"culture",who:"일기 · 하니",val:c.diary?String(c.diary):"—",unit:c.diary?" 일":"",sub:"한 줄이라도 쓴 날"}
   ];
   const wk=Math.ceil((mon.getDate()+((new Date(mon.getFullYear(),mon.getMonth(),1).getDay()+6)%7))/7);
-  return {label:`WEEKLY · ${mon.getMonth()+1}월 ${wk}주차`,range:`${md(cur[0])} ~ ${md(cur[6])}`,days:cur.map((d,k)=>({on:c.rec.has(d),name:"월화수목금토일"[k]})),recN:c.rec.size,quote,best,tiles};
+  return {cur:c,prev:p,mon:cur[0],label:`WEEKLY · ${mon.getMonth()+1}월 ${wk}주차`,range:`${md(cur[0])} ~ ${md(cur[6])}`,days:cur.map((d,k)=>({on:c.rec.has(d),name:"월화수목금토일"[k]})),recN:c.rec.size,quote,best,tiles};
+}
+function crossLinkModel(now=new Date()){
+  const wk=homeWeekModel(now),c=wk.cur,year=String(now.getFullYear()),norm=s=>String(s||"").toLowerCase().replace(/[\s·.,()\[\]_-]/g,"");
+  const months=new Map((state.ledgerMonths||[]).map(m=>[m.month,m]));
+  const wishes=(state.wishlistItems||[]).filter(x=>x&&x.status==="purchased"&&norm(x.name).length>=2).sort((a,b)=>String(b.purchasedDate||b.updatedAt||"").localeCompare(String(a.purchasedDate||a.updatedAt||"")));
+  const wish=[];for(const x of wishes){const mk=String(x.purchasedDate||x.updatedAt||"").slice(0,7),m=months.get(mk);if(!m)continue;const key=norm(x.name),hit=(m.items||[]).find(i=>{const t=norm(i.content);return t.length>=2&&(t.includes(key)||key.includes(t))});if(hit)wish.push({name:x.name,month:+mk.slice(5,7),amount:n(hit.amount),content:hit.content});if(wish.length>=3)break}
+  const body=(state.body||[]).filter(r=>n(r.weight)>0&&/^\d{4}-\d{2}-\d{2}$/.test(String(r.date||""))).sort((a,b)=>a.date.localeCompare(b.date)),last=body.at(-1),before=[...body].reverse().find(r=>r.date<wk.mon);
+  const weightDelta=last&&before&&last.date>=wk.mon?Math.round((n(last.weight)-n(before.weight))*10)/10:null;
+  const day=careKoreaPeriod(now).day,exam=(state.certificates||[]).filter(x=>x&&x.examDate&&x.status==="planned").map(x=>({name:x.name||"시험",days:certificateDays(x,day)})).filter(x=>Number.isFinite(x.days)&&x.days>=0).sort((a,b)=>a.days-b.days)[0]||null;
+  const inYear=v=>String(v||"").slice(0,4)===year;
+  return {wish,workouts:c.workouts,stepsAvg:c.stepsAvg,weightDelta,exam,quizN:c.quizN,wrong:Math.max(0,c.qTotal-c.qOk),books:(state.books||[]).filter(b=>b.status==="read"&&inYear(b.readDate||b.completedDate)).length,movies:(state.movies||[]).filter(m=>m.status==="watched"&&inYear(m.watchedDate)).length};
+}
+function renderCrossLinks(){
+  let m;try{m=crossLinkModel()}catch(e){console.warn("crossLinks",e);return}
+  const chip=(k,v,s)=>`<div class="xlink-chip"><small>${esc(k)}</small><b>${v}</b>${s?`<span>${esc(s)}</span>`:""}</div>`,fmt=v=>Number(v).toLocaleString("ko-KR");
+  const quiz=m.quizN?chip("이번 주 퀴즈",`${m.quizN}개`,m.wrong?`오답 ${m.wrong}개`:"오답 없음"):"";
+  const exam=m.exam?chip(m.exam.name,m.exam.days?`D-${m.exam.days}`:"D-DAY","다가오는 시험"):"";
+  const html={
+    wishlist:m.wish.length?m.wish.map(w=>chip(`💳 가계부 ${w.month}월`,esc(w.name),`「${w.content}」 ${fmt(w.amount)}원`)).join(""):"",
+    diet:m.workouts||m.stepsAvg!==null?chip("이번 주 운동",`${m.workouts}일`,m.stepsAvg!==null?`걸음 평균 ${fmt(m.stepsAvg)}`:"헬스클럽 기록"):"",
+    exercise:m.weightDelta!==null?chip("체중",`${m.weightDelta>0?"+":m.weightDelta<0?"−":""}${Math.abs(m.weightDelta)}kg`,"지난주 마지막 기록 대비"):"",
+    certificate:m.exam&&m.quizN?quiz:"",
+    study:exam,
+    milestones:m.books||m.movies?chip("올해 읽은 책",`${m.books}권`,"서재")+chip("올해 본 작품",`${m.movies}편`,"시청 아카이브"):""
+  };
+  for(const [id,body] of Object.entries(html)){const view=$(id);if(!view)continue;let slot=view.querySelector(":scope>.xlink");if(!slot){slot=document.createElement("div");slot.className="xlink";slot.setAttribute("aria-label","다른 메뉴에서 이어진 기록");view.prepend(slot)}if(slot.dataset.html!==body){slot.innerHTML=body;slot.dataset.html=body}slot.hidden=!body}
 }
 function renderHomeWeekly(){
   const dlg=$("homeWeekly");if(!dlg)return;const m=homeWeekModel(),next=homeTodayModel().picks[0];
@@ -8781,7 +8807,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.379";
+const HANI_DISPLAY_VERSION="2.9.380";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
@@ -10027,7 +10053,7 @@ function renderMonthlyReport(){
 }
 
 
-function renderAll(){dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges()}
+function renderAll(){dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges();renderCrossLinks()}
 function downloadJson(serialized,filename){const blob=new Blob([serialized],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function buildBackupPayload(value,exportedAt,mediaState=null){
   const payload={...value,meta:{...value.meta,lastBackupAt:exportedAt},version:VERSION,exportedAt,
