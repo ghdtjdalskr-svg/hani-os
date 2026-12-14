@@ -2790,6 +2790,19 @@ function clearLoginGateSession(){
   document.cookie="hani_login_session=; Path="+loginGateCookiePath()+"; Max-Age=0; Secure; SameSite=Strict";
   try{localStorage.removeItem(HANI_GATE_SESSION_KEY);sessionStorage.removeItem(HANI_GATE_SESSION_KEY)}catch(e){console.warn("Gate session marker clear failed",e)}
 }
+// 로그인 그래픽 (2.9.386) · 치비 인사 + 칩 · 이 기기 기록을 읽기만 해요
+const LOGIN_CREW=["hani","naeun","hina","jieun","haru","minji","gaeun","sooyeon","yoonseul","ieum"];
+function renderLoginWelcome(){const box=$("loginWelcome"),G=window.HaniGraphic;if(!box||!G)return;const now=new Date(),h=now.getHours(),day=Math.floor((now-new Date(now.getFullYear(),0,1))/86400000),crew=[0,1,2,3].map(k=>LOGIN_CREW[(day+k*3)%LOGIN_CREW.length]);
+  const say=h<5?"늦은 시간까지 출근하셨네요! 🌟":h<11?"좋은 아침이에요, 회장님! ☀️":h<17?"회장님, 오늘도 출근하셨네요! 🐸":h<22?"오늘도 수고 많으셨어요, 회장님 🌙":"늦은 시간까지 출근하셨네요! 🌟";
+  let streak=0;try{const A=window.HaniAttendance;if(A?.load&&A?.view)streak=n(A.view(A.load(localStorage).state).streak)}catch(e){streak=0}
+  let pb=[];try{pb=window.HaniProcrastination?.project&&typeof state!=="undefined"?window.HaniProcrastination.project(state):[]}catch(e){pb=[]}
+  const known=pb.filter(i=>Number.isInteger(i.level)&&i.id!=="release"),wait=known.filter(i=>i.level>0).length,chips=[];
+  if(known.length)chips.push(wait?{icon:"🙅",text:`미룬 일 ${wait}`,tone:wait>=3?"hot":"warm"}:{icon:"😊",text:"미룬 일 0",tone:"good"});
+  if(streak>0)chips.push({icon:"🔥",text:`출석 ${streak}일째`,tone:"good"});
+  chips.push({text:"v"+HANI_DISPLAY_VERSION});
+  const html=`<div class="login-crew" aria-hidden="true">${crew.map(o=>`<span class="hx-pb" data-owner="${o}" data-level="0"><span class="pb-portrait"></span></span>`).join("")}</div><span class="hx-bubble">${esc(say)}</span>`+G.chips(chips);
+  if(box.dataset.html!==html){box.dataset.html=html;box.innerHTML=html}}
+window.addEventListener("load",()=>{try{renderLoginWelcome()}catch(e){console.warn("loginWelcome",e)}});
 function lockLoginGate(message="이메일과 비밀번호로 로그인해 주세요."){
   document.body.classList.add("login-scroll-locked");
   loginGateUnlocked=false;if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();if(typeof weeklyBoardInvalidate==="function")weeklyBoardInvalidate();if(typeof conferenceCallInvalidate==="function")conferenceCallInvalidate();
@@ -2801,7 +2814,7 @@ function lockLoginGate(message="이메일과 비밀번호로 로그인해 주세
   if($("loginNormalPanel"))$("loginNormalPanel").style.display="";
   if($("loginRecoveryPanel"))$("loginRecoveryPanel").style.display="none";
   if($("loginGateTitle"))$("loginGateTitle").textContent="HANI OS 입장 화면";
-  if($("loginGateSubtitle"))$("loginGateSubtitle").textContent="오늘의 기록을 이어가려면 로그인해 주세요.";
+  if($("loginGateSubtitle"))$("loginGateSubtitle").textContent="오늘의 기록을 이어가려면 로그인해 주세요.";renderLoginWelcome();
   if(message)loginGateStatus(message);
   setTimeout(()=>$("loginGatePassword")?.focus(),80);
 }
@@ -8844,7 +8857,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.385";
+const HANI_DISPLAY_VERSION="2.9.386";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
