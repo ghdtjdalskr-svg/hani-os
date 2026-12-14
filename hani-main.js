@@ -2802,7 +2802,6 @@ function renderLoginWelcome(){const box=$("loginWelcome"),G=window.HaniGraphic;i
   chips.push({text:"v"+HANI_DISPLAY_VERSION});
   const html=`<div class="login-crew" aria-hidden="true">${crew.map(o=>`<span class="hx-pb" data-owner="${o}" data-level="0"><span class="pb-portrait"></span></span>`).join("")}</div><span class="hx-bubble">${esc(say)}</span>`+G.chips(chips);
   if(box.dataset.html!==html){box.dataset.html=html;box.innerHTML=html}}
-window.addEventListener("load",()=>{try{renderLoginWelcome()}catch(e){console.warn("loginWelcome",e)}});
 function lockLoginGate(message="이메일과 비밀번호로 로그인해 주세요."){
   document.body.classList.add("login-scroll-locked");
   loginGateUnlocked=false;if(typeof homeNotionInvalidate==="function")homeNotionInvalidate();if(typeof weeklyBoardInvalidate==="function")weeklyBoardInvalidate();if(typeof conferenceCallInvalidate==="function")conferenceCallInvalidate();
@@ -2816,7 +2815,7 @@ function lockLoginGate(message="이메일과 비밀번호로 로그인해 주세
   if($("loginGateTitle"))$("loginGateTitle").textContent="HANI OS 입장 화면";
   if($("loginGateSubtitle"))$("loginGateSubtitle").textContent="오늘의 기록을 이어가려면 로그인해 주세요.";renderLoginWelcome();
   if(message)loginGateStatus(message);
-  setTimeout(()=>$("loginGatePassword")?.focus(),80);
+  setTimeout(()=>{$("loginGatePassword")?.focus();renderLoginWelcome()},80);
 }
 function showLoginRecoveryGate(message="복구 링크를 확인하고 있습니다."){
   document.body.classList.add("login-scroll-locked");
