@@ -3977,7 +3977,7 @@ function renderLedgerFlow(rec,calc,month){
 // 결산 게이지 (2.9.388) · 목표 대비 동그라미 + 지은 한마디 · 읽기만
 function ledgerGaugeLevel(p){return p>100?2:p>=90?1:0}
 function renderLedgerGauges(calc,count){const G=window.HaniGraphic,grid=$("ledgerKpis");if(!G||!grid)return;let talk=$("ledgerGaugeTalk");
-  if(!talk){talk=document.createElement("div");talk.id="ledgerGaugeTalk";talk.className="ledger-gauge-talk";grid.parentElement?.insertBefore(talk,grid)}
+  const lay=grid.closest(".ledger-jispi-layout")||grid;if(!talk){talk=document.createElement("div");talk.id="ledgerGaugeTalk";talk.className="ledger-gauge-talk"}if(talk.nextElementSibling!==lay)lay.parentElement?.insertBefore(talk,lay);
   if(!count){talk.hidden=true;talk.dataset.html="";return}
   const pct=(v,t)=>t>0?Math.max(0,Math.round(v/t*100)):0,pT=pct(calc.jispiT,calc.targetT),pC=pct(calc.jispiC,calc.targetC);
   [["jispi-t",calc.jispiT,calc.targetT,pT],["jispi-c",calc.jispiC,calc.targetC,pC]].forEach(([tone,v,t,p])=>{const card=grid.querySelector(".ledger-jispi-card."+tone);if(!card||!t)return;
@@ -8879,7 +8879,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.390";
+const HANI_DISPLAY_VERSION="2.9.391";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
