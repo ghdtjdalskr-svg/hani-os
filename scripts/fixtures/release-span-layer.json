@@ -3,7 +3,7 @@
  "layer": "release-span",
  "pins": "3505822d25ea6542a040a9f95ffd55b062876ec2",
  "base": "cb393fb03f5110e7c51e6f318c888719ed6a0b15",
- "release": "fc4019962649c6ae3b2893917490597804dd046a",
+ "release": "cd1c19bfc008cb4ab149cb45942bdf56b5f647b9",
  "files": {
   ".github/workflows/hani-dev-center-gate.yml": {
    "afterSha256": "e030af3ca69992ccda22aa15384c2e6c7cefb42df217e836cb03e910f1e4d261",
@@ -22,7 +22,7 @@
    "beforeSha256": "bf20bb9b1f50a6df87dea7ec0276b1c1d5d81e22d25bffd8f002fc3b9645a60c"
   },
   "assets/data/hani-history-releases-v1.json": {
-   "afterSha256": "d0e8a17f9f9750fbb51ef927472259c61d4e372dc8a5d9df2c31c29c22ae7043",
+   "afterSha256": "5cda439d5a4134f69f94d1789a15790004aacf7c803d81e1a25e58ff015a49a7",
    "beforeSha256": "c717f5b6f185f498ac6087613fe9639e3f40ab12ac2f7090cfb74bb20d772853"
   },
   "assets/data/newsroom-4cut/issues.json": {
@@ -266,7 +266,7 @@
    "beforeSha256": "93790e91766e2395c718bf25c82211e35c866205104cd98053d99b812caa5741"
   },
   "hani-design-system.css": {
-   "afterSha256": "c0ca69cfd379cd6632aa9e016964f9965d23245494fa135c2e4a01c972acaa93",
+   "afterSha256": "87a7aa85ff23ccaf1398af87f62849ddd95a1f5ea26d28020215ff27a150fb4f",
    "beforeSha256": "41d37e4605ec99c9b811603a577f08a34ee296e80ebcd5235b2a80f403e4d0ef"
   },
   "hani-development-history-v1.js": {
@@ -278,7 +278,7 @@
    "beforeSha256": "69c36af964e17ed3b1ddcd7351772b9cce5e47e0b66fae964b45ebcc47e792a8"
   },
   "hani-main.js": {
-   "afterSha256": "97fda3337028d286275e1dcd2993237d18f6c0e4d0c6ffb943a2c4ce96036c0f",
+   "afterSha256": "e063a51e06eef9876117fd169a36b2e759ae544008c56fcbbced64a94c123e3d",
    "beforeSha256": "9d4db7e6023199d8bd8859a3b17d3dba6fca9c952f5c4fb50ed029706f29f853"
   },
   "hani-newsroom-4cut.js": {
@@ -322,7 +322,7 @@
    "beforeSha256": "046e69878aabc6f8e02c714fb748622166a64674ed1755d73f84c65b0f74f715"
   },
   "index.html": {
-   "afterSha256": "b47faf95004478632b48c6771974c68331f8fcdc1ed081991d90177c1103536c",
+   "afterSha256": "afc4b44e987ee0eb18e425a406d6ffea2006badcf997e6300866b0e14d017501",
    "beforeSha256": "8a4c2a3483f5f1c9ff2eb48f822867cffbf6fb740523bc386ba4a5b8410fa0e3"
   },
   "scripts/check-organization-hub.mjs": {
@@ -436,6 +436,10 @@
   "scripts/hani-office-route-323.test.mjs": {
    "afterSha256": "6c2d5341cb97ff537a16258ae247cb197d9b59b5192d94f67be1c223b3a526e1",
    "beforeSha256": "3dd9035a517c75e29e6d2e87d08a5bc871547ec2d93442c0275f3c8a4d295ded"
+  },
+  "scripts/hani-offline-entry-223-preservation.mjs": {
+   "afterSha256": "0f29d8732b46b8f680620cefa3ba8bfa145e2f96a59376808aea59e3e2db1755",
+   "beforeSha256": "e6bb5fd2d50ee0c623dfc5b2c9dcef658047539a8119c46da055ee2a2bdd241b"
   },
   "scripts/hani-remote-card-224.test.mjs": {
    "afterSha256": "501d9f7c53ba54a9a2360e42e5f5f442510a99bf3bdd990869b546bdeda329fb",
