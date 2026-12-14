@@ -523,8 +523,24 @@
         }, 480);
       };
     }
+    renderToon(model);
     const count = document.getElementById('procrastinationCount');
     if (count) count.textContent = `${model.filter(item => item.level > 0).length}개가 기다리는 중`;
+  }
+  // 오늘의 한 컷 (2.9.384): the three most-sulking staff as a chibi strip + level sticker chips. Read-only.
+  const TOON_FACE = ['😊','🥺','😤','🙅','🫣'], TOON_SHORT = ['괜찮아','서운','삐짐','흥!','웅크림'];
+  function renderToon(model) {
+    const G = window.HaniGraphic, header = document.querySelector('#procrastination .pb-header');
+    if (!G || !header) return;
+    let slot = document.getElementById('procrastinationToon');
+    if (!slot) { slot = document.createElement('div'); slot.id = 'procrastinationToon'; header.insertAdjacentElement('afterend', slot); header.classList.add('pb-has-toon'); }
+    const known = model.filter(item => Number.isInteger(item.level)).sort((a, b) => b.level - a.level || (b.days || 0) - (a.days || 0));
+    const sulking = known.filter(item => item.level > 0), seen = new Set(), picks = (sulking.length ? sulking : known).filter(item => !seen.has(item.owner) && seen.add(item.owner)).slice(0, 3);
+    const cuts = picks.map(item => ({go: item.route, name: item.staff.name, tone: item.level >= 3 ? 'hot' : item.level > 0 ? 'warm' : 'calm', say: item.level > 0 ? `${item.days}일째… ${TOON_FACE[item.level]}` : '고마워 😊', art: `<span class="pb-toon-art" data-owner="${item.owner}" data-level="${item.level}"><span class="pb-portrait" aria-hidden="true"></span></span>`}));
+    const counts = [0, 1, 2, 3, 4].map(level => model.filter(item => item.level === level).length);
+    const html = (cuts.length ? G.toon(cuts, '오늘의 한 컷') : '') + G.chips(counts.map((n, level) => ({icon: TOON_FACE[level], text: `${TOON_SHORT[level]} ${n}`, title: `${level}단계 · ${LABELS[level]}`, tone: !n ? 'dim' : level >= 3 ? 'hot' : level > 0 ? 'warm' : 'good'})));
+    if (slot.dataset.html !== html) { slot.dataset.html = html; slot.innerHTML = html; }
+    G.bind(slot);
   }
   window.HaniProcrastination = Object.freeze({project, elapsed, stage, render});
   // A direct hash entry can precede this script during initial boot.
