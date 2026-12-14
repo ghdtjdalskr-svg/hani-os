@@ -4978,3 +4978,8 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 #app .xlink-chip small{font-size:11px;font-weight:800;color:var(--text-secondary)}
 #app .xlink-chip b{font-size:19px;font-weight:900;line-height:1.2}
 #app .xlink-chip span{font-size:12px;color:var(--text-secondary)}
+/* 투자 다시 볼 것 (2.9.382) */
+#app #investment .invest-review{margin:12px 0}
+#app #investment .invest-review .invest-review-head{flex:0 1 120px;min-width:110px}
+#investment #investmentLiveMarket.invest-up{color:var(--invest-up)!important}
+#investment #investmentLiveMarket.invest-down{color:var(--invest-down)!important}
