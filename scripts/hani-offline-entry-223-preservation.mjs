@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 // Strip exactly the two approved additions, at their original insertion anchors.
 export function withoutOfflineEntryUi(html){
   const entries=[
-    ['        <button class="login-primary-btn" id="loginGateSubmit" type="button">갓생살기 프로젝트 시작하기</button>\r\n',
+    ['        <button class="login-primary-btn" id="loginGateSubmit" type="button">출근하기 →</button>\r\n',
       '        <button class="login-text-btn" id="loginGateOffline" type="button" hidden>이 기기 기록으로 열기</button>\r\n'],
     ['', '<div id="offlineEntryBadge" class="offline-entry-badge" role="status" hidden><span>오프라인 · 이 기기 기록 · Cloud 복구 후 로그인</span><button id="offlineEntryLogin" type="button">다시 로그인</button></div>\n',
       '<div class="app login-locked" id="app" aria-hidden="true" inert>\n']
