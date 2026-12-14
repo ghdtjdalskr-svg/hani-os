@@ -3963,6 +3963,18 @@ function renderLedgerFlow(rec,calc,month){
   slot.hidden=!html;if(slot.dataset.html!==html){slot.dataset.html=html;slot.innerHTML=html}
   slot.querySelectorAll("[data-ledger-flow]").forEach(b=>b.onclick=()=>{ledgerDetailView.category="variable";ledgerDetailView.subcategory=b.dataset.ledgerFlow;renderLedger();document.querySelector(".ledger-detail-card")?.scrollIntoView({behavior:"smooth",block:"start"})});
 }
+// 결산 게이지 (2.9.388) · 목표 대비 동그라미 + 지은 한마디 · 읽기만
+function ledgerGaugeLevel(p){return p>100?2:p>=90?1:0}
+function renderLedgerGauges(calc,count){const G=window.HaniGraphic,grid=$("ledgerKpis");if(!G||!grid)return;let talk=$("ledgerGaugeTalk");
+  if(!talk){talk=document.createElement("div");talk.id="ledgerGaugeTalk";talk.className="ledger-gauge-talk";grid.parentElement?.insertBefore(talk,grid)}
+  if(!count){talk.hidden=true;talk.dataset.html="";return}
+  const pct=(v,t)=>t>0?Math.max(0,Math.round(v/t*100)):0,pT=pct(calc.jispiT,calc.targetT),pC=pct(calc.jispiC,calc.targetC);
+  [["jispi-t",calc.jispiT,calc.targetT,pT],["jispi-c",calc.jispiC,calc.targetC,pC]].forEach(([tone,v,t,p])=>{const card=grid.querySelector(".ledger-jispi-card."+tone);if(!card||!t)return;
+    const left=t-v,sub=left>=0?`${Math.round(left/10000).toLocaleString("ko-KR")}만원 여유`:`${Math.round(-left/10000).toLocaleString("ko-KR")}만원 넘음`;
+    const gx=document.createElement("div");gx.className="ledger-gauge is-lv"+ledgerGaugeLevel(p);gx.innerHTML=G.ring(Math.min(p,100),p+"%","목표의")+`<span class="ledger-gauge-sub">${esc(sub)}</span>`;card.classList.add("has-gauge");card.appendChild(gx)});
+  const lv=ledgerGaugeLevel(pT),say=lv===2?"목표를 넘었어요… 다음 달엔 같이 줄여 봐요 🥺":lv===1?"목표에 거의 다 왔어요. 남은 기간은 살살 써요!":"이번 달은 여유 있게 잘 쓰고 있어요 😊";
+  const html=`<span class="hx-pb" data-owner="jieun" data-level="${lv}"><span class="pb-portrait"></span></span><span class="hx-bubble">${esc(say)}</span>`;
+  talk.hidden=false;if(talk.dataset.html!==html){talk.dataset.html=html;talk.innerHTML=html}}
 function renderLedger(){
   renderLedgerPractical();
   if(!$("ledgerMonth"))return;
@@ -3972,7 +3984,7 @@ function renderLedger(){
   $("ledgerKpis").innerHTML=jispiCard("JISPI-T · 실질 지출 지수",calc.jispiT,calc.targetT,"jispi-t")+jispiCard("JISPI-C · 핵심 소비 지수",calc.jispiC,calc.targetC,"jispi-c");
   if($("ledgerJieunComment"))$("ledgerJieunComment").textContent=rec?.jieunComment||"이번 달 코멘트가 아직 없어요.";if($("ledgerJieunInput"))$("ledgerJieunInput").value=rec?.jieunComment||"";if($("ledgerJieunCount"))$("ledgerJieunCount").textContent=`${(rec?.jieunComment||"").length} / 80`;if($("ledgerJieunEditor"))$("ledgerJieunEditor").hidden=true;
   $("ledgerSupportKpis").innerHTML=[["총지출",won(calc.total)],["거래건수",items.length+"건"],["결산기간",`${period.periodStart||"-"} ~ ${period.periodEnd||"-"}`]].map(([label,value])=>`<div><span>${label}</span><b>${esc(value)}</b></div>`).join("");
-  renderLedgerFlow(rec,calc,month);
+  renderLedgerFlow(rec,calc,month);renderLedgerGauges(calc,items.length);
   const subcategories=ledgerDetailSubcategories(items,ledgerDetailView.category);
   if(ledgerDetailView.subcategory!=="all"&&!subcategories.includes(ledgerDetailView.subcategory))ledgerDetailView.subcategory="all";
   $("ledgerDetailSort").value=ledgerDetailView.sort;$("ledgerDetailCategory").value=ledgerDetailView.category;$("ledgerDetailSubcategory").innerHTML='<option value="all">전체 소분류</option>'+subcategories.map(value=>`<option value="${esc(value)}">${esc(value)}</option>`).join("");$("ledgerDetailSubcategory").value=ledgerDetailView.subcategory;
@@ -8856,7 +8868,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.387";
+const HANI_DISPLAY_VERSION="2.9.388";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];

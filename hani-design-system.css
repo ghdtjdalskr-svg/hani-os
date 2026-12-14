@@ -5062,3 +5062,24 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 #app #agentReview #haniOfficeLive .hani-building-roster>li{flex:0 0 132px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;background:#fff;color:#3a2a1f;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 #app #agentReview #haniOfficeLive .hani-building-roster>li span{font-size:12px;line-height:1.35;padding:6px 8px;border-radius:10px 10px 10px 2px;background:#f6efe2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #app #agentReview #haniOfficeLive .hani-building-roster>li span:empty{display:none}
+/* 결산 게이지 (2.9.388) · 글 줄은 게이지가 있을 때만 숨김 */
+#app #ledger .ledger-jispi-card.has-gauge{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+#app #ledger .ledger-jispi-card.has-gauge>*:not(.ledger-gauge){grid-column:1}
+#app #ledger .ledger-jispi-card.has-gauge .ledger-breaker-line{flex-wrap:wrap;row-gap:6px}
+#app #ledger .ledger-jispi-card.has-gauge .ledger-jispi-meta{display:none}
+#app #ledger .ledger-gauge{grid-column:2;grid-row:1 / span 4;display:flex;flex-direction:column;align-items:center;gap:4px}
+#app #ledger .ledger-gauge .hx-ring{width:84px;height:84px;--hx-ring-hole:rgba(255,255,255,.92)}
+#app #ledger .ledger-gauge .hx-ring b{font-size:18px;color:#2a2230}
+#app #ledger .ledger-gauge .hx-ring span{color:#5d5266}
+#app #ledger .ledger-gauge.is-lv1 .hx-ring{background:conic-gradient(#f0a63a calc(var(--hx-p)*1%),rgba(255,255,255,.18) 0)}
+#app #ledger .ledger-gauge.is-lv2 .hx-ring{background:conic-gradient(#e2564f calc(var(--hx-p)*1%),rgba(255,255,255,.18) 0)}
+#app #ledger .ledger-gauge.is-lv0 .hx-ring{background:conic-gradient(#2faa77 calc(var(--hx-p)*1%),rgba(255,255,255,.18) 0)}
+#app #ledger .ledger-gauge-sub{font-size:11.5px;font-weight:800;white-space:nowrap;color:rgba(255,255,255,.88)}
+#app #ledger .ledger-gauge-talk{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+#app #ledger .ledger-gauge-talk[hidden]{display:none}
+#app #ledger .ledger-gauge-talk .hx-pb,#app #ledger .ledger-gauge-talk .hx-pb .pb-portrait{width:64px;flex:0 0 64px}
+#app #ledger .ledger-gauge-talk .hx-bubble{white-space:normal;font-size:14px;padding:8px 12px}
+#app #ledger #ledgerSupportKpis{display:flex;flex-wrap:wrap;gap:6px}
+#app #ledger #ledgerSupportKpis>div{display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:999px;min-height:0}
+#app #ledger #ledgerSupportKpis>div span{font-size:11.5px;opacity:.75}
+#app #ledger #ledgerSupportKpis>div b{font-size:13px}

@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.388",
+      "date": "2026-12-14",
+      "status": "released",
+      "title": "결산 게이지 · 지은 한마디",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.388 결산 게이지 · 지은 한마디"
+      }
+    },
+    {
       "id": "v2.9.387",
       "date": "2026-12-14",
       "status": "released",
