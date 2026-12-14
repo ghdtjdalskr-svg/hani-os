@@ -3921,6 +3921,28 @@ function resetLedgerItemForm(){
   $("ledgerItemSave").textContent="수정 저장";
 }
 function openLedgerItemEditor(id){const rec=ledgerFind(),item=rec?.items?.find(x=>x.id===id);if(!item||ledgerEditMonth!==rec.month)return;$("ledgerItemEditId").value=item.id;$("ledgerItemDate").value=item.date||"";$("ledgerItemContent").value=item.content||"";$("ledgerItemPayment").value=item.payment||"";$("ledgerItemCategory").value=item.category||"fixed";$("ledgerItemSubcategory").value=item.subcategory||"";$("ledgerItemDetail").value=item.detail||"";$("ledgerItemAmount").value=n(item.amount);$("ledgerItemReimbursement").value=n(item.reimbursement);$("ledgerItemNote").value=item.note||"";openModal("ledgerItemModal")}
+// 결산 유동비 세부 + 전월 대비 (2.9.383) · 읽기만
+function ledgerPrevMonthKey(month){const m=String(month||"").match(/^(\d{4})-(\d{2})$/);if(!m)return "";const d=new Date(Number(m[1]),Number(m[2])-2,1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`}
+function ledgerDeltaChip(now,before){if(before===null)return '<span class="ledger-delta is-new">첫 결산</span>';const d=n(now)-n(before);if(Math.abs(d)<10000)return '<span class="ledger-delta is-flat">− 같아요</span>';const rate=n(before)>0?` · ${d>0?"+":"−"}${Math.abs(d/n(before)*100).toFixed(0)}%`:"";return `<span class="ledger-delta ${d>0?"is-up":"is-down"}">${d>0?"▲":"▼"} ${esc(won(Math.abs(d)))}${rate}</span>`}
+function ledgerFlowSubs(items){const map=new Map();(items||[]).filter(x=>x.category==="variable").forEach(x=>{const k=String(x.subcategory||"").trim()||"기타";map.set(k,(map.get(k)||0)+n(x.amount))});return map}
+const LEDGER_FLOW_ICONS=[[/카페|커피|간식|디저트/,"☕"],[/식|밥|외식|배달|장보기/,"🍚"],[/교통|택시|주유|차량|주차/,"🚕"],[/쇼핑|의류|옷|생활/,"🛍️"],[/여가|문화|취미|영화|여행|게임/,"🎬"],[/의료|병원|약|건강/,"💊"],[/통신|구독/,"📱"],[/선물|경조/,"🎁"],[/술|모임|회식/,"🍻"]];
+function ledgerFlowIcon(name){return (LEDGER_FLOW_ICONS.find(([re])=>re.test(name))||[0,"🧾"])[1]}
+function ledgerFlowParticle(word){const c=String(word||"").charCodeAt(String(word||"").length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?"이":"가"}
+function renderLedgerFlow(rec,calc,month){
+  const items=rec?.items||[],prevKey=ledgerPrevMonthKey(month),prevRec=ledgerFind(prevKey),prev=prevRec&&(prevRec.items||[]).length?ledgerCalc(prevRec):null;
+  $("ledgerCategoryKpis").innerHTML=[["고정비",calc.fixed,"fixed"],["유동비",calc.variable,"variable"],["특별지출",calc.special,"special"],["금융·자산",calc.finance,"finance"]].map(([label,value,category])=>`<div class="money-kpi ${category}"><div class="label">${label}</div><div class="big">${esc(won(value))}</div><div class="meta">${items.length?ledgerDeltaChip(value,prev?prev[category]:null):"기록 없음"}</div></div>`).join("");
+  const kpis=$("ledgerCategoryKpis");let slot=$("ledgerFlowDetail");
+  if(!slot&&kpis){slot=document.createElement("div");slot.id="ledgerFlowDetail";slot.className="card full ledger-flow";kpis.insertAdjacentElement("afterend",slot)}
+  if(!slot)return;
+  const subs=ledgerFlowSubs(items),prevSubs=prev?ledgerFlowSubs(prevRec.items):null,rows=[...subs].sort((a,b)=>b[1]-a[1]);
+  let html="";
+  if(rows.length){
+    const top=rows.slice(0,5),rest=rows.slice(5),max=top[0][1]||1,real=ledgerDetailSubcategories(items,"variable"),grow=prevSubs?rows.map(([k,v])=>[k,v-(prevSubs.get(k)||0)]).sort((a,b)=>b[1]-a[1])[0]:null;
+    html=`<div class="sh"><h3>🔎 유동비 속 보기</h3><span class="pill finance">${prev?esc(ledgerMonthLabel(prevKey).replace(/^\d{4}년 /,""))+"보다":"소분류 TOP "+top.length}</span></div>`+top.map(([k,v])=>`<button type="button" class="ledger-flow-row" data-ledger-flow="${esc(k)}"${real.includes(k)?"":" disabled"}><span class="ledger-flow-label"><b>${ledgerFlowIcon(k)} ${esc(k)}</b><span><b>${esc(won(v))}</b> ${prevSubs?ledgerDeltaChip(v,prevSubs.get(k)||0):""}</span></span><span class="ledger-flow-bar"><i style="width:${Math.max(4,Math.round(v/max*100))}%"></i></span></button>`).join("")+(rest.length?`<p class="sub">그 밖 ${rest.length}개 · ${esc(won(rest.reduce((a,x)=>a+x[1],0)))}</p>`:"")+(grow&&grow[1]>=10000?`<div class="ledger-flow-insight"><span>${ledgerFlowIcon(grow[0])}</span><b>${esc(grow[0])}${ledgerFlowParticle(grow[0])} 제일 많이 늘었어요 · ▲ ${esc(won(grow[1]))}</b></div>`:"");
+  }
+  slot.hidden=!html;if(slot.dataset.html!==html){slot.dataset.html=html;slot.innerHTML=html}
+  slot.querySelectorAll("[data-ledger-flow]").forEach(b=>b.onclick=()=>{ledgerDetailView.category="variable";ledgerDetailView.subcategory=b.dataset.ledgerFlow;renderLedger();document.querySelector(".ledger-detail-card")?.scrollIntoView({behavior:"smooth",block:"start"})});
+}
 function renderLedger(){
   renderLedgerPractical();
   if(!$("ledgerMonth"))return;
@@ -3930,7 +3952,7 @@ function renderLedger(){
   $("ledgerKpis").innerHTML=jispiCard("JISPI-T · 실질 지출 지수",calc.jispiT,calc.targetT,"jispi-t")+jispiCard("JISPI-C · 핵심 소비 지수",calc.jispiC,calc.targetC,"jispi-c");
   if($("ledgerJieunComment"))$("ledgerJieunComment").textContent=rec?.jieunComment||"이번 달 코멘트가 아직 없어요.";if($("ledgerJieunInput"))$("ledgerJieunInput").value=rec?.jieunComment||"";if($("ledgerJieunCount"))$("ledgerJieunCount").textContent=`${(rec?.jieunComment||"").length} / 80`;if($("ledgerJieunEditor"))$("ledgerJieunEditor").hidden=true;
   $("ledgerSupportKpis").innerHTML=[["총지출",won(calc.total)],["거래건수",items.length+"건"],["결산기간",`${period.periodStart||"-"} ~ ${period.periodEnd||"-"}`]].map(([label,value])=>`<div><span>${label}</span><b>${esc(value)}</b></div>`).join("");
-  $("ledgerCategoryKpis").innerHTML=[["고정비",calc.fixed,"fixed"],["유동비",calc.variable,"variable"],["특별지출",calc.special,"special"],["금융·자산",calc.finance,"finance"]].map(([label,value,category])=>`<div class="money-kpi ${category}"><div class="label">${label}</div><div class="big">${esc(won(value))}</div><div class="meta">총지출 대비 ${calc.total?(value/calc.total*100).toFixed(1):"0.0"}%</div></div>`).join("");
+  renderLedgerFlow(rec,calc,month);
   const subcategories=ledgerDetailSubcategories(items,ledgerDetailView.category);
   if(ledgerDetailView.subcategory!=="all"&&!subcategories.includes(ledgerDetailView.subcategory))ledgerDetailView.subcategory="all";
   $("ledgerDetailSort").value=ledgerDetailView.sort;$("ledgerDetailCategory").value=ledgerDetailView.category;$("ledgerDetailSubcategory").innerHTML='<option value="all">전체 소분류</option>'+subcategories.map(value=>`<option value="${esc(value)}">${esc(value)}</option>`).join("");$("ledgerDetailSubcategory").value=ledgerDetailView.subcategory;
@@ -8810,7 +8832,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.382";
+const HANI_DISPLAY_VERSION="2.9.383";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];

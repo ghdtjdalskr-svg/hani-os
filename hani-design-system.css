@@ -4983,3 +4983,15 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 #app #investment .invest-review .invest-review-head{flex:0 1 120px;min-width:110px}
 #investment #investmentLiveMarket.invest-up{color:var(--invest-up)!important}
 #investment #investmentLiveMarket.invest-down{color:var(--invest-down)!important}
+/* 결산 유동비 세부 + 전월 대비 (2.9.383) */
+#app #ledger .ledger-delta{font-weight:800;white-space:nowrap}
+#app #ledger .ledger-delta.is-up{color:#d9534f}
+#app #ledger .ledger-delta.is-down{color:#2b7bd6}
+#app #ledger .ledger-delta.is-flat,#app #ledger .ledger-delta.is-new{opacity:.7}
+#app #ledger .ledger-flow{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+#app #ledger .ledger-flow-row{display:flex;flex-direction:column;gap:5px;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#app #ledger .ledger-flow-row:disabled{cursor:default}
+#app #ledger .ledger-flow-label{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+#app #ledger .ledger-flow-bar{display:block;height:10px;border-radius:99px;background:rgba(120,100,80,.15);overflow:hidden}
+#app #ledger .ledger-flow-bar i{display:block;height:100%;border-radius:99px;background:#2faa77}
+#app #ledger .ledger-flow-insight{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:rgba(217,83,79,.1);font-size:14px}
