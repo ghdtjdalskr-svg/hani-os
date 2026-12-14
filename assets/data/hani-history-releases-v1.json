@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.391",
+      "date": "2026-12-14",
+      "status": "released",
+      "title": "결산 넓은 화면 꼬임 정리",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.391 결산 넓은 화면 꼬임 정리"
+      }
+    },
+    {
       "id": "v2.9.390",
       "date": "2026-12-14",
       "status": "released",

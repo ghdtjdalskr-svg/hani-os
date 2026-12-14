@@ -5139,3 +5139,6 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 #app #dev #haniDevelopmentHistory .hani-history-row[data-history-status="released"] .hani-history-marker{background:#2faa77}
 #app #dev #haniDevelopmentHistory .hani-history-row[data-history-status="preview"] .hani-history-marker{background:#f0a63a}
 #app #dev #haniDevelopmentHistory .hani-history-row[data-history-status="process"] .hani-history-marker{background:#7445a6}
+/* 넓은 화면 꼬임 정리 (2.9.391) */
+#app #ledger .ledger-jispi-card.has-gauge{container-type:inline-size}
+#app #ledger .ledger-jispi-card.has-gauge .ledger-breaker-line strong{min-width:0;white-space:nowrap;font-size:clamp(20px,calc((100cqw - 150px) / 6),30px)}
