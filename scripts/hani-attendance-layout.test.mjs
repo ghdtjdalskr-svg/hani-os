@@ -6,6 +6,20 @@ import { fileURLToPath } from "node:url";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
+// #home holds nested <section> cards (Today 2.9.376), so find its real end by counting depth.
+function matchSection(html, openTag) {
+  const start = html.indexOf(openTag);
+  if (start < 0) return null;
+  const re = /<section[\s>]|<\/section>/g;
+  re.lastIndex = start;
+  let depth = 0, m;
+  while ((m = re.exec(html))) {
+    depth += m[0][1] === '/' ? -1 : 1;
+    if (depth === 0) return [html.slice(start, m.index + m[0].length)];
+  }
+  return null;
+}
+
 function readRepoFile(relPath) {
   return fs.readFileSync(path.join(rootDir, relPath), "utf8");
 }
@@ -19,7 +33,7 @@ test("#attendanceBoard mounts before #homeActions and stylesheet loads after han
   const attCssIdx = indexHtml.indexOf("./hani-attendance-board.css");
   assert.ok(dsCssIdx >= 0 && attCssIdx > dsCssIdx, "hani-attendance-board.css must load after hani-design-system.css");
 
-  const homeSectionMatch = indexHtml.match(/<section id="home"[\s\S]*?<\/section>/);
+  const homeSectionMatch = matchSection(indexHtml, '<section id="home"');
   assert.ok(homeSectionMatch && homeSectionMatch[0].includes('id="homeActions"'), "#homeActions must live inside #home");
 
   assert.match(boardJs, /homeActions\.parentNode\.insertBefore\(section,\s*homeActions\)/);
