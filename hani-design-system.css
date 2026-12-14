@@ -4971,3 +4971,10 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 .home-week-close{min-height:48px;border:0;border-radius:16px;background:#2E2723;color:#FFF7EE;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
 /* 오늘 볼 것 숨김 (2.9.379) */
 #app #home>.home-today-title.phone-only{display:none!important}
+/* 한 번 기록, 여러 곳에 (2.9.380) */
+#app .xlink{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#app .xlink[hidden]{display:none}
+#app .xlink-chip{display:flex;flex-direction:column;gap:2px;min-width:140px;flex:1 1 140px;padding:10px 12px;border-radius:14px;border:1px solid var(--border-subtle);background:var(--surface-raised);color:var(--text-primary)}
+#app .xlink-chip small{font-size:11px;font-weight:800;color:var(--text-secondary)}
+#app .xlink-chip b{font-size:19px;font-weight:900;line-height:1.2}
+#app .xlink-chip span{font-size:12px;color:var(--text-secondary)}

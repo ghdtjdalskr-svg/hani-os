@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.380",
+      "date": "2026-12-14",
+      "status": "released",
+      "title": "한 번 기록, 여러 곳에",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.380 한 번 기록, 여러 곳에"
+      }
+    },
+    {
       "id": "v2.9.379",
       "date": "2026-12-14",
       "status": "released",
