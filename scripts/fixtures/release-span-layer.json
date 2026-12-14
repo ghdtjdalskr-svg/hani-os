@@ -3,7 +3,7 @@
  "layer": "release-span",
  "pins": "3505822d25ea6542a040a9f95ffd55b062876ec2",
  "base": "cb393fb03f5110e7c51e6f318c888719ed6a0b15",
- "release": "88897e808b877c5faa01f905b82e466fce1ba445",
+ "release": "c2710a74b50930287bfd2ca667331b2a5cbdaefc",
  "files": {
   ".github/workflows/hani-dev-center-gate.yml": {
    "afterSha256": "e030af3ca69992ccda22aa15384c2e6c7cefb42df217e836cb03e910f1e4d261",
@@ -22,7 +22,7 @@
    "beforeSha256": "bf20bb9b1f50a6df87dea7ec0276b1c1d5d81e22d25bffd8f002fc3b9645a60c"
   },
   "assets/data/hani-history-releases-v1.json": {
-   "afterSha256": "33be84d6c82a8ea6ce9f7d96f90684041eb6b441eaab9592e2fe6d1322ccaf68",
+   "afterSha256": "daef360f62df53aa7e397128e3630686249794ddb4d154cfae8dc1019c3a641a",
    "beforeSha256": "c717f5b6f185f498ac6087613fe9639e3f40ab12ac2f7090cfb74bb20d772853"
   },
   "assets/data/newsroom-4cut/issues.json": {
@@ -266,7 +266,7 @@
    "beforeSha256": "93790e91766e2395c718bf25c82211e35c866205104cd98053d99b812caa5741"
   },
   "hani-design-system.css": {
-   "afterSha256": "f9a51394208cb6dfdeb98f59fcf7cd8e7f415caeefb9e79be52d1a6377b79ce6",
+   "afterSha256": "2e18beb72180178e664b604a19b9da6fa8d3f0d09fae9de28ad84163bf83a0d4",
    "beforeSha256": "41d37e4605ec99c9b811603a577f08a34ee296e80ebcd5235b2a80f403e4d0ef"
   },
   "hani-development-history-v1.js": {
@@ -278,7 +278,7 @@
    "beforeSha256": "69c36af964e17ed3b1ddcd7351772b9cce5e47e0b66fae964b45ebcc47e792a8"
   },
   "hani-main.js": {
-   "afterSha256": "7fab802c8c69e10ae053a21882dfb0f0ce5e13470c7662362dcec5dce0f824c2",
+   "afterSha256": "41761191a92dc803f70b7aed0c84a9468848e62c72c9592531c6953e7a937830",
    "beforeSha256": "9d4db7e6023199d8bd8859a3b17d3dba6fca9c952f5c4fb50ed029706f29f853"
   },
   "hani-newsroom-4cut.js": {
@@ -322,7 +322,7 @@
    "beforeSha256": "046e69878aabc6f8e02c714fb748622166a64674ed1755d73f84c65b0f74f715"
   },
   "index.html": {
-   "afterSha256": "512e8ae6c0463c6a224fb6acf064d57269b88b0de8cbd2e03107dd844318ddc4",
+   "afterSha256": "b1080e18b8fc660454f5578f1fd01f1a6f504eccac3b9d6c4bd964d31eafbd3a",
    "beforeSha256": "8a4c2a3483f5f1c9ff2eb48f822867cffbf6fb740523bc386ba4a5b8410fa0e3"
   },
   "scripts/check-organization-hub.mjs": {
