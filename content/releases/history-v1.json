@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.383",
+      "date": "2026-12-14",
+      "status": "released",
+      "title": "결산 유동비 세부 + 전월 대비",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.383 결산 유동비 세부 + 전월 대비"
+      }
+    },
+    {
       "id": "v2.9.382",
       "date": "2026-12-14",
       "status": "released",
