@@ -20,8 +20,9 @@
     }).sort((a, b) => b.publishDate.localeCompare(a.publishDate) || b.number - a.number);
   }
   // The catalog stores an id, not a path: release closure resolves JSON paths relative to the JSON file.
+  // Issues 1-5 live in assets/; new issues are published from content/newsroom-4cut/ without an app release.
   function imageFile(issue) {
-    return `assets/newsroom-4cut/${issue.image}.webp`;
+    return `${issue.fromContent ? 'content' : 'assets'}/newsroom-4cut/${issue.image}.webp`;
   }
   function sourceUrl(value) {
     try { const u = new URL(value); return /^https?:$/.test(u.protocol) ? u.href : ''; }
@@ -142,9 +143,19 @@
     slot = document.querySelector('#newsroom .newsroom-4cut');
     if (!slot) return;
     if (issues === null) {
-      if (!pending) pending = fetch('assets/data/newsroom-4cut/issues.json', {credentials: 'omit'})
-        .then(r => { if (!r.ok) throw new Error('catalog'); return r.json(); })
-        .then(data => { issues = Array.isArray(data?.issues) ? data.issues : []; })
+      const read = (url, init) => fetch(url, init).then(r => { if (!r.ok) throw new Error('catalog'); return r.json(); });
+      const list = data => Array.isArray(data?.issues) ? data.issues : [];
+      if (!pending) pending = Promise.allSettled([
+        read('assets/data/newsroom-4cut/issues.json', {credentials: 'omit'}),
+        read('content/newsroom-4cut/issues.json', {credentials: 'omit', cache: 'no-store'})
+      ]).then(([base, extra]) => {
+        if (base.status !== 'fulfilled' && extra.status !== 'fulfilled') throw new Error('catalog');
+        const known = base.status === 'fulfilled' ? list(base.value) : [];
+        // content/ only adds new issue numbers; a missing content catalog never hides issues 1-5.
+        const numbers = new Set(known.map(issue => issue?.number));
+        const added = extra.status === 'fulfilled' ? list(extra.value).filter(issue => issue && !numbers.has(issue.number)).map(issue => ({...issue, fromContent: true})) : [];
+        issues = known.concat(added);
+      })
         .catch(() => { /* Stay hidden; retry on the next newsroom visit. */ })
         .finally(() => { pending = null; });
       await pending;
