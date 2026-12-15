@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.401",
+      "date": "2026-12-15",
+      "status": "released",
+      "title": "올해 레벨 카드",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.401 올해 레벨 카드"
+      }
+    },
+    {
       "id": "v2.9.400",
       "date": "2026-12-15",
       "status": "released",
