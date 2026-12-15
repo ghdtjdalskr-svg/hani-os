@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.396",
+      "date": "2026-12-15",
+      "status": "released",
+      "title": "연도 보기",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.396 연도 보기"
+      }
+    },
+    {
       "id": "v2.9.395",
       "date": "2026-12-15",
       "status": "released",

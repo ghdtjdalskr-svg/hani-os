@@ -4149,9 +4149,25 @@ const BODY_METRICS={
   bmi:{label:"BMI",unit:"",decimals:2},
   fatMass:{label:"체지방량",unit:"kg",decimals:2}
 };
+// 연도 보기 (2.9.396) — 화면에서만 고르는 연도예요. 저장하지 않아요(새로고침하면 올해로).
+let haniViewYear=null;
+function haniYear(){return haniViewYear||today().slice(0,4)}
+function haniYearPast(){return !!haniViewYear&&haniViewYear!==today().slice(0,4)}
+function haniYearWord(){return haniYearPast()?`${haniViewYear}년`:"올해"}
+function haniYearAsOf(){return haniYearPast()?`${haniViewYear}-12-31`:today()}
+function haniYearsWithData(){const now=today().slice(0,4),ys=new Set([now]),add=v=>{const y=String(v||"").slice(0,4);if(/^20\d\d$/.test(y)&&y<=now)ys.add(y)};(state.exercise||[]).forEach(r=>add(r?.date));(state.body||[]).forEach(r=>add(r?.date));(state.books||[]).forEach(b=>add(b?.completedDate||b?.readDate));(state.movies||[]).forEach(m=>add(m?.watchedDate));return [...ys].sort().slice(-3)}
+const HANI_YEAR_VIEWS=["diet","exercise","milestones"];
+function haniYearViewIds(){const ids=[...HANI_YEAR_VIEWS];for(const id of ["readingActivityTrend","movieActivityTrend"]){const v=$(id)?.closest("section.view");if(v&&v.id&&!ids.includes(v.id))ids.push(v.id)}return ids}
+function haniYearPick(e){const b=e.target.closest("[data-hani-year]");if(!b)return;const y=b.dataset.haniYear;haniViewYear=y===today().slice(0,4)?null:y;renderAll()}
+function haniYearSlotBind(slot){slot.onclick=haniYearPick}
+function renderHaniYearSwitch(){
+  const ys=haniYearsWithData(),show=ys.length>1;if(!show&&haniViewYear)haniViewYear=null;
+  const cur=haniYear(),html=show?`<span class="hani-year-label">📅 ${haniYearPast()?esc(cur)+"년 기록 보는 중":"연도"}</span>`+ys.map(y=>`<button type="button" class="hani-year-chip${y===cur?" is-on":""}" data-hani-year="${esc(y)}" aria-pressed="${y===cur}">${esc(y)}</button>`).join(""):"";
+  for(const id of haniYearViewIds()){const view=$(id);if(!view)continue;let slot=view.querySelector(":scope>.hani-year-switch");if(!slot){if(!show)continue;slot=document.createElement("div");slot.className="hani-year-switch";slot.setAttribute("role","group");slot.setAttribute("aria-label","연도 보기");view.prepend(slot)}haniYearSlotBind(slot);slot.hidden=!show;slot.classList.toggle("is-past",haniYearPast());if(slot.dataset.html!==html){slot.innerHTML=html;slot.dataset.html=html}}
+}
 function lifePeriodKey(mode){
   const now=today(),year=now.slice(0,4),month=now.slice(0,7);
-  return mode==="month"?month:mode==="year"?year:"";
+  return mode==="month"?month:mode==="year"?(globalThis.haniYear?.()||year):"";
 }
 function lifePeriodRows(allRows,mode){
   const rows=[...(allRows||[])].sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")));
@@ -4162,13 +4178,13 @@ function lifePeriodRows(allRows,mode){
 function lifePeriodLabel(mode){
   const now=today(),year=now.slice(0,4),month=Number(now.slice(5,7));
   if(mode==="month")return `${year}년 ${month}월`;
-  if(mode==="year")return `${year}년`;
+  if(mode==="year")return `${globalThis.haniYear?.()||year}년`;
   return "전체 기간";
 }
 function lifePeriodBasis(mode){
   const now=today(),year=now.slice(0,4),month=now.slice(5,7);
   if(mode==="month")return `기준 · ${year}.${month}.01 ~ ${year}.${month} 말일`;
-  if(mode==="year")return `기준 · ${year}.01.01 ~ ${year}.12.31`;
+  if(mode==="year"){const y=globalThis.haniYear?.()||year;return `기준 · ${y}.01.01 ~ ${y}.12.31`}
   return "기준 · 저장된 전체 기록";
 }
 function bodyPeriodRows(allRows){return lifePeriodRows(allRows,state.ui.bodyPeriod||"year")}
@@ -4373,7 +4389,7 @@ $("editWeightGoals").onclick=()=>{$("heightCm").value=state.profile.heightCm;$("
 $("saveWeightGoals").onclick=saveEntry($("saveWeightGoals"),()=>{const h=n($("heightCm").value),a=n($("weightGoal1").value),b=n($("weightGoal2").value);if(h<=0||a<=0||b<=0)return alert("키와 목표 체중을 입력하세요.");state.profile.heightCm=h;state.goals.weight1=a;state.goals.weight2=b;state.body=state.body.map(r=>normalizeBodyRecord(r,h));closeModal("weightGoalModal");commit("신체 설정을 수정했습니다.")});
 
 function renderExercise(){
-  if($('exerciseStepJourney'))$('exerciseStepJourney').innerHTML=stepJourneyMarkup(stepJourney((state.exercise||[]).filter(r=>String(r.date||'').startsWith(today().slice(0,4)))));
+  if($('exerciseStepJourney'))$('exerciseStepJourney').innerHTML=stepJourneyMarkup(stepJourney((state.exercise||[]).filter(r=>String(r.date||'').startsWith(globalThis.haniYear?.()||today().slice(0,4)))));
   if($('exerciseStepCalendar'))$('exerciseStepCalendar').innerHTML=stepCalendarMarkup(stepCalendarData(state.exercise,state.ui.exercisePeriod||'year'));
   if(!exerciseChanged.size)loadExerciseDate();
   const allRows=[...(state.exercise||[])].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))),period=state.ui.exercisePeriod||'year',rows=exercisePeriodRows(allRows),totalSteps=rows.reduce((s,r)=>s+n(r.steps),0),totalDistance=rows.reduce((s,r)=>s+n(r.distance),0),strengthDays=rows.filter(r=>r.strength).length,stepDays=rows.filter(r=>n(r.steps)>0),avgSteps=stepDays.length?Math.round(totalSteps/stepDays.length):0;
@@ -4391,7 +4407,7 @@ function stepJourney(yearRows){
   return {km,kmText:show(km),missing,reached,next:next?next[0]:null,line};
 }
 function stepJourneyMarkup(j){
-  return `<div class="step-journey-head"><img src="./assets/profiles/thumb/hani-profile-naeun-256.webp" alt="" width="44" height="44" loading="lazy"><div><h4>나은의 걸음 여행 · 올해 ${j.kmText}km</h4><p>${esc(j.line)}</p></div></div><ol class="step-journey-stops">${STEP_JOURNEY_STOPS.map(([name,d],i)=>`<li class="${i<j.reached?'is-reached':''}">${i<j.reached?'✅ ':''}${name}<small>약 ${d}km</small></li>`).join('')}</ol><details class="ds-info-fold"><summary>ⓘ 거리 계산 기준</summary><p class="step-journey-basis">서울에서 각 도시까지 시청 간 직선거리예요. 걸은 거리(km)를 적은 날만 더해요.${j.missing?` 걸음 수만 있는 ${j.missing}일은 빠졌어요.`:''}</p></details>`;
+  return `<div class="step-journey-head"><img src="./assets/profiles/thumb/hani-profile-naeun-256.webp" alt="" width="44" height="44" loading="lazy"><div><h4>나은의 걸음 여행 · ${globalThis.haniYearWord?.()||"올해"} ${j.kmText}km</h4><p>${esc(j.line)}</p></div></div><ol class="step-journey-stops">${STEP_JOURNEY_STOPS.map(([name,d],i)=>`<li class="${i<j.reached?'is-reached':''}">${i<j.reached?'✅ ':''}${name}<small>약 ${d}km</small></li>`).join('')}</ol><details class="ds-info-fold"><summary>ⓘ 거리 계산 기준</summary><p class="step-journey-basis">서울에서 각 도시까지 시청 간 직선거리예요. 걸은 거리(km)를 적은 날만 더해요.${j.missing?` 걸음 수만 있는 ${j.missing}일은 빠졌어요.`:''}</p></details>`;
 }
 function drawExercise(){
   const rows=exercisePeriodRows(state.exercise||[]);
@@ -4697,7 +4713,7 @@ function updateBookFormState(){const read=$("bookStatus").value==="read";$("book
 function resetBookForm(){["bookEditId","bookTitle","bookAuthor","bookReview"].forEach(id=>$(id).value="");$("bookStatus").value="wish";$("bookTopic").value="교양";$("bookRating").value="";$("bookDate").value="";$("bookCover").value="";$("saveBook").textContent="책 저장";updateBookFormState()}
 function renderReadingGoals(read){
   const now=new Date(),year=String(now.getFullYear()),month=`${year}-${String(now.getMonth()+1).padStart(2,"0")}`;
-  const annual=read.filter(b=>completedInYearByToday(b.completedDate,year)).length,
+  const annual=read.filter(b=>completedInYearByToday(b.completedDate,globalThis.haniYear?.()||year)).length,
     monthly=read.filter(b=>completedInMonthByToday(b.completedDate,month)).length;
   const monthName=`${Number(month.slice(5,7))}월`;
   if($("readingMonthlyGoalLabel"))$("readingMonthlyGoalLabel").textContent=`${year}년 ${monthName} 목표`;
@@ -4764,7 +4780,7 @@ function activityTrendHtml(kind,asOf=today(),report=false){
   const goalHtml=target===null?'<span class="pill activity-no-goal">목표 없음</span>':'<svg class="activity-goal-ring" viewBox="0 0 44 44" role="img" aria-label="연간 목표 '+esc(target)+unit+' 중 '+model.annual+unit+' · '+format(rate)+'%"><circle class="activity-ring-track" cx="22" cy="22" r="18"/><circle class="activity-ring-fill" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="'+Math.min(100,rate)+' 100"/></svg><div><b>'+model.annual+' / '+esc(target)+unit+'</b><small>연간 목표 · '+format(rate)+'%</small></div>';
   return '<div class="sh activity-trend-head"><h3>'+label+' 사용 추이</h3><span class="pill">'+esc(model.enough?model.status:'판정 보류')+'</span></div><div class="activity-trend-visual"><figure class="activity-chart-figure"><figcaption>최근 6개월 · '+(reading?'완독':'시청')+' 기록 <span>* 이번 달</span></figcaption>'+activityTrendChart(model,unit)+'<div class="activity-chart-legend"><span class="initial">초기 3개월 '+(model.initial.length?format(model.baseline):'—')+unit+'/월</span><span class="recent">최근 3개월 '+format(model.latest)+unit+'/월</span></div></figure><div class="activity-year"><small>'+esc(asOf.slice(0,4))+'년 '+(reading?'완독':'시청')+'</small><strong>'+model.annual+'<span>'+unit+'</span></strong><div class="activity-goal">'+goalHtml+'</div><small>'+(model.projection===null?'연말 예상 보류':'이 속도면 연말 약 '+model.projection+unit)+'</small></div></div><div class="activity-trend-footer"><p class="activity-reaction"><img src="./assets/profiles/hani-profile-minji.webp" width="32" height="32" alt="민지"><span><b>민지</b> '+esc(reaction)+'</span></p><a class="btn sm" href="#goalRegistryPanel" data-activity-goal>목표 다시 잡기</a></div><details class="activity-trend-info"><summary aria-label="'+label+' 사용 추이 계산과 기록 안내">ⓘ <span>기록 안내</span></summary><div><p>로컬 기록 참고 · '+esc(model.asOf)+' 기준. 빈 달은 저장된 기록이 없다는 뜻이며 실제 활동 0을 뜻하지 않아요. 기록만으로 실제로 '+(reading?'안 읽으신':'안 보신')+' 건지는 알 수 없어요.</p><p>최초 관측월 '+esc(model.first||'없음')+'은 일부 기간일 수 있어 초기 평균에서 제외해요. 초기·최근 창이 겹치거나 초기 합계 3건 미만이면 판정을 보류해요. 최근 평균은 이번 달을 제외한 완결 3개월 기준이에요.</p><p>초기: '+esc(model.initial.join(' · ')||'기록 없음')+' ('+model.initialCounts.join(' · ')+') · 최근: '+esc(model.recent.join(' · '))+' ('+model.recentCounts.join(' · ')+').'+(model.undated?' 날짜 미확인 '+model.undated+'건은 완독·시청 수와 예상에서 제외했어요 (등록일 확인 '+model.registered+'건).':'')+'</p><p>'+(target===null?'목표 비교 보류 · 목표 미설정/이력 또는 원본 검증 확인 필요':'연간 목표 '+esc(target)+unit+' · 현재 유효한 목표 원장 기준')+'</p>'+(report?'<p>현재 원장에서 즉석 계산한 참고 카드 · 저장된 보고서 내용과 별도예요.</p>':'')+'</div></details>';
 }
-function renderActivityTrend(id,kind,asOf=today()){
+function renderActivityTrend(id,kind,asOf=globalThis.haniYearAsOf?.()||today()){
   const slot=$(id);if(!slot)return;slot.innerHTML=activityTrendHtml(kind,asOf,id==='monthlyReadingActivityTrend');
   slot.querySelector('[data-activity-goal]').onclick=event=>{event.preventDefault();showView('settings');renderGoalRegistry();$('goalRegistryPanel')?.scrollIntoView({behavior:'smooth',block:'start'})};
 }
@@ -4808,7 +4824,7 @@ function renderReading(){
   renderActivityTrend("readingActivityTrend","reading");
   renderChibiNote("readingChibiNote",$("wishBooks"),"yoonseul-bookmark","윤슬 · 첫 책 한 권부터 적어 볼까요?",state.books.length===0);
   const sort=state.ui.readingSort||'recent',min=Math.max(0,Math.min(5,n(state.ui.readingMinRating))),search=state.ui.readingSearch||'',allWish=state.books.filter(b=>b.status!=='read'),allRead=state.books.filter(b=>b.status==='read'),wish=sortRatedItems(allWish,'recent','completedDate'),read=sortRatedItems(filterMinimumRating(filterText(allRead,search,['title','author','topic','review']),min),sort,'completedDate'),completedRead=allRead.filter(b=>completedByToday(b.completedDate)),ratings=completedRead.map(b=>ratingValue(b.rating)).filter(v=>v!==null),avg=ratings.length?ratings.reduce((a,b)=>a+b,0)/ratings.length:0,five=ratings.filter(v=>v===5).length,currentYear=today().slice(0,4),month=today().slice(0,7);
-  $('bookCount').textContent=state.books.length+'권';$('wishBookCount').textContent=wish.length+'권';$('readBookCount').textContent=read.length+'권';$('bookStats').innerHTML=[['전체 기록',state.books.length+'권'],['올해 완독',completedRead.filter(b=>completedInYearByToday(b.completedDate,currentYear)).length+'권'],['이번 달 완독',completedRead.filter(b=>completedInMonthByToday(b.completedDate,month)).length+'권'],['평균 평점',avg?`${avg.toFixed(1)}점 · 만점 ${five}권`:'-']].map(([l,v])=>`<div class="stat"><div class="label">${l}</div><div class="value">${v}</div></div>`).join('');
+  $('bookCount').textContent=state.books.length+'권';$('wishBookCount').textContent=wish.length+'권';$('readBookCount').textContent=read.length+'권';$('bookStats').innerHTML=[['전체 기록',state.books.length+'권'],[(globalThis.haniYearWord?.()||'올해')+' 완독',completedRead.filter(b=>completedInYearByToday(b.completedDate,globalThis.haniYear?.()||currentYear)).length+'권'],['이번 달 완독',completedRead.filter(b=>completedInMonthByToday(b.completedDate,month)).length+'권'],['평균 평점',avg?`${avg.toFixed(1)}점 · 만점 ${five}권`:'-']].map(([l,v])=>`<div class="stat"><div class="label">${l}</div><div class="value">${v}</div></div>`).join('');
   const thanksIds=bookThanksIds(state.books);
   const size=uiPageSize(12,4),readPage=uiPageSlice('readingRead',read,size),wishPage=uiPageSlice('readingWish',wish,size);$('wishBooks').innerHTML=wishPage.rows.map(bookCard).join('')||'<div class="empty">읽기 목록이 비어 있습니다.</div>';$('readBooks').innerHTML=readPage.rows.map(b=>bookCard(b,thanksIds.has(b.id))).join('')||'<div class="empty">조건에 맞는 서재 도서가 없습니다.</div>';uiMountPagination($('readBooks'),'readingRead',readPage,renderReading,'권');uiMountPagination($('wishBooks'),'readingWish',wishPage,renderReading,'권');
   $('bookSort').value=sort;$('bookMinRating').value=min||'';$('bookSearch').value=search;$('bookSort').onchange=()=>{state.ui.readingSort=$('bookSort').value;uiResetPage('readingRead');save();renderReading()};$('bookMinRating').oninput=()=>{state.ui.readingMinRating=Math.max(0,Math.min(5,n($('bookMinRating').value)));uiResetPage('readingRead');save();renderReading()};$('bookSearch').oninput=()=>{state.ui.readingSearch=$('bookSearch').value;uiResetPage('readingRead');renderReading()};updateBookFormState();renderReadingGoals(allRead);
@@ -6549,7 +6565,7 @@ function homeWeekModel(now=new Date()){
   return {cur:c,prev:p,mon:cur[0],label:`WEEKLY · ${mon.getMonth()+1}월 ${wk}주차`,range:`${md(cur[0])} ~ ${md(cur[6])}`,days:cur.map((d,k)=>({on:c.rec.has(d),name:"월화수목금토일"[k]})),recN:c.rec.size,quote,best,tiles};
 }
 function crossLinkModel(now=new Date()){
-  const wk=homeWeekModel(now),c=wk.cur,year=String(now.getFullYear()),norm=s=>String(s||"").toLowerCase().replace(/[\s·.,()\[\]_-]/g,"");
+  const wk=homeWeekModel(now),c=wk.cur,year=globalThis.haniYear?.()||String(now.getFullYear()),norm=s=>String(s||"").toLowerCase().replace(/[\s·.,()\[\]_-]/g,"");
   const months=new Map((state.ledgerMonths||[]).map(m=>[m.month,m]));
   const wishes=(state.wishlistItems||[]).filter(x=>x&&x.status==="purchased"&&norm(x.name).length>=2).sort((a,b)=>String(b.purchasedDate||b.updatedAt||"").localeCompare(String(a.purchasedDate||a.updatedAt||"")));
   const wish=[];for(const x of wishes){const mk=String(x.purchasedDate||x.updatedAt||"").slice(0,7),m=months.get(mk);if(!m)continue;const key=norm(x.name),hit=(m.items||[]).find(i=>{const t=norm(i.content);return t.length>=2&&(t.includes(key)||key.includes(t))});if(hit)wish.push({name:x.name,month:+mk.slice(5,7),amount:n(hit.amount),content:hit.content});if(wish.length>=3)break}
@@ -6570,7 +6586,7 @@ function renderCrossLinks(){
     exercise:m.weightDelta!==null?chip("체중",`${m.weightDelta>0?"+":m.weightDelta<0?"−":""}${Math.abs(m.weightDelta)}kg`,"지난주 마지막 기록 대비"):"",
     certificate:m.exam&&m.quizN?quiz:"",
     study:exam,
-    milestones:m.books||m.movies?chip("올해 읽은 책",`${m.books}권`,"서재")+chip("올해 본 작품",`${m.movies}편`,"시청 아카이브"):""
+    milestones:m.books||m.movies?chip((globalThis.haniYearWord?.()||"올해")+" 읽은 책",`${m.books}권`,"서재")+chip((globalThis.haniYearWord?.()||"올해")+" 본 작품",`${m.movies}편`,"시청 아카이브"):""
   };
   for(const [id,body] of Object.entries(html)){const view=$(id);if(!view)continue;let slot=view.querySelector(":scope>.xlink");if(!slot){slot=document.createElement("div");slot.className="xlink";slot.setAttribute("aria-label","다른 메뉴에서 이어진 기록");view.prepend(slot)}if(slot.dataset.html!==body){slot.innerHTML=body;slot.dataset.html=body}slot.hidden=!body}
 }
@@ -8879,7 +8895,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.395";
+const HANI_DISPLAY_VERSION="2.9.396";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
@@ -10125,7 +10141,7 @@ function renderMonthlyReport(){
 }
 
 
-function renderAll(){dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges();renderCrossLinks()}
+function renderAll(){try{globalThis.renderHaniYearSwitch?.()}catch(e){console.warn("yearSwitch",e)}dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges();renderCrossLinks()}
 function downloadJson(serialized,filename){const blob=new Blob([serialized],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function buildBackupPayload(value,exportedAt,mediaState=null){
   const payload={...value,meta:{...value.meta,lastBackupAt:exportedAt},version:VERSION,exportedAt,
