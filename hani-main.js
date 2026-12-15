@@ -2009,6 +2009,7 @@ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",
   activeNav?.closest(".group")?.classList.add("is-current");
   const m=pageMeta[id]||[id,"","home"];$("title").textContent=m[0];document.body.dataset.view=id;document.body.dataset.canvasGroup=m[2]||"home";const km={home:"대시보드",finance:"재무",health:"건강",growth:"성장",life:"생활",sports:"스포츠",game:"스포츠",work:"업무",team:"AI 팀"};if($("pageKicker"))$("pageKicker").textContent=km[m[2]]||String(id).toUpperCase();setBanner(m[2],id);
   updateFinishScope();
+  try{globalThis.renderTabDock?.(id)}catch(e){console.warn("tabDock",e)}
   history.replaceState(null,"",id==="home"?location.href.split("#")[0]:("#"+(organization?"organization/"+organization.tab+(organization.person?"/"+organization.person:""):settings?"settings/"+settings:committee?committeeView+(committeeRoute[1]==="monthly"?"/monthly":""):boardHash||id)));$("app").classList.remove("mobile-open");window.scrollTo({top:0,left:0,behavior:"auto"});
   if(organization?.person&&loginGateUnlocked)window.HaniOrganizationHub?.openPerson(organization.person);
   window.HaniAssetMarket?.sync();
@@ -4531,6 +4532,20 @@ function achieveMarkup(year){const A=achieveData.album,list=achieveData.list,got
 function achieveClick(ev){const b=ev.target?.closest?.("[data-ach]");if(!b)return;achievePick=achievePick===b.dataset.ach?"":b.dataset.ach;renderAchieve()}
 function achieveBind(slot){slot.onclick=achieveClick}
 function renderAchieve(){const host=document.querySelector("#milestones [data-ms-archive]");if(!host)return;let slot=$("achieveAlbum");const on=stepWorldOn();if(on&&achieveState==="idle")achieveLoad();if(!on||achieveState!=="ready"){if(slot)slot.hidden=true;return}if(!slot){slot=document.createElement("section");slot.id="achieveAlbum";slot.className="ach-album";slot.setAttribute("aria-label","올해 업적 도감");const motto=host.querySelector(".ms-motto");host.insertBefore(slot,motto?motto.nextSibling:host.firstChild);achieveBind(slot);slot.style.setProperty("--ach-sheet",'url("./content/worlds/milestones/stickers-v1.webp")')}const year=String(globalThis.haniYear?.()||today().slice(0,4)),html=achieveMarkup(year);if(slot.dataset.html!==html){slot.innerHTML=html;slot.dataset.html=html}slot.hidden=false}
+// 2027 탭 구성 1단계 — 휴대폰 아래쪽 큰 탭 6개(오늘·건강·성장·돈·라이프·오피스)와 위쪽 작은 탭 줄. 화면은 그대로 두고 가는 길만 묶어요. 저장 없음, 마지막으로 본 작은 탭은 이번 실행 중에만 기억해요.
+const TAB_DOCK_GROUPS=[
+ {id:"today",emoji:"🏠",name:"오늘",views:[["home","오늘"],["tasks","할 일"],["procrastination","미룬 일"],["calendar","캘린더"],["intake","빠른 기록"]]},
+ {id:"health",emoji:"💪",name:"건강",views:[["exercise","걸음·운동"],["diet","체중·몸"]]},
+ {id:"growth",emoji:"📚",name:"성장",views:[["reading","독서"],["study","공부"],["certificate","자격증"],["university","대학교"]]},
+ {id:"money",emoji:"💰",name:"돈",views:[["investment","투자"],["asset","자산"],["investmentIntake","자산 입력"],["investmentCommittee","투자 리포트"],["ledger","가계부"],["newsroom","뉴스룸"]]},
+ {id:"life",emoji:"🌿",name:"라이프",views:[["diary","일기"],["milestones","업적"],["wishlist","위시"],["travel","여행"],["movie","영화·드라마"],["game","스포츠"]]},
+ {id:"office",emoji:"🏢",name:"오피스",views:[["agentReview","HANI GROUP"],["monthlyReport","컨퍼런스"],["weeklyBoard","주간 업무"],["organization","회사 소개"],["ilbo","일보"],["hanitoon","하니툰"],["board","라운지"],["drive","Drive"],["aiWork","AI 업무"],["dev","개발센터"],["geminiReports","개발 보고서"],["deployment","배포센터"],["aiBudget","AI 예산"],["aura","테마"],["settings","설정"]]}
+];
+const tabDockLast={};
+function tabDockGroupOf(id){return TAB_DOCK_GROUPS.find(g=>g.views.some(v=>v[0]===id))||null}
+function tabDockClick(ev){const b=ev.target?.closest?.("[data-dock-group],[data-dock-view]");if(!b)return;if(b.dataset.dockView){showView(b.dataset.dockView);return}const g=TAB_DOCK_GROUPS.find(x=>x.id===b.dataset.dockGroup);if(!g)return;const cur=document.body.dataset.view,inside=g.views.some(v=>v[0]===cur);showView(inside?g.views[0][0]:(tabDockLast[g.id]||g.views[0][0]))}
+function tabDockBind(el){el.onclick=tabDockClick}
+function renderTabDock(id){const app=$("app");if(!app)return;let dock=$("tabDock"),pills=$("tabPills");if(!dock){dock=document.createElement("nav");dock.id="tabDock";dock.className="tab-dock";dock.setAttribute("aria-label","큰 탭");dock.innerHTML=TAB_DOCK_GROUPS.map(g=>`<button type="button" data-dock-group="${g.id}"><span aria-hidden="true">${g.emoji}</span>${g.name}</button>`).join("");document.body.appendChild(dock);tabDockBind(dock)}if(!pills){pills=document.createElement("nav");pills.id="tabPills";pills.className="tab-pills";pills.setAttribute("aria-label","작은 탭");const main=document.querySelector("#app main")||document.querySelector("main");if(!main)return;const head=main.querySelector(":scope>header");main.insertBefore(pills,head?head.nextSibling:main.firstChild);tabDockBind(pills)}const view=id||document.body.dataset.view||"home",g=tabDockGroupOf(view);if(g)tabDockLast[g.id]=view;dock.querySelectorAll("[data-dock-group]").forEach(b=>{const on=!!g&&b.dataset.dockGroup===g.id;b.classList.toggle("is-on",on);b.setAttribute("aria-current",on?"page":"false")});const html=g?g.views.map(([v,label])=>`<button type="button" data-dock-view="${v}" class="${v===view?"is-on":""}"${v===view?' aria-current="page"':""}>${label}</button>`).join(""):"";if(pills.dataset.html!==html){pills.innerHTML=html;pills.dataset.html=html}pills.hidden=!g;document.body.classList.add("has-tab-dock");pills.querySelector(".is-on")?.scrollIntoView?.({block:"nearest",inline:"center"})}
 // Display only. Straight-line km between Seoul City Hall and each city hall (rounded); walked km come only from entered distances.
 const STEP_JOURNEY_STOPS=Object.freeze([['수원',34],['천안',84],['대전',140],['대구',238],['부산',325]]);
 function stepJourney(yearRows){
@@ -9047,7 +9062,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.404";
+const HANI_DISPLAY_VERSION="2.9.405";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];

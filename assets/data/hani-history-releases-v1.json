@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.405",
+      "date": "2026-12-16",
+      "status": "released",
+      "title": "휴대폰 큰 탭 6개",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.405 휴대폰 큰 탭 6개"
+      }
+    },
+    {
       "id": "v2.9.404",
       "date": "2026-12-16",
       "status": "released",
