@@ -5357,3 +5357,54 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 #app #studyWorld .tw-list li.is-on{border-color:#e1b45a;background:color-mix(in srgb,#ffd76a 14%,transparent)}
 #app #studyWorld .tw-basis{font-size:12px;color:var(--text-muted,#697078);margin:8px 0 0}
 @media (prefers-reduced-motion:no-preference){#app #studyWorld .tw-room.is-now{animation:twGlow 1.8s ease-in-out infinite alternate}@keyframes twGlow{to{box-shadow:inset 0 0 0 2px #ffe9a8,0 0 30px #ffd76acc}}}
+/* 2027 업적 도감 — 마일스톤 탭 맨 위 앨범. 2027년부터 보여요 */
+#milestones .ach-album{display:grid;gap:12px;margin:0 0 18px;padding:16px;border-radius:24px;background:linear-gradient(160deg,#fff6ea,#f6e6d4);border:1px solid rgba(176,120,80,.25)}
+#milestones .ach-album[hidden]{display:none}
+.ach-album .ach-head{display:flex;align-items:end;justify-content:space-between;gap:10px}
+.ach-album .ach-head small{font-size:12px;color:#94684d}
+.ach-album .ach-head h4{margin:2px 0 0;font-size:20px;color:#4a2f25}
+.ach-album .ach-head>b{font-size:30px;line-height:1;color:#c0603d}.ach-album .ach-head>b small{font-size:13px;color:#94684d;margin-left:3px}
+.ach-album .ach-scene{position:relative;container-type:inline-size;border-radius:18px;overflow:hidden}
+.ach-album .ach-bg{display:block;width:100%;height:auto}
+.ach-album .ach-st{position:absolute;transform:translate(-50%,-50%);width:11.2cqw;height:11.2cqw;min-width:0!important;min-height:0!important;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.ach-album .ach-st span{display:block;width:100%;height:100%;border-radius:50%;border:2px dashed rgba(150,110,80,.32);background:rgba(255,255,255,.35)}
+.ach-album .ach-st.is-on span{border:0;background-image:var(--ach-sheet);background-size:600% 500%;background-position:var(--ach-pos);filter:drop-shadow(0 2px 3px rgba(80,50,30,.25))}
+.ach-album .ach-st.is-pick span{outline:3px solid #e0795a;outline-offset:2px}
+.ach-album .ach-st:focus-visible{outline:3px solid #e0795a;outline-offset:3px}
+.ach-album .ach-hani{position:absolute;right:1%;bottom:0;width:25%;height:auto;pointer-events:none}
+.ach-album .ach-say{position:absolute;left:4%;right:28%;bottom:2.5%;margin:0;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.92);color:#4a2f25;font-size:clamp(12px,3.4cqw,15px);line-height:1.4;box-shadow:0 4px 12px rgba(80,50,30,.12)}
+.ach-album .ach-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 14px;border-radius:16px;background:#fff;border:1px dashed rgba(150,110,80,.4)}
+.ach-album .ach-card.is-on{border-style:solid;border-color:#e0b86a}
+.ach-album .ach-card b{font-size:16px;color:#3b2a24}
+.ach-album .ach-card p{grid-column:1/-1;margin:0;font-size:14px;color:#6b4c3f}
+.ach-album .ach-r{font-style:normal;font-size:12px;padding:2px 10px;border-radius:999px;align-self:center}
+.ach-r-common{background:#f3e9dc;color:#7a5a46}.ach-r-rare{background:#e5ecf3;color:#40607a}.ach-r-epic{background:#fbe7b5;color:#7a5200}
+html[data-theme="dark"] #app #milestones .ach-album{background:linear-gradient(160deg,#352822,#2b211c);border-color:rgba(230,180,140,.2)}
+html[data-theme="dark"] #app #milestones .ach-album :is(.ach-head h4,.ach-card b){color:#fbe9e0}
+html[data-theme="dark"] #app #milestones .ach-album :is(.ach-head small,.ach-card p){color:#d9b8a8}
+html[data-theme="dark"] #app #milestones .ach-album .ach-card{background:rgba(255,255,255,.06)}
+/* 📮 하니 우체통 (2.9.404) — 홈, 노션 현황 카드 바로 위. 새로 온 줄이 있을 때만 보여요 */
+#home .home-mailbox{order:-29;display:grid;gap:10px;padding:16px;border-radius:20px;background:linear-gradient(135deg,#fff7ec,#fdeef4);border:1px solid rgba(214,150,120,.28)}
+#home .home-mailbox[hidden]{display:none}
+.home-mailbox .mbx-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.home-mailbox .mbx-head small{font-size:12px;color:#9a6b55}
+.home-mailbox .mbx-head h4{margin:2px 0 0;font-size:17px;color:#4a2f25}
+.home-mailbox .mbx-refresh{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(154,107,85,.3);background:#fff;color:#7a5446;font-size:18px;cursor:pointer}
+.home-mailbox .mbx-sum{margin:0;font-size:13px;color:#7a5446}
+.home-mailbox .mbx-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.home-mailbox .mbx-list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.88)}
+.home-mailbox .mbx-ico{flex:none;font-size:22px}
+.home-mailbox .mbx-copy{flex:1;min-width:0;display:grid;gap:2px}
+.home-mailbox .mbx-copy b{font-size:15px;color:#3b2a24;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-mailbox .mbx-copy small{font-size:12px;color:#8a6a5c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-mailbox .mbx-copy em{font-style:normal;font-size:12px;color:#b0603a}
+.home-mailbox .mbx-btns{flex:none;display:flex;gap:6px}
+.home-mailbox .mbx-take,.home-mailbox .mbx-skip{min-height:40px;padding:0 14px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer}
+.home-mailbox .mbx-take{border:0;background:#e0795a;color:#fff}
+.home-mailbox .mbx-skip{border:1px solid rgba(138,106,92,.35);background:#fff;color:#7a5446}
+.home-mailbox .mbx-more{margin:0;font-size:12px;color:#8a6a5c}
+html[data-theme="dark"] #app #home .home-mailbox{background:linear-gradient(135deg,#3a2a26,#33262f);border-color:rgba(240,180,150,.22)}
+html[data-theme="dark"] #app #home .home-mailbox :is(.mbx-head h4,.mbx-copy b){color:#fbe9e0}
+html[data-theme="dark"] #app #home .home-mailbox :is(.mbx-head small,.mbx-sum,.mbx-copy small,.mbx-more){color:#d9b8a8}
+html[data-theme="dark"] #app #home .home-mailbox .mbx-list li{background:rgba(255,255,255,.07)}
+html[data-theme="dark"] #app #home .home-mailbox :is(.mbx-skip,.mbx-refresh){background:transparent;color:#f1cdbd;border-color:rgba(241,205,189,.35)}
