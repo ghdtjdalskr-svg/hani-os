@@ -49,6 +49,7 @@
 - Legacy handler가 충돌하면 새 handler를 덧붙이기보다 canonical event path 하나로 정리한다.
 - 반복적인 DOM create/delete보다 **Persistent Slot + Update** 구조를 우선 검토한다.
 - UI 수정은 가능하면 **READ-ONLY UI PATCH**로 수행한다.
+- 화면·그림·문구 작업 전에는 `docs/development-history/DESIGN.md`(디자인 설명서)를 읽고 그 기준을 따른다.
 - 수정 범위는 요구사항을 충족하는 최소 범위로 제한하고, 기존 데이터 경로와 정상 동작을 보존한다.
 
 ### Development Mode
