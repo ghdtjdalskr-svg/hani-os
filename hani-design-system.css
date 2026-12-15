@@ -5194,3 +5194,14 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 #app #procrastination .pb-actions{grid-column:1/-1;flex-direction:row;flex-wrap:nowrap}
 #app #procrastination .pb-footer .btn{min-height:38px;flex:1 1 0;padding:6px 8px}
 }
+/* HANI GROUP 넓은 화면 (2.9.395) — 칸이 760px 이상이면 건물 옆 빈자리에 층 안내·직원 목록, 사무실 장면은 원래 크기로 아래 */
+#app #agentReview :has(>#haniOfficeLive){container-type:inline-size}
+@container (min-width:760px){
+#app #agentReview #haniOfficeLive{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);column-gap:18px;align-items:start}
+#app #agentReview #haniOfficeLive>*{grid-column:1/-1}
+#app #agentReview #haniOfficeLive>.hani-building-tabs{grid-column:1;grid-row:2 / span 3;width:auto;max-width:none;margin:28px 0 8px}
+#app #agentReview #haniOfficeLive>.hani-building-rooms{grid-column:2;grid-row:2;align-self:end;margin-top:28px}
+#app #agentReview #haniOfficeLive>.hani-building-floor-caption{grid-column:2;grid-row:3}
+#app #agentReview #haniOfficeLive>.hani-building-roster{grid-column:2;grid-row:4;min-width:0}
+#app #agentReview #haniOfficeLive>.hani-office-scroll{grid-row:5}
+}
