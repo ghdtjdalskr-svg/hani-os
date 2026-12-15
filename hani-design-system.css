@@ -5296,3 +5296,31 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 #app #homeLevelUp .lu-why div{display:flex;justify-content:space-between;gap:8px}
 #app #homeLevelUp .lu-why em{font-style:normal;font-weight:800;color:var(--structure-accent,#79674c)}
 #app #homeLevelUp .lu-why .btn{justify-self:start;margin-top:4px}
+/* 민지의 올해 책장 (2.9.402) — 서재 탭, 독서 목표 카드 위. 2027년부터 보여요 */
+#app #readingWorld[hidden]{display:none!important}
+#app #readingWorld{display:grid;gap:12px}
+#app #readingWorld .rw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+#app #readingWorld .rw-head small{display:block;font-size:12px;color:var(--text-secondary,#62646b)}
+#app #readingWorld .rw-head h4{margin:0;font-size:20px;line-height:1.2}
+#app #readingWorld .rw-head>b{text-align:right;font-size:22px;line-height:1;color:var(--structure-accent,#8a5a30);white-space:nowrap}
+#app #readingWorld .rw-head>b small{font-size:12px;font-weight:500;margin-top:3px}
+#app #readingWorld .rw-scene{position:relative;aspect-ratio:1000/1300;border-radius:18px;overflow:hidden;background:#c9a27a;max-width:520px;width:100%;margin:0 auto}
+#app #readingWorld .rw-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#app #readingWorld .rw-cub{position:absolute;display:flex;align-items:flex-end;gap:1px;padding:0 4%;overflow:hidden}
+#app #readingWorld .rw-cub>i{position:absolute;top:4%;left:6%;font-style:normal;font-size:10px;font-weight:800;color:#f3e2c899}
+#app #readingWorld .rw-cub.is-now>i{color:#ffd27a}
+#app #readingWorld .rw-spine{all:unset;cursor:pointer;flex:none;aspect-ratio:1/5;background-image:var(--rw-sp);background-size:800% 100%;filter:drop-shadow(1px 0 1px #0006);transition:transform .2s;min-width:0!important;min-height:0!important;width:auto!important;box-shadow:none!important;border-radius:0!important}
+#app #readingWorld .rw-spine.is-sel,#app #readingWorld .rw-spine:hover{transform:translateY(-8%)}
+#app #readingWorld .rw-spine:focus-visible{outline:2px solid #ffd27a}
+#app #readingWorld .rw-slot{flex:none;aspect-ratio:1/5;height:62%;border:1.5px dashed #f3e2c866;border-radius:2px}
+#app #readingWorld .rw-ledge{position:absolute;display:flex;justify-content:center;align-items:flex-end;gap:2%;pointer-events:none}
+#app #readingWorld .rw-orn{width:9%;aspect-ratio:1;background:var(--rw-orn) 0 0/500% 100%;filter:drop-shadow(0 3px 2px #0005)}
+#app #readingWorld .rw-me{position:absolute;right:0;bottom:1%;width:24%;height:auto;aspect-ratio:1;pointer-events:none}
+#app #readingWorld .rw-say{position:absolute;left:4%;right:28%;bottom:3%;margin:0;background:#fffdf8ee;color:#2b2620;border-radius:14px 14px 4px 14px;padding:7px 10px;font-size:13px;line-height:1.45;box-shadow:0 4px 12px #0003}
+#app #readingWorld .rw-say b{color:#8a5a30}
+#app #readingWorld .rw-book{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid var(--border-subtle,#dedcd6)}
+#app #readingWorld .rw-cv{width:18px;height:90px;background:var(--rw-sp) 0 0/800% 100%;filter:drop-shadow(1px 2px 3px #0004)}
+#app #readingWorld .rw-book b{display:block;font-size:15px}
+#app #readingWorld .rw-book small{color:var(--text-secondary,#62646b);font-size:12px}
+#app #readingWorld .rw-book p{margin:4px 0 0;font-size:13px}
+@media (prefers-reduced-motion:reduce){#app #readingWorld .rw-spine{transition:none}}
