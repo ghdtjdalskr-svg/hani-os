@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.393",
+      "date": "2026-12-14",
+      "status": "released",
+      "title": "개발 보고서 넘김 목록",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.393 개발 보고서 넘김 목록"
+      }
+    },
+    {
       "id": "v2.9.392",
       "date": "2026-12-14",
       "status": "released",
