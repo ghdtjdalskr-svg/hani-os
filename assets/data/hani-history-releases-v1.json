@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.397",
+      "date": "2026-12-15",
+      "status": "released",
+      "title": "운동 최근처럼 칩",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.397 운동 최근처럼 칩"
+      }
+    },
+    {
       "id": "v2.9.396",
       "date": "2026-12-15",
       "status": "released",

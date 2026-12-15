@@ -4388,7 +4388,13 @@ $("addBody").onclick=saveEntry($("addBody"),()=>{const weight=optionalNumber($("
 $("editWeightGoals").onclick=()=>{$("heightCm").value=state.profile.heightCm;$("weightGoal1").value=state.goals.weight1;$("weightGoal2").value=state.goals.weight2;openModal("weightGoalModal")};
 $("saveWeightGoals").onclick=saveEntry($("saveWeightGoals"),()=>{const h=n($("heightCm").value),a=n($("weightGoal1").value),b=n($("weightGoal2").value);if(h<=0||a<=0||b<=0)return alert("키와 목표 체중을 입력하세요.");state.profile.heightCm=h;state.goals.weight1=a;state.goals.weight2=b;state.body=state.body.map(r=>normalizeBodyRecord(r,h));closeModal("weightGoalModal");commit("신체 설정을 수정했습니다.")});
 
+// 퀵 기록 (2.9.397) — 최근 운동 비고를 눌러 입력칸을 채워요. 저장은 「운동 기록 저장」을 눌러야 하고, 새 저장 칸은 없어요.
+function exerciseQuickItems(){const seen=new Set(),out=[];for(const r of [...(state.exercise||[])].sort((a,b)=>String(b?.date||"").localeCompare(String(a?.date||"")))){const note=String(r?.note||"").trim();if(!note||note.length>60)continue;const key=note+"|"+(r.strength?1:0);if(seen.has(key))continue;seen.add(key);out.push({note,strength:!!r.strength});if(out.length>=4)break}return out}
+function exerciseQuickPick(e){const b=e.target.closest("[data-exq]");if(!b)return;const it=exerciseQuickItems()[Number(b.dataset.exq)];if(!it)return;if($("exerciseNote"))$("exerciseNote").value=it.note;if($("exerciseStrength"))$("exerciseStrength").checked=it.strength;b.classList.add("is-picked");setTimeout(()=>b.classList.remove("is-picked"),700)}
+function exerciseQuickBind(box){box.onclick=exerciseQuickPick}
+function renderExerciseQuick(){const actions=$("addExercise")?.closest(".form-actions");if(!actions)return;const items=exerciseQuickItems();let box=$("exerciseQuick");if(!box){if(!items.length)return;box=document.createElement("div");box.id="exerciseQuick";box.className="quick-chips";box.setAttribute("aria-label","최근처럼 채우기");actions.parentElement.insertBefore(box,actions)}exerciseQuickBind(box);box.hidden=!items.length;const html=items.length?'<span class="quick-chips-label">🔁 최근처럼</span>'+items.map((it,i)=>`<button type="button" class="quick-chip" data-exq="${i}" title="${esc(it.note)}">${it.strength?"💪 ":""}${esc(it.note.length>18?it.note.slice(0,18)+"…":it.note)}</button>`).join(""):"";if(box.dataset.html!==html){box.innerHTML=html;box.dataset.html=html}}
 function renderExercise(){
+  try{globalThis.renderExerciseQuick?.()}catch(e){console.warn("exerciseQuick",e)}
   if($('exerciseStepJourney'))$('exerciseStepJourney').innerHTML=stepJourneyMarkup(stepJourney((state.exercise||[]).filter(r=>String(r.date||'').startsWith(globalThis.haniYear?.()||today().slice(0,4)))));
   if($('exerciseStepCalendar'))$('exerciseStepCalendar').innerHTML=stepCalendarMarkup(stepCalendarData(state.exercise,state.ui.exercisePeriod||'year'));
   if(!exerciseChanged.size)loadExerciseDate();
@@ -8895,7 +8901,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.396";
+const HANI_DISPLAY_VERSION="2.9.397";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];

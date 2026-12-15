@@ -5212,3 +5212,9 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 #app .hani-year-switch .hani-year-chip{border:1px solid var(--border-strong,#d8cbbd);background:var(--surface-panel,#fff);color:var(--text-primary,#3a2f28);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;line-height:1.4;cursor:pointer}
 #app .hani-year-switch .hani-year-chip.is-on{background:var(--accent,#8b6f5a);border-color:var(--accent,#8b6f5a);color:#fff}
 #app .hani-year-switch.is-past{padding:6px 10px;border-radius:12px;background:rgba(235,175,64,.16);border:1px dashed rgba(166,109,38,.45)}
+/* 퀵 기록 칩 (2.9.397) — 입력칸만 채우고 저장은 버튼으로 */
+#app .quick-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 10px}
+#app .quick-chips[hidden]{display:none}
+#app .quick-chips .quick-chips-label{font-size:12px;font-weight:800;color:var(--text-secondary,#6b5f55);margin-right:2px}
+#app .quick-chips .quick-chip{border:1px solid var(--border-strong,#d8cbbd);background:var(--surface-panel,#fff);color:var(--text-primary,#3a2f28);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;line-height:1.35;cursor:pointer;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .quick-chips .quick-chip.is-picked{background:var(--accent,#8b6f5a);border-color:var(--accent,#8b6f5a);color:#fff}
