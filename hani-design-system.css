@@ -5408,3 +5408,22 @@ html[data-theme="dark"] #app #home .home-mailbox :is(.mbx-head h4,.mbx-copy b){c
 html[data-theme="dark"] #app #home .home-mailbox :is(.mbx-head small,.mbx-sum,.mbx-copy small,.mbx-more){color:#d9b8a8}
 html[data-theme="dark"] #app #home .home-mailbox .mbx-list li{background:rgba(255,255,255,.07)}
 html[data-theme="dark"] #app #home .home-mailbox :is(.mbx-skip,.mbx-refresh){background:transparent;color:#f1cdbd;border-color:rgba(241,205,189,.35)}
+/* 2027 탭 구성 1단계 — 휴대폰 아래 큰 탭 6개 + 위쪽 작은 탭 줄. PC에서는 숨겨요 */
+@media (max-width:760px){
+.tab-dock{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:rgba(255,250,244,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(150,110,80,.2);box-shadow:0 -6px 18px rgba(60,40,30,.08)}
+.tab-dock button{min-height:56px!important;min-width:0!important;width:auto!important;border:0;background:transparent;color:#8a6a5c;font:inherit;font-size:11.5px;display:grid;place-items:center;gap:1px;padding:4px 0;border-radius:14px;cursor:pointer}
+.tab-dock button span{font-size:21px;line-height:1}
+.tab-dock button.is-on{color:#c0603d;font-weight:800;background:rgba(224,121,90,.12)}
+body.has-tab-dock #app{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.tab-pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 10px;margin:0 0 6px}
+.tab-pills[hidden]{display:none}
+.tab-pills::-webkit-scrollbar{display:none}
+.tab-pills button{flex:none;min-height:38px!important;min-width:0!important;width:auto!important;padding:0 14px;border-radius:999px;border:1px solid rgba(150,110,80,.28);background:rgba(255,255,255,.8);color:#5a4036;font:inherit;font-size:14px;white-space:nowrap;cursor:pointer}
+.tab-pills button.is-on{background:#e0795a;border-color:#e0795a;color:#fff;font-weight:700}
+html[data-theme="dark"] .tab-dock{background:rgba(32,25,22,.96);border-top-color:rgba(240,200,170,.15)}
+html[data-theme="dark"] .tab-dock button{color:#cdb0a2}
+html[data-theme="dark"] .tab-dock button.is-on{color:#ffb39a;background:rgba(255,160,130,.14)}
+html[data-theme="dark"] .tab-pills button{background:rgba(255,255,255,.06);color:#f1dcd2;border-color:rgba(241,205,189,.25)}
+html[data-theme="dark"] .tab-pills button.is-on{background:#e0795a;color:#fff;border-color:#e0795a}
+}
+@media (min-width:761px){.tab-dock,.tab-pills{display:none!important}}
