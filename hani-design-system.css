@@ -5324,3 +5324,36 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 #app #readingWorld .rw-book small{color:var(--text-secondary,#62646b);font-size:12px}
 #app #readingWorld .rw-book p{margin:4px 0 0;font-size:13px}
 @media (prefers-reduced-motion:reduce){#app #readingWorld .rw-spine{transition:none}}
+/* 윤슬의 합격 탑 (2.9.403) — 공부 탭, 공부 체크인 아래. 2027년부터 보여요 */
+#app #studyWorld[hidden]{display:none!important}
+#app #studyWorld{display:grid;gap:10px}
+#app #studyWorld .tw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+#app #studyWorld .tw-head small{display:block;font-size:12px;color:var(--text-secondary,#62646b)}
+#app #studyWorld .tw-head h4{margin:0;font-size:20px;line-height:1.2}
+#app #studyWorld .tw-head>b{text-align:right;font-size:22px;line-height:1;color:#9b5a64;white-space:nowrap}
+#app #studyWorld .tw-head>b small{font-size:12px;font-weight:500;margin-top:3px}
+#app #studyWorld .tw-title{justify-self:start;font-size:13px;border:1px solid var(--border-subtle,#dedcd6);border-radius:999px;padding:3px 12px}
+#app #studyWorld .tw-title b{color:#9b5a64}
+#app #studyWorld .tw-scene{position:relative;aspect-ratio:1000/1600;border-radius:18px;overflow:hidden;background:#9cc8ee;max-width:480px;width:100%;margin:0 auto}
+#app #studyWorld .tw-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#app #studyWorld .tw-room{position:absolute;border-radius:10px}
+#app #studyWorld .tw-room.is-on{background:#ffd76a22;box-shadow:inset 0 0 0 2px #ffd76acc,0 0 18px #ffd76a88}
+#app #studyWorld .tw-room>i{position:absolute;left:50%;top:3px;transform:translateX(-50%);font-style:normal;font-size:10px;line-height:1.5;font-weight:900;color:#fff;background:#0006;border-radius:999px;padding:0 7px}
+#app #studyWorld .tw-room.is-on>i{background:#c9902a}
+#app #studyWorld .tw-me{position:absolute;width:14%;height:auto;aspect-ratio:1;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 3px #0005);pointer-events:none}
+#app #studyWorld .tw-medals{position:absolute;left:50%;top:79.6%;transform:translateX(-50%);display:flex;gap:1px}
+#app #studyWorld .tw-medals img{width:26px;height:26px;filter:drop-shadow(0 2px 2px #0005)}
+#app #studyWorld .tw-flag{position:absolute;width:0;height:0}
+#app #studyWorld .tw-flag::before{content:"";position:absolute;left:0;bottom:0;width:3px;height:22px;background:#6b4a20}
+#app #studyWorld .tw-flag::after{content:"";position:absolute;left:3px;bottom:9px;border-left:20px solid #ffcf3a;border-top:7px solid transparent;border-bottom:7px solid transparent}
+#app #studyWorld .tw-say{position:absolute;left:4%;right:4%;bottom:2.5%;margin:0;background:#fffdf8f0;color:#2a2a2e;border-radius:14px;padding:8px 12px;font-size:13.5px;line-height:1.45;box-shadow:0 4px 12px #0003}
+#app #studyWorld .tw-say b{color:#9b5a64}
+#app #studyWorld .tw-bar{height:8px;border-radius:999px;background:var(--border-subtle,#dedcd6);overflow:hidden}
+#app #studyWorld .tw-bar span{display:block;height:100%;background:linear-gradient(90deg,#e7a8b4,#c9902a);border-radius:999px}
+#app #studyWorld .tw-list ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+#app #studyWorld .tw-list li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;border:1px solid var(--border-subtle,#dedcd6);font-size:13px}
+#app #studyWorld .tw-list li small{display:block;color:var(--text-secondary,#62646b)}
+#app #studyWorld .tw-list li em{font-style:normal;font-size:12px;white-space:nowrap;color:var(--text-secondary,#62646b)}
+#app #studyWorld .tw-list li.is-on{border-color:#e1b45a;background:color-mix(in srgb,#ffd76a 14%,transparent)}
+#app #studyWorld .tw-basis{font-size:12px;color:var(--text-muted,#697078);margin:8px 0 0}
+@media (prefers-reduced-motion:no-preference){#app #studyWorld .tw-room.is-now{animation:twGlow 1.8s ease-in-out infinite alternate}@keyframes twGlow{to{box-shadow:inset 0 0 0 2px #ffe9a8,0 0 30px #ffd76acc}}}
