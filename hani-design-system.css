@@ -5265,3 +5265,34 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 #app #exerciseWorld .sw-flags li.is-on{border-color:#ffb648;background:color-mix(in srgb,#ffb648 14%,transparent)}
 #app #exerciseWorld .sw-basis{font-size:12px;color:var(--text-muted,#697078);margin:8px 0 0}
 @media (prefers-reduced-motion:no-preference){#app #exerciseWorld .sw-me{transition:left 1.2s ease,top 1.2s ease}}
+/* 올해 레벨 · LEVEL UP (2.9.401) — Today 아래 카드, 2027년부터 */
+#app #homeLevelUp[hidden]{display:none!important}
+#app #homeLevelUp{display:grid;gap:10px;margin:16px 0}
+#app #homeLevelUp .lu-hero{background:linear-gradient(150deg,#2a2440,#3d3360);color:#fbf8f3;border-radius:22px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+#app #homeLevelUp .lu-ring{width:88px;height:88px;position:relative}
+#app #homeLevelUp .lu-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+#app #homeLevelUp .lu-ring circle{fill:none;stroke-width:10}
+#app #homeLevelUp .lu-bg{stroke:#ffffff26}
+#app #homeLevelUp .lu-fg{stroke:#e8b44a;stroke-linecap:round}
+#app #homeLevelUp .lu-ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:26px;font-weight:900;line-height:1}
+#app #homeLevelUp .lu-ring b small{font-size:11px;font-weight:600;opacity:.8}
+#app #homeLevelUp .lu-k{font-size:11px;letter-spacing:.12em;font-weight:800;color:#e8b44a}
+#app #homeLevelUp .lu-hero h3{margin:2px 0 0;font-size:20px;line-height:1.25;color:#fbf8f3}
+#app #homeLevelUp .lu-hero p{margin:6px 0 0;font-size:13px;color:#ddd6f3}
+#app #homeLevelUp .lu-lanes{display:grid;gap:8px}
+#app #homeLevelUp .lu-lane{background:var(--surface-raised,#fffdf8);border:1px solid var(--border-subtle,#e3d9c7);border-radius:18px;padding:12px 14px;display:grid;gap:8px}
+#app #homeLevelUp .lu-top{all:unset;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;border-radius:12px}
+#app #homeLevelUp .lu-top:focus-visible{outline:3px solid var(--structure-accent,#79674c);outline-offset:3px}
+#app #homeLevelUp .lu-top img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#efe7da}
+#app #homeLevelUp .lu-t{display:grid;gap:1px;color:var(--text-primary,#292a2d)}
+#app #homeLevelUp .lu-t small{font-size:12px;color:var(--text-secondary,#62646b)}
+#app #homeLevelUp .lu-t b{font-size:16px}
+#app #homeLevelUp .lu-lv{font-size:14px;font-weight:900;color:var(--structure-accent,#79674c);text-align:right;white-space:nowrap}
+#app #homeLevelUp .lu-lv small{display:block;font-size:11px;font-weight:600;color:var(--text-secondary,#62646b)}
+#app #homeLevelUp .lu-bar{height:9px;border-radius:99px;background:color-mix(in srgb,var(--text-secondary,#62646b) 14%,transparent);overflow:hidden}
+#app #homeLevelUp .lu-bar i{display:block;height:100%;border-radius:99px}
+#app #homeLevelUp .lu-why{display:grid;gap:4px;border-top:1px dashed var(--border-subtle,#e3d9c7);padding-top:8px;font-size:13px;color:var(--text-primary,#292a2d)}
+#app #homeLevelUp .lu-why p{margin:0 0 4px;color:var(--text-secondary,#62646b)}
+#app #homeLevelUp .lu-why div{display:flex;justify-content:space-between;gap:8px}
+#app #homeLevelUp .lu-why em{font-style:normal;font-weight:800;color:var(--structure-accent,#79674c)}
+#app #homeLevelUp .lu-why .btn{justify-self:start;margin-top:4px}
