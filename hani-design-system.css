@@ -5205,3 +5205,10 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 #app #agentReview #haniOfficeLive>.hani-building-roster{grid-column:2;grid-row:4;min-width:0}
 #app #agentReview #haniOfficeLive>.hani-office-scroll{grid-row:5}
 }
+/* 연도 보기 (2.9.396) — 기록이 두 해 이상일 때만 보이는 작은 칩 */
+#app .hani-year-switch{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;font-size:12px}
+#app .hani-year-switch[hidden]{display:none}
+#app .hani-year-switch .hani-year-label{font-weight:700;color:var(--text-secondary,#6b5f55);margin-right:2px}
+#app .hani-year-switch .hani-year-chip{border:1px solid var(--border-strong,#d8cbbd);background:var(--surface-panel,#fff);color:var(--text-primary,#3a2f28);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;line-height:1.4;cursor:pointer}
+#app .hani-year-switch .hani-year-chip.is-on{background:var(--accent,#8b6f5a);border-color:var(--accent,#8b6f5a);color:#fff}
+#app .hani-year-switch.is-past{padding:6px 10px;border-radius:12px;background:rgba(235,175,64,.16);border:1px dashed rgba(166,109,38,.45)}
