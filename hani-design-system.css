@@ -5357,3 +5357,28 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 #app #studyWorld .tw-list li.is-on{border-color:#e1b45a;background:color-mix(in srgb,#ffd76a 14%,transparent)}
 #app #studyWorld .tw-basis{font-size:12px;color:var(--text-muted,#697078);margin:8px 0 0}
 @media (prefers-reduced-motion:no-preference){#app #studyWorld .tw-room.is-now{animation:twGlow 1.8s ease-in-out infinite alternate}@keyframes twGlow{to{box-shadow:inset 0 0 0 2px #ffe9a8,0 0 30px #ffd76acc}}}
+/* 📮 하니 우체통 (2.9.404) — 홈, 노션 현황 카드 바로 위. 새로 온 줄이 있을 때만 보여요 */
+#home .home-mailbox{order:-29;display:grid;gap:10px;padding:16px;border-radius:20px;background:linear-gradient(135deg,#fff7ec,#fdeef4);border:1px solid rgba(214,150,120,.28)}
+#home .home-mailbox[hidden]{display:none}
+.home-mailbox .mbx-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.home-mailbox .mbx-head small{font-size:12px;color:#9a6b55}
+.home-mailbox .mbx-head h4{margin:2px 0 0;font-size:17px;color:#4a2f25}
+.home-mailbox .mbx-refresh{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(154,107,85,.3);background:#fff;color:#7a5446;font-size:18px;cursor:pointer}
+.home-mailbox .mbx-sum{margin:0;font-size:13px;color:#7a5446}
+.home-mailbox .mbx-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.home-mailbox .mbx-list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.88)}
+.home-mailbox .mbx-ico{flex:none;font-size:22px}
+.home-mailbox .mbx-copy{flex:1;min-width:0;display:grid;gap:2px}
+.home-mailbox .mbx-copy b{font-size:15px;color:#3b2a24;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-mailbox .mbx-copy small{font-size:12px;color:#8a6a5c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-mailbox .mbx-copy em{font-style:normal;font-size:12px;color:#b0603a}
+.home-mailbox .mbx-btns{flex:none;display:flex;gap:6px}
+.home-mailbox .mbx-take,.home-mailbox .mbx-skip{min-height:40px;padding:0 14px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer}
+.home-mailbox .mbx-take{border:0;background:#e0795a;color:#fff}
+.home-mailbox .mbx-skip{border:1px solid rgba(138,106,92,.35);background:#fff;color:#7a5446}
+.home-mailbox .mbx-more{margin:0;font-size:12px;color:#8a6a5c}
+html[data-theme="dark"] #app #home .home-mailbox{background:linear-gradient(135deg,#3a2a26,#33262f);border-color:rgba(240,180,150,.22)}
+html[data-theme="dark"] #app #home .home-mailbox :is(.mbx-head h4,.mbx-copy b){color:#fbe9e0}
+html[data-theme="dark"] #app #home .home-mailbox :is(.mbx-head small,.mbx-sum,.mbx-copy small,.mbx-more){color:#d9b8a8}
+html[data-theme="dark"] #app #home .home-mailbox .mbx-list li{background:rgba(255,255,255,.07)}
+html[data-theme="dark"] #app #home .home-mailbox :is(.mbx-skip,.mbx-refresh){background:transparent;color:#f1cdbd;border-color:rgba(241,205,189,.35)}
