@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.403",
+      "date": "2026-12-15",
+      "status": "released",
+      "title": "윤슬의 합격 탑",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.403 윤슬의 합격 탑"
+      }
+    },
+    {
       "id": "v2.9.402",
       "date": "2026-12-15",
       "status": "released",
