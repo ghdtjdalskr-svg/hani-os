@@ -4468,6 +4468,69 @@ function studyWorldMarkup(year,mins,quizzes,medals){const T=studyWorldData.tower
   const rooms=T.rooms.map((r,i)=>`<div class="tw-room${i<room?" is-on":""}${i===room-1?" is-now":""}" style="left:${P(r.x)};top:${P(r.y)};width:${P(r.w)};height:${P(r.h)}"><i>${i+1}</i></div>`).join("");
   return `<div class="tw-head"><div><small>윤슬과 함께 오르는</small><h4>${esc(year)} 합격 탑</h4></div><b>${floors}층<small>/ 꼭대기 ${STUDY_WORLD_GOAL}층</small></b></div><div class="tw-title">${cur?`${esc(cur.emoji||"🏰")} <b>${esc(cur.title)}</b> · ${room}번째 방`:"🎒 <b>입장 준비 중</b>"}</div><div class="tw-scene"><img class="tw-bg" src="./content/worlds/study/tower-v1.webp" alt="방 열 개가 쌓인 공부 탑" width="1000" height="1600" loading="lazy" decoding="async">${rooms}${room>=10?`<span class="tw-flag" style="left:${P(T.flag.x)};top:${P(T.flag.y)}"></span>`:""}<div class="tw-medals">${Array.from({length:Math.min(4,medals)},()=>`<img src="./content/worlds/study/pass-medal-v1.webp" alt="자격증 합격 메달" width="128" height="128" loading="lazy" decoding="async">`).join("")}</div><img class="tw-me" src="./content/worlds/study/yoonseul-climb-v1.webp" alt="학자 옷을 입은 윤슬" width="256" height="256" loading="lazy" decoding="async" style="left:${P(me.bx)};top:${P(me.by)}"><p class="tw-say">${say}</p></div><div class="tw-bar" aria-hidden="true"><span style="width:${floors/STUDY_WORLD_GOAL*100}%"></span></div><details class="ds-info-fold tw-list"><summary>🏰 방 10개 · ${room}개 도착</summary><ol>${C.rooms.map((r,i)=>`<li class="${i<room?"is-on":""}"><span>${esc(r.emoji||"🚪")}</span><div><b>${i+1}. ${esc(r.name)}</b><small>${esc(r.title)}</small></div><em>${i<room?"도착 ✓":((i+1)*10-floors)+"층"}</em></li>`).join("")}</ol><p class="tw-basis">올해 공부 체크인 ${Math.floor(mins/60)}시간 ${mins%60}분 · 끝낸 퀴즈 ${quizzes}개 · 합격 ${medals}개. 체크인 30분 = 1층, 퀴즈 하나 = 2층이에요.</p></details>`}
 function renderStudyWorld(){const anchorCard=$("studyCheckin");if(!anchorCard)return;let slot=$("studyWorld");const on=stepWorldOn();if(on&&studyWorldState==="idle")studyWorldLoad();if(!on||studyWorldState!=="ready"){if(slot)slot.hidden=true;return}if(!slot){slot=document.createElement("section");slot.id="studyWorld";slot.className="card study-world";slot.setAttribute("aria-label","윤슬의 합격 탑");anchorCard.parentNode.insertBefore(slot,anchorCard.nextSibling)}const year=String(globalThis.haniYear?.()||today().slice(0,4)),inY=d=>String(d||"").startsWith(year),mins=(state.studyCheckins||[]).filter(r=>inY(r?.date)).reduce((s,r)=>s+n(r.minutes),0),quizzes=(state.learningQuizzes||[]).filter(q=>q?.status==="completed"&&inY(q.completedAt)).length,medals=(state.certificates||[]).filter(c=>c?.status==="pass"&&inY(c.resultDate||c.examDate)).length;const html=studyWorldMarkup(year,mins,quizzes,medals);if(slot.dataset.html!==html){slot.innerHTML=html;slot.dataset.html=html}slot.hidden=false}
+// 2027 업적 도감 (마일스톤 탭) — 올해 기록으로 스티커 30장을 모으는 앨범. 하니 전무님이 시상식 차림으로 앨범을 안고 있어요. 그림·목록은 content/worlds/milestones에서 읽고, 새 저장은 없어요. 2027년부터 보이고, 미리보기는 ?world=1.
+let achieveData=null,achieveState="idle",achievePick="";
+function achieveAlbumOk(d){return !!d&&Array.isArray(d.pages)&&d.pages.length===2&&d.pages.every(p=>["x","y","w","h"].every(k=>Number.isFinite(p?.[k])))&&d.stickers?.cols===6&&d.stickers?.rows===5}
+function achieveListOk(d){return Array.isArray(d?.items)&&d.items.length===30&&d.items.every(x=>x&&typeof x.id==="string"&&typeof x.name==="string"&&typeof x.hint==="string"&&typeof x.line==="string"&&["common","rare","epic"].includes(x.rarity))}
+async function achieveLoad(){const L=globalThis.HaniContentLoader;if(achieveState!=="idle"||!L?.fetchJson)return;achieveState="loading";try{const [a,c]=await Promise.all([L.fetchJson("worlds/milestones/album-v1.json",{validate:achieveAlbumOk,timeoutMs:8000}),L.fetchJson("worlds/milestones/achievements-v1.json",{validate:achieveListOk,timeoutMs:8000})]);achieveData={album:a.data,list:c.data.items};achieveState="ready";renderAchieve()}catch(err){achieveState="failed";console.warn("achieve",err)}}
+function achieveDay(d){const t=Date.parse(String(d||"").slice(0,10)+"T00:00:00Z");return Number.isFinite(t)?Math.round(t/86400000):NaN}
+function achieveRun(dates,len){const v=[...new Set([...dates].map(achieveDay).filter(Number.isFinite))].sort((a,b)=>a-b);let run=0,prev=NaN;for(const d of v){run=d===prev+1?run+1:1;prev=d;if(run>=len)return true}return false}
+function achieveWeek(d){const k=achieveDay(d);return Number.isFinite(k)?Math.floor((k+3)/7):NaN}
+function achieveEarned(year){const inY=d=>String(d||"").startsWith(year),D=d=>String(d||"").slice(0,10),M=d=>String(d||"").slice(5,7),MONTHS=["01","02","03","04","05","06","07","08","09","10","11","12"],has=(set,d)=>set.has(D(d));
+  const steps=new Map(),strong=new Set(),exAny=new Set();for(const r of state.exercise||[]){if(!r||!inY(r.date))continue;const d=D(r.date);exAny.add(d);steps.set(d,(steps.get(d)||0)+n(r.steps));if(r.strength)strong.add(d)}for(const r of state.strength||[])if(r&&inY(r.date)){strong.add(D(r.date));exAny.add(D(r.date))}
+  const stepDays=min=>new Set([...steps].filter(([,v])=>v>=min).map(([d])=>d)),move=new Set([...stepDays(1),...strong]),fit=new Set([...stepDays(5000),...strong]);
+  const books=(state.books||[]).filter(b=>b?.status==="read"&&inY(b.completedDate)),readDays=new Set(books.map(b=>D(b.completedDate))),topics=new Set(books.map(b=>String(b.topic||"").trim()).filter(Boolean));
+  const study=(state.studyCheckins||[]).filter(r=>r&&inY(r.date)),studyDays=new Set(study.map(r=>D(r.date))),studyMin=new Map();study.forEach(r=>studyMin.set(D(r.date),(studyMin.get(D(r.date))||0)+n(r.minutes)));
+  const quizDays=new Set((state.learningQuizzes||[]).filter(q=>q?.status==="completed"&&inY(q.completedAt)).map(q=>D(q.completedAt)));
+  const diaryDays=new Set((state.diaries||[]).filter(x=>x&&inY(x.date)).map(x=>D(x.date)));
+  const watched=(state.movies||[]).filter(m=>m?.status==="watched"&&inY(m.watchedDate)),watchCount=new Map();watched.forEach(m=>watchCount.set(D(m.watchedDate),(watchCount.get(D(m.watchedDate))||0)+1));
+  const trips=(state.travelTrips||[]).filter(t=>t&&inY(t.startDate)).map(t=>({a:achieveDay(t.startDate),b:achieveDay(t.endDate||t.startDate)})).filter(t=>Number.isFinite(t.a)&&Number.isFinite(t.b)&&t.b>=t.a),inTrip=d=>{const k=achieveDay(d);return trips.some(t=>k>=t.a&&k<=t.b)};
+  const ledger=(state.ledgerMonths||[]).filter(m=>m&&inY(m.month)),ledgerDays=m=>new Set((m.items||[]).map(i=>D(i.date)).filter(d=>d.startsWith(m.month))).size;
+  const taskByDue=new Map();for(const t of state.tasks||[]){if(!t||!inY(t.due))continue;const k=D(t.due),g=taskByDue.get(k)||[];g.push(t);taskByDue.set(k,g)}
+  const weekSubj=new Map();study.forEach(r=>{const w=achieveWeek(r.date),s=weekSubj.get(w)||new Set();if(r.subject)s.add(String(r.subject));weekSubj.set(w,s)});
+  const weeksOf=set=>new Set([...set].map(achieveWeek)),wMove=weeksOf(move),wRead=weeksOf(readDays),wStudy=weeksOf(studyDays);
+  const first7=d=>d>=`${year}-01-01`&&d<=`${year}-01-07`,anyIn=(set,f)=>[...set].some(f);
+  const R={
+   "first-ten-k":()=>stepDays(10000).size>0,
+   "double-workout-day":()=>[...strong].some(d=>(steps.get(d)||0)>=8000),
+   "steps-week-streak":()=>achieveRun(stepDays(5000),7),
+   "workout-month-streak":()=>achieveRun(move,30),
+   "year-round-health":()=>MONTHS.every(m=>[...fit].filter(d=>M(d)===m).length>=4),
+   "five-star-trio":()=>books.filter(b=>n(b.rating)>=5).length>=3,
+   "topic-explorer":()=>topics.size>=4,
+   "autumn-reading-season":()=>books.filter(b=>{const d=D(b.completedDate);return d>=`${year}-09-01`&&d<=`${year}-11-30`}).length>=3,
+   "wide-topic-seven":()=>topics.size>=7,
+   "twelve-months-reader":()=>MONTHS.every(m=>[...readDays].some(d=>M(d)===m)),
+   "first-cert-pass":()=>(state.certificates||[]).some(c=>c?.status==="pass"&&inY(c.resultDate||c.examDate)),
+   "deep-focus-hour":()=>[...studyMin.values()].some(v=>v>=60),
+   "study-quiz-pair":()=>[...studyDays].some(d=>quizDays.has(d)),
+   "multi-subject-week":()=>[...weekSubj.values()].some(s=>s.size>=3),
+   "year-study-habit":()=>MONTHS.every(m=>[...studyDays].filter(d=>M(d)===m).length>=5),
+   "diary-seven-streak":()=>achieveRun(diaryDays,7),
+   "tasks-day-clear":()=>[...taskByDue.values()].some(g=>g.length>=3&&g.every(t=>t.done===true)),
+   "first-wish-come-true":()=>(state.wishlistItems||[]).some(w=>w?.status==="purchased"&&inY(w.purchasedDate)),
+   "double-feature-day":()=>[...watchCount.values()].some(v=>v>=2),
+   "ledger-month-complete":()=>ledger.some(m=>ledgerDays(m)>=20),
+   "twelve-months-ledger":()=>MONTHS.every(mm=>ledger.some(m=>m.month===`${year}-${mm}`&&(m.items||[]).length>0)),
+   "first-trip-2027":()=>trips.length>0,
+   "day-trip-light":()=>trips.some(t=>t.b-t.a<=1),
+   "long-journey":()=>trips.some(t=>t.b-t.a>=3),
+   "travel-diary-memory":()=>[...diaryDays].some(inTrip),
+   "new-year-first-week":()=>[exAny,diaryDays,studyDays].filter(s=>anyIn(s,first7)).length>=2,
+   "perfect-trio-week":()=>[...wMove].some(w=>wRead.has(w)&&wStudy.has(w)),
+   "book-movie-day":()=>[...readDays].some(d=>watchCount.has(d)),
+   "travel-steps-wander":()=>[...stepDays(10000)].some(inTrip),
+   "all-rounder-six-months":()=>MONTHS.filter(m=>[stepDays(1),readDays,studyDays,diaryDays].every(s=>[...s].some(d=>M(d)===m))).length>=6
+  };
+  const out=new Set();for(const [id,f] of Object.entries(R)){try{if(f())out.add(id)}catch(_){}}return out}
+function achieveMarkup(year){const A=achieveData.album,list=achieveData.list,got=achieveEarned(year),P=v=>(v*100).toFixed(2)+"%",cnt=list.filter(x=>got.has(x.id)).length,rare={common:"보통",rare:"레어",epic:"에픽"};
+  const stickers=list.map((x,i)=>{const pg=A.pages[i<15?0:1],j=i%15,cw=pg.w/3,ch=pg.h/5,cx=pg.x+cw*(j%3+.5),cy=pg.y+ch*(Math.floor(j/3)+.5),on=got.has(x.id);return `<button type="button" class="ach-st${on?" is-on":""}${achievePick===x.id?" is-pick":""}" data-ach="${esc(x.id)}" style="left:${P(cx)};top:${P(cy)};--ach-pos:${(i%6)*20}% ${Math.floor(i/6)*25}%" aria-label="${esc(x.name)}${on?" · 모음":" · 아직"}"><span></span></button>`}).join("");
+  const pick=list.find(x=>x.id===achievePick),card=pick?`<div class="ach-card${got.has(pick.id)?" is-on":""}"><b>${esc(pick.emoji||"")} ${esc(pick.name)}</b><em class="ach-r ach-r-${esc(pick.rarity)}">${rare[pick.rarity]}</em><p>${esc(got.has(pick.id)?pick.line:pick.hint)}</p></div>`:"";
+  const say=cnt>=30?"회장님, 서른 장 전부 모으셨어요! 🏆":cnt?`올해 스티커 <b>${cnt}장</b> 모았어요. 눌러서 하나씩 보세요!`:"올해 첫 스티커를 같이 붙여 봐요!";
+  return `<div class="ach-head"><div><small>하니 전무님이 챙기는</small><h4>${esc(year)} 업적 도감</h4></div><b>${cnt}<small>/ 30</small></b></div><div class="ach-scene"><img class="ach-bg" src="./content/worlds/milestones/album-v1.webp" alt="스티커 앨범" width="1000" height="1250" loading="lazy" decoding="async">${stickers}<img class="ach-hani" src="./content/worlds/milestones/hani-award-v1.webp" alt="시상식 옷을 입고 앨범을 안은 하니" width="256" height="256" loading="lazy" decoding="async"><p class="ach-say">${say}</p></div>${card}`}
+function achieveClick(ev){const b=ev.target?.closest?.("[data-ach]");if(!b)return;achievePick=achievePick===b.dataset.ach?"":b.dataset.ach;renderAchieve()}
+function achieveBind(slot){slot.onclick=achieveClick}
+function renderAchieve(){const host=document.querySelector("#milestones [data-ms-archive]");if(!host)return;let slot=$("achieveAlbum");const on=stepWorldOn();if(on&&achieveState==="idle")achieveLoad();if(!on||achieveState!=="ready"){if(slot)slot.hidden=true;return}if(!slot){slot=document.createElement("section");slot.id="achieveAlbum";slot.className="ach-album";slot.setAttribute("aria-label","올해 업적 도감");const motto=host.querySelector(".ms-motto");host.insertBefore(slot,motto?motto.nextSibling:host.firstChild);achieveBind(slot);slot.style.setProperty("--ach-sheet",'url("./content/worlds/milestones/stickers-v1.webp")')}const year=String(globalThis.haniYear?.()||today().slice(0,4)),html=achieveMarkup(year);if(slot.dataset.html!==html){slot.innerHTML=html;slot.dataset.html=html}slot.hidden=false}
 // Display only. Straight-line km between Seoul City Hall and each city hall (rounded); walked km come only from entered distances.
 const STEP_JOURNEY_STOPS=Object.freeze([['수원',34],['천안',84],['대전',140],['대구',238],['부산',325]]);
 function stepJourney(yearRows){
@@ -10217,7 +10280,7 @@ function renderMonthlyReport(){
 }
 
 
-function renderAll(){try{globalThis.renderHaniYearSwitch?.()}catch(e){console.warn("yearSwitch",e)}try{globalThis.renderStudyCheckin?.()}catch(e){console.warn("studyCheckin",e)}try{globalThis.renderLevelUp?.()}catch(e){console.warn("levelUp",e)}try{globalThis.renderStudyWorld?.()}catch(e){console.warn("studyWorld",e)}dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges();renderCrossLinks()}
+function renderAll(){try{globalThis.renderHaniYearSwitch?.()}catch(e){console.warn("yearSwitch",e)}try{globalThis.renderStudyCheckin?.()}catch(e){console.warn("studyCheckin",e)}try{globalThis.renderLevelUp?.()}catch(e){console.warn("levelUp",e)}try{globalThis.renderStudyWorld?.()}catch(e){console.warn("studyWorld",e)}try{globalThis.renderAchieve?.()}catch(e){console.warn("achieve",e)}dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges();renderCrossLinks()}
 function downloadJson(serialized,filename){const blob=new Blob([serialized],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function buildBackupPayload(value,exportedAt,mediaState=null){
   const payload={...value,meta:{...value.meta,lastBackupAt:exportedAt},version:VERSION,exportedAt,
