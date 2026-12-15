@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.398",
+      "date": "2026-12-15",
+      "status": "released",
+      "title": "위시 링크·이름만",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.398 위시 링크·이름만"
+      }
+    },
+    {
       "id": "v2.9.397",
       "date": "2026-12-15",
       "status": "released",

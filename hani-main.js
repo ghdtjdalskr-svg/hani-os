@@ -6314,7 +6314,11 @@ function previewWishlistLink(){
 }
 // End wishlist quick-add.
 function resetWishlistForm(){if(!$("wishlistEditId"))return;["wishlistEditId","wishlistName","wishlistCategory","wishlistPrice","wishlistReason","wishlistNote","wishlistPurchasedDate"].forEach(id=>$(id).value="");$("wishlistKind").value="item";$("wishlistPriority").value="medium";$("wishlistStatus").value="consider";$("wishlistSourceType").value="manual";$("wishlistSave").textContent="Wish 저장"}
-function openWishlistModal(row=null){resetWishlistForm();resetWishlistQuickAdd();if(row){$("wishlistEditId").value=row.id;$("wishlistKind").value=row.kind||"item";$("wishlistName").value=row.name||"";$("wishlistCategory").value=row.category||"";$("wishlistPrice").value=row.price??"";$("wishlistPriority").value=row.priority||"medium";$("wishlistStatus").value=row.status||"consider";$("wishlistReason").value=row.reason||"";$("wishlistNote").value=row.note||"";$("wishlistPurchasedDate").value=row.purchasedDate||"";$("wishlistSourceType").value=row.sourceType||"manual";$("wishlistSave").textContent="수정 저장"}openModal("wishlistModal")}
+// 퀵 위시 (2.9.398) — 새 Wish는 링크·이름만 보여요. 「자세히 적기」를 누르면 나머지 칸이 열려요(저장 방식은 그대로).
+function wishlistQuickMode(on){const card=$("wishlistModal")?.querySelector(".modal-card");if(card)card.classList.toggle("is-quick",!!on)}
+function wishlistMoreOpen(){wishlistQuickMode(false);$("wishlistName")?.focus()}
+function wishlistMoreBind(){const wishMoreBtn=$("wishlistMore");if(wishMoreBtn)wishMoreBtn.onclick=wishlistMoreOpen}
+function openWishlistModal(row=null){try{globalThis.wishlistQuickMode?.(!row);globalThis.wishlistMoreBind?.()}catch(e){console.warn("wishQuick",e)}resetWishlistForm();resetWishlistQuickAdd();if(row){$("wishlistEditId").value=row.id;$("wishlistKind").value=row.kind||"item";$("wishlistName").value=row.name||"";$("wishlistCategory").value=row.category||"";$("wishlistPrice").value=row.price??"";$("wishlistPriority").value=row.priority||"medium";$("wishlistStatus").value=row.status||"consider";$("wishlistReason").value=row.reason||"";$("wishlistNote").value=row.note||"";$("wishlistPurchasedDate").value=row.purchasedDate||"";$("wishlistSourceType").value=row.sourceType||"manual";$("wishlistSave").textContent="수정 저장"}openModal("wishlistModal")}
 function renderWishlist(){
   if(!$('wishlistGrid'))return;const all=[...(state.wishlistItems||[])],status=state.ui.wishlistFilter||'all',kind=state.ui.wishlistKindFilter||'all',q=(state.ui.wishlistSearch||'').trim().toLocaleLowerCase('ko-KR'),rows=all.filter(x=>(status==='all'||x.status===status)&&(kind==='all'||x.kind===kind)&&(!q||[x.name,x.category,x.reason,x.note].join(' ').toLocaleLowerCase('ko-KR').includes(q))).sort((a,b)=>({high:0,medium:1,low:2}[a.priority]??1)-({high:0,medium:1,low:2}[b.priority]??1)||String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));
   $('wishlistCount').textContent=all.length+'개';$('wishlistFilter').value=status;$('wishlistKindFilter').value=kind;$('wishlistSearch').value=state.ui.wishlistSearch||'';const counts={consider:0,planned:0,purchased:0,hold:0};all.forEach(x=>{if(counts[x.status]!==undefined)counts[x.status]++});[['wishlistKpiAll',all.length],['wishlistKpiConsider',counts.consider],['wishlistKpiPlanned',counts.planned],['wishlistKpiPurchased',counts.purchased]].forEach(([id,v])=>{if($(id))$(id).textContent=String(v)});
@@ -8901,7 +8905,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.397";
+const HANI_DISPLAY_VERSION="2.9.398";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];

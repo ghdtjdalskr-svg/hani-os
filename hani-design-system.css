@@ -5218,3 +5218,7 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 #app .quick-chips .quick-chips-label{font-size:12px;font-weight:800;color:var(--text-secondary,#6b5f55);margin-right:2px}
 #app .quick-chips .quick-chip{border:1px solid var(--border-strong,#d8cbbd);background:var(--surface-panel,#fff);color:var(--text-primary,#3a2f28);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;line-height:1.35;cursor:pointer;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #app .quick-chips .quick-chip.is-picked{background:var(--accent,#8b6f5a);border-color:var(--accent,#8b6f5a);color:#fff}
+/* 퀵 위시 (2.9.398) — 새 Wish는 링크·이름만, 나머지는 「자세히 적기」로 */
+#wishlistModal .wishlist-more{display:none;margin:4px 0 2px;border-style:dashed}
+#wishlistModal .modal-card.is-quick .wishlist-more{display:inline-flex}
+#wishlistModal .modal-card.is-quick .fg>.field:not(:has(#wishlistName)){display:none}
