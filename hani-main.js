@@ -4159,10 +4159,11 @@ function haniYearsWithData(){const now=today().slice(0,4),ys=new Set([now]),add=
 const HANI_YEAR_VIEWS=["diet","exercise","milestones"];
 function haniYearViewIds(){const ids=[...HANI_YEAR_VIEWS];for(const id of ["readingActivityTrend","movieActivityTrend"]){const v=$(id)?.closest("section.view");if(v&&v.id&&!ids.includes(v.id))ids.push(v.id)}return ids}
 function haniYearPick(e){const b=e.target.closest("[data-hani-year]");if(!b)return;const y=b.dataset.haniYear;haniViewYear=y===today().slice(0,4)?null:y;renderAll()}
+function haniYearSlotBind(slot){slot.onclick=haniYearPick}
 function renderHaniYearSwitch(){
   const ys=haniYearsWithData(),show=ys.length>1;if(!show&&haniViewYear)haniViewYear=null;
   const cur=haniYear(),html=show?`<span class="hani-year-label">📅 ${haniYearPast()?esc(cur)+"년 기록 보는 중":"연도"}</span>`+ys.map(y=>`<button type="button" class="hani-year-chip${y===cur?" is-on":""}" data-hani-year="${esc(y)}" aria-pressed="${y===cur}">${esc(y)}</button>`).join(""):"";
-  for(const id of haniYearViewIds()){const view=$(id);if(!view)continue;let slot=view.querySelector(":scope>.hani-year-switch");if(!slot){if(!show)continue;slot=document.createElement("div");slot.className="hani-year-switch";slot.setAttribute("role","group");slot.setAttribute("aria-label","연도 보기");view.prepend(slot)}slot.onclick=haniYearPick;slot.hidden=!show;slot.classList.toggle("is-past",haniYearPast());if(slot.dataset.html!==html){slot.innerHTML=html;slot.dataset.html=html}}
+  for(const id of haniYearViewIds()){const view=$(id);if(!view)continue;let slot=view.querySelector(":scope>.hani-year-switch");if(!slot){if(!show)continue;slot=document.createElement("div");slot.className="hani-year-switch";slot.setAttribute("role","group");slot.setAttribute("aria-label","연도 보기");view.prepend(slot)}haniYearSlotBind(slot);slot.hidden=!show;slot.classList.toggle("is-past",haniYearPast());if(slot.dataset.html!==html){slot.innerHTML=html;slot.dataset.html=html}}
 }
 function lifePeriodKey(mode){
   const now=today(),year=now.slice(0,4),month=now.slice(0,7);
