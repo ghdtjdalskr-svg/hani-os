@@ -1143,7 +1143,7 @@ function seriesColor(id){
 const freshState=()=>({
   version:VERSION,
   accounts:structuredClone(seedAccounts),
-  instruments:[],transactions:[],snapshots:[],investmentMonthlySnapshots:[],investmentBrokerSnapshots:[],investmentCashFlows:[],investmentJournal:[],investmentWatchlist:[],ledgerMonths:[],spendReviews:[],body:[],exercise:[],cardio:[],strength:[],books:[],movies:[],diaries:[],tasks:[],campusSemesters:[],travelTrips:[],travelPlaces:[],travelWishlist:[],certificates:[],wishlistItems:[],learningProjects:[],learningQuizzes:[],learningWrongAnswers:[],monthlyReports:[],
+  instruments:[],transactions:[],snapshots:[],investmentMonthlySnapshots:[],investmentBrokerSnapshots:[],investmentCashFlows:[],investmentJournal:[],investmentWatchlist:[],ledgerMonths:[],spendReviews:[],body:[],exercise:[],cardio:[],strength:[],books:[],movies:[],diaries:[],tasks:[],campusSemesters:[],travelTrips:[],travelPlaces:[],travelWishlist:[],certificates:[],wishlistItems:[],learningProjects:[],learningQuizzes:[],learningWrongAnswers:[],studyCheckins:[],monthlyReports:[],
   investmentResearchCards:[],investmentResearchHistory:[],investmentCommitteeSnapshots:[],
   boardPosts:[],boardComments:[],
   profile:{heightCm:188},
@@ -1285,6 +1285,7 @@ function validateStoredRecords(raw){
   const lists=["accounts","instruments","transactions","snapshots","investmentMonthlySnapshots","investmentBrokerSnapshots","investmentCashFlows","investmentJournal","investmentWatchlist","ledgerMonths","spendReviews","body","exercise","cardio","strength","books","movies","diaries","tasks","campusSemesters","travelTrips","travelPlaces","travelWishlist","certificates","wishlistItems","learningProjects","learningQuizzes","learningWrongAnswers","monthlyReports","goalRegistry"];
   lists.push("investmentResearchCards","investmentResearchHistory","investmentCommitteeSnapshots");
   lists.push("boardPosts","boardComments","milestones");
+  lists.push("studyCheckins");
   for(const key of lists){
     if(raw[key]===undefined)continue;
     if(!Array.isArray(raw[key])||raw[key].some(row=>!row||typeof row!=="object"||Array.isArray(row)))throw new Error("Invalid saved record list");
@@ -4295,7 +4296,7 @@ function renderCloudTransferUsage(){
 }
 // Record deletion approval is transient UI; persistence stays in each existing owner.
 function recordDeleteSummary(record){
-  const labels={date:'날짜',period:'기록 월',month:'결산 월',snapshotDate:'기준일',completedDate:'완독일',watchedDate:'시청일',due:'마감일',examDate:'시험일',resultDate:'발표일',startDate:'시작일',endDate:'종료일',createdAt:'등록 시각',updatedAt:'수정 시각',weight:'체중 (kg)',fat:'체지방률 (%)',muscle:'골격근량 (kg)',bmi:'BMI',fatMass:'체지방량 (kg)',steps:'걸음 (보)',distance:'거리 (km)',strength:'근력운동',note:'비고',text:'할 일',done:'완료',title:'제목',name:'이름',content:'내용',detail:'세부항목',amount:'금액 (원)',reimbursement:'회수예정액 (원)',price:'가격',rating:'평점',review:'후기',reviews:'후속 리뷰',items:'항목',itinerary:'일정',accounts:'계좌',holdings:'보유종목',author:'저자',director:'감독',status:'상태',destination:'여행지',issuer:'발급 기관',grade:'등급',score:'점수',result:'결과',place:'장소',time:'시간',day:'일차',payment:'결제수단',category:'분류',subcategory:'소분류'};
+  const labels={date:'날짜',period:'기록 월',month:'결산 월',snapshotDate:'기준일',completedDate:'완독일',watchedDate:'시청일',due:'마감일',examDate:'시험일',resultDate:'발표일',startDate:'시작일',endDate:'종료일',createdAt:'등록 시각',updatedAt:'수정 시각',weight:'체중 (kg)',fat:'체지방률 (%)',muscle:'골격근량 (kg)',bmi:'BMI',fatMass:'체지방량 (kg)',steps:'걸음 (보)',distance:'거리 (km)',strength:'근력운동',note:'비고',text:'할 일',done:'완료',title:'제목',name:'이름',content:'내용',detail:'세부항목',amount:'금액 (원)',reimbursement:'회수예정액 (원)',price:'가격',rating:'평점',review:'후기',reviews:'후속 리뷰',items:'항목',itinerary:'일정',accounts:'계좌',holdings:'보유종목',author:'저자',director:'감독',status:'상태',destination:'여행지',issuer:'발급 기관',grade:'등급',score:'점수',result:'결과',place:'장소',time:'시간',day:'일차',payment:'결제수단',category:'분류',subcategory:'소분류',subject:'공부',kind:'방식',minutes:'시간 (분)'};
   const lines=[];
   function visit(value,path){
     if(Array.isArray(value)){lines.push(path+' · '+value.length+'건');value.forEach((row,i)=>visit(row,path+' '+(i+1)));return}
@@ -4393,6 +4394,17 @@ function exerciseQuickItems(){const seen=new Set(),out=[];for(const r of [...(st
 function exerciseQuickPick(e){const b=e.target.closest("[data-exq]");if(!b)return;const it=exerciseQuickItems()[Number(b.dataset.exq)];if(!it)return;if($("exerciseNote"))$("exerciseNote").value=it.note;if($("exerciseStrength"))$("exerciseStrength").checked=it.strength;b.classList.add("is-picked");setTimeout(()=>b.classList.remove("is-picked"),700)}
 function exerciseQuickBind(box){box.onclick=exerciseQuickPick}
 function renderExerciseQuick(){const actions=$("addExercise")?.closest(".form-actions");if(!actions)return;const items=exerciseQuickItems();let box=$("exerciseQuick");if(!box){if(!items.length)return;box=document.createElement("div");box.id="exerciseQuick";box.className="quick-chips";box.setAttribute("aria-label","최근처럼 채우기");actions.parentElement.insertBefore(box,actions)}exerciseQuickBind(box);box.hidden=!items.length;const html=items.length?'<span class="quick-chips-label">🔁 최근처럼</span>'+items.map((it,i)=>`<button type="button" class="quick-chip" data-exq="${i}" title="${esc(it.note)}">${it.strength?"💪 ":""}${esc(it.note.length>18?it.note.slice(0,18)+"…":it.note)}</button>`).join(""):"";if(box.dataset.html!==html){box.innerHTML=html;box.dataset.html=html}}
+// 원클릭 공부 체크인 (2.9.399) — 무엇을 → 어떻게 → 몇 분, 분을 누르면 바로 저장해요. 저장 칸: state.studyCheckins (회장님 승인 12/15)
+const STUDY_CHECKIN_KINDS=Object.freeze([["교재","📖","교재"],["문제","✏️","문제"],["오답","🔁","오답"],["실기","🛠️","실기"]]);
+const STUDY_CHECKIN_MINUTES=Object.freeze([10,20,30,60]);
+let studyCheckinPick={subject:null,kind:null};
+function studyCheckinSubjects(){const seen=new Set(),out=[];const add=name=>{const s=String(name||"").trim();if(!s||seen.has(s))return;seen.add(s);out.push(s)};for(const r of [...(state.studyCheckins||[])].reverse())add(r?.subject);for(const p of state.learningProjects||[])if(p&&p.status!=="completed")add(p.name);for(const c of state.certificates||[])if(c&&(c.status==="planned"||c.status==="taken"))add(c.name);add("기타 공부");return out.slice(0,6)}
+function studyCheckinWeekStart(){const d=new Date(today()+"T00:00:00");const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function studyCheckinSave(minutes){const subject=studyCheckinPick.subject,kind=STUDY_CHECKIN_KINDS.find(k=>k[0]===studyCheckinPick.kind);if(!subject||!kind||!STUDY_CHECKIN_MINUTES.includes(minutes))return;const row={id:uid(),date:today(),subject,kind:kind[0],minutes,createdAt:new Date().toISOString()};const before=state.studyCheckins;state.studyCheckins=[...(Array.isArray(before)?before:[]),row];if(!commit(`공부 기록 · ${subject} ${kind[2]} ${minutes}분 ✍️`))state.studyCheckins=before}
+async function studyCheckinDelete(id){const row=(state.studyCheckins||[]).find(r=>r.id===id);if(!row)return;if(!await confirmRecordDelete(row,"공부 기록"))return;const before=state.studyCheckins;state.studyCheckins=before.filter(r=>r.id!==id);if(!commit("공부 기록을 지웠어요."))state.studyCheckins=before}
+function studyCheckinClick(e){const b=e.target.closest("[data-sc-subj],[data-sc-kind],[data-sc-min],[data-sc-del]");if(!b)return;const subs=studyCheckinSubjects();if(b.dataset.scSubj!==undefined){studyCheckinPick.subject=subs[Number(b.dataset.scSubj)]||null;renderStudyCheckin()}else if(b.dataset.scKind!==undefined){studyCheckinPick.kind=b.dataset.scKind;renderStudyCheckin()}else if(b.dataset.scMin!==undefined)studyCheckinSave(Number(b.dataset.scMin));else if(b.dataset.scDel!==undefined)studyCheckinDelete(b.dataset.scDel)}
+function studyCheckinBind(slot){slot.onclick=studyCheckinClick}
+function renderStudyCheckin(){const view=$("study");if(!view)return;let slot=$("studyCheckin");if(!slot){slot=document.createElement("section");slot.id="studyCheckin";slot.className="card study-checkin";slot.setAttribute("aria-label","원클릭 공부 체크인");const head=view.querySelector(".ds-main-character-banner");view.insertBefore(slot,head?head.nextSibling:view.firstChild)}studyCheckinBind(slot);const rows=Array.isArray(state.studyCheckins)?state.studyCheckins:[],day=today(),wk=studyCheckinWeekStart();const subs=studyCheckinSubjects();if(!studyCheckinPick.subject||!subs.includes(studyCheckinPick.subject))studyCheckinPick.subject=subs[0];if(!studyCheckinPick.kind){const last=rows.at(-1);studyCheckinPick.kind=STUDY_CHECKIN_KINDS.some(k=>k[0]===last?.kind)?last.kind:"교재"}const todayRows=rows.filter(r=>r.date===day),todayMin=todayRows.reduce((s,r)=>s+n(r.minutes),0),weekMin=rows.filter(r=>String(r.date||"")>=wk&&String(r.date||"")<=day).reduce((s,r)=>s+n(r.minutes),0);const kindOf=k=>STUDY_CHECKIN_KINDS.find(x=>x[0]===k)||["","📝",""];const html=`<div class="sc-head"><b>⚡ 원클릭 공부 체크인</b><span>오늘 <strong>${todayMin}</strong>분 · 이번 주 <strong>${weekMin}</strong>분</span></div><div class="sc-row"><small>무엇을</small><div class="sc-chips">${subs.map((s,i)=>`<button type="button" class="sc-chip${s===studyCheckinPick.subject?" is-on":""}" data-sc-subj="${i}">${esc(s)}</button>`).join("")}</div></div><div class="sc-row"><small>어떻게</small><div class="sc-chips">${STUDY_CHECKIN_KINDS.map(([k,ic,label])=>`<button type="button" class="sc-chip${k===studyCheckinPick.kind?" is-on":""}" data-sc-kind="${k}">${ic} ${label}</button>`).join("")}</div></div><div class="sc-row"><small>얼마나 · 누르면 저장</small><div class="sc-mins">${STUDY_CHECKIN_MINUTES.map(m=>`<button type="button" class="btn sc-min" data-sc-min="${m}">${m}분</button>`).join("")}</div></div>${todayRows.length?`<ul class="sc-today">${todayRows.slice(-5).reverse().map(r=>`<li><span>${kindOf(r.kind)[1]} ${esc(r.subject||"")} · ${esc(kindOf(r.kind)[2])} ${n(r.minutes)}분</span><button type="button" class="sc-del" data-sc-del="${esc(r.id)}" aria-label="이 기록 지우기">×</button></li>`).join("")}</ul>`:""}`;if(slot.dataset.html!==html){slot.innerHTML=html;slot.dataset.html=html}}
 function renderExercise(){
   try{globalThis.renderExerciseQuick?.()}catch(e){console.warn("exerciseQuick",e)}
   if($('exerciseStepJourney'))$('exerciseStepJourney').innerHTML=stepJourneyMarkup(stepJourney((state.exercise||[]).filter(r=>String(r.date||'').startsWith(globalThis.haniYear?.()||today().slice(0,4)))));
@@ -6996,7 +7008,7 @@ function cloudDeviceLabel(){
   return (`HANI OS R${CLOUD_SYNC_ENGINE} · v${HANI_DISPLAY_VERSION} · ${platform}`).slice(0,120);
 }
 function cloudRecordCount(d=state){
-  return (d.boardPosts?.length||0)+(d.boardComments?.length||0)+(d.transactions?.length||0)+(d.investmentMonthlySnapshots?.length||0)+(d.investmentBrokerSnapshots?.length||0)+(d.investmentCashFlows?.length||0)+(d.investmentJournal?.length||0)+(d.body?.length||0)+(d.exercise?.length||0)+(d.books?.length||0)+(d.movies?.length||0)+(d.diaries?.length||0)+(d.tasks?.length||0)+(d.campusSemesters?.length||0)+(d.travelTrips?.length||0)+(d.travelPlaces?.length||0)+(d.travelWishlist?.length||0)+(d.certificates?.length||0)+(d.wishlistItems?.length||0)+(d.learningProjects?.length||0)+(d.learningQuizzes?.length||0)+(d.learningWrongAnswers?.length||0);
+  return (d.boardPosts?.length||0)+(d.boardComments?.length||0)+(d.transactions?.length||0)+(d.investmentMonthlySnapshots?.length||0)+(d.investmentBrokerSnapshots?.length||0)+(d.investmentCashFlows?.length||0)+(d.investmentJournal?.length||0)+(d.body?.length||0)+(d.exercise?.length||0)+(d.books?.length||0)+(d.movies?.length||0)+(d.diaries?.length||0)+(d.tasks?.length||0)+(d.campusSemesters?.length||0)+(d.travelTrips?.length||0)+(d.travelPlaces?.length||0)+(d.travelWishlist?.length||0)+(d.certificates?.length||0)+(d.wishlistItems?.length||0)+(d.learningProjects?.length||0)+(d.learningQuizzes?.length||0)+(d.learningWrongAnswers?.length||0)+(d.studyCheckins?.length||0);
 }
 
 // B: coverRef/posterRef are ordinary record fields; hashes include them so they sync normally.
@@ -7032,6 +7044,7 @@ function cloudHasMeaningfulLocalData(value=state){
   ];
   arrays.push("investmentResearchCards","investmentResearchHistory","investmentCommitteeSnapshots");
   arrays.push("boardPosts","boardComments");
+  arrays.push("studyCheckins");
   if(arrays.some(k=>Array.isArray(d[k])&&d[k].length>0))return true;
   if(String(d.calendarUrl||"").trim())return true;
   if(d.pageNotes&&Object.values(d.pageNotes).some(v=>String(v||"").trim()))return true;
@@ -8370,7 +8383,7 @@ async function cloudChooseOriginal(choice){
 function cloudRenderCategoryDifference(localComparable,remoteComparable,list,includeEqual=false){
   if(!list)return;
   list.replaceChildren();
-  const labels={transactions:"가계부 거래",ledgerMonths:"월별 가계부",investmentBrokerSnapshots:"투자 계좌",investmentMonthlySnapshots:"월별 투자",investmentCashFlows:"투자 입출금",investmentJournal:"투자 기록",body:"체중·신체",exercise:"운동",cardio:"유산소",strength:"근력",books:"독서",movies:"시청",tasks:"할 일",diaries:"일기",goalRegistry:"목표 이력",monthlyReports:"월간 보고",learningQuizzes:"공부 퀴즈",learningProjects:"공부 프로젝트",learningWrongAnswers:"오답",travelTrips:"여행",travelPlaces:"장소",travelWishlist:"여행 희망",profile:"프로필",accounts:"계좌 설정",goals:"기존 목표",pageNotes:"메모"};
+  const labels={transactions:"가계부 거래",ledgerMonths:"월별 가계부",investmentBrokerSnapshots:"투자 계좌",investmentMonthlySnapshots:"월별 투자",investmentCashFlows:"투자 입출금",investmentJournal:"투자 기록",body:"체중·신체",exercise:"운동",cardio:"유산소",strength:"근력",books:"독서",movies:"시청",tasks:"할 일",diaries:"일기",goalRegistry:"목표 이력",monthlyReports:"월간 보고",learningQuizzes:"공부 퀴즈",learningProjects:"공부 프로젝트",learningWrongAnswers:"오답",studyCheckins:"공부 체크인",travelTrips:"여행",travelPlaces:"장소",travelWishlist:"여행 희망",profile:"프로필",accounts:"계좌 설정",goals:"기존 목표",pageNotes:"메모"};
   const local=cloudSyncFingerprintState(localComparable),cloud=cloudSyncFingerprintState(remoteComparable);
   for(const key of new Set([...Object.keys(local),...Object.keys(cloud)])){
     const same=cloudSame(local[key],cloud[key]);
@@ -8496,7 +8509,7 @@ function renderStoragePanel(){
   const copyStatus=$("loadRecoveryCopyStatus");if(copyStatus)copyStatus.textContent=loadRecovery.verified?"원본 격리 사본의 재읽기 확인을 완료했습니다. 검증된 백업을 선택해 복원할 수 있습니다.":"격리 사본을 보관하지 못했습니다. 원본은 유지합니다. 먼저 내려받고 저장 공간·권한을 확인한 뒤 다시 열어 주세요.";
 
   const stats=$("storageStats");if(!stats)return;
-  let raw="";try{raw=localStorage.getItem(STORAGE_KEY)||""}catch(e){}const recordCount=state.transactions.length+(state.investmentMonthlySnapshots?.length||0)+(state.investmentBrokerSnapshots?.length||0)+(state.investmentCashFlows?.length||0)+(state.investmentJournal?.length||0)+(state.ledgerMonths?.length||0)+(state.spendReviews?.length||0)+state.body.length+state.exercise.length+state.books.length+state.movies.length+state.diaries.length+state.tasks.length+(state.campusSemesters?.length||0)+(state.travelTrips?.length||0)+(state.travelPlaces?.length||0)+(state.travelWishlist?.length||0)+(state.certificates?.length||0)+(state.wishlistItems?.length||0)+(state.learningProjects?.length||0)+(state.learningQuizzes?.length||0)+(state.learningWrongAnswers?.length||0);
+  let raw="";try{raw=localStorage.getItem(STORAGE_KEY)||""}catch(e){}const recordCount=state.transactions.length+(state.investmentMonthlySnapshots?.length||0)+(state.investmentBrokerSnapshots?.length||0)+(state.investmentCashFlows?.length||0)+(state.investmentJournal?.length||0)+(state.ledgerMonths?.length||0)+(state.spendReviews?.length||0)+state.body.length+state.exercise.length+state.books.length+state.movies.length+state.diaries.length+state.tasks.length+(state.campusSemesters?.length||0)+(state.travelTrips?.length||0)+(state.travelPlaces?.length||0)+(state.travelWishlist?.length||0)+(state.certificates?.length||0)+(state.wishlistItems?.length||0)+(state.learningProjects?.length||0)+(state.learningQuizzes?.length||0)+(state.learningWrongAnswers?.length||0)+(state.studyCheckins?.length||0);
   haniCareNotice(stats.parentNode,stats,"storageNotice");
   const rows=[
     ["저장 위치","현재 브라우저"],
@@ -8905,7 +8918,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.398";
+const HANI_DISPLAY_VERSION="2.9.399";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
@@ -10151,7 +10164,7 @@ function renderMonthlyReport(){
 }
 
 
-function renderAll(){try{globalThis.renderHaniYearSwitch?.()}catch(e){console.warn("yearSwitch",e)}dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges();renderCrossLinks()}
+function renderAll(){try{globalThis.renderHaniYearSwitch?.()}catch(e){console.warn("yearSwitch",e)}try{globalThis.renderStudyCheckin?.()}catch(e){console.warn("studyCheckin",e)}dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges();renderCrossLinks()}
 function downloadJson(serialized,filename){const blob=new Blob([serialized],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function buildBackupPayload(value,exportedAt,mediaState=null){
   const payload={...value,meta:{...value.meta,lastBackupAt:exportedAt},version:VERSION,exportedAt,
