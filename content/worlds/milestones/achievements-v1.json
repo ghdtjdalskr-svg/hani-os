@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "first-ten-k",
+      "group": "건강",
+      "emoji": "👟",
+      "name": "만보의 시작",
+      "rule": "2027년 exercise 기록 중 steps가 10000 이상인 date가 1일 이상입니다.",
+      "hint": "하루 만 걸음을 걸어 보세요",
+      "line": "회장님, 오늘 발걸음이 정말 가뿐하시네요! 👟",
+      "rarity": "common"
+    },
+    {
+      "id": "double-workout-day",
+      "group": "건강",
+      "emoji": "💪",
+      "name": "근력유산소 콤보",
+      "rule": "2027년 같은 date에 strength와 cardio 기록이 모두 1건 이상 있습니다.",
+      "hint": "하루에 근력과 유산소를 함께 해 보세요",
+      "line": "회장님, 근력에 유산소까지 완벽한 하루예요!",
+      "rarity": "common"
+    },
+    {
+      "id": "steps-week-streak",
+      "group": "건강",
+      "emoji": "🔥",
+      "name": "7일 걷기 릴레이",
+      "rule": "2027년 exercise에서 steps가 5000 이상인 date가 7일 연속 이어집니다.",
+      "hint": "7일 연속 하루 오천 걸음씩 걸어 보세요",
+      "line": "회장님, 7일 연속 걸음이 벌써 습관이 됐어요!",
+      "rarity": "common"
+    },
+    {
+      "id": "workout-month-streak",
+      "group": "건강",
+      "emoji": "🏅",
+      "name": "한 달 매일 운동",
+      "rule": "2027년 exercise(steps 1 이상), strength, cardio 중 하나 이상의 date가 30일 연속 이어집니다.",
+      "hint": "30일 연속 운동이나 걷기를 남겨 보세요",
+      "line": "회장님, 30일 연속 움직임이라니 정말 대단하세요! 🏅",
+      "rarity": "rare"
+    },
+    {
+      "id": "year-round-health",
+      "group": "건강",
+      "emoji": "🌿",
+      "name": "열두 달 활력왕",
+      "rule": "2027년 1월부터 12월까지 모든 달에 exercise(steps 5000 이상), strength, cardio 중 최소 4일 이상의 date가 있습니다.",
+      "hint": "올 한 해 매달 꾸준히 몸을 챙겨 보세요",
+      "line": "회장님, 열두 달을 건강하게 채우셨어요! 🌿",
+      "rarity": "epic"
+    },
+    {
+      "id": "five-star-trio",
+      "group": "서재",
+      "emoji": "⭐",
+      "name": "인생 책 삼총사",
+      "rule": "2027년 books에서 status가 \"read\"이고 completedDate가 2027년이며 rating이 5인 책이 3권 이상입니다.",
+      "hint": "별점 5점짜리 인생 책을 세 권 만나 보세요",
+      "line": "회장님 서재에 보석 같은 책이 세 권 모였어요!",
+      "rarity": "common"
+    },
+    {
+      "id": "topic-explorer",
+      "group": "서재",
+      "emoji": "🧭",
+      "name": "서재 분야 탐험",
+      "rule": "2027년 books에서 status가 \"read\"이고 completedDate가 2027년인 책의 서로 다른 topic이 4가지 이상입니다.",
+      "hint": "네 가지 다른 분야의 책을 완독해 보세요",
+      "line": "회장님, 관심 분야가 넓어질수록 멋지세요! 🧭",
+      "rarity": "common"
+    },
+    {
+      "id": "autumn-reading-season",
+      "group": "서재",
+      "emoji": "🍂",
+      "name": "가을 독서 산책",
+      "rule": "2027년 books에서 status가 \"read\"이고 completedDate가 2027-09-01부터 2027-11-30 사이인 책이 3권 이상입니다.",
+      "hint": "가을 동안 책 세 권을 완독해 보세요",
+      "line": "회장님, 가을바람과 책 향기가 참 잘 어울려요 🍂",
+      "rarity": "rare"
+    },
+    {
+      "id": "wide-topic-seven",
+      "group": "서재",
+      "emoji": "🌈",
+      "name": "일곱 빛깔 서재",
+      "rule": "2027년 books에서 status가 \"read\"이고 completedDate가 2027년인 책의 서로 다른 topic이 7가지 이상입니다.",
+      "hint": "일곱 가지 다른 분야의 책을 완독해 보세요",
+      "line": "회장님 서재가 일곱 빛깔로 다채로워졌어요! 🌈",
+      "rarity": "rare"
+    },
+    {
+      "id": "twelve-months-reader",
+      "group": "서재",
+      "emoji": "📚",
+      "name": "열두 달의 서재",
+      "rule": "2027년 1월부터 12월까지 모든 달에 books의 status가 \"read\"이고 completedDate가 해당 월인 책이 1권 이상입니다.",
+      "hint": "1년 동안 매달 한 권씩 책을 마쳐 보세요",
+      "line": "회장님, 열두 달 내내 책장이 쉼 없이 빛났어요! 📚",
+      "rarity": "epic"
+    },
+    {
+      "id": "first-cert-pass",
+      "group": "공부",
+      "emoji": "🎓",
+      "name": "첫 합격의 기쁨",
+      "rule": "2027년 certificates에서 status가 \"pass\"이고 resultDate가 2027년인 합격 기록이 1건 이상입니다.",
+      "hint": "올해 첫 자격증 합격 소식을 들려주세요",
+      "line": "회장님, 합격 축하드려요! 그동안 고생 많으셨어요 🎓",
+      "rarity": "common"
+    },
+    {
+      "id": "deep-focus-hour",
+      "group": "공부",
+      "emoji": "⏳",
+      "name": "한 시간 몰입",
+      "rule": "2027년 studyCheckins에서 같은 date의 minutes 합계가 60 이상인 날이 1일 이상입니다.",
+      "hint": "하루에 60분 이상 공부에 푹 빠져 보세요",
+      "line": "회장님, 한 시간 넘게 집중하신 모습이 빛나요!",
+      "rarity": "common"
+    },
+    {
+      "id": "study-quiz-pair",
+      "group": "공부",
+      "emoji": "🧩",
+      "name": "공부 퀴즈 짝꿍",
+      "rule": "2027년 같은 날짜에 studyCheckins.date와 learningQuizzes(status \"completed\")의 completedAt 날짜가 함께 있습니다.",
+      "hint": "공부 체크인과 퀴즈 완료를 같은 날 해 보세요",
+      "line": "회장님, 배운 걸 바로 확인하시니 실력이 쑥쑥 늘어요!",
+      "rarity": "common"
+    },
+    {
+      "id": "multi-subject-week",
+      "group": "공부",
+      "emoji": "📓",
+      "name": "세 과목 주간",
+      "rule": "2027년 같은 주(월~일) 안에 studyCheckins에서 서로 다른 subject가 3가지 이상 기록되어 있습니다.",
+      "hint": "한 주 동안 세 가지 다른 과목을 공부해 보세요",
+      "line": "회장님, 여러 과목을 균형 있게 챙기시네요! 📓",
+      "rarity": "rare"
+    },
+    {
+      "id": "year-study-habit",
+      "group": "공부",
+      "emoji": "🦉",
+      "name": "1년 배움의 불빛",
+      "rule": "2027년 1월부터 12월까지 모든 달에 studyCheckins.date가 5일 이상 기록되어 있습니다.",
+      "hint": "매달 닷새 이상, 1년 내내 공부해 보세요",
+      "line": "회장님, 1년 내내 식지 않은 배움의 열정이 존경스러워요!",
+      "rarity": "epic"
+    },
+    {
+      "id": "diary-seven-streak",
+      "group": "생활",
+      "emoji": "📝",
+      "name": "일주일 일기장",
+      "rule": "2027년 diaries에서 date가 7일 연속 이어진 구간이 1회 이상 있습니다.",
+      "hint": "7일 연속으로 하루 한 줄 일기를 써 보세요",
+      "line": "회장님, 일주일 치 마음이 고스란히 쌓였네요 📝",
+      "rarity": "common"
+    },
+    {
+      "id": "tasks-day-clear",
+      "group": "생활",
+      "emoji": "✅",
+      "name": "오늘 할 일 올클",
+      "rule": "2027년 tasks에서 같은 due 날짜의 할 일이 3건 이상이고 그날 모든 항목의 done이 true입니다.",
+      "hint": "할 일이 세 개 이상인 날 전부 완료해 보세요",
+      "line": "회장님, 밀린 일 없이 깔끔하게 끝내셨어요! ✅",
+      "rarity": "common"
+    },
+    {
+      "id": "first-wish-come-true",
+      "group": "생활",
+      "emoji": "🎁",
+      "name": "첫 위시 이룬 날",
+      "rule": "2027년 wishlistItems에서 status가 \"purchased\"이고 purchasedDate가 2027년인 항목이 1건 이상입니다.",
+      "hint": "위시리스트 중 하나를 기분 좋게 이뤄 보세요",
+      "line": "회장님, 오래 기다린 소원이 이루어졌네요! 🎁",
+      "rarity": "common"
+    },
+    {
+      "id": "double-feature-day",
+      "group": "생활",
+      "emoji": "🎬",
+      "name": "하루 두 편 상영",
+      "rule": "2027년 movies에서 status가 \"watched\"이고 watchedDate가 같은 날인 영화가 2편 이상입니다.",
+      "hint": "같은 날 영화 두 편을 연달아 감상해 보세요",
+      "line": "회장님, 오늘 집 앞이 바로 영화관이었네요! 🎬",
+      "rarity": "common"
+    },
+    {
+      "id": "ledger-month-complete",
+      "group": "생활",
+      "emoji": "📒",
+      "name": "한 달 가계부 완주",
+      "rule": "2027년 ledgerMonths 중 해당 month의 서로 다른 20일 이상에 items 기록이 있는 달이 1개월 이상입니다.",
+      "hint": "한 달 동안 스무 날 이상 가계부를 적어 보세요",
+      "line": "회장님, 꼼꼼하게 한 달을 정리하신 게 멋져요! 📒",
+      "rarity": "rare"
+    },
+    {
+      "id": "twelve-months-ledger",
+      "group": "생활",
+      "emoji": "💎",
+      "name": "1년 가계부 개근",
+      "rule": "2027년 1월부터 12월까지 ledgerMonths의 모든 month(2027-01~2027-12)에 items가 1건 이상 있습니다.",
+      "hint": "1년 열두 달 가계부를 빠짐없이 열어 보세요",
+      "line": "회장님, 열두 달 가계부 완주는 정말 예술이에요! 💎",
+      "rarity": "epic"
+    },
+    {
+      "id": "first-trip-2027",
+      "group": "여행",
+      "emoji": "🧳",
+      "name": "2027 첫 여행",
+      "rule": "2027년 travelTrips에서 startDate가 2027년인 여행 기록이 1건 이상입니다.",
+      "hint": "올해 첫 여행 일정을 떠나 기록해 보세요",
+      "line": "회장님, 2027년 첫 여행이 설렘 가득했길 바라요! 🧳",
+      "rarity": "common"
+    },
+    {
+      "id": "day-trip-light",
+      "group": "여행",
+      "emoji": "🚆",
+      "name": "가벼운 1박 여행",
+      "rule": "2027년 travelTrips에서 startDate가 2027년이고 endDate와 startDate의 차이가 1일 이하인 여행이 1건 이상입니다.",
+      "hint": "당일치기나 1박 2일로 가볍게 다녀와 보세요",
+      "line": "회장님, 짧지만 알찬 나들이가 최고예요! 🚆",
+      "rarity": "common"
+    },
+    {
+      "id": "long-journey",
+      "group": "여행",
+      "emoji": "🌍",
+      "name": "긴 여정의 여유",
+      "rule": "2027년 travelTrips에서 startDate가 2027년이고 endDate와 startDate의 차이가 3일 이상인 여행이 1건 이상입니다.",
+      "hint": "3박 4일 이상 넉넉한 일정으로 떠나 보세요",
+      "line": "회장님, 긴 여행에서 푹 쉬고 오셨길 바라요! 🌍",
+      "rarity": "rare"
+    },
+    {
+      "id": "travel-diary-memory",
+      "group": "여행",
+      "emoji": "📷",
+      "name": "여행지의 일기장",
+      "rule": "2027년 travelTrips의 startDate부터 endDate 사이 기간에 diaries.date가 1일 이상 포함되어 있습니다.",
+      "hint": "여행 중인 날의 감정을 일기로 남겨 보세요",
+      "line": "회장님, 여행의 순간을 글로 남기시니 오래 남겠어요 📷",
+      "rarity": "rare"
+    },
+    {
+      "id": "new-year-first-week",
+      "group": "올라운더",
+      "emoji": "🌅",
+      "name": "새해 첫 주 개시",
+      "rule": "2027-01-01부터 2027-01-07 사이에 exercise.date, diaries.date, studyCheckins.date 중 2가지 이상에 기록이 있습니다.",
+      "hint": "새해 첫 주에 운동·일기·공부 중 둘을 해 보세요",
+      "line": "회장님, 2027년 첫 주부터 출발이 정말 멋져요! 🌅",
+      "rarity": "common"
+    },
+    {
+      "id": "perfect-trio-week",
+      "group": "올라운더",
+      "emoji": "⚡",
+      "name": "삼박자 한 주",
+      "rule": "2027년 같은 주(월~일) 안에 운동(exercise.steps 1 이상 또는 strength·cardio.date), books(status \"read\", completedDate), studyCheckins.date 기록이 모두 있습니다.",
+      "hint": "한 주에 운동과 독서, 공부를 모두 챙겨 보세요",
+      "line": "회장님, 몸과 마음과 머리를 다 채운 한 주네요! ⚡",
+      "rarity": "rare"
+    },
+    {
+      "id": "book-movie-day",
+      "group": "올라운더",
+      "emoji": "🎭",
+      "name": "책과 영화의 하루",
+      "rule": "2027년 같은 날짜에 books(status \"read\", completedDate)와 movies(status \"watched\", watchedDate) 기록이 모두 있습니다.",
+      "hint": "하루에 완독과 영화 감상을 함께 해 보세요",
+      "line": "회장님, 하루 종일 문화 향기가 가득했네요! 🎭",
+      "rarity": "rare"
+    },
+    {
+      "id": "travel-steps-wander",
+      "group": "올라운더",
+      "emoji": "🥾",
+      "name": "여행길 만보 산책",
+      "rule": "2027년 travelTrips의 startDate부터 endDate 사이 날짜에 exercise.steps가 10000 이상인 날이 1일 이상입니다.",
+      "hint": "여행 중에 하루 만 걸음 이상 걸어 보세요",
+      "line": "회장님, 여행지 풍경 따라 만보나 걸으셨네요! 🥾",
+      "rarity": "rare"
+    },
+    {
+      "id": "all-rounder-six-months",
+      "group": "올라운더",
+      "emoji": "🌟",
+      "name": "육각형 올라운더",
+      "rule": "2027년 중 같은 달에 exercise(date, steps 1 이상), books(status \"read\", completedDate), studyCheckins.date, diaries.date가 모두 1건 이상 있는 달이 6개월 이상입니다.",
+      "hint": "운동·독서·공부·일기를 여섯 달 채워 보세요",
+      "line": "회장님, 매달 빈틈없이 빛나는 모습에 감동이에요! 🌟",
+      "rarity": "epic"
+    }
+  ]
+}
