@@ -5427,3 +5427,35 @@ html[data-theme="dark"] .tab-pills button{background:rgba(255,255,255,.06);color
 html[data-theme="dark"] .tab-pills button.is-on{background:#e0795a;color:#fff;border-color:#e0795a}
 }
 @media (min-width:761px){.tab-dock,.tab-pills{display:none!important}}
+/* 자격증 올해 목표 보드 — 준비·접수·시험·합격 4단계 (저장 없음) */
+#certificate .cert-board{display:grid;gap:12px;margin:0 0 16px;padding:16px;border-radius:24px;background:linear-gradient(160deg,#eef3fb,#e4ecf7);border:1px solid rgba(80,110,160,.2)}
+#certificate .cert-board[hidden]{display:none}
+.cert-board .cb-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px}
+.cert-board .cb-head small{font-size:12px;color:#5b6f8f}
+.cert-board .cb-head h4{margin:2px 0 0;font-size:20px;color:#25334d}
+.cert-board .cb-ring{width:58px;height:58px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#fff 78%,transparent 80% 100%),conic-gradient(#4d7cc7 calc(var(--cb-pct)*1%),rgba(77,124,199,.15) 0)}
+.cert-board .cb-ring b{font-size:20px;line-height:1;color:#2f5aa0}.cert-board .cb-ring small{font-size:11px;color:#5b6f8f}
+.cert-board .cb-yoon{width:56px;height:56px;object-fit:contain}
+.cert-board .cb-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cert-board .cb-row{padding:12px 14px;border-radius:16px;background:#fff;border:1px solid rgba(80,110,160,.15)}
+.cert-board .cb-row.is-pass{border-color:#e0b86a;background:linear-gradient(160deg,#fffaf0,#fff)}
+.cert-board .cb-top{display:flex;align-items:center;gap:8px;min-height:28px}
+.cert-board .cb-top b{flex:1;font-size:16px;color:#25334d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cert-board .cb-top em{font-style:normal;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:#e5ecf7;color:#2f5aa0}
+.cert-board .cb-row.is-fail .cb-top em{background:#fde8e2;color:#b2533a}
+.cert-board .cb-medal{width:28px;height:28px}
+.cert-board .cb-track{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.cert-board .cb-track li{position:relative;display:grid;justify-items:center;gap:4px;font-size:12px;color:#8a97ad}
+.cert-board .cb-track li::before{content:"";position:absolute;top:6px;left:-50%;right:50%;height:3px;background:rgba(77,124,199,.18)}
+.cert-board .cb-track li:first-child::before{display:none}
+.cert-board .cb-track span{position:relative;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid rgba(77,124,199,.25)}
+.cert-board .cb-track li.is-done{color:#2f5aa0}.cert-board .cb-track li.is-done::before,.cert-board .cb-track li.is-now::before{background:#4d7cc7}
+.cert-board .cb-track li.is-done span{background:#4d7cc7;border-color:#4d7cc7}
+.cert-board .cb-track li.is-now{color:#25334d;font-weight:800}.cert-board .cb-track li.is-now span{border-color:#4d7cc7;box-shadow:0 0 0 4px rgba(77,124,199,.18)}
+.cert-board .cb-row.is-pass .cb-track li span{background:#e0a93b;border-color:#e0a93b}.cert-board .cb-row.is-pass .cb-track li::before{background:#e0a93b}
+.cert-board .cb-empty{margin:0;font-size:14px;color:#5b6f8f}
+html[data-theme="dark"] #app #certificate .cert-board{background:linear-gradient(160deg,#1f2735,#1a202b);border-color:rgba(150,180,230,.18)}
+html[data-theme="dark"] #app #certificate .cert-board :is(.cb-head h4,.cb-top b,.cb-track li.is-now){color:#e8eefb}
+html[data-theme="dark"] #app #certificate .cert-board :is(.cb-head small,.cb-empty,.cb-ring small){color:#a9b8d3}
+html[data-theme="dark"] #app #certificate .cert-board .cb-row{background:rgba(255,255,255,.06);border-color:rgba(150,180,230,.15)}
+html[data-theme="dark"] #app #certificate .cert-board .cb-ring{background:radial-gradient(closest-side,#1f2735 78%,transparent 80% 100%),conic-gradient(#7ea6e8 calc(var(--cb-pct)*1%),rgba(126,166,232,.18) 0)}
