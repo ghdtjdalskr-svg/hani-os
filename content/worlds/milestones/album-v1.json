@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "image": "album-v1.webp",
+  "width": 1000,
+  "height": 1250,
+  "pages": [
+    {
+      "x": 0.065,
+      "y": 0.140,
+      "w": 0.405,
+      "h": 0.690
+    },
+    {
+      "x": 0.530,
+      "y": 0.140,
+      "w": 0.405,
+      "h": 0.690
+    }
+  ],
+  "stickers": {
+    "image": "stickers-v1.webp",
+    "cell": [
+      160,
+      160
+    ],
+    "cols": 6,
+    "rows": 5
+  }
+}
