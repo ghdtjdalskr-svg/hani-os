@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.406",
+      "date": "2026-12-16",
+      "status": "released",
+      "title": "자격증 올해 목표 보드",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.406 자격증 올해 목표 보드"
+      }
+    },
+    {
       "id": "v2.9.405",
       "date": "2026-12-16",
       "status": "released",
