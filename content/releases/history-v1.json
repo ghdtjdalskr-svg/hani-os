@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.402",
+      "date": "2026-12-15",
+      "status": "released",
+      "title": "민지의 올해 책장",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.402 민지의 올해 책장"
+      }
+    },
+    {
       "id": "v2.9.401",
       "date": "2026-12-15",
       "status": "released",
