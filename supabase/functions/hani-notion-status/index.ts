@@ -18,6 +18,13 @@ const ALLOWED_NOTION_HOSTS = new Set(["www.notion.so", "notion.so", "app.notion.
 
 const DEV_BOARD_FILTER_PROPS = ["제목", "상태", "담당", "대표님 할 일", "갱신일"];
 const RELEASE_LOG_FILTER_PROPS = ["내용", "버전", "반영일"];
+// 📮 하니 우체통 (읽기 전용). 처리 여부는 앱이 기억하고 노션은 바꾸지 않는다.
+const MAILBOX_FILTER_PROPS = ["이름", "종류", "가격", "링크", "날짜", "메모", "보낸 사람", "상태"];
+const MAILBOX_PAGE_SIZE = 50;
+const MAILBOX_KINDS = new Set(["위시", "책", "영화", "드라마", "할 일"]);
+const MAILBOX_FROM = new Set(["하루", "민지", "회장님"]);
+const MAILBOX_MEMO_LEN = 300;
+const MAILBOX_LINK_LEN = 500;
 
 // 담당 표기 매핑 (요구사항 기준)
 const OWNER_LABEL_MAP: Record<string, string> = {
@@ -103,6 +110,28 @@ function plainTextProp(prop: any): string {
     return String(prop.status.name || "").trim();
   }
   return "";
+}
+
+function numberProp(prop: any): number | null {
+  const n = prop?.type === "number" ? prop.number : null;
+  return typeof n === "number" && Number.isFinite(n) && n >= 0 && n < 1e12 ? Math.round(n) : null;
+}
+
+function safeWebUrl(raw: unknown): string {
+  try {
+    const text = String(raw ?? "").trim();
+    if (!text || text.length > MAILBOX_LINK_LEN) return "";
+    const u = new URL(text);
+    if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+    if (u.username || u.password) return "";
+    return u.href;
+  } catch {
+    return "";
+  }
+}
+
+function urlProp(prop: any): string {
+  return prop?.type === "url" ? safeWebUrl(prop.url) : "";
 }
 
 function dateProp(prop: any): string {
@@ -290,7 +319,7 @@ Deno.serve(async (req) => {
     return json(req, { ok: false, code: "INVALID_REQUEST" }, 400);
   }
   const keys = Object.keys(body);
-  if (body.action !== "status" || keys.some((k) => k !== "action")) {
+  if ((body.action !== "status" && body.action !== "mailbox") || keys.some((k) => k !== "action")) {
     return json(req, { ok: false, code: "INVALID_ACTION" }, 400);
   }
 
@@ -300,6 +329,53 @@ Deno.serve(async (req) => {
   const releaseLogSourceId = env("NOTION_RELEASE_LOG_SOURCE_ID");
   if (!notionKey || !devBoardSourceId || !releaseLogSourceId) {
     return json(req, { ok: false, code: "NOTION_NOT_CONFIGURED" }, 503);
+  }
+
+  if (body.action === "mailbox") {
+    const mailboxSourceId = env("NOTION_MAILBOX_SOURCE_ID");
+    if (!mailboxSourceId) return json(req, { ok: false, code: "MAILBOX_NOT_CONFIGURED" }, 503);
+    try {
+      const deadlineAt = Date.now() + NOTION_TIMEOUT_MS;
+      const result = await queryNotionDataSource(mailboxSourceId, notionKey, deadlineAt, {
+        filterProps: MAILBOX_FILTER_PROPS,
+        filter: {
+          or: [
+            { property: "상태", select: { equals: "새로 옴" } },
+            { property: "상태", select: { is_empty: true } },
+          ],
+        },
+        sorts: [{ timestamp: "created_time", direction: "ascending" }],
+        pageSize: MAILBOX_PAGE_SIZE,
+        maxPages: 1,
+      });
+      const items = [];
+      for (const page of result.rows) {
+        const id = String(page?.id || "").replace(/-/g, "").toLowerCase();
+        if (!/^[0-9a-f]{32}$/.test(id)) continue;
+        const props = page?.properties || {};
+        const name = clipText(plainTextProp(props["이름"]), MAX_TEXT_LEN);
+        const kind = plainTextProp(props["종류"]);
+        if (!name || !MAILBOX_KINDS.has(kind)) continue;
+        const from = plainTextProp(props["보낸 사람"]);
+        const date = dateProp(props["날짜"]).slice(0, 10);
+        items.push({
+          id,
+          name,
+          kind,
+          price: kind === "위시" ? numberProp(props["가격"]) : null,
+          link: urlProp(props["링크"]),
+          date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : "",
+          memo: clipText(plainTextProp(props["메모"]), MAILBOX_MEMO_LEN),
+          from: MAILBOX_FROM.has(from) ? from : "",
+          createdAt: String(page?.created_time || "").slice(0, 10),
+        });
+      }
+      return json(req, { ok: true, checkedAt: new Date().toISOString(), truncated: result.truncated, items });
+    } catch (err: any) {
+      const status = Number(err?.status) || 503;
+      const code = typeof err?.code === "string" ? err.code : "NOTION_UNAVAILABLE";
+      return json(req, { ok: false, code }, status);
+    }
   }
 
   try {
