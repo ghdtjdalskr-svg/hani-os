@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.404",
+      "date": "2026-12-16",
+      "status": "released",
+      "title": "우체통 + 2027 업적 도감",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.404 우체통 + 2027 업적 도감"
+      }
+    },
+    {
       "id": "v2.9.403",
       "date": "2026-12-15",
       "status": "released",
