@@ -5459,3 +5459,36 @@ html[data-theme="dark"] #app #certificate .cert-board :is(.cb-head h4,.cb-top b,
 html[data-theme="dark"] #app #certificate .cert-board :is(.cb-head small,.cb-empty,.cb-ring small){color:#a9b8d3}
 html[data-theme="dark"] #app #certificate .cert-board .cb-row{background:rgba(255,255,255,.06);border-color:rgba(150,180,230,.15)}
 html[data-theme="dark"] #app #certificate .cert-board .cb-ring{background:radial-gradient(closest-side,#1f2735 78%,transparent 80% 100%),conic-gradient(#7ea6e8 calc(var(--cb-pct)*1%),rgba(126,166,232,.18) 0)}
+/* 모닝루틴 — 운동 탭 맨 위. 한 번 눌러 체크 */
+#exercise .morning-routine{display:grid;gap:12px;margin:0 0 16px;padding:16px;border-radius:24px;background:linear-gradient(160deg,#fff4e0,#ffe9d6);border:1px solid rgba(214,140,70,.25)}
+#exercise .morning-routine[hidden]{display:none}
+.morning-routine .mr-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px}
+.morning-routine .mr-head small{font-size:12px;color:#a0663a}
+.morning-routine .mr-head h4{margin:2px 0 0;font-size:20px;color:#4a2f1f}
+.morning-routine .mr-sub{margin:2px 0 0;font-size:13px;color:#a0663a;font-weight:700}
+.morning-routine .mr-ring{width:58px;height:58px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#fff 78%,transparent 80% 100%),conic-gradient(#f08a3c calc(var(--mr-pct)*1%),rgba(240,138,60,.16) 0)}
+.morning-routine .mr-ring b{font-size:20px;line-height:1;color:#c9621c}.morning-routine .mr-ring small{font-size:11px;color:#a0663a}
+.morning-routine .mr-naeun{width:56px;height:56px;object-fit:contain}
+.morning-routine .mr-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.morning-routine .mr-item{width:100%;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border-radius:16px;border:1px solid rgba(214,140,70,.22);background:#fff;color:#4a2f1f;font:inherit;text-align:left;cursor:pointer}
+.morning-routine .mr-item b{flex:1;font-size:16px;font-weight:600}
+.morning-routine .mr-item em{font-style:normal;font-size:12px;color:#a0663a}
+.morning-routine .mr-box{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid rgba(214,140,70,.5);display:grid;place-items:center;font-weight:900;color:#fff}
+.morning-routine .mr-item.is-done{background:#fff7ee;border-color:#f3b27c}
+.morning-routine .mr-item.is-done b{color:#a0663a;text-decoration:line-through;text-decoration-color:rgba(160,102,58,.45)}
+.morning-routine .mr-item.is-done .mr-box{background:#f08a3c;border-color:#f08a3c}
+.morning-routine .mr-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.morning-routine .mr-label{font-size:13px;color:#a0663a;margin-right:2px}
+.morning-routine .mr-chip{min-height:38px!important;min-width:0!important;padding:0 14px;border-radius:999px;border:1px solid rgba(214,140,70,.35);background:#fff;color:#4a2f1f;font:inherit;font-size:14px;cursor:pointer}
+.morning-routine .mr-chip.is-on{background:#f08a3c;border-color:#f08a3c;color:#fff;font-weight:700}
+.morning-routine .mr-edit{margin-left:auto}
+.morning-routine .mr-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.morning-routine .mr-week span{display:grid;place-items:center;height:30px;border-radius:10px;font-size:12px;color:#a0663a;background:rgba(240,138,60,.08)}
+.morning-routine .mr-week span.lv1{background:rgba(240,138,60,.35);color:#7a3e12}
+.morning-routine .mr-week span.lv2{background:#f08a3c;color:#fff;font-weight:700}
+.morning-routine .mr-edit-box{display:grid;gap:6px;font-size:13px;color:#a0663a}
+.morning-routine .mr-edit-box textarea{width:100%;padding:10px 12px;border-radius:14px;border:1px solid rgba(214,140,70,.35);font:inherit;font-size:16px;line-height:1.6;background:#fff;color:#4a2f1f}
+html[data-theme="dark"] #app #exercise .morning-routine{background:linear-gradient(160deg,#352619,#2b2018);border-color:rgba(240,170,110,.2)}
+html[data-theme="dark"] #app #exercise .morning-routine :is(.mr-head h4,.mr-item b){color:#fbeadf}
+html[data-theme="dark"] #app #exercise .morning-routine :is(.mr-item,.mr-chip:not(.is-on),.mr-edit-box textarea){background:rgba(255,255,255,.06);color:#fbeadf;border-color:rgba(240,170,110,.22)}
+html[data-theme="dark"] #app #exercise .morning-routine .mr-ring{background:radial-gradient(closest-side,#33251a 78%,transparent 80% 100%),conic-gradient(#f5a265 calc(var(--mr-pct)*1%),rgba(245,162,101,.18) 0)}
