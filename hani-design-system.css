@@ -5562,3 +5562,9 @@ html[data-theme="dark"] #app #exercise .morning-routine .mr-ring{background:radi
 .voyage-world .vw-say{position:relative;margin:0;padding:10px 14px;border-radius:14px;background:#fff;color:#173f4a;font-size:14px;line-height:1.45;box-shadow:0 3px 10px rgba(23,63,74,.12)}
 .voyage-world .vw-say::before{content:"";position:absolute;right:18%;top:-7px;border:7px solid transparent;border-top:0;border-bottom-color:#fff}
 .voyage-world .vw-note{margin:0;font-size:12px;color:#3f6f7a;line-height:1.5}
+/* 탭 배너 그림 살리기 (12/16) — 배너 그림이 박스를 꽉 채우고, 글씨 쪽만 살짝 덮음 */
+#app .ds-main-character-banner{border:0!important;box-shadow:0 6px 18px rgba(60,40,20,.12)!important;background:#f3e9d8!important;overflow:hidden}
+#app .ds-main-character-banner .ds-main-character-banner__scene{inset:0!important;width:100%!important;height:100%!important;margin:0!important}
+#app .ds-main-character-banner .ds-main-character-banner__scene img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:var(--mcb-scene-position,center center)!important;-webkit-mask-image:none!important;mask-image:none!important}
+#app .ds-main-character-banner::after{background:linear-gradient(90deg,rgba(255,250,240,.93) 0%,rgba(255,250,240,.75) 36%,rgba(255,250,240,0) 68%)!important}
+@media (max-width:700px){#app .ds-main-character-banner .ds-main-character-banner__scene img{object-position:var(--mcb-scene-position-mobile,76% center)!important}}
