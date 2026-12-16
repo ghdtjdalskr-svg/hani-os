@@ -5600,3 +5600,5 @@ html[data-theme="dark"] #app #exercise .morning-routine .mr-ring{background:radi
 /* 일기 목록 한 줄씩 (2.9.417) — 한 줄 목록 카드가 3칸 바둑판에 끼여 제목·날짜가 끊기던 것 정리 */
 #app #diaryList.diary-list{display:block}
 #app #diaryList .diary-card.phase1-post-row{min-height:0}#app #diaryList .diary-card .diary-actions{margin-top:0}
+/* 대학교 학기 칸 (2.9.418) — 학기가 하나도 없으면 이름 없는 빈 선택칸·「학기 없음」 숨김(아래 「첫 학기 만들기」 안내와 겹침) */
+#app .campus-semester-strip:has(#campusSemesterSelect:empty){display:none}
