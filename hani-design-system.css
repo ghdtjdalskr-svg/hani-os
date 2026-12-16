@@ -5492,3 +5492,40 @@ html[data-theme="dark"] #app #exercise .morning-routine{background:linear-gradie
 html[data-theme="dark"] #app #exercise .morning-routine :is(.mr-head h4,.mr-item b){color:#fbeadf}
 html[data-theme="dark"] #app #exercise .morning-routine :is(.mr-item,.mr-chip:not(.is-on),.mr-edit-box textarea){background:rgba(255,255,255,.06);color:#fbeadf;border-color:rgba(240,170,110,.22)}
 html[data-theme="dark"] #app #exercise .morning-routine .mr-ring{background:radial-gradient(closest-side,#33251a 78%,transparent 80% 100%),conic-gradient(#f5a265 calc(var(--mr-pct)*1%),rgba(245,162,101,.18) 0)}
+/* 하루 시네마 — 시청 탭 세계 (그림 #805, 저장 없음) */
+#movie .cine-world{display:grid;gap:12px;padding:16px;border-radius:24px;background:linear-gradient(170deg,#3a1424,#24101a);border:1px solid rgba(232,179,74,.35);color:#fbeee6}
+#movie .cine-world[hidden]{display:none}
+.cine-world .cw-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px}
+.cine-world .cw-head small{font-size:12px;color:#e9cfc4}
+.cine-world .cw-head h4{margin:2px 0 0;font-size:20px;color:#fff6e2}
+.cine-world .cw-stats{list-style:none;margin:0;padding:0;display:flex;gap:8px}
+.cine-world .cw-stats li{display:grid;justify-items:center;min-width:56px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.08);font-size:12px;color:#e9cfc4}
+.cine-world .cw-stats b{font-size:18px;line-height:1.1;color:#ffd87a}
+.cine-world .cw-scene{position:relative;container-type:inline-size;border-radius:18px;overflow:hidden}
+.cine-world .cw-bg{display:block;width:100%;height:auto}
+.cine-world .cw-seat{position:absolute;background-image:var(--cw-seat);background-size:200% 100%;background-position:0 0;background-repeat:no-repeat;pointer-events:none}
+.cine-world .cw-seat.is-drama{background-position:100% 0}
+.cine-world .cw-screen{position:absolute;display:grid;place-content:center;justify-items:center;gap:1cqw;padding:2cqw 4cqw;text-align:center;color:#5a1a2c}
+.cine-world .cw-screen small{font-size:clamp(11px,3cqw,15px);font-weight:700;color:#9a4a3a}
+.cine-world .cw-screen b{font-size:clamp(16px,6.2cqw,34px);line-height:1.15;font-weight:900;overflow-wrap:anywhere}
+.cine-world .cw-screen span{font-size:clamp(11px,2.8cqw,14px);color:#9a4a3a}
+.cine-world .cw-haru{position:absolute;right:0;bottom:0;width:24%;height:auto;pointer-events:none}
+.cine-world .cw-say{position:absolute;left:3%;right:25%;bottom:2.5%;margin:0;padding:8px 12px;border-radius:14px;background:rgba(255,246,226,.94);color:#3a1424;font-size:clamp(12px,3.4cqw,15px);line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.cine-world h5{margin:4px 0 0;font-size:16px;color:#fff6e2}
+.cine-world .cw-tickets{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cine-world .cw-ticket{position:relative;container-type:inline-size;aspect-ratio:720/200;color:#3a1424}
+.cine-world .cw-ticket>img{position:absolute;inset:0;width:100%;height:100%}
+.cine-world .cw-t-body{position:absolute;left:6%;right:24%;top:14%;bottom:14%;display:grid;align-content:center;gap:.6cqw;min-width:0}
+.cine-world .cw-t-body small{font-size:clamp(11px,3cqw,13px);font-weight:700;color:#c0503f}
+.cine-world .cw-ticket.is-drama .cw-t-body small{color:#3f6fb5}
+.cine-world .cw-t-body b{font-size:clamp(14px,4.4cqw,19px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cine-world .cw-t-body span{font-size:clamp(11px,3cqw,13px);color:#6b4a40;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cine-world .cw-t-stub{position:absolute;left:80%;right:3%;top:16%;display:grid;place-items:center;font-size:clamp(12px,3.6cqw,16px);font-weight:900;color:#c9821c}
+.cine-world .cw-posters{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cine-world .cw-poster{position:relative;display:grid;gap:6px;justify-items:center}
+.cine-world .cw-p-box{position:relative;width:100%}
+.cine-world .cw-p-frame{display:block;width:100%;height:auto;position:relative;z-index:1}
+.cine-world .cw-p-img,.cine-world .cw-p-blank{position:absolute;z-index:2;left:13%;top:8.5%;width:74%;height:83%;object-fit:cover;border-radius:3px}
+.cine-world .cw-p-blank{display:grid;place-items:center;font-size:13px;font-weight:700;color:rgba(255,255,255,.85)}
+.cine-world .cw-p-blank{background:linear-gradient(160deg,#c8642a,#3a1424)}.cine-world .cw-p-blank.is-drama{background:linear-gradient(160deg,#5b8fd6,#1e2a4a)}
+.cine-world .cw-poster b{font-size:13px;color:#fff6e2;text-align:center;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
