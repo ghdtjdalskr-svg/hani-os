@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.412",
+      "date": "2026-12-16",
+      "status": "released",
+      "title": "탭 배너 그림 살리기",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.412 탭 배너 그림 살리기"
+      }
+    },
+    {
       "id": "v2.9.411",
       "date": "2026-12-16",
       "status": "released",
