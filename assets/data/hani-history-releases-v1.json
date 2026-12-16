@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.416",
+      "date": "2026-12-16",
+      "status": "released",
+      "title": "할 일 칭찬 한 컷",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.416 할 일 칭찬 한 컷"
+      }
+    },
+    {
       "id": "v2.9.415",
       "date": "2026-12-16",
       "status": "released",
