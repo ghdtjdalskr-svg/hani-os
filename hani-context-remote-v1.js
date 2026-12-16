@@ -176,6 +176,8 @@
   document.addEventListener("keydown",e=>{if(e.key==="Escape")setMobile(false)});
   document.addEventListener("click",e=>{const route=e.target.closest("[data-view]");if(route&&route!==document.body)setMobile(false);else if(e.target.closest("[data-task-check],[data-task-delete]"))setTimeout(updateToday,0);else if(e.target.closest(".investment-tabs-main,.investment-overview-tabs,[data-asset-market-link],[data-ic=portfolio]"))setTimeout(placeMobileTrigger,0)});
   window.addEventListener("resize",()=>{if(innerWidth>850)setMobile(false);placeMobileTrigger()},{passive:true});
+  // PC(1600px 미만)는 리모컨을 접힌 채로 시작해 본문을 넓게 씀. 펼치기(‹)는 그대로, 저장 없음
+  if(innerWidth>850&&innerWidth<1600&&!app.classList.contains("hani-remote-mini"))$(".hani-remote-collapse",rail).click();
   placeMobileTrigger();
   update();
   window.HANI_CONTEXT_REMOTE_V1=Object.freeze({update});

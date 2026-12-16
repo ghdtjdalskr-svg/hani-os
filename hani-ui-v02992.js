@@ -1301,9 +1301,16 @@ window.HaniMotion = Object.freeze({completion, trackGoal, countUp, refresh:refre
       if(status){status.hidden=!data;status.textContent=data?.text||'';status.className=`ds-main-character-banner__status ${data?.direction||'neutral'}`}
       el?.classList.toggle('has-status',Boolean(data));
     });
+    const side=q('#sidebar');if(side&&!side.onpointerover)side.onpointerover=warmBannerFromNav;
     q('#investNews > .hani-master-hero')?.remove();
     q('.ledger-import .sh h3')?.replaceChildren(document.createTextNode('가계부 확정본 Import'));
     qa('#asset .asset-dashboard-card .sh h3').forEach(x=>x.textContent='자산 핵심 지표');
+  }
+  // PC: 메뉴에 마우스를 올리면 그 탭 배너 그림을 미리 받아 둠(저장·데이터 변경 없음)
+  function warmBannerFromNav(e){
+    const id=e.target?.closest?.('.nav-btn[data-view]')?.dataset.view;
+    const img=id&&q(`#${CSS.escape(id)} > .ds-main-character-banner .ds-main-character-banner__scene img`);
+    if(img&&img.loading!=='eager')img.loading='eager';
   }
   function arrangeNavigation(){
     const sideToggle = q("#sideToggle"), mini = q("#app")?.classList.contains("sidebar-mini");
@@ -1919,7 +1926,7 @@ window.HaniMotion = Object.freeze({completion, trackGoal, countUp, refresh:refre
     const controls = [...document.querySelectorAll('*')].filter(el => floating(el) && !(desktop && el === rail));
     // Open rail bounds the main column above. In mini mode only its controls reserve space,
     // preserving the existing viewport-corner placement over the rail's inert background.
-    if (rail && floating(rail)) controls.push(...rail.querySelectorAll('button,a[href],input,textarea,select,[role="button"]'));
+    if (rail && floating(rail)) controls.push(...rail.querySelectorAll('button,summary,a[href],input,textarea,select,[role="button"]'));
     if (document.activeElement?.matches('input:not([type="hidden"]),textarea,select,[contenteditable="true"]')) controls.push(document.activeElement);
     const bubbleObstacles = controls
       .filter(el => !root.contains(el))
