@@ -5545,3 +5545,20 @@ html[data-theme="dark"] #app #exercise .morning-routine .mr-ring{background:radi
 .garden-world .gw-naeun{position:absolute;right:0;bottom:0;width:24%;height:auto;pointer-events:none}
 .garden-world .gw-say{position:absolute;left:3%;right:25%;bottom:2.5%;margin:0;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.94);color:#2f4a26;font-size:clamp(12px,3.4cqw,15px);line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .garden-world .gw-note{margin:0;font-size:12px;color:#5d7a4f;line-height:1.5}
+/* 지은의 항해 — 가계부 탭 세계 (그림 #809, 저장 없음) */
+#ledger .voyage-world{display:grid;gap:12px;padding:16px;border-radius:24px;background:linear-gradient(170deg,#e6f5f7,#d2ecef);border:1px solid rgba(40,120,140,.28);color:#173f4a}
+#ledger .voyage-world[hidden]{display:none}
+.voyage-world .vw-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px}
+.voyage-world .vw-head small{font-size:12px;color:#3f6f7a}
+.voyage-world .vw-head h4{margin:2px 0 0;font-size:20px;color:#173f4a}
+.voyage-world .vw-stats{list-style:none;margin:0;padding:0;display:flex;gap:8px}
+.voyage-world .vw-stats li{display:grid;justify-items:center;min-width:62px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.72);font-size:12px;color:#3f6f7a}
+.voyage-world .vw-stats b{font-size:18px;line-height:1.1;color:#1f7a8c}
+.voyage-world .vw-scene{position:relative;container-type:inline-size;border-radius:18px;overflow:hidden}
+.voyage-world .vw-bg{display:block;width:100%;height:auto}
+.voyage-world .vw-flag{position:absolute;background-image:var(--vw-fl);background-size:300% 100%;background-position:calc(var(--vw-f) * 50%) 0;background-repeat:no-repeat}
+.voyage-world .vw-ship{position:absolute;width:14%;height:auto;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.voyage-world .vw-jieun{position:absolute;right:0;bottom:0;width:24%;height:auto;pointer-events:none}
+.voyage-world .vw-say{position:relative;margin:0;padding:10px 14px;border-radius:14px;background:#fff;color:#173f4a;font-size:14px;line-height:1.45;box-shadow:0 3px 10px rgba(23,63,74,.12)}
+.voyage-world .vw-say::before{content:"";position:absolute;right:18%;top:-7px;border:7px solid transparent;border-top:0;border-bottom-color:#fff}
+.voyage-world .vw-note{margin:0;font-size:12px;color:#3f6f7a;line-height:1.5}
