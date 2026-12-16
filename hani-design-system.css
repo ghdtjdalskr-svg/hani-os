@@ -5568,3 +5568,21 @@ html[data-theme="dark"] #app #exercise .morning-routine .mr-ring{background:radi
 #app .ds-main-character-banner .ds-main-character-banner__scene img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:var(--mcb-scene-position,center center)!important;-webkit-mask-image:none!important;mask-image:none!important}
 #app .ds-main-character-banner::after{background:linear-gradient(90deg,rgba(255,250,240,.93) 0%,rgba(255,250,240,.75) 36%,rgba(255,250,240,0) 68%)!important}
 @media (max-width:700px){#app .ds-main-character-banner .ds-main-character-banner__scene img{object-position:var(--mcb-scene-position-mobile,76% center)!important}}
+/* 10초 감상 — 영화·책 탭 (기존 저장 경유) */
+#app .quick-review{display:grid;gap:8px;padding:12px 14px;border-radius:20px;background:linear-gradient(160deg,#fff8ec,#fbeedd);border:1px solid rgba(170,120,60,.22)}
+#app .quick-review .qr-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+#app .quick-review .qr-head b{font-size:16px;color:#5a3d22}
+#app .quick-review .qr-head small{font-size:12px;color:#9a7a58}
+#app .quick-review .qr-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#app .quick-review .qr-row input{flex:1 1 180px;min-width:0;height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(150,110,60,.3);background:#fff;font-size:15px}
+#app .quick-review .qr-stars{display:flex;gap:2px}
+#app .quick-review .qr-stars button{min-width:36px!important;min-height:40px!important;width:36px;padding:0;border:0;background:none;box-shadow:none;font-size:26px;line-height:1;color:#e3d6c3;cursor:pointer}
+#app .quick-review .qr-stars button.on{color:#f2a93b}
+#app .quick-review .qr-save{height:42px;padding:0 18px}
+#app .quick-review .qr-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#app .quick-review .qr-chips[hidden]{display:none}
+#app .quick-review .qr-chips small{font-size:12px;color:#9a7a58}
+#app .quick-review .qr-chip{min-height:32px!important;padding:4px 12px;border-radius:999px;border:1px solid rgba(170,120,60,.3);background:#fff;font-size:13px;color:#5a3d22;cursor:pointer;max-width:16em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root:is([data-theme="dark"],[data-finish="midnight-black"],[data-finish="titanium-graphite"]) #app .quick-review{background:linear-gradient(160deg,#2b2620,#241f1a);border-color:rgba(255,220,170,.15)}
+:root:is([data-theme="dark"],[data-finish="midnight-black"],[data-finish="titanium-graphite"]) #app .quick-review .qr-head b{color:#f3e2c8}
+:root:is([data-theme="dark"],[data-finish="midnight-black"],[data-finish="titanium-graphite"]) #app .quick-review :is(.qr-row input,.qr-chip){background:#1d1a16;color:#f3e2c8}
