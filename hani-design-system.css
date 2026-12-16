@@ -5562,3 +5562,27 @@ html[data-theme="dark"] #app #exercise .morning-routine .mr-ring{background:radi
 .voyage-world .vw-say{position:relative;margin:0;padding:10px 14px;border-radius:14px;background:#fff;color:#173f4a;font-size:14px;line-height:1.45;box-shadow:0 3px 10px rgba(23,63,74,.12)}
 .voyage-world .vw-say::before{content:"";position:absolute;right:18%;top:-7px;border:7px solid transparent;border-top:0;border-bottom-color:#fff}
 .voyage-world .vw-note{margin:0;font-size:12px;color:#3f6f7a;line-height:1.5}
+/* 수연의 여권 — 여행 탭 세계 (저장 없음) */
+#travel .travel-world{display:grid;gap:12px;padding:16px;margin-bottom:12px;border-radius:24px;background:linear-gradient(170deg,#fbf4e6,#f3e6cf);border:1px solid rgba(150,110,60,.25);color:#4a3520}
+#travel .travel-world[hidden]{display:none}
+.travel-world .tw-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px}
+.travel-world .tw-head small{font-size:12px;color:#8a6a48}
+.travel-world .tw-head h4{margin:2px 0 0;font-size:20px;color:#4a3520}
+.travel-world .tw-stats{list-style:none;margin:0;padding:0;display:flex;gap:8px}
+.travel-world .tw-stats li{display:grid;justify-items:center;min-width:62px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.75);font-size:12px;color:#8a6a48}
+.travel-world .tw-stats b{font-size:18px;line-height:1.1;color:#c0622f}
+.travel-world .tw-scene{position:relative;container-type:inline-size;border-radius:18px;overflow:hidden}
+.travel-world .tw-bg{display:block;width:100%;height:auto}
+.travel-world .tw-stamp{position:absolute;background-image:var(--tw-st);background-size:600% 100%;background-position:calc(var(--tw-k) * 20%) 0;background-repeat:no-repeat;transform:rotate(var(--tw-r));opacity:.92;mix-blend-mode:multiply}
+.travel-world .tw-name{position:absolute;text-align:center;font-size:2.8cqw;line-height:1.2;font-weight:700;color:#4a3520;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.travel-world .tw-name i{font-style:normal;font-weight:500;font-size:2.3cqw;margin-left:.6cqw;color:#8a6a48}
+.travel-world .tw-sooyeon{position:absolute;right:0;bottom:0;width:24%;height:auto;pointer-events:none}
+.travel-world .tw-pass{position:relative;container-type:inline-size}
+.travel-world .tw-pass img{display:block;width:100%;height:auto}
+.travel-world .tw-pass-text{position:absolute;left:6%;top:18%;width:58%;display:grid;gap:1cqw;color:#3b2d4a}
+.travel-world .tw-pass-text small{font-size:3cqw;letter-spacing:.04em;color:#7a6a8a}
+.travel-world .tw-pass-text b{font-size:6.4cqw;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.travel-world .tw-pass-text span{font-size:3.4cqw}
+.travel-world .tw-dday{position:absolute;right:6%;top:50%;transform:translateY(-50%);font-style:normal;font-weight:800;font-size:5cqw;color:#c0622f}
+.travel-world .tw-say{position:relative;margin:0;padding:10px 14px;border-radius:14px;background:#fff;color:#4a3520;font-size:14px;line-height:1.45;box-shadow:0 3px 10px rgba(74,53,32,.12)}
+.travel-world .tw-note{margin:0;font-size:12px;color:#8a6a48;line-height:1.5}
