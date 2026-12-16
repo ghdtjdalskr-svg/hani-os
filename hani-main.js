@@ -5110,6 +5110,65 @@ $("saveMovie").onclick=saveEntry($("saveMovie"),async()=>{
   resetMovieForm();if(imageWarning)alert(imageWarning+"\n텍스트 기록은 정상적으로 저장했습니다.");
 });
 
+// 10초 감상 — 제목·별점·한 줄만 받아 기존 입력칸을 채우고 기존 저장 버튼(saveMovie/saveBook)을 그대로 거친다. 새 저장 칸 없음.
+// 예정 목록에 같은 제목이 있으면 그 기록을 완료로 바꾸고, 원래 메모 뒤에 한 줄을 붙인다(지우지 않음).
+const QUICK_REVIEW={
+  movie:{label:"작품",icon:"🎬",head:"10초 감상",ask:"방금 본 작품",done:"watched",anchor:"#movie .phase1-collapsible-form",save:"saveMovie",title:"movieTitle",edit:"movieEditId",status:"movieStatus",rating:"movieRating",date:"movieDate",review:"movieReview",list:()=>state.movies||[],reset:()=>resetMovieForm(),sync:()=>updateMovieFormState(),
+    fill:x=>{const meta=movieSeriesMeta(x);$("movieEditId").value=x.id;$("movieStatus").value=x.status||"wish";$("movieContentType").value=movieContentType(x.contentType,"기타");$("movieOrigin").value=x.origin||"국내";$("movieTitle").value=x.title||"";$("movieDirector").value=x.director||"";$("movieActors").value=x.actors||"";$("movieRating").value=x.rating??"";$("movieDate").value=x.watchedDate||"";$("movieSeason").value=meta?.season||"";$("movieEpisode").value=meta?.episode||"";$("movieReview").value=meta?movieReviewBody(x.review):x.review||""}},
+  book:{label:"책",icon:"📖",head:"10초 감상",ask:"다 읽은 책",done:"read",anchor:"#reading .phase1-collapsible-form",save:"saveBook",title:"bookTitle",edit:"bookEditId",status:"bookStatus",rating:"bookRating",date:"bookDate",review:"bookReview",list:()=>state.books||[],reset:()=>resetBookForm(),sync:()=>updateBookFormState(),
+    fill:x=>{$("bookEditId").value=x.id;$("bookStatus").value=x.status||"wish";$("bookTitle").value=x.title||"";$("bookAuthor").value=x.author||"";$("bookTopic").value=x.topic||"교양";$("bookRating").value=x.rating??"";$("bookDate").value=x.completedDate||"";$("bookReview").value=x.review||""}}
+};
+const quickReviewStars={movie:0,book:0};
+const quickReviewBusy=new Set();
+function quickReviewKey(t){return String(t||"").replace(/\s+/g,"").toLowerCase()}
+function quickReviewWish(kind){const c=QUICK_REVIEW[kind];return c.list().filter(x=>x&&x.status!==c.done&&x.title).sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||""))).slice(0,3)}
+function quickReviewPaint(kind){
+  const slot=$("qr-"+kind);if(!slot)return;const s=quickReviewStars[kind];
+  slot.querySelectorAll("[data-qr-star]").forEach(b=>{const on=Number(b.dataset.qrStar)<=s;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+  const picks=quickReviewWish(kind),chips=slot.querySelector(".qr-chips");
+  chips.hidden=!picks.length;
+  chips.innerHTML=picks.length?`<small>예정에서 고르기</small>${picks.map(x=>`<button type="button" class="qr-chip" data-qr-pick="${esc(x.title)}">${esc(x.title)}</button>`).join("")}`:"";
+}
+function renderQuickReview(){
+  for(const kind of Object.keys(QUICK_REVIEW)){
+    const c=QUICK_REVIEW[kind],form=document.querySelector(c.anchor);if(!form)continue;
+    let slot=$("qr-"+kind);
+    if(!slot){
+      slot=document.createElement("section");slot.id="qr-"+kind;slot.className="card full quick-review";slot.dataset.qrKind=kind;slot.setAttribute("aria-label",c.head);
+      slot.innerHTML=`<div class="qr-head"><b>⚡ ${c.head}</b><small>${c.ask}</small></div><div class="qr-row"><input data-qr-title placeholder="${c.icon} ${c.label} 제목" autocomplete="off"><div class="qr-stars" role="group" aria-label="별점">${[1,2,3,4,5].map(i=>`<button type="button" data-qr-star="${i}" aria-label="${i}점">★</button>`).join("")}</div></div><div class="qr-row"><input data-qr-line placeholder="한 줄 감상 (선택)" autocomplete="off"><button type="button" class="btn primary qr-save" data-qr-save>저장</button></div><div class="qr-chips" hidden></div>`;
+      slot.onclick=quickReviewClick;
+      slot.onkeydown=ev=>{if(ev.key==="Enter"&&ev.target.matches("input")&&!ev.isComposing){ev.preventDefault();quickReviewSave(kind)}};
+      form.parentNode.insertBefore(slot,form);
+    }
+    quickReviewPaint(kind);
+  }
+}
+function quickReviewClick(ev){
+  const slot=ev.currentTarget,kind=slot.dataset.qrKind;
+  const star=ev.target.closest("[data-qr-star]");
+  if(star){const v=Number(star.dataset.qrStar);quickReviewStars[kind]=quickReviewStars[kind]===v?0:v;quickReviewPaint(kind);return}
+  const pick=ev.target.closest("[data-qr-pick]");
+  if(pick){slot.querySelector("[data-qr-title]").value=pick.dataset.qrPick;slot.querySelector("[data-qr-line]").focus();return}
+  if(ev.target.closest("[data-qr-save]"))quickReviewSave(kind);
+}
+async function quickReviewSave(kind){
+  const c=QUICK_REVIEW[kind],slot=$("qr-"+kind);if(!slot||quickReviewBusy.has(kind))return;
+  const titleIn=slot.querySelector("[data-qr-title]"),lineIn=slot.querySelector("[data-qr-line]");
+  const title=titleIn.value.trim(),line=lineIn.value.trim(),stars=quickReviewStars[kind];
+  if(!title){alert(c.label+" 제목을 입력하세요.");titleIn.focus();return}
+  if($(c.edit).value||$(c.title).value.trim()){alert("아래 「+ 기록 추가」에 쓰던 내용이 있어요. 먼저 저장하거나 「입력 초기화」를 눌러 주세요.");return}
+  const old=c.list().find(x=>x&&x.status!==c.done&&quickReviewKey(x.title)===quickReviewKey(title));
+  c.reset();
+  if(old)c.fill(old);else $(c.title).value=title;
+  $(c.status).value=c.done;c.sync();
+  if(stars)$(c.rating).value=String(stars);
+  if(!$(c.date).value)$(c.date).value=today();
+  if(line){const prev=$(c.review).value.trim();$(c.review).value=prev?prev+"\n"+line:line}
+  quickReviewBusy.add(kind);
+  try{await $(c.save).onclick?.()}finally{quickReviewBusy.delete(kind)}
+  if(!$(c.edit).value&&!$(c.title).value.trim()){titleIn.value="";lineIn.value="";quickReviewStars[kind]=0;quickReviewPaint(kind)}
+}
+globalThis.renderQuickReview=renderQuickReview;
 const DIARY_MOODS={happy:"😊",calm:"🙂",excited:"🤩",tired:"😮‍💨",sad:"😢",angry:"😤",neutral:"😐"};
 let activeDiaryId=null;
 function diaryMoodIcon(key){return DIARY_MOODS[key]||DIARY_MOODS.neutral}
@@ -9124,7 +9183,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.412";
+const HANI_DISPLAY_VERSION="2.9.413";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
@@ -10370,7 +10429,7 @@ function renderMonthlyReport(){
 }
 
 
-function renderAll(){try{globalThis.renderHaniYearSwitch?.()}catch(e){console.warn("yearSwitch",e)}try{globalThis.renderStudyCheckin?.()}catch(e){console.warn("studyCheckin",e)}try{globalThis.renderLevelUp?.()}catch(e){console.warn("levelUp",e)}try{globalThis.renderStudyWorld?.()}catch(e){console.warn("studyWorld",e)}try{globalThis.renderMailbox?.()}catch(e){console.warn("mailbox",e)}try{globalThis.renderAchieve?.()}catch(e){console.warn("achieve",e)}try{globalThis.renderCertBoard?.()}catch(e){console.warn("certBoard",e)}try{globalThis.renderMorningRoutine?.()}catch(e){console.warn("morning",e)}try{globalThis.renderCineWorld?.()}catch(e){console.warn("cineWorld",e)}try{globalThis.renderGardenWorld?.()}catch(e){console.warn("gardenWorld",e)}try{globalThis.renderVoyageWorld?.()}catch(e){console.warn("voyageWorld",e)}dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges();renderCrossLinks()}
+function renderAll(){try{globalThis.renderHaniYearSwitch?.()}catch(e){console.warn("yearSwitch",e)}try{globalThis.renderStudyCheckin?.()}catch(e){console.warn("studyCheckin",e)}try{globalThis.renderLevelUp?.()}catch(e){console.warn("levelUp",e)}try{globalThis.renderStudyWorld?.()}catch(e){console.warn("studyWorld",e)}try{globalThis.renderMailbox?.()}catch(e){console.warn("mailbox",e)}try{globalThis.renderAchieve?.()}catch(e){console.warn("achieve",e)}try{globalThis.renderCertBoard?.()}catch(e){console.warn("certBoard",e)}try{globalThis.renderMorningRoutine?.()}catch(e){console.warn("morning",e)}try{globalThis.renderCineWorld?.()}catch(e){console.warn("cineWorld",e)}try{globalThis.renderGardenWorld?.()}catch(e){console.warn("gardenWorld",e)}try{globalThis.renderVoyageWorld?.()}catch(e){console.warn("voyageWorld",e)}try{globalThis.renderQuickReview?.()}catch(e){console.warn("quickReview",e)}dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges();renderCrossLinks()}
 function downloadJson(serialized,filename){const blob=new Blob([serialized],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function buildBackupPayload(value,exportedAt,mediaState=null){
   const payload={...value,meta:{...value.meta,lastBackupAt:exportedAt},version:VERSION,exportedAt,
