@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.411",
+      "date": "2026-12-16",
+      "status": "released",
+      "title": "지은의 항해",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.411 지은의 항해"
+      }
+    },
+    {
       "id": "v2.9.410",
       "date": "2026-12-16",
       "status": "released",
