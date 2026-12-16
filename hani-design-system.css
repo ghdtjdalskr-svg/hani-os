@@ -5529,3 +5529,19 @@ html[data-theme="dark"] #app #exercise .morning-routine .mr-ring{background:radi
 .cine-world .cw-p-blank{display:grid;place-items:center;font-size:13px;font-weight:700;color:rgba(255,255,255,.85)}
 .cine-world .cw-p-blank{background:linear-gradient(160deg,#c8642a,#3a1424)}.cine-world .cw-p-blank.is-drama{background:linear-gradient(160deg,#5b8fd6,#1e2a4a)}
 .cine-world .cw-poster b{font-size:13px;color:#fff6e2;text-align:center;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 나은의 정원 — 다이어트 탭 세계 (그림 #807, 저장 없음) */
+#diet .garden-world{display:grid;gap:12px;padding:16px;border-radius:24px;background:linear-gradient(170deg,#eef7e4,#dcefd0);border:1px solid rgba(90,140,70,.3);color:#2f4a26}
+#diet .garden-world[hidden]{display:none}
+.garden-world .gw-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px}
+.garden-world .gw-head small{font-size:12px;color:#5d7a4f}
+.garden-world .gw-head h4{margin:2px 0 0;font-size:20px;color:#2f4a26}
+.garden-world .gw-stats{list-style:none;margin:0;padding:0;display:flex;gap:8px}
+.garden-world .gw-stats li{display:grid;justify-items:center;min-width:62px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.7);font-size:12px;color:#5d7a4f}
+.garden-world .gw-stats b{font-size:18px;line-height:1.1;color:#3f7d2c}
+.garden-world .gw-scene{position:relative;container-type:inline-size;border-radius:18px;overflow:hidden}
+.garden-world .gw-bg{display:block;width:100%;height:auto}
+.garden-world .gw-tree{position:absolute;background-image:var(--gw-tree);background-size:500% 100%;background-position:calc(var(--gw-st) * 25%) 0;background-repeat:no-repeat;pointer-events:none}
+.garden-world .gw-flower{position:absolute;background-image:var(--gw-fl);background-size:300% 100%;background-position:calc(var(--gw-lv) * 50%) 0;background-repeat:no-repeat}
+.garden-world .gw-naeun{position:absolute;right:0;bottom:0;width:24%;height:auto;pointer-events:none}
+.garden-world .gw-say{position:absolute;left:3%;right:25%;bottom:2.5%;margin:0;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.94);color:#2f4a26;font-size:clamp(12px,3.4cqw,15px);line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.garden-world .gw-note{margin:0;font-size:12px;color:#5d7a4f;line-height:1.5}
