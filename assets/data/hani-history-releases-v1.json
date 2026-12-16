@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.417",
+      "date": "2026-12-16",
+      "status": "released",
+      "title": "일기 목록 한 줄씩",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.417 일기 목록 한 줄씩"
+      }
+    },
+    {
       "id": "v2.9.416",
       "date": "2026-12-16",
       "status": "released",
