@@ -5602,3 +5602,7 @@ html[data-theme="dark"] #app #exercise .morning-routine .mr-ring{background:radi
 #app #diaryList .diary-card.phase1-post-row{min-height:0}#app #diaryList .diary-card .diary-actions{margin-top:0}
 /* 대학교 학기 칸 (2.9.418) — 학기가 하나도 없으면 이름 없는 빈 선택칸·「학기 없음」 숨김(아래 「첫 학기 만들기」 안내와 겹침) */
 #app .campus-semester-strip:has(#campusSemesterSelect:empty){display:none}
+/* 레벨 카드 공부 줄 윤슬·히나 두 얼굴 (2.9.419) */
+#app #homeLevelUp .lu-duo{position:relative;display:block;width:44px;height:44px}
+#app #homeLevelUp .lu-duo img{position:absolute;width:30px;height:30px;border-radius:50%;object-fit:cover;background:#efe7da;box-shadow:0 0 0 2px #fff}
+#app #homeLevelUp .lu-duo img:first-child{left:0;top:0;z-index:1}#app #homeLevelUp .lu-duo img+img{right:0;bottom:0}
