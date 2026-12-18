@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.419",
+      "date": "2026-12-18",
+      "status": "released",
+      "title": "대학 배지 · 레벨 카드 윤슬·히나",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.419 대학 배지 · 레벨 카드 윤슬·히나"
+      }
+    },
+    {
       "id": "v2.9.418",
       "date": "2026-12-16",
       "status": "released",

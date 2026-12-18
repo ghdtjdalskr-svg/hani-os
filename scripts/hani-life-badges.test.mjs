@@ -18,13 +18,13 @@ test('module is read-only: no storage, save, timers, observers or network', () =
   const before = JSON.stringify(state); api.project(state, NOW); assert.equal(JSON.stringify(state), before, 'input untouched');
 });
 
-test('catalog: six families with the agreed thresholds, every line polite and short', () => {
+test('catalog: seven families with the agreed thresholds, every line polite and short', () => {
   const view = api.project({}, NOW);
   assert.deepEqual(plain(view.families.map(f => [f.id, f.owner, f.unit, f.tiers.map(t => t.need)])), [
     ['walk', 'naeun', '일', [1, 10, 30, 100, 365]], ['books', 'minji', '권', [1, 5, 10, 30, 50]], ['critic', 'minji', '권', [1, 5, 15]],
-    ['movies', 'minji', '편', [1, 10, 30, 100]], ['quiz', 'hina', '개', [1, 10, 30, 100]], ['tasks', 'gaeun', '개', [10, 50, 100, 300]]
+    ['movies', 'minji', '편', [1, 10, 30, 100]], ['quiz', 'hina', '개', [1, 10, 30, 100]], ['campus', 'hina', '학기', [1, 2, 4, 8]], ['tasks', 'gaeun', '개', [10, 50, 100, 300]]
   ]);
-  assert.equal(view.max, 26); assert.equal(view.total, 0);
+  assert.equal(view.max, 30); assert.equal(view.total, 0);
   const lines = [...view.families.flatMap(f => [f.cheer, ...f.tiers.map(t => t.line)]), view.clean.on, view.clean.off];
   for (const line of lines) { assert.match(line, /회장님/); assert.ok(line.length >= 12 && line.length <= 30, line); assert.doesNotMatch(line, /\d/); }
   for (const f of view.families) assert.equal(new Set(f.tiers.map(t => t.title)).size, f.tiers.length, f.id + ' titles unique');
@@ -38,7 +38,7 @@ test('counts: steps summed per day, only finished books/movies/quizzes/tasks, cr
     learningQuizzes: [{status: 'completed'}, {status: 'pending'}],
     tasks: [{done: true}, {done: true}, {done: false, due: '2026-12-04'}, {done: false, due: '2026-12-05'}]
   }, NOW);
-  assert.deepEqual(plain(c), {walk: 2, books: 3, critic: 2, movies: 1, quiz: 1, tasks: 2, overdue: 1, clean: false});
+  assert.deepEqual(plain(c), {walk: 2, books: 3, critic: 2, movies: 1, quiz: 1, tasks: 2, campus: 0, overdue: 1, clean: false});
   assert.equal(api.counts({tasks: [{done: false, due: '2026-12-05'}]}, NOW).clean, true, 'due today is not overdue');
   assert.equal(api.counts({tasks: []}, NOW).clean, false, 'no tasks, no badge');
   assert.equal(api.counts(null, NOW).walk, 0);
@@ -69,4 +69,20 @@ test('wiring: one hidden slot in the milestone archive, one render call on view 
   assert.match(main, /if\(id==="milestones"\)\{window\.HaniMilestones\?\.enter\(\);window\.HaniLifeBadges\?\.render\(state\)\}/);
   for (const sel of ['.lb-shelf {', '.lb-shelf[hidden] { display:none; }', '.lb-badge.is-on {', '.lb-detail[hidden] { display:none; }']) assert.ok(css.includes(sel), sel);
   assert.equal(src.split("root.addEventListener('click'").length - 1, 1, 'one delegated listener, attached on first build only');
+});
+
+test('campus: semesters whose credit-weighted GPA (graded courses only) is 4.0+, same rule as the 대학교 tab', () => {
+  const sem = (...courses) => ({courses: courses.map(([credits, gradePoint]) => ({credits, gradePoint}))});
+  const c = api.counts({campusSemesters: [
+    sem([3, 4.5], [3, 4], [3, 4]),
+    sem([3, 4], [3, 3.5]),
+    sem([3, 4.5], [3, null]),
+    sem([3, null]),
+    sem(),
+    {courses: 'x'}, null
+  ]}, NOW);
+  assert.equal(c.campus, 2);
+  const view = api.project({campusSemesters: [sem([3, 4.5])]}, NOW), campus = view.families.find(f => f.id === 'campus');
+  assert.equal(campus.earned, 1); assert.equal(campus.top.title, '화려한 대학생활의 서막');
+  assert.equal(api.detail(view, 'campus:0').note, '지금 1학기 · 다음 「두 학기 연속 우등생」까지 1학기 남았어요');
 });
