@@ -6933,7 +6933,13 @@ const HANI_ADS=[
   {id:"academy",go:"certificate",who:"hina",html:'<small>히나 어학원 · 일타 강사</small><b>하루 <i>10분</i>의 기적</b><strong>그중 9분은 책 펴기</strong><em>책을 덮는 시간은 포함되지 않습니다</em>'},
   {id:"security",go:"procrastination",who:"sua",html:'<small>SUA SECURITY</small><b>미룬 일의 탈출을<br>막아 드립니다</b><em>24시간 감시 중 · 회장님 포함</em>',alt:'<small>SUA SECURITY</small><b>딴짓하는 순간<br>경보가 울립니다</b><em>방금 울렸습니다</em>'},
   {id:"coffee",go:"calendar",who:"hyejin",html:'<small>혜진 커피</small><b>회장님 일정은 쓰고,<br>커피는 달게.</b><em>마시는 동안 회의 두 개가 추가됩니다</em>',alt:'<small>혜진 커피</small><b>회의 다섯 개,<br>샷도 다섯 개.</b><em>오늘 일정 기준입니다</em>'},
-  {id:"energy",go:"game",who:"sooyeon",html:'<small>수연 에너지</small><b>하프타임은 없다.<br><i>호각은 있다.</i></b><em>카페인 0mg · 잔소리 500mg</em>',alt:'<small>수연 에너지</small><b>지치면 일단<br><i>뛰면서 쉬세요.</i></b><em>카페인 0mg · 잔소리 500mg</em>'}];
+  {id:"energy",go:"game",who:"sooyeon",html:'<small>수연 에너지</small><b>하프타임은 없다.<br><i>호각은 있다.</i></b><em>카페인 0mg · 잔소리 500mg</em>',alt:'<small>수연 에너지</small><b>지치면 일단<br><i>뛰면서 쉬세요.</i></b><em>카페인 0mg · 잔소리 500mg</em>'},
+  {id:"group",go:"intake",who:"yuna",html:'<small>유나 그룹</small><b>대한민국의 내일을<br>먼저 봅니다</b><strong>방금 저장 안 누르고 창 껐습니다.</strong>'},
+  {id:"watch",go:"asset",who:"jieun",html:'<small>JIEUN · AUTOMATIC</small><b>시간을 지배하는<br>단 하나의 걸작</b><strong>카드 결제일만 정확히 알려 줍니다.</strong>'},
+  {id:"phone",go:"newsroom",who:"hina2",html:'<small>One more thing…</small><b>히나폰 프로</b><strong>지금까지의 모든 성능을 뛰어넘다.</strong><em>영상만 보는데도 정말 빠릅니다</em>'},
+  {id:"fridge",go:"diet",who:"naeun",html:'<small>나은 냉장고</small><b>자연의 신선함을<br>그대로 담았습니다</b><strong>열어 보면 닭가슴살만 있습니다.</strong>'},
+  {id:"insurance",go:"wishlist",who:"haru",html:'<small>하루 안심 보험</small><b>예고 없이 오는 내일,<br>함께 지켜요</b><strong>충동구매는 보장이 안 됩니다.</strong><em>가입자 본인이 제일 위험합니다</em>'},
+  {id:"audio",go:"reading",who:"minji",html:'<small>MINJI SOUND</small><b>세상의 모든 소음을<br>지우다</b><strong>막상 끼고 아무 노래도 안 틉니다.</strong>'}];
 // 값 = 광고를 둘 자리 바로 앞 요소, 빈 값 = 탭 맨 아래 (할 일·설정·배포센터·라운지 등은 목록에 없음)
 const HANI_AD_SLOTS={home:"#lifeMarketGrid",investment:"",newsroom:".newsroom-4cut",asset:"",ledger:"",diet:"",exercise:"#morningRoutine",procrastination:"",milestones:"",ilbo:"",hanitoon:"",reading:"",study:"",university:"",certificate:"#certBoard",wishlist:"",travel:"#travelKpis",movie:"",game:"#sportsPanel-home",diary:"",organization:""};
 let haniAdsClosed=false;
