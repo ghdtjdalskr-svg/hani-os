@@ -78,7 +78,7 @@ test('only hard badges become milestone cards, dated by the record that reached 
 
 test('a missing date stays blank instead of being guessed', () => {
   const {api} = shelf(), books = Array.from({length: 30}, (_, i) => ({status: 'read', rating: 4, readDate: i ? '2026-11-01' : ''}));
-  assert.deepEqual(api.milestones({books}).map(m => m.date), ['']);
+  assert.deepEqual([...api.milestones({books})].map(m => m.date), ['']);
 });
 
 test('promoted badges are shown, never saved or edited', () => {
