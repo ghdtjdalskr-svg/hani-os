@@ -5879,3 +5879,89 @@ html:not([data-finish="titanium-graphite"]):not([data-finish="midnight-black"]) 
 #app .hani-office-bubble-close:not(#x):not(#x){color:#6b5478!important}
 #app .mr-ring>small:not(#x):not(#x):not(#x):not(#x):not(#x){color:#7a4a26!important}#app .cb-ring>small:not(#x):not(#x):not(#x):not(#x):not(#x){color:#4b5f84!important}
 /* 테마별 글씨 대비 끝 */
+/* 치비 광고 (2.9.422) */
+.hani-ad-slot{--u:1cqw;position:relative;display:block;width:100%;margin:18px 0;container-type:inline-size;border-radius:16px;overflow:hidden;grid-column:1/-1;flex:none}
+.hani-ad-slot[hidden]{display:none}
+.hani-ad{--u:1cqw;position:relative;display:block;height:calc(var(--u)*28);overflow:hidden;background:var(--ad-bg) center/cover;color:#fff;text-decoration:none;font-family:Pretendard,"Malgun Gothic",sans-serif;line-height:1.25;word-break:keep-all}
+#app .hani-ad:not(#x){display:block!important;padding:0!important;width:100%!important;max-width:none!important;min-width:0!important;flex:none!important}
+.hani-ad .ad-copy{position:absolute;inset:0;z-index:1;display:block}
+.hani-ad :is(small,b,strong,em,u,s,q,i){font-style:normal;text-decoration:none;quotes:none;margin:0;background:none;letter-spacing:0}
+.hani-ad .ad-copy>*{position:absolute;display:block}
+.hani-ad>img{position:absolute;z-index:1;height:calc(var(--u)*21);width:auto;filter:drop-shadow(0 calc(var(--u)*.5) calc(var(--u)*.6) #0008)}
+.hani-ad:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.ad-tag{position:absolute;z-index:2;left:10px;bottom:8px;padding:2px 7px;border-radius:4px;background:#000a;color:#fff;font-size:11px;font-weight:600;pointer-events:none}
+#app .ad-close:not(#x){position:absolute;z-index:3;right:8px;top:8px;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:#0009;color:#fff!important;font-size:20px;line-height:1}
+/* 영화 예고편 */
+[data-ad=cinema] .ad-copy{text-align:center}[data-ad=cinema] .ad-copy>*{left:25%;width:50%}
+[data-ad=cinema] small{top:calc(var(--u)*3);font-size:max(11px,calc(var(--u)*1.1));letter-spacing:.45em;color:#e3c5b4}
+[data-ad=cinema] b{top:calc(var(--u)*5);font:900 calc(var(--u)*7.4)/1.2 Batang,"Noto Serif KR",serif;letter-spacing:.12em;color:#f3d9a4;text-shadow:0 0 calc(var(--u)*2.5) #ff3b1f99}
+[data-ad=cinema] strong{top:calc(var(--u)*15.4);font-size:calc(var(--u)*2.1);font-weight:600}
+[data-ad=cinema] em{top:calc(var(--u)*20.4);font-size:max(12px,calc(var(--u)*1.4));color:#d9cbc6}[data-ad=cinema] u{display:inline-block;margin-left:.5em;padding:.25em .7em;background:#a31621;color:#fff;font-weight:800}
+[data-ad=cinema] .hani-ad>img{right:9%;bottom:2%;height:calc(var(--u)*22)}
+/* 고급 등산복 */
+[data-ad=outdoor] .ad-copy>*{left:calc(var(--u)*5)}
+[data-ad=outdoor] b{top:calc(var(--u)*3.2);font:italic 900 calc(var(--u)*6.6)/1 Arial,sans-serif;letter-spacing:-.04em;white-space:nowrap}[data-ad=outdoor] b small{margin-left:.8em;font:600 max(11px,calc(var(--u)*1.3))/1 Arial,sans-serif;letter-spacing:.5em}
+[data-ad=outdoor] strong{top:calc(var(--u)*14);font-size:calc(var(--u)*3.3);font-weight:300;text-shadow:0 1px 10px #14284a}
+[data-ad=outdoor] em{top:calc(var(--u)*19);font-size:max(12px,calc(var(--u)*1.55));text-shadow:0 1px 8px #14284a}
+[data-ad=outdoor] .hani-ad>img{right:10%;bottom:11%;height:calc(var(--u)*18);filter:brightness(.9) sepia(.15) drop-shadow(0 5px 5px #0009)}
+/* 유람선 */
+[data-ad=shipping] .ad-copy{text-align:right;text-shadow:0 2px 12px #0b2b4a,0 0 3px #0b2b4a}[data-ad=shipping] .ad-copy>*{right:calc(var(--u)*6)}
+[data-ad=shipping] small{top:calc(var(--u)*4);font-size:max(12px,calc(var(--u)*1.7));font-weight:700;color:#ffe9bf}
+[data-ad=shipping] b{top:calc(var(--u)*7);font:700 calc(var(--u)*4.4)/1.3 Batang,"Noto Serif KR",serif}
+[data-ad=shipping] em{top:calc(var(--u)*21);font-size:max(12px,calc(var(--u)*1.6))}
+[data-ad=shipping] .hani-ad>img{left:11%;bottom:1%;height:calc(var(--u)*21)}
+/* 명품 향수 */
+[data-ad=luxury] .ad-copy>*{left:calc(var(--u)*9);color:#e6c583}
+[data-ad=luxury] small{top:calc(var(--u)*3.6);font:400 max(12px,calc(var(--u)*1.7))/1 Georgia,serif;letter-spacing:.5em}
+[data-ad=luxury] b{top:calc(var(--u)*6);font:400 calc(var(--u)*10)/1 Georgia,serif;letter-spacing:.22em}
+[data-ad=luxury] strong{top:calc(var(--u)*18.2);font-size:calc(var(--u)*2);font-weight:500;letter-spacing:.15em;color:#fff}
+[data-ad=luxury] em{top:calc(var(--u)*21.8);font-size:max(12px,calc(var(--u)*1.35));color:#c9b998}
+[data-ad=luxury] .hani-ad>img{right:5%;bottom:3%;height:calc(var(--u)*17);filter:brightness(.9) drop-shadow(0 0 12px #d9a64877)}
+/* 홈쇼핑 생방송 */
+[data-ad=homeshopping] .hani-ad{height:calc(var(--u)*32);background-position:50% 78%}
+[data-ad=homeshopping] small{left:2%;top:calc(var(--u)*1.6);padding:.35em .8em;background:#e4002b;font-size:max(12px,calc(var(--u)*1.7));font-weight:900}
+[data-ad=homeshopping] strong{left:calc(2% + max(84px,var(--u)*10));top:calc(var(--u)*1.6);padding:.15em .7em;background:#fff;color:#222;font-size:max(14px,calc(var(--u)*2.3));font-weight:800}[data-ad=homeshopping] strong i{color:#d40028}
+[data-ad=homeshopping] b{right:8%;top:calc(var(--u)*6.6);width:calc(var(--u)*27);padding:.1em 0 .14em;background:#ffe600;border:calc(var(--u)*.6) solid #e4002b;transform:rotate(3deg);text-align:center;color:#d40028;font-size:calc(var(--u)*9.5);font-weight:900;line-height:1}
+[data-ad=homeshopping] b :is(s,q){display:block;font-size:max(12px,calc(var(--u)*1.8));line-height:1.5;color:#222}[data-ad=homeshopping] b s{text-decoration:line-through;font-weight:700}[data-ad=homeshopping] b i{font-size:.34em}
+[data-ad=homeshopping] em{left:0;right:0;bottom:0;display:flex!important;align-items:center;gap:1em;background:#17123f;font-size:max(12px,calc(var(--u)*1.6));padding-right:1em}[data-ad=homeshopping] u{padding:.35em .7em;background:#e4002b;font-size:1.5em;font-weight:900;white-space:nowrap}
+[data-ad=homeshopping] .hani-ad>img{left:24%;bottom:14%;height:calc(var(--u)*20)}
+[data-ad=homeshopping] .ad-tag{bottom:auto;top:calc(var(--u)*6.6);left:2%}
+/* 마트 전단지 */
+[data-ad=grocery] .hani-ad{height:calc(var(--u)*32);background-position:0 72%}
+[data-ad=grocery] small{left:0;right:0;top:0;padding:.35em 1em;background:#d7141a;font-size:max(15px,calc(var(--u)*2.4));font-weight:900}[data-ad=grocery] small i{margin-left:.5em;color:#ffe600}
+[data-ad=grocery] strong{right:calc(var(--u)*32);top:calc(var(--u)*6.4);font-size:calc(var(--u)*5);font-weight:900;color:#1c5a17;-webkit-text-stroke:calc(var(--u)*.8) #fff;paint-order:stroke fill}
+[data-ad=grocery] b{right:4%;top:calc(var(--u)*5);width:calc(var(--u)*24);height:calc(var(--u)*24);display:grid!important;grid-template-columns:auto auto;place-content:center;align-items:end;background:#d7141a;clip-path:polygon(50% 0,59% 12%,73% 5%,77% 19%,92% 18%,89% 33%,100% 43%,90% 53%,97% 67%,83% 72%,81% 87%,67% 84%,56% 98%,46% 87%,32% 95%,27% 81%,12% 81%,14% 66%,1% 57%,11% 46%,3% 32%,18% 28%,20% 13%,35% 16%);color:#ffe600;font-size:calc(var(--u)*7);font-weight:900;line-height:1;letter-spacing:-.04em}
+[data-ad=grocery] b q{grid-column:1/-1;text-align:center;font-size:max(12px,calc(var(--u)*1.8));line-height:1.4;color:#fff}[data-ad=grocery] b i{font-size:.38em;line-height:1.6}
+[data-ad=grocery] em{right:0;bottom:0;padding:.5em 1em;background:#fff;color:#222;font-size:max(12px,calc(var(--u)*1.5));font-weight:800}
+[data-ad=grocery] .hani-ad>img{left:5%;bottom:2%;height:calc(var(--u)*22)}
+[data-ad=grocery] .ad-close:not(#x){top:calc(var(--u)*5)!important}
+/* 패키지여행 */
+[data-ad=travel] .hani-ad{height:calc(var(--u)*32);background-position:50% 68%}
+[data-ad=travel] .ad-copy>*{left:calc(var(--u)*4)}
+[data-ad=travel] small{top:calc(var(--u)*2.4);padding:.3em .8em;background:#c8381a;font-size:max(12px,calc(var(--u)*1.6));font-weight:800}
+[data-ad=travel] b{top:calc(var(--u)*5.6);font-size:calc(var(--u)*7.4);font-style:italic;font-weight:900;letter-spacing:-.05em;text-shadow:0 2px 12px #005060}
+[data-ad=travel] strong{top:calc(var(--u)*15.4);font-size:calc(var(--u)*2.2);font-weight:800;text-shadow:0 1px 6px #003c48,0 0 2px #003c48}
+[data-ad=travel] em{left:auto!important;right:calc(var(--u)*30);top:calc(var(--u)*6.4);display:grid!important;gap:calc(var(--u)*.8)}[data-ad=travel] u{padding:.3em .8em;background:#fffffff2;color:#0b5560;font-size:max(12px,calc(var(--u)*1.8));font-weight:700}[data-ad=travel] u:before{content:"✓ ";color:#c8381a}
+[data-ad=travel] .hani-ad>img{right:9%;bottom:4%;height:calc(var(--u)*25)}
+/* 아파트 분양 */
+[data-ad=tower] .hani-ad{height:calc(var(--u)*32);background:var(--ad-bg) 100% 64%/46% auto no-repeat,#0d2347}
+[data-ad=tower] .ad-copy>*{left:calc(var(--u)*6)}[data-ad=tower] .ad-copy{background:linear-gradient(90deg,#0d2347 54%,#0d234700 66%)}
+[data-ad=tower] small{top:calc(var(--u)*3.4);padding-bottom:.35em;border-bottom:1px solid #e9cf95;font-size:max(12px,calc(var(--u)*1.6));letter-spacing:.14em;color:#f6e2b4}
+[data-ad=tower] b{top:calc(var(--u)*7.6);font:700 calc(var(--u)*6.6)/1.2 Batang,"Noto Serif KR",serif;color:#f8e3b0;white-space:nowrap}
+[data-ad=tower] strong{top:calc(var(--u)*17);font-size:calc(var(--u)*2.3)}[data-ad=tower] em{top:calc(var(--u)*20.6);font-size:max(12px,calc(var(--u)*1.5))}
+[data-ad=tower] q{top:calc(var(--u)*25.4);font-size:calc(var(--u)*2);color:#e9cf95}[data-ad=tower] q i{font-size:1.25em;font-weight:900;color:#fff}
+[data-ad=tower] .hani-ad>img{right:31%;bottom:2%;height:calc(var(--u)*19)}
+/* 휴대폰 · 좁은 자리 */
+@container (max-width:640px){
+.hani-ad{--u:2.1cqw}
+[data-ad=cinema] .ad-copy>*{left:4%;width:66%}[data-ad=cinema] .hani-ad{background-position:0 50%}[data-ad=cinema] .ad-copy{background:linear-gradient(90deg,#0009,#0006 60%,transparent)}[data-ad=cinema] b{letter-spacing:.02em;white-space:nowrap;font-size:calc(var(--u)*6)}[data-ad=cinema] small{letter-spacing:.15em;white-space:nowrap}[data-ad=cinema] .hani-ad>img{right:2%;height:calc(var(--u)*18)}
+[data-ad=outdoor] .hani-ad{background-position:80% 50%}[data-ad=outdoor] .ad-copy>*{left:4%}[data-ad=outdoor] b small{letter-spacing:.25em}[data-ad=outdoor] strong{font-size:calc(var(--u)*2.7);top:calc(var(--u)*12)}[data-ad=outdoor] em{width:58%;top:calc(var(--u)*17)}[data-ad=outdoor] .hani-ad>img{right:2%;bottom:6%;height:calc(var(--u)*16)}
+[data-ad=shipping] .ad-copy>*{right:4%}[data-ad=shipping] .hani-ad{background-position:30% 50%}[data-ad=shipping] .ad-copy>small{right:calc(4% + 46px)}[data-ad=shipping] b{font-size:calc(var(--u)*3.6);top:calc(var(--u)*7.6)}[data-ad=shipping] em{top:calc(var(--u)*19)}[data-ad=shipping] .hani-ad>img{left:1%;height:calc(var(--u)*17)}[data-ad=shipping] .ad-tag{left:auto;right:10px}
+[data-ad=luxury] .ad-copy>*{left:5%}[data-ad=luxury] b{font-size:calc(var(--u)*7.4);letter-spacing:.1em;top:calc(var(--u)*7)}[data-ad=luxury] .hani-ad{background-position:96% 50%}[data-ad=luxury] .ad-copy{background:linear-gradient(90deg,#000b 45%,transparent 75%)}[data-ad=luxury] .hani-ad>img{right:1%;height:calc(var(--u)*13)}
+:is([data-ad=homeshopping],[data-ad=grocery],[data-ad=travel]) .hani-ad{height:calc(var(--u)*36)}
+[data-ad=homeshopping] strong{left:2%;top:calc(var(--u)*6.4)}[data-ad=homeshopping] b{right:3%;top:calc(var(--u)*12);width:calc(var(--u)*20);font-size:calc(var(--u)*7)}[data-ad=homeshopping] .hani-ad>img{left:3%;bottom:15%;height:calc(var(--u)*18)}[data-ad=homeshopping] .ad-tag{top:calc(var(--u)*2);left:calc(2% + 76px)}
+[data-ad=grocery] strong{right:auto;left:3%;top:calc(var(--u)*7);font-size:calc(var(--u)*4)}[data-ad=grocery] b{right:2%;top:calc(var(--u)*9);width:calc(var(--u)*21);height:calc(var(--u)*21);font-size:calc(var(--u)*6)}[data-ad=grocery] .hani-ad>img{left:2%;bottom:9%;height:calc(var(--u)*19)}[data-ad=grocery] .ad-tag{bottom:calc(var(--u)*4.4)}[data-ad=grocery] .ad-close:not(#x){top:2px!important;right:2px}
+[data-ad=travel] em{left:calc(var(--u)*2)!important;right:auto;top:calc(var(--u)*18.6)}[data-ad=travel] .ad-copy>*{left:calc(var(--u)*2)}[data-ad=travel] .hani-ad>img{right:2%;height:calc(var(--u)*22)}
+[data-ad=tower] .hani-ad{height:calc(var(--u)*56);background:var(--ad-bg) center/cover}[data-ad=tower] .ad-copy{background:linear-gradient(#0b3c86aa,transparent 50%);text-align:center}[data-ad=tower] .ad-copy>*{left:0;right:0}[data-ad=tower] small{border:0}[data-ad=tower] q{top:auto;bottom:0;padding:.5em;background:#0d2347}[data-ad=tower] .hani-ad>img{right:auto;left:22%;bottom:10%;height:calc(var(--u)*17)}[data-ad=tower] .ad-tag{bottom:auto;top:10px}
+}
+/* 치비 광고 끝 */
