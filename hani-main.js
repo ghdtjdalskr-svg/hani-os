@@ -2020,6 +2020,7 @@ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",
   window.HaniBoard?.syncBanner?.();
   if(id==="ilbo")window.HaniIlbo?.enter();
   if(id==="hanitoon")window.HaniToons?.enter();
+  if(id==="food")window.HaniFood?.enter();
   if(id==="milestones"){window.HaniMilestones?.enter();window.HaniLifeBadges?.render(state)}
   if(id==="weeklyBoard"&&typeof weeklyBoardEnter==="function")weeklyBoardEnter();
   // BEGIN PROCRASTINATION ENTER
@@ -6945,7 +6946,7 @@ const HANI_AD_SLOTS={home:"#lifeMarketGrid",investment:"",newsroom:".newsroom-4c
 let haniAdsClosed=false;
 function haniAdFor(view,now=new Date()){const names=Object.keys(HANI_AD_SLOTS),list=HANI_ADS.filter(a=>a.go!==view),day=Math.floor((now.getTime()+9*36e5)/864e5);const n=day+names.indexOf(view)*3,ad=list[n%list.length];return ad.alt&&Math.floor(n/list.length)%2?{...ad,html:ad.alt}:ad}
 // 깔끔한 스튜디오 · 탭 머리띠에 담당 치비 한 명 (저장 없음)
-const STUDIO_CHIBI={investment:"ads/chibi-jieun",investmentCommittee:"ads/chibi-jieun",asset:"ads/chibi-jieun",monthEnd:"ads/chibi-jieun",investmentIntake:"ads/chibi-jieun",ledger:"worlds/ledger/jieun-captain",reading:"ads/chibi-minji",newsroom:"ads/chibi-minji",movie:"worlds/movie/haru-usher",wishlist:"ads/chibi-haru",diary:"ads/chibi-haru",exercise:"worlds/exercise/naeun-hike",diet:"ads/chibi-naeun",health:"ads/chibi-naeun",study:"worlds/study/yoonseul-climb",certificate:"ads/chibi-yoonseul",university:"ads/chibi-yoonseul",tasks:"ads/chibi-yuna",calendar:"ads/chibi-yuna",intake:"ads/chibi-yuna",drive:"ads/chibi-yuna",travel:"worlds/travel/sooyeon-travel",milestones:"worlds/milestones/hani-award",game:"ads/chibi-hina2",dev:"ads/chibi-hina",deployment:"ads/chibi-hina",work:"ads/chibi-sua",policy:"ads/chibi-sua",settings:"ads/chibi-hyejin"};
+const STUDIO_CHIBI={investment:"ads/chibi-jieun",investmentCommittee:"ads/chibi-jieun",asset:"ads/chibi-jieun",monthEnd:"ads/chibi-jieun",investmentIntake:"ads/chibi-jieun",ledger:"worlds/ledger/jieun-captain",reading:"ads/chibi-minji",newsroom:"ads/chibi-minji",movie:"worlds/movie/haru-usher",wishlist:"ads/chibi-haru",diary:"ads/chibi-haru",exercise:"worlds/exercise/naeun-hike",diet:"ads/chibi-naeun",health:"ads/chibi-naeun",study:"worlds/study/yoonseul-climb",certificate:"ads/chibi-yoonseul",university:"ads/chibi-yoonseul",tasks:"ads/chibi-yuna",calendar:"ads/chibi-yuna",intake:"ads/chibi-yuna",drive:"ads/chibi-yuna",travel:"worlds/travel/sooyeon-travel",food:"ads/chibi-naeun",milestones:"worlds/milestones/hani-award",game:"ads/chibi-hina2",dev:"ads/chibi-hina",deployment:"ads/chibi-hina",work:"ads/chibi-sua",policy:"ads/chibi-sua",settings:"ads/chibi-hyejin"};
 function renderStudioBar(view){
   const bar=view!=="home"&&$(view)?.querySelector(":scope>.ds-main-character-banner");if(!bar)return;
   let chibi=bar.querySelector(":scope>.studio-chibi");if(!chibi){chibi=document.createElement("img");chibi.className="studio-chibi";chibi.alt="";chibi.decoding="async";bar.append(chibi)}
