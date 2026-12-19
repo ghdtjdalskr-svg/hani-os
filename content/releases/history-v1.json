@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.423",
+      "date": "2026-12-19",
+      "status": "released",
+      "title": "2027 계절 그림 · 명절 · 광고 2탄",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.423 2027 계절 그림 · 명절 · 광고 2탄"
+      }
+    },
+    {
       "id": "v2.9.422",
       "date": "2026-12-19",
       "status": "released",
