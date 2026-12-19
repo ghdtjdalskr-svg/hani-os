@@ -2384,11 +2384,13 @@ const SEASON_THEMES={
   winter:{label:"겨울",icon:"❄️",themeColor:"#f3f7fc",collection:"WINTER",mood:"은은한 푸른빛 · 포근한 휴식"}
 };
 let seasonTransitionTimer;
+// 2027 치비툰 그림 (2.9.423) · 저장하는 계절 이름은 그대로 spring/summer/autumn/winter
+const SEASON_ART_PATH="./content/seasons/";
 const SEASON_COLLECTION_ARTWORK={
-  spring:{src:"./assets/seasonal-collection/spring-v2.webp",title:"벚꽃 사진 산책",cast:"하니 · 히나 · 나은 · 유나",alt:"하니·히나·나은·유나의 벚꽃 사진 산책"},
-  summer:{src:"./assets/seasonal-collection/summer-v2.webp",title:"선글라스 쓰고, 바다로",cast:"하니 · 히나 · 나은 · 유나",alt:"네 명 모두 선글라스를 쓴 하니·히나·나은·유나의 해안 드라이브"},
-  autumn:{src:"./assets/seasonal-collection/autumn-v2.webp",title:"함께 만드는 가을 저녁",cast:"나은 · 하니 · 히나 · 유나",alt:"비 오는 가을날 함께 요리하는 나은·하니·히나·유나"},
-  winter:{src:"./assets/seasonal-collection/winter-v2.webp",title:"후드 뒤집어쓰고, 눈싸움!",cast:"하루 · 민지 · 지은 · 수아",alt:"패딩 후드를 쓰고 눈싸움하는 하루·민지·지은·수아"}
+  spring:{src:SEASON_ART_PATH+"2027/spring-wide-v1.webp",title:"벚꽃 소풍",cast:"유나 · 하니 · 히나",alt:"벚꽃 소풍을 나온 치비 유나·하니·히나",finish:"sakura-pink",finishName:"사쿠라 핑크"},
+  summer:{src:SEASON_ART_PATH+"2027/summer-wide-v1.webp",title:"수박 튜브 바다",cast:"하루 · 나은 · 수연",alt:"바다에서 노는 치비 하루·나은·수연",finish:"alpine-blue",finishName:"알파인 블루"},
+  autumn:{src:SEASON_ART_PATH+"2027/autumn-wide-v1.webp",title:"단풍 캠프파이어",cast:"민지 · 윤슬 · 지은",alt:"단풍 캠프파이어에 모인 치비 민지·윤슬·지은",finish:"porcelain-cream",finishName:"포슬린 크림"},
+  winter:{src:SEASON_ART_PATH+"2027/winter-wide-v1.webp",title:"삐뚤빼뚤 눈사람",cast:"수아 · 하니 · 나은",alt:"눈사람을 만드는 치비 수아·하니·나은",finish:"pure-white",finishName:"퓨어 화이트"}
 };
 // Quarterly collections exhibit existing Finish × Season choices. No edition IDs
 // enter storage; the collection JSON is the single collection/artwork definition.
@@ -2499,13 +2501,26 @@ function syncThemeCollections(now=Date.now()){
   card.querySelector("[data-collection-countdown]").textContent=teaser?(state.days?`D-${state.days}`:"오늘 오전 9시 공개"):"A new season, together.";
   card.querySelector("[data-collection-open]").textContent=teaser?"테마 스튜디오 미리보기 →":"신제품 발표 보기 →";
 }
+// 명절에는 대시보드·메뉴·로그인 그림만 잠시 바뀜 · 고른 계절과 저장값은 그대로 (한국 날짜, 끝 날 포함)
+const SEASON_HOLIDAYS=[
+  {id:"christmas",from:"2026-12-23",to:"2026-12-26",src:SEASON_ART_PATH+"holiday/christmas-2026-v1.webp",label:"🎄 크리스마스",title:"별은 조금 삐뚤어도",cast:"나은 · 하루 · 히나",alt:"크리스마스트리를 꾸미는 치비 나은·하루·히나"},
+  {id:"seollal",from:"2027-02-05",to:"2027-02-09",src:SEASON_ART_PATH+"holiday/seollal-2027-v1.webp",label:"🧧 설날",title:"새해 복 많이 받으세요",cast:"하니 · 윤슬 · 지은",alt:"한복을 입고 세배하는 치비 하니·윤슬·지은"}
+];
+function seasonHoliday(now=new Date()){const day=new Date(now.getTime()+9*36e5).toISOString().slice(0,10);return SEASON_HOLIDAYS.find(x=>day>=x.from&&day<=x.to)||null}
+function seasonArtworkNow(season=document.documentElement.dataset.season){return seasonHoliday()||SEASON_COLLECTION_ARTWORK[season]}
+function renderSeasonColorMatch(scene){
+  const colorMatch=$("seasonColorMatch");if(!colorMatch)return;
+  colorMatch.hidden=!scene||document.documentElement.dataset.finish===scene.finish;if(colorMatch.hidden)return;
+  colorMatch.textContent="🎨 어울리는 색 · "+scene.finishName;
+  colorMatch.onclick=()=>applySignatureFinish(scene.finish,true);
+}
 function syncSeasonCollection(){
   const season=document.documentElement.dataset.season,meta=SEASON_THEMES[season];
   if(!meta)return;
-  const artwork=SEASON_COLLECTION_ARTWORK[season],image=$("seasonalLifeArtwork");
+  const holiday=seasonHoliday(),scenery=SEASON_COLLECTION_ARTWORK[season],artwork=holiday||scenery,image=$("seasonalLifeArtwork");
   // Persistent login artwork slots share the canonical Season preview path.
   document.querySelectorAll("[data-login-season-artwork]").forEach(slot=>{
-    const key=slot.dataset.loginSeasonArtwork,scene=SEASON_COLLECTION_ARTWORK[key];
+    const key=slot.dataset.loginSeasonArtwork,scene=holiday&&key===season?holiday:SEASON_COLLECTION_ARTWORK[key];
     if(!scene)return;
     if(slot.getAttribute("src")!==scene.src)slot.setAttribute("src",scene.src);
     slot.classList.toggle("is-active",key===season);
@@ -2513,25 +2528,20 @@ function syncSeasonCollection(){
   if(image&&artwork){if(image.getAttribute("src")!==artwork.src)image.setAttribute("src",artwork.src);image.alt=artwork.alt;}
   const sidebarArtwork=$("sidebarSeasonArtwork");
   if(sidebarArtwork&&artwork){
-    const sidebarSrc={
-      spring:"./assets/seasonal-collection/sidebar-spring-v1.webp",
-      summer:"./assets/seasonal-collection/sidebar-summer-v2.webp",
-      autumn:"./assets/seasonal-collection/sidebar-autumn-v2.webp",
-      winter:"./assets/seasonal-collection/sidebar-winter-v2.webp"
-    }[season];
-    if(sidebarArtwork.getAttribute("src")!==sidebarSrc)sidebarArtwork.setAttribute("src",sidebarSrc);
-    const sidebarScene={spring:"꽃 작업실",summer:"해변 아이스크림 가게",autumn:"가을 레코드숍",winter:"겨울 오두막의 코코아 시간"};
-    const sidebarCast={spring:"하니·히나·유나·하루",summer:"나은·수연·수아·유나",autumn:"지은·민지·하루·하니",winter:"수연·지은·수아·히나"};
-    sidebarArtwork.alt=`${meta.label} · ${sidebarScene[season]}의 ${sidebarCast[season]}`;
+    if(sidebarArtwork.getAttribute("src")!==artwork.src)sidebarArtwork.setAttribute("src",artwork.src);
+    sidebarArtwork.alt=`${holiday?holiday.label:meta.label} · ${artwork.alt}`;
     sidebarArtwork.width=1536;sidebarArtwork.height=1024;
   }
-  if($("seasonalLifeLabel")&&artwork)$("seasonalLifeLabel").textContent=`${meta.collection} · ${artwork.title}`;
+  if($("seasonalLifeLabel")&&artwork)$("seasonalLifeLabel").textContent=`${holiday?holiday.label:meta.collection} · ${artwork.title}`;
   if($("seasonalLifeCast")&&artwork)$("seasonalLifeCast").textContent=artwork.cast;
   const preview=$("auraPreviewArtwork");
-  if(preview&&artwork){if(preview.getAttribute("src")!==artwork.src)preview.src=artwork.src;preview.alt=artwork.alt;}
+  if(preview&&scenery){if(preview.getAttribute("src")!==scenery.src)preview.src=scenery.src;preview.alt=scenery.alt;}
   if($("auraCurrentCombination"))$("auraCurrentCombination").textContent=`${(document.documentElement.dataset.finish||"porcelain-cream").replaceAll("-"," ").toUpperCase()} × ${meta.collection}`;
-  if($("auraPreviewCast")&&artwork)$("auraPreviewCast").textContent=artwork.cast;
-  document.querySelectorAll('input[name="seasonCollection"]').forEach(input=>{input.checked=input.value===season});
+  if($("auraPreviewCast")&&scenery)$("auraPreviewCast").textContent=scenery.cast;
+  document.querySelectorAll('input[name="seasonCollection"]').forEach(input=>{input.checked=input.value===season;
+    const card=input.nextElementSibling,scene=SEASON_COLLECTION_ARTWORK[input.value];
+    if(card&&scene&&card.getAttribute("src")!==scene.src)card.setAttribute("src",scene.src)});
+  renderSeasonColorMatch(scenery);
   if(typeof window!=='undefined')window.HANI_CONTEXT_REMOTE_V1?.update();
   const status=$("seasonCollectionStatus");
   if(status)status.textContent=`${(document.documentElement.dataset.finish||"porcelain-cream").replaceAll("-"," ").toUpperCase()} × ${meta.collection} COLLECTION · ${meta.mood}`;

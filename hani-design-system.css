@@ -5965,3 +5965,8 @@ html:not([data-finish="titanium-graphite"]):not([data-finish="midnight-black"]) 
 [data-ad=tower] .hani-ad{height:calc(var(--u)*56);background:var(--ad-bg) center/cover}[data-ad=tower] .ad-copy{background:linear-gradient(#0b3c86aa,transparent 50%);text-align:center}[data-ad=tower] .ad-copy>*{left:0;right:0}[data-ad=tower] small{border:0}[data-ad=tower] q{top:auto;bottom:0;padding:.5em;background:#0d2347}[data-ad=tower] .hani-ad>img{right:auto;left:22%;bottom:10%;height:calc(var(--u)*17)}[data-ad=tower] .ad-tag{bottom:auto;top:10px}
 }
 /* 치비 광고 끝 */
+/* 2027 치비툰 계절 그림 (2.9.423) */
+:root #app #home>.ds-main-character-banner{--mcb-scene-position:50% 14%!important;--mcb-scene-position-mobile:64% 14%!important}
+:root #app #sidebarSeasonArtwork{object-fit:cover!important;object-position:50% 50%}
+#aura .season-choice{min-height:0}#aura .season-choice:before{content:none}#aura .season-choice>img{aspect-ratio:2/1;object-fit:cover}
+#seasonColorMatch{margin-top:14px}

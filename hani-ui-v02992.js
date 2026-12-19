@@ -1189,7 +1189,7 @@ window.HaniMotion = Object.freeze({completion, trackGoal, countUp, refresh:refre
     const contentByView=mainCharacterInternalContent[sidebarMenuKey]||{};
     if(!sidebarMenu||!theme)return null;
     const resolvedView=internalView==='home'||contentByView[internalView]?internalView:'home';
-    const seasonal=sidebarMenuKey==='home'&&typeof SEASON_COLLECTION_ARTWORK!=='undefined'&&SEASON_COLLECTION_ARTWORK[document.documentElement.dataset.season];
+    const seasonal=sidebarMenuKey==='home'&&typeof seasonArtworkNow==='function'&&seasonArtworkNow();
     return {...theme,...sidebarMenu,...(contentByView[resolvedView]||{}),...(seasonal?{sceneImage:seasonal.src,sceneAlt:seasonal.alt}:{}),internalView:resolvedView};
   }
   // Read-only metadata shared with Remote; resolving a view never preloads artwork.
