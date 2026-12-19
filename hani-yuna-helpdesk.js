@@ -225,7 +225,7 @@ let operation=null,sequence=0,composing=false,queuedSend=false,sendTimer=null,co
 const ANALYSIS_TIMEOUT=15000;
 function adjustViewport(){const v=window.visualViewport;if(!v||!root)return;root.style.setProperty("--yuna-keyboard",Math.max(0,window.innerHeight-v.height-v.offsetTop)+"px");if(root.getClientRects().length)root.style.setProperty("--yuna-height",Math.max(0,v.height+v.offsetTop-Math.max(0,root.getBoundingClientRect().top))+"px");scrollLatest()}
 function chooseCategory(category){if(model.category!==category){model.draft=null;model.editing=false;model.retry=null}model.category=category;persist();render();scrollLatest()}
-function scrollLatest(){const box=root?.querySelector("#yunaConversation");if(!box)return;requestAnimationFrame(()=>{if(!box.isConnected)return;box.scrollTop=box.scrollHeight})}
+function scrollLatest(){const box=root?.querySelector("#yunaConversation");if(!box)return;requestAnimationFrame(()=>{if(!box.isConnected)return;box.scrollTop=box.scrollHeight;if(model.draft&&!model.editing)root.querySelector("#yunaSave")?.scrollIntoView?.({block:"nearest"})})}
 function bounded(work,ms=ANALYSIS_TIMEOUT){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error("분석 응답 시간이 초과됐어요.")),ms);Promise.resolve().then(work).then(value=>{clearTimeout(timer);resolve(value)},error=>{clearTimeout(timer);reject(error)})})}
 function invalidateSend(){sequence++;operation=null;queuedSend=false;composing=false;if(sendTimer){clearTimeout(sendTimer);sendTimer=null}}
 function removeTyping(){model.messages=model.messages.filter(m=>!m.typing)}

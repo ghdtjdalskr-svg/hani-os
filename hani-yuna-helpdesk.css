@@ -27,3 +27,8 @@ body[data-view="intake"] #aiBanner{display:none!important}
 .yuna-composer textarea.is-empty{border-color:#b36532;background:#fff8f1}
 .yuna-send:disabled{opacity:.65;cursor:wait}
 @media(max-width:700px){#intake.yuna-helpdesk{height:var(--yuna-height,calc(100dvh - 58px - var(--yuna-keyboard,0px)));min-height:0}#intake .yuna-conversation{min-height:0}}
+/* 입력칸 가림 방지 */
+body[data-view="intake"] #haniHelperBubble{display:none!important}
+#intake #yunaSave{scroll-margin:24px}
+@media(max-width:700px){#intake #yunaSave{scroll-margin-bottom:calc(150px + env(safe-area-inset-bottom))}body.has-tab-dock #intake .yuna-composer{bottom:max(var(--yuna-keyboard,0px),calc(65px + env(safe-area-inset-bottom)));padding-bottom:9px}body.has-tab-dock #intake .yuna-workspace{padding-bottom:calc(141px + env(safe-area-inset-bottom))}}
+/* 입력칸 가림 방지 끝 */

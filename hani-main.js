@@ -6748,6 +6748,41 @@ function renderHaniCareCards(parent,before=null){
   slot.querySelectorAll('[data-hani-care-view]').forEach(b=>b.onclick=()=>showView(b.dataset.haniCareView));
   slot.querySelectorAll('[data-care-campus]').forEach(card=>{const group=groups[Number(card.dataset.careCampus)],form=card.querySelector('form');card.querySelector('[data-care-all]').onclick=()=>careCampusComplete(group.rows);card.querySelector('[data-care-dismiss]').onclick=()=>careCampusDismiss(group);card.querySelector('[data-care-part]').onclick=e=>{form.hidden=!form.hidden;e.currentTarget.setAttribute('aria-expanded',String(!form.hidden))};form.onsubmit=e=>{e.preventDefault();const selected=[...form.querySelectorAll('input:checked')].map(el=>group.rows[Number(el.value)]);if(selected.length)careCampusComplete(selected);else alert('다 들은 수업을 선택해 주세요.')};});
 }
+// 하니 데일리 · 대시보드 첫 화면 · 이미 있는 기록을 읽기만 (저장 없음)
+function homeDailyArt(name){return "./"+"content/"+name+"-v1.webp"}
+function homeDailyModel(now=new Date()){
+  const m=homeTodayModel(now),wk=homeWeekModel(now),x=crossLinkModel(now),busy=busyWeekModel(now);
+  let late=[];try{late=(window.HaniProcrastination?.project?.(state)||[]).filter(i=>Number.isInteger(i.level)&&i.level>0&&i.id!=="release")}catch(e){late=[]}
+  const steps=(state.exercise||[]).filter(r=>String(r?.date||"")>=wk.mon&&String(r?.date||"")<=m.day).reduce((s,r)=>s+n(r.steps),0);
+  const exam=m.ddays.filter(d=>d.label!=="할 일 마감")[0]||null,latest=officialBrokerLatest(),prev=latest?previousOfficialBroker(latest):null;
+  const total=latest&&investmentAmountKnown(latest)?nullableNum(brokerCalc(latest).total):null,before=prev&&investmentAmountKnown(prev)?nullableNum(brokerCalc(prev).total):null;
+  const move=total!==null&&before>0?(total-before)/before*100:null,first=m.picks[0];
+  const lead=busy.exam?{go:exam?.label==="대학교"?"university":"certificate",head:[busy.exam.k?`시험 ${busy.exam.k}일 전`:"오늘이 시험!","오늘은 공부부터"],sub:busy.exam.name}
+    :first?{go:first.route,head:[`${first.days}일째`,"미뤄진 그 일"],sub:first.title}
+    :m.todayCount?{go:"tasks",head:["회장님,",`${m.todayCount}개만 하면`,"퇴근이에요"],sub:"오늘 마감 할 일"}
+    :{go:"diary",head:["속보!","오늘 할 일","전부 끝"],sub:"한 줄 일기만 남았어요"};
+  return {day:m.day,lead,move,period:latest?Number(String(latest.period).slice(5,7)):0,exam,steps,late:late.length,books:x.books,movies:x.movies};
+}
+function homeDailyMarkup(d){
+  const day=new Date(d.day+"T00:00:00"),num=v=>Number(v).toLocaleString("ko-KR");
+  const pane=(id,go,name,say,big,art,cls="")=>`<button type="button" class="daily-pane" data-pane="${id}" data-daily-go="${esc(go)}"><i>${name}</i><span class="daily-say">${say}</span>${big?`<strong class="${cls}">${big}</strong>`:""}<img src="${homeDailyArt(art)}" alt="" loading="lazy" decoding="async"></button>`;
+  const move=d.move===null?"":(d.move>0?"+":d.move<0?"−":"")+Math.abs(d.move).toFixed(1)+"%";
+  return `<header><h2>HANI DAILY</h2><p>${day.getMonth()+1}월 ${day.getDate()}일 ${"일월화수목금토"[day.getDay()]}요일<br>오늘의 편집장 · 하니</p></header><div class="daily-grid">`
+    +`<button type="button" class="daily-pane" data-pane="lead" data-daily-go="${esc(d.lead.go)}"><i>오늘의 1면</i><b>${d.lead.head.map(esc).join("<br>")}</b><em>${esc(d.lead.sub)}</em><img src="${homeDailyArt("ads/chibi-sooyeon")}" alt="" decoding="async"></button>`
+    +pane("money","investment","경제면",d.move===null?"이번 달 기록을<br>기다리는 중!":d.move>0?"지난달보다 늘었어요!<br>(아직은요)":d.move<0?"항해엔 파도도<br>있는 법이에요":"잔잔한 바다예요",move,"worlds/ledger/jieun-captain",d.move>0?"is-up":d.move<0?"is-down":"")
+    +pane("study",d.exam?.label==="대학교"?"university":d.exam?"certificate":"study","교육면",d.exam?(d.exam.k?`시험까지 ${d.exam.k}일.<br>자고 있을 때가…`:"오늘이에요.<br>저 일어났어요!"):"다음 시험이 없어요.<br>안녕히 주무세요",d.exam?(d.exam.k?"D-"+d.exam.k:"D-DAY"):"","ads/chibi-yoonseul")
+    +pane("sports","exercise","스포츠면",d.steps?"이번 주 이만큼<br>걸었어요!":"이번 주 첫 걸음을<br>기다려요!",d.steps?num(d.steps)+"보":"","worlds/exercise/naeun-hike")
+    +pane("case","procrastination","사건사고",d.late?`미룬 일 ${d.late}건.<br>자수하세요.`:"미룬 일 0건.<br>수상합니다.",d.late?d.late+"건":"","ads/chibi-sua")
+    +pane("culture","reading","문화면",d.books?`올해 ${d.books}권째.<br>말 걸지 마세요.`:"첫 책을 고르는<br>중이에요.",d.movies?`영화 ${d.movies}편`:"","worlds/reading/minji-read")
+    +"</div>";
+}
+function homeDailyOpen(ev){const pane=ev.target.closest("[data-daily-go]");if(pane)showView(pane.dataset.dailyGo)}
+function renderHomeDaily(){
+  const host=$("home");if(!host)return;let html;try{html=homeDailyMarkup(homeDailyModel())}catch(e){console.warn("homeDaily",e);return}
+  let dailySheet=$("homeDaily");if(!dailySheet){dailySheet=document.createElement("section");dailySheet.id="homeDaily";dailySheet.className="home-daily";dailySheet.setAttribute("aria-label","하니 데일리");host.prepend(dailySheet);host.classList.add("has-daily")}
+  dailySheet.onclick=homeDailyOpen;if(dailySheet.dataset.html!==html){dailySheet.innerHTML=html;dailySheet.dataset.html=html}
+}
+// 하니 데일리 끝
 function updateHomeNewsCount(){
   const host=$('homeNewsItems'),count=$('homeNewsCount');if(!host||!count)return;
   const total=[...host.children].filter(node=>!node.hidden).length;
@@ -6989,41 +7024,6 @@ function renderHomeToday(){
   {const dow=new Date().getDay(),btn=$("homeTodayWeekBtn");if(btn)btn.hidden=!(dow===5||dow===6||dow===0)}
   if(!root.dataset.bound){root.dataset.bound="1";$("homeTodayWeekBtn")?.addEventListener("click",()=>{renderHomeWeekly();const d=$("homeWeekly");if(d?.showModal)d.showModal();else if(d)d.setAttribute("open","")});$("homeWeekClose")?.addEventListener("click",()=>$("homeWeekly")?.close?.());$("homeWeekly")?.addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close?.()});$("homeTodayNow").addEventListener("click",e=>{const b=e.target.closest("[data-today-go]");if(b)showView(b.dataset.todayGo)});$("homeTodayYuna").addEventListener("click",()=>$("homeYunaQuick")?.click())}
 }
-// 하니 데일리 · 대시보드 첫 화면 · 이미 있는 기록을 읽기만 (저장 없음)
-function homeDailyArt(name){return "./"+"content/"+name+"-v1.webp"}
-function homeDailyModel(now=new Date()){
-  const m=homeTodayModel(now),wk=homeWeekModel(now),x=crossLinkModel(now),busy=busyWeekModel(now);
-  let late=[];try{late=(window.HaniProcrastination?.project?.(state)||[]).filter(i=>Number.isInteger(i.level)&&i.level>0&&i.id!=="release")}catch(e){late=[]}
-  const steps=(state.exercise||[]).filter(r=>String(r?.date||"")>=wk.mon&&String(r?.date||"")<=m.day).reduce((s,r)=>s+n(r.steps),0);
-  const exam=m.ddays.filter(d=>d.label!=="할 일 마감")[0]||null,latest=officialBrokerLatest(),prev=latest?previousOfficialBroker(latest):null;
-  const total=latest&&investmentAmountKnown(latest)?nullableNum(brokerCalc(latest).total):null,before=prev&&investmentAmountKnown(prev)?nullableNum(brokerCalc(prev).total):null;
-  const move=total!==null&&before>0?(total-before)/before*100:null,first=m.picks[0];
-  const lead=busy.exam?{go:exam?.label==="대학교"?"university":"certificate",head:[busy.exam.k?`시험 ${busy.exam.k}일 전`:"오늘이 시험!","오늘은 공부부터"],sub:busy.exam.name}
-    :first?{go:first.route,head:[`${first.days}일째`,"미뤄진 그 일"],sub:first.title}
-    :m.todayCount?{go:"tasks",head:["회장님,",`${m.todayCount}개만 하면`,"퇴근이에요"],sub:"오늘 마감 할 일"}
-    :{go:"diary",head:["속보!","오늘 할 일","전부 끝"],sub:"한 줄 일기만 남았어요"};
-  return {day:m.day,lead,move,period:latest?Number(String(latest.period).slice(5,7)):0,exam,steps,late:late.length,books:x.books,movies:x.movies};
-}
-function homeDailyMarkup(d){
-  const day=new Date(d.day+"T00:00:00"),num=v=>Number(v).toLocaleString("ko-KR");
-  const pane=(id,go,name,say,big,art,cls="")=>`<button type="button" class="daily-pane" data-pane="${id}" data-daily-go="${esc(go)}"><i>${name}</i><span class="daily-say">${say}</span>${big?`<strong class="${cls}">${big}</strong>`:""}<img src="${homeDailyArt(art)}" alt="" loading="lazy" decoding="async"></button>`;
-  const move=d.move===null?"":(d.move>0?"+":d.move<0?"−":"")+Math.abs(d.move).toFixed(1)+"%";
-  return `<header><h2>HANI DAILY</h2><p>${day.getMonth()+1}월 ${day.getDate()}일 ${"일월화수목금토"[day.getDay()]}요일<br>오늘의 편집장 · 하니</p></header><div class="daily-grid">`
-    +`<button type="button" class="daily-pane" data-pane="lead" data-daily-go="${esc(d.lead.go)}"><i>오늘의 1면</i><b>${d.lead.head.map(esc).join("<br>")}</b><em>${esc(d.lead.sub)}</em><img src="${homeDailyArt("ads/chibi-sooyeon")}" alt="" decoding="async"></button>`
-    +pane("money","investment","경제면",d.move===null?"이번 달 기록을<br>기다리는 중!":d.move>0?"지난달보다 늘었어요!<br>(아직은요)":d.move<0?"항해엔 파도도<br>있는 법이에요":"잔잔한 바다예요",move,"worlds/ledger/jieun-captain",d.move>0?"is-up":d.move<0?"is-down":"")
-    +pane("study",d.exam?.label==="대학교"?"university":d.exam?"certificate":"study","교육면",d.exam?(d.exam.k?`시험까지 ${d.exam.k}일.<br>자고 있을 때가…`:"오늘이에요.<br>저 일어났어요!"):"다음 시험이 없어요.<br>안녕히 주무세요",d.exam?(d.exam.k?"D-"+d.exam.k:"D-DAY"):"","ads/chibi-yoonseul")
-    +pane("sports","exercise","스포츠면",d.steps?"이번 주 이만큼<br>걸었어요!":"이번 주 첫 걸음을<br>기다려요!",d.steps?num(d.steps)+"보":"","worlds/exercise/naeun-hike")
-    +pane("case","procrastination","사건사고",d.late?`미룬 일 ${d.late}건.<br>자수하세요.`:"미룬 일 0건.<br>수상합니다.",d.late?d.late+"건":"","ads/chibi-sua")
-    +pane("culture","reading","문화면",d.books?`올해 ${d.books}권째.<br>말 걸지 마세요.`:"첫 책을 고르는<br>중이에요.",d.movies?`영화 ${d.movies}편`:"","worlds/reading/minji-read")
-    +"</div>";
-}
-function homeDailyOpen(ev){const pane=ev.target.closest("[data-daily-go]");if(pane)showView(pane.dataset.dailyGo)}
-function renderHomeDaily(){
-  const host=$("home");if(!host)return;let html;try{html=homeDailyMarkup(homeDailyModel())}catch(e){console.warn("homeDaily",e);return}
-  let dailySheet=$("homeDaily");if(!dailySheet){dailySheet=document.createElement("section");dailySheet.id="homeDaily";dailySheet.className="home-daily";dailySheet.setAttribute("aria-label","하니 데일리");host.prepend(dailySheet);host.classList.add("has-daily")}
-  dailySheet.onclick=homeDailyOpen;if(dailySheet.dataset.html!==html){dailySheet.innerHTML=html;dailySheet.dataset.html=html}
-}
-// 하니 데일리 끝
 function renderHome(){
   renderHomeToday();renderHomeDaily();
   renderHomeBirthday();
