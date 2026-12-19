@@ -39,8 +39,8 @@ test('a holiday changes the picture only, never the chosen season', () => {
 test('every ad picture exists', () => {
   const c = vm.createContext({});
   vm.runInContext(`${cut('const HANI_ADS=[', 'const HANI_AD_SLOTS=')};globalThis.ads=HANI_ADS`, c);
-  assert.equal(c.ads.length, 14);
-  assert.equal(new Set(c.ads.map(a => a.id)).size, 14);
+  assert.ok(c.ads.length >= 14); // hani-ads.test.mjs owns the exact count
+  assert.equal(new Set(c.ads.map(a => a.id)).size, c.ads.length);
   for (const a of c.ads) {
     assert.ok(exists(`content/ads/${a.id}-v1.webp`), a.id);
     assert.ok(exists(a.who.includes('/') ? `content/worlds/${a.who}.webp` : `content/ads/chibi-${a.who}-v1.webp`), a.who);
