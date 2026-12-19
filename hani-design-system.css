@@ -6047,6 +6047,24 @@ html:not([data-finish="titanium-graphite"]):not([data-finish="midnight-black"]) 
 [data-ad=audio] .hani-ad{background-position:54% 50%}[data-ad=audio] .ad-copy{background:linear-gradient(90deg,#dcdce0ee 40%,transparent 80%)}[data-ad=audio] small{letter-spacing:.2em}
 }
 /* 치비 광고 3탄 끝 */
+/* 깔끔한 스튜디오 */
+:root[data-finish="porcelain-cream"][data-finish]{--surface-canvas:#eceef2;--surface-page:#f2f3f6;--surface-panel:#fff;--surface-raised:#f7f8fa;--surface-glow:#dfe2ea;--border-subtle:#e4e6ec;--border-strong:#a9aebb;--control-accent:#4b45c6;--control-accent-secondary:#7d78e6;--control-soft:#eeeeff;--structure-accent:#4b45c6}
+:root[data-finish="porcelain-cream"][data-finish] #app .view:not(#home)>.card{border-color:transparent!important;border-radius:24px!important;box-shadow:0 2px 14px #1c22380d!important}
+:root #app .view:not(#home)>.ds-main-character-banner{min-height:104px!important;height:104px!important;border-radius:24px!important;background:var(--surface-panel,#fff)!important;box-shadow:0 2px 14px #1c22380d!important;overflow:hidden}
+:root #app .view:not(#home)>.ds-main-character-banner::after,:root #app .view:not(#home)>.ds-main-character-banner::before{display:none!important}
+:root #app .view:not(#home)>.ds-main-character-banner :is(.ds-main-character-banner__scene,.ds-main-character-banner__seasonal-fx,.ds-main-character-banner__eyebrow){display:none!important}
+:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__copy{position:absolute!important;inset:0 130px 0 26px!important;width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;padding:0!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center!important;align-content:center!important;justify-content:flex-start!important;gap:4px 14px!important}
+:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__title{margin:0!important;color:var(--text-primary,#15171c)!important;font-size:28px!important;font-weight:800;line-height:1.2!important;letter-spacing:-.03em;text-shadow:none!important}
+:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__description{margin:0!important;color:var(--text-secondary,#555b69)!important;font-size:15px!important;line-height:1.4!important;text-shadow:none!important}
+:root #app .studio-chibi{position:absolute;z-index:3;right:26px;bottom:4px;width:auto;height:92px;max-width:none;object-fit:contain;pointer-events:none}
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #app #study .study-main-empty :is(b,p,span,.sub){color:var(--text-primary,#e8e8ee)!important}
+@media (max-width:700px){
+:root #app .view:not(#home)>.ds-main-character-banner{min-height:84px!important;height:84px!important;border-radius:20px!important}
+:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__copy{inset:0 84px 0 18px!important;gap:1px 10px!important}
+:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__title{font-size:22px!important}:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__description{font-size:13px!important;width:100%}
+:root #app .studio-chibi{right:12px;height:74px}
+}
+/* 깔끔한 스튜디오 끝 */
 /* 하니 데일리 */
 :root #app #home>#homeDaily{order:-31;grid-column:1/-1;container-type:inline-size;margin:0 0 16px;padding:20px 22px 22px;border-radius:18px;background:#fffdf6 radial-gradient(#0001 1.2px,transparent 1.3px) 0 0/9px 9px;color:#111}
 :root #app #homeDaily header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 14px;padding:0 0 8px;border-bottom:5px solid #111;background:none}
@@ -6077,20 +6095,3 @@ html:not([data-finish="titanium-graphite"]):not([data-finish="midnight-black"]) 
 @media (max-width:700px){:root #app #home>#homeDaily{padding:14px 12px}}
 @media (prefers-reduced-motion:reduce){:root #app #homeDaily .daily-pane{transition:none}}
 /* 하니 데일리 끝 */
-/* 깔끔한 스튜디오 */
-:root[data-finish="porcelain-cream"][data-finish]{--surface-canvas:#eceef2;--surface-page:#f2f3f6;--surface-panel:#fff;--surface-raised:#f7f8fa;--surface-glow:#dfe2ea;--border-subtle:#e4e6ec;--border-strong:#a9aebb;--control-accent:#4b45c6;--control-accent-secondary:#7d78e6;--control-soft:#eeeeff;--structure-accent:#4b45c6}
-:root[data-finish="porcelain-cream"][data-finish] #app .view:not(#home)>.card{border-color:transparent!important;border-radius:24px!important;box-shadow:0 2px 14px #1c22380d!important}
-:root #app .view:not(#home)>.ds-main-character-banner{min-height:104px!important;height:104px!important;border-radius:24px!important;background:var(--surface-panel,#fff)!important;box-shadow:0 2px 14px #1c22380d!important;overflow:hidden}
-:root #app .view:not(#home)>.ds-main-character-banner::after,:root #app .view:not(#home)>.ds-main-character-banner::before{display:none!important}
-:root #app .view:not(#home)>.ds-main-character-banner :is(.ds-main-character-banner__scene,.ds-main-character-banner__seasonal-fx,.ds-main-character-banner__eyebrow){display:none!important}
-:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__copy{position:absolute!important;inset:0 130px 0 26px!important;width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;padding:0!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center!important;align-content:center!important;justify-content:flex-start!important;gap:4px 14px!important}
-:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__title{margin:0!important;color:var(--text-primary,#15171c)!important;font-size:28px!important;font-weight:800;line-height:1.2!important;letter-spacing:-.03em;text-shadow:none!important}
-:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__description{margin:0!important;color:var(--text-secondary,#555b69)!important;font-size:15px!important;line-height:1.4!important;text-shadow:none!important}
-:root #app .studio-chibi{position:absolute;z-index:3;right:26px;bottom:4px;width:auto;height:92px;max-width:none;object-fit:contain;pointer-events:none}
-@media (max-width:700px){
-:root #app .view:not(#home)>.ds-main-character-banner{min-height:84px!important;height:84px!important;border-radius:20px!important}
-:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__copy{inset:0 84px 0 18px!important;gap:1px 10px!important}
-:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__title{font-size:22px!important}:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__description{font-size:13px!important;width:100%}
-:root #app .studio-chibi{right:12px;height:74px}
-}
-/* 깔끔한 스튜디오 끝 */
