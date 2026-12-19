@@ -6047,3 +6047,51 @@ html:not([data-finish="titanium-graphite"]):not([data-finish="midnight-black"]) 
 [data-ad=audio] .hani-ad{background-position:54% 50%}[data-ad=audio] .ad-copy{background:linear-gradient(90deg,#dcdce0ee 40%,transparent 80%)}[data-ad=audio] small{letter-spacing:.2em}
 }
 /* 치비 광고 3탄 끝 */
+/* 하니 데일리 */
+:root #app #home>#homeDaily{order:-31;grid-column:1/-1;container-type:inline-size;margin:0 0 16px;padding:20px 22px 22px;border-radius:18px;background:#fffdf6 radial-gradient(#0001 1.2px,transparent 1.3px) 0 0/9px 9px;color:#111}
+:root #app #homeDaily header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 14px;padding:0 0 8px;border-bottom:5px solid #111;background:none}
+:root #app #homeDaily h2{margin:0;color:#111!important;font-size:clamp(30px,5.4cqw,56px);font-weight:900;line-height:1;letter-spacing:-.06em}
+:root #app #homeDaily header p{margin:0;color:#111!important;font-size:13px;font-weight:700;line-height:1.45;text-align:right}
+:root #app #homeDaily .daily-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-auto-rows:clamp(224px,25cqw,320px);gap:14px}
+:root #app #homeDaily .daily-pane{position:relative;display:block;min-width:0;width:100%;height:100%;margin:0;padding:0;border:4px solid #111;border-radius:0;overflow:hidden;box-shadow:none;text-align:left;cursor:pointer;color:#111!important;word-break:keep-all;transition:transform .16s}
+:root #app #homeDaily .daily-pane:is(:hover,:focus-visible){transform:translateY(-3px) rotate(-.4deg)}:root #app #homeDaily .daily-pane:focus-visible{outline:3px solid #c2552f;outline-offset:3px}
+:root #app #homeDaily [data-pane=lead]{background:#ffe27a!important}:root #app #homeDaily [data-pane=money]{background:#bfe6f7!important}:root #app #homeDaily [data-pane=study]{background:#f9c6cf!important}:root #app #homeDaily [data-pane=sports]{background:#cfeec0!important}:root #app #homeDaily [data-pane=case]{background:#d9cdf5!important}:root #app #homeDaily [data-pane=culture]{background:#ffd3a6!important}
+:root #app #homeDaily .daily-pane>*{position:absolute}
+:root #app #homeDaily i{left:0;top:0;z-index:2;padding:6px 12px;background:#111;color:#fff!important;font-size:13px;font-style:normal;font-weight:800;line-height:1.3}
+:root #app #homeDaily .daily-say{left:14px;top:46px;z-index:2;max-width:calc(100% - 28px);padding:9px 15px;border:3px solid #111;border-radius:24px;background:#fff;color:#111!important;font-size:15px;font-weight:800;line-height:1.35}
+:root #app #homeDaily strong{left:16px;bottom:14px;z-index:2;color:#111!important;font-size:clamp(26px,3.3cqw,40px);font-weight:900;line-height:1;letter-spacing:-.04em;text-shadow:0 0 6px #fff8,0 0 2px #fff}
+:root #app #homeDaily strong.is-up{color:#c62f2b!important}:root #app #homeDaily strong.is-down{color:#1f5fb8!important}
+:root #app #homeDaily .daily-pane>img{right:8px;bottom:0;width:auto;height:68%;max-width:none;border-radius:0;object-fit:contain;pointer-events:none}
+:root #app #homeDaily [data-pane=lead] b{left:20px;top:48px;z-index:2;color:#111!important;font-size:clamp(30px,4.3cqw,52px);font-weight:900;line-height:1.1;letter-spacing:-.06em}
+:root #app #homeDaily [data-pane=lead] em{left:20px;bottom:16px;z-index:2;max-width:58%;padding:6px 12px;background:#111;color:#fff!important;font-size:14px;font-style:normal;font-weight:700;line-height:1.35}
+:root #app #homeDaily [data-pane=lead]>img{right:8px;height:88%}:root #app #homeDaily [data-pane=sports]>img{right:20px;height:84%}:root #app #homeDaily [data-pane=sports] strong{font-size:clamp(30px,4.4cqw,54px)}
+#app #home.has-daily .home-today>:is(.home-today-head,.home-today-brief){display:none!important}
+@container (max-width:640px){
+:root #app #homeDaily h2{font-size:34px}:root #app #homeDaily header p{font-size:12px}
+:root #app #homeDaily .daily-grid{grid-template-columns:1fr 1fr;grid-auto-rows:206px;gap:10px}:root #app #homeDaily [data-pane=lead]{grid-column:1/-1}:root #app #homeDaily .daily-pane{border-width:3px}
+:root #app #homeDaily [data-pane=lead] b{font-size:32px;left:14px;top:44px}:root #app #homeDaily [data-pane=lead] em{left:14px;bottom:12px;font-size:13px}:root #app #homeDaily [data-pane=lead]>img{right:0}
+:root #app #homeDaily i{font-size:12px;padding:5px 9px}:root #app #homeDaily .daily-say{left:8px;top:36px;max-width:calc(100% - 16px);padding:7px 11px;border-width:2px;border-radius:18px;font-size:13px}
+:root #app #homeDaily strong,:root #app #homeDaily [data-pane=sports] strong{left:10px;bottom:10px;font-size:23px}:root #app #homeDaily .daily-pane:not([data-pane=lead])>img{right:0;height:50%}
+:root #app #homeDaily [data-pane=culture]{grid-column:1/-1}:root #app #homeDaily .daily-pane[data-pane=culture]>img{height:76%;right:14px}
+}
+@media (max-width:700px){:root #app #home>#homeDaily{padding:14px 12px}}
+@media (prefers-reduced-motion:reduce){:root #app #homeDaily .daily-pane{transition:none}}
+/* 하니 데일리 끝 */
+/* 깔끔한 스튜디오 */
+:root[data-finish="porcelain-cream"][data-finish]{--surface-canvas:#eceef2;--surface-page:#f2f3f6;--surface-panel:#fff;--surface-raised:#f7f8fa;--surface-glow:#dfe2ea;--border-subtle:#e4e6ec;--border-strong:#a9aebb;--control-accent:#4b45c6;--control-accent-secondary:#7d78e6;--control-soft:#eeeeff;--structure-accent:#4b45c6}
+:root[data-finish="porcelain-cream"][data-finish] #app .view:not(#home)>.card{border-color:transparent!important;border-radius:24px!important;box-shadow:0 2px 14px #1c22380d!important}
+:root #app .view:not(#home)>.ds-main-character-banner{min-height:104px!important;height:104px!important;border-radius:24px!important;background:var(--surface-panel,#fff)!important;box-shadow:0 2px 14px #1c22380d!important;overflow:hidden}
+:root #app .view:not(#home)>.ds-main-character-banner::after,:root #app .view:not(#home)>.ds-main-character-banner::before{display:none!important}
+:root #app .view:not(#home)>.ds-main-character-banner :is(.ds-main-character-banner__scene,.ds-main-character-banner__seasonal-fx,.ds-main-character-banner__eyebrow){display:none!important}
+:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__copy{position:absolute!important;inset:0 130px 0 26px!important;width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;padding:0!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center!important;align-content:center!important;justify-content:flex-start!important;gap:4px 14px!important}
+:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__title{margin:0!important;color:var(--text-primary,#15171c)!important;font-size:28px!important;font-weight:800;line-height:1.2!important;letter-spacing:-.03em;text-shadow:none!important}
+:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__description{margin:0!important;color:var(--text-secondary,#555b69)!important;font-size:15px!important;line-height:1.4!important;text-shadow:none!important}
+:root #app .studio-chibi{position:absolute;z-index:3;right:26px;bottom:4px;width:auto;height:92px;max-width:none;object-fit:contain;pointer-events:none}
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #app #study .study-main-empty :is(b,p,span,.sub){color:var(--text-primary,#e8e8ee)!important}
+@media (max-width:700px){
+:root #app .view:not(#home)>.ds-main-character-banner{min-height:84px!important;height:84px!important;border-radius:20px!important}
+:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__copy{inset:0 84px 0 18px!important;gap:1px 10px!important}
+:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__title{font-size:22px!important}:root #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__description{font-size:13px!important;width:100%}
+:root #app .studio-chibi{right:12px;height:74px}
+}
+/* 깔끔한 스튜디오 끝 */
