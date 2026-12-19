@@ -2384,11 +2384,13 @@ const SEASON_THEMES={
   winter:{label:"겨울",icon:"❄️",themeColor:"#f3f7fc",collection:"WINTER",mood:"은은한 푸른빛 · 포근한 휴식"}
 };
 let seasonTransitionTimer;
+// 2027 치비툰 그림 (2.9.423) · 저장하는 계절 이름은 그대로 spring/summer/autumn/winter
+const SEASON_ART_PATH="./content/seasons/";
 const SEASON_COLLECTION_ARTWORK={
-  spring:{src:"./assets/seasonal-collection/spring-v2.webp",title:"벚꽃 사진 산책",cast:"하니 · 히나 · 나은 · 유나",alt:"하니·히나·나은·유나의 벚꽃 사진 산책"},
-  summer:{src:"./assets/seasonal-collection/summer-v2.webp",title:"선글라스 쓰고, 바다로",cast:"하니 · 히나 · 나은 · 유나",alt:"네 명 모두 선글라스를 쓴 하니·히나·나은·유나의 해안 드라이브"},
-  autumn:{src:"./assets/seasonal-collection/autumn-v2.webp",title:"함께 만드는 가을 저녁",cast:"나은 · 하니 · 히나 · 유나",alt:"비 오는 가을날 함께 요리하는 나은·하니·히나·유나"},
-  winter:{src:"./assets/seasonal-collection/winter-v2.webp",title:"후드 뒤집어쓰고, 눈싸움!",cast:"하루 · 민지 · 지은 · 수아",alt:"패딩 후드를 쓰고 눈싸움하는 하루·민지·지은·수아"}
+  spring:{src:SEASON_ART_PATH+"2027/spring-wide-v1.webp",title:"벚꽃 소풍",cast:"유나 · 하니 · 히나",alt:"벚꽃 소풍을 나온 치비 유나·하니·히나",finish:"sakura-pink",finishName:"사쿠라 핑크"},
+  summer:{src:SEASON_ART_PATH+"2027/summer-wide-v1.webp",title:"수박 튜브 바다",cast:"하루 · 나은 · 수연",alt:"바다에서 노는 치비 하루·나은·수연",finish:"alpine-blue",finishName:"알파인 블루"},
+  autumn:{src:SEASON_ART_PATH+"2027/autumn-wide-v1.webp",title:"단풍 캠프파이어",cast:"민지 · 윤슬 · 지은",alt:"단풍 캠프파이어에 모인 치비 민지·윤슬·지은",finish:"porcelain-cream",finishName:"포슬린 크림"},
+  winter:{src:SEASON_ART_PATH+"2027/winter-wide-v1.webp",title:"삐뚤빼뚤 눈사람",cast:"수아 · 하니 · 나은",alt:"눈사람을 만드는 치비 수아·하니·나은",finish:"pure-white",finishName:"퓨어 화이트"}
 };
 // Quarterly collections exhibit existing Finish × Season choices. No edition IDs
 // enter storage; the collection JSON is the single collection/artwork definition.
@@ -2499,13 +2501,26 @@ function syncThemeCollections(now=Date.now()){
   card.querySelector("[data-collection-countdown]").textContent=teaser?(state.days?`D-${state.days}`:"오늘 오전 9시 공개"):"A new season, together.";
   card.querySelector("[data-collection-open]").textContent=teaser?"테마 스튜디오 미리보기 →":"신제품 발표 보기 →";
 }
+// 명절에는 대시보드·메뉴·로그인 그림만 잠시 바뀜 · 고른 계절과 저장값은 그대로 (한국 날짜, 끝 날 포함)
+const SEASON_HOLIDAYS=[
+  {id:"christmas",from:"2026-12-23",to:"2026-12-26",src:SEASON_ART_PATH+"holiday/christmas-2026-v1.webp",label:"🎄 크리스마스",title:"별은 조금 삐뚤어도",cast:"나은 · 하루 · 히나",alt:"크리스마스트리를 꾸미는 치비 나은·하루·히나"},
+  {id:"seollal",from:"2027-02-05",to:"2027-02-09",src:SEASON_ART_PATH+"holiday/seollal-2027-v1.webp",label:"🧧 설날",title:"새해 복 많이 받으세요",cast:"하니 · 윤슬 · 지은",alt:"한복을 입고 세배하는 치비 하니·윤슬·지은"}
+];
+function seasonHoliday(now=new Date()){const day=new Date(now.getTime()+9*36e5).toISOString().slice(0,10);return SEASON_HOLIDAYS.find(x=>day>=x.from&&day<=x.to)||null}
+function seasonArtworkNow(season=document.documentElement.dataset.season){return seasonHoliday()||SEASON_COLLECTION_ARTWORK[season]}
+function renderSeasonColorMatch(scene){
+  const colorMatch=$("seasonColorMatch");if(!colorMatch)return;
+  colorMatch.hidden=!scene||document.documentElement.dataset.finish===scene.finish;if(colorMatch.hidden)return;
+  colorMatch.textContent="🎨 어울리는 색 · "+scene.finishName;
+  colorMatch.onclick=()=>applySignatureFinish(scene.finish,true);
+}
 function syncSeasonCollection(){
   const season=document.documentElement.dataset.season,meta=SEASON_THEMES[season];
   if(!meta)return;
-  const artwork=SEASON_COLLECTION_ARTWORK[season],image=$("seasonalLifeArtwork");
+  const holiday=seasonHoliday(),scenery=SEASON_COLLECTION_ARTWORK[season],artwork=holiday||scenery,image=$("seasonalLifeArtwork");
   // Persistent login artwork slots share the canonical Season preview path.
   document.querySelectorAll("[data-login-season-artwork]").forEach(slot=>{
-    const key=slot.dataset.loginSeasonArtwork,scene=SEASON_COLLECTION_ARTWORK[key];
+    const key=slot.dataset.loginSeasonArtwork,scene=holiday&&key===season?holiday:SEASON_COLLECTION_ARTWORK[key];
     if(!scene)return;
     if(slot.getAttribute("src")!==scene.src)slot.setAttribute("src",scene.src);
     slot.classList.toggle("is-active",key===season);
@@ -2513,25 +2528,20 @@ function syncSeasonCollection(){
   if(image&&artwork){if(image.getAttribute("src")!==artwork.src)image.setAttribute("src",artwork.src);image.alt=artwork.alt;}
   const sidebarArtwork=$("sidebarSeasonArtwork");
   if(sidebarArtwork&&artwork){
-    const sidebarSrc={
-      spring:"./assets/seasonal-collection/sidebar-spring-v1.webp",
-      summer:"./assets/seasonal-collection/sidebar-summer-v2.webp",
-      autumn:"./assets/seasonal-collection/sidebar-autumn-v2.webp",
-      winter:"./assets/seasonal-collection/sidebar-winter-v2.webp"
-    }[season];
-    if(sidebarArtwork.getAttribute("src")!==sidebarSrc)sidebarArtwork.setAttribute("src",sidebarSrc);
-    const sidebarScene={spring:"꽃 작업실",summer:"해변 아이스크림 가게",autumn:"가을 레코드숍",winter:"겨울 오두막의 코코아 시간"};
-    const sidebarCast={spring:"하니·히나·유나·하루",summer:"나은·수연·수아·유나",autumn:"지은·민지·하루·하니",winter:"수연·지은·수아·히나"};
-    sidebarArtwork.alt=`${meta.label} · ${sidebarScene[season]}의 ${sidebarCast[season]}`;
+    if(sidebarArtwork.getAttribute("src")!==artwork.src)sidebarArtwork.setAttribute("src",artwork.src);
+    sidebarArtwork.alt=`${holiday?holiday.label:meta.label} · ${artwork.alt}`;
     sidebarArtwork.width=1536;sidebarArtwork.height=1024;
   }
-  if($("seasonalLifeLabel")&&artwork)$("seasonalLifeLabel").textContent=`${meta.collection} · ${artwork.title}`;
+  if($("seasonalLifeLabel")&&artwork)$("seasonalLifeLabel").textContent=`${holiday?holiday.label:meta.collection} · ${artwork.title}`;
   if($("seasonalLifeCast")&&artwork)$("seasonalLifeCast").textContent=artwork.cast;
   const preview=$("auraPreviewArtwork");
-  if(preview&&artwork){if(preview.getAttribute("src")!==artwork.src)preview.src=artwork.src;preview.alt=artwork.alt;}
+  if(preview&&scenery){if(preview.getAttribute("src")!==scenery.src)preview.src=scenery.src;preview.alt=scenery.alt;}
   if($("auraCurrentCombination"))$("auraCurrentCombination").textContent=`${(document.documentElement.dataset.finish||"porcelain-cream").replaceAll("-"," ").toUpperCase()} × ${meta.collection}`;
-  if($("auraPreviewCast")&&artwork)$("auraPreviewCast").textContent=artwork.cast;
-  document.querySelectorAll('input[name="seasonCollection"]').forEach(input=>{input.checked=input.value===season});
+  if($("auraPreviewCast")&&scenery)$("auraPreviewCast").textContent=scenery.cast;
+  document.querySelectorAll('input[name="seasonCollection"]').forEach(input=>{input.checked=input.value===season;
+    const card=input.nextElementSibling,scene=SEASON_COLLECTION_ARTWORK[input.value];
+    if(card&&scene&&card.getAttribute("src")!==scene.src)card.setAttribute("src",scene.src)});
+  renderSeasonColorMatch(scenery);
   if(typeof window!=='undefined')window.HANI_CONTEXT_REMOTE_V1?.update();
   const status=$("seasonCollectionStatus");
   if(status)status.textContent=`${(document.documentElement.dataset.finish||"porcelain-cream").replaceAll("-"," ").toUpperCase()} × ${meta.collection} COLLECTION · ${meta.mood}`;
@@ -6911,17 +6921,23 @@ function renderBusyWeek(){
 // 치비 광고 (2.9.422) · 탭마다 하나, 매일 바뀜 · 저장 없음, ×는 앱을 다시 열 때까지
 const HANI_ADS=[
   {id:"cinema",go:"movie",who:"movie/haru-usher-v1",html:'<small>HARU CINEMA PRESENTS</small><b>심야 상영</b><strong>팝콘은 이미 반이 비어 있었다</strong><em>범인은 검표원 하루 <u>오늘 밤 대개봉</u></em>'},
-  {id:"outdoor",go:"exercise",who:"exercise/naeun-hike-v1",html:'<b>NAEUN<small>OUTDOOR</small></b><strong>정상은 멀고, 소파는 가깝다.</strong><em>그래도 나간 당신을 위한 자켓. 걸음은 별도 구매.</em>'},
+  {id:"outdoor",go:"exercise",who:"exercise/naeun-hike-v1",html:'<b>NAEUN<small>OUTDOOR</small></b><strong>정상은 멀고, 소파는 가깝다.</strong><em>그래도 나간 당신을 위한 자켓. 걸음은 별도 구매.</em>',alt:'<b>NAEUN<small>OUTDOOR</small></b><strong>정상은 멀고, 소파는 가깝다.</strong><em>결국 소파 위에서 입었습니다.</em>'},
   {id:"shipping",go:"ledger",who:"ledger/jieun-captain-v1",html:'<small>지은 크루즈 · 흑자 항로 7일</small><b>이번 달도<br>무사히 귀항합니다</b><em>적자 해역 우회 · 영수증 지참 시 승선</em>'},
   {id:"luxury",go:"milestones",who:"milestones/hani-award-v1",html:'<small>L’EAU DE</small><b>HANI</b><strong>성취의 향기.</strong><em>기록한 사람에게만 배송됩니다</em>'},
   {id:"homeshopping",go:"reading",who:"reading/minji-read-v2",html:'<small>● LIVE</small><strong>책장 정리 대행 <i>마지막 방송!</i></strong><b><s>정상가 299,000원</s>0<i>원</i><q>단, 읽느라 안 끝남</q></b><em><u>매진 임박</u>남은 시간 00:00:07 · 상담원 민지 독서 중</em>'},
   {id:"grocery",go:"diet",who:"diet/naeun-garden-v1",html:'<small>나은마트 <i>이번 주 초특가</i></small><strong>아삭 상추</strong><b><q>한 포기</q>980<i>원</i></b><em>※ 치킨은 취급하지 않습니다. 물어보지 마세요.</em>'},
   {id:"travel",go:"travel",who:"travel/sooyeon-travel-v1",html:'<small>수연투어 단독</small><b>호각 투어</b><strong>3박 4일 · 전 일정 집합</strong><em><u>지각 시 호각</u><u>졸면 호각</u><u>환불 문의도 호각</u></em>'},
-  {id:"tower",go:"study",who:"study/yoonseul-climb-v1",html:'<small>윤슬건설 · 선착순 분양</small><b>합격 더 타워</b><strong>전 세대 1층부터 시작</strong><em>엘리베이터 없음 · 계단은 교재로 시공</em><q>역세권 아님. <i>책세권.</i></q>'}];
+  {id:"tower",go:"study",who:"study/yoonseul-climb-v1",html:'<small>윤슬건설 · 선착순 분양</small><b>합격 더 타워</b><strong>전 세대 1층부터 시작</strong><em>엘리베이터 없음 · 계단은 교재로 시공</em><q>역세권 아님. <i>책세권.</i></q>'},
+  {id:"car",go:"organization",who:"hani",html:'<small>HANI MOTORS</small><b>제로백 9시간.</b><strong>월요일 아침 기준입니다.</strong><em>시동은 커피로 걸립니다</em>',alt:'<small>HANI MOTORS</small><b>제로백 9시간.</b><strong>아직 주차장도 못 나갔습니다.</strong><em>시승 신청은 내일부터 받습니다</em>'},
+  {id:"bed",go:"diary",who:"yoonseul",html:'<small>윤슬 침대</small><b>5분만 더.</b><strong>벌써 3일째.</strong><em>알람은 별매이며, 안 들립니다</em>'},
+  {id:"academy",go:"certificate",who:"hina",html:'<small>히나 어학원 · 일타 강사</small><b>하루 <i>10분</i>의 기적</b><strong>그중 9분은 책 펴기</strong><em>책을 덮는 시간은 포함되지 않습니다</em>'},
+  {id:"security",go:"procrastination",who:"sua",html:'<small>SUA SECURITY</small><b>미룬 일의 탈출을<br>막아 드립니다</b><em>24시간 감시 중 · 회장님 포함</em>',alt:'<small>SUA SECURITY</small><b>딴짓하는 순간<br>경보가 울립니다</b><em>방금 울렸습니다</em>'},
+  {id:"coffee",go:"calendar",who:"hyejin",html:'<small>혜진 커피</small><b>회장님 일정은 쓰고,<br>커피는 달게.</b><em>마시는 동안 회의 두 개가 추가됩니다</em>',alt:'<small>혜진 커피</small><b>회의 다섯 개,<br>샷도 다섯 개.</b><em>오늘 일정 기준입니다</em>'},
+  {id:"energy",go:"game",who:"sooyeon",html:'<small>수연 에너지</small><b>하프타임은 없다.<br><i>호각은 있다.</i></b><em>카페인 0mg · 잔소리 500mg</em>',alt:'<small>수연 에너지</small><b>지치면 일단<br><i>뛰면서 쉬세요.</i></b><em>카페인 0mg · 잔소리 500mg</em>'}];
 // 값 = 광고를 둘 자리 바로 앞 요소, 빈 값 = 탭 맨 아래 (할 일·설정·배포센터·라운지 등은 목록에 없음)
 const HANI_AD_SLOTS={home:"#lifeMarketGrid",investment:"",newsroom:".newsroom-4cut",asset:"",ledger:"",diet:"",exercise:"#morningRoutine",procrastination:"",milestones:"",ilbo:"",hanitoon:"",reading:"",study:"",university:"",certificate:"#certBoard",wishlist:"",travel:"#travelKpis",movie:"",game:"#sportsPanel-home",diary:"",organization:""};
 let haniAdsClosed=false;
-function haniAdFor(view,now=new Date()){const names=Object.keys(HANI_AD_SLOTS),list=HANI_ADS.filter(a=>a.go!==view),day=Math.floor((now.getTime()+9*36e5)/864e5);return list[(day+names.indexOf(view)*3)%list.length]}
+function haniAdFor(view,now=new Date()){const names=Object.keys(HANI_AD_SLOTS),list=HANI_ADS.filter(a=>a.go!==view),day=Math.floor((now.getTime()+9*36e5)/864e5);const n=day+names.indexOf(view)*3,ad=list[n%list.length];return ad.alt&&Math.floor(n/list.length)%2?{...ad,html:ad.alt}:ad}
 function renderHaniAd(view=document.body.dataset.view){
   const root=$(view);if(!root||!(view in HANI_AD_SLOTS))return;
   let slot=root.querySelector(":scope>.hani-ad-slot");
@@ -6931,7 +6947,7 @@ function renderHaniAd(view=document.body.dataset.view){
   if(before?before.nextElementSibling!==slot:root.lastElementChild!==slot)before?before.after(slot):root.append(slot);
   const ad=haniAdFor(view);slot.hidden=false;if(slot.dataset.ad===ad.id)return;
   slot.dataset.ad=ad.id;slot.style.setProperty("--ad-bg","url(./content/ads/"+ad.id+"-v1.webp)");
-  slot.innerHTML='<a class="hani-ad" href="#'+ad.go+'"><span class="ad-copy">'+ad.html+'</span><img src="./content/worlds/'+ad.who+'.webp" alt="" loading="lazy"></a><span class="ad-tag">가상 광고</span><button type="button" class="ad-close" aria-label="광고 모두 닫기">×</button>';
+  slot.innerHTML='<a class="hani-ad" href="#'+ad.go+'"><span class="ad-copy">'+ad.html+'</span><img src="./content/'+(ad.who.includes("/")?"worlds/"+ad.who:"ads/chibi-"+ad.who+"-v1")+'.webp" alt="" loading="lazy"></a><span class="ad-tag">가상 광고</span><button type="button" class="ad-close" aria-label="광고 모두 닫기">×</button>';
   slot.firstChild.onclick=()=>{showView(ad.go);return false};
   slot.lastChild.onclick=()=>{haniAdsClosed=true;document.querySelectorAll(".hani-ad-slot").forEach(x=>{x.hidden=true})};
 }
@@ -9242,7 +9258,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.422";
+const HANI_DISPLAY_VERSION="2.9.423";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];

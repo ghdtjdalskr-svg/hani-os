@@ -5793,7 +5793,7 @@ html:is([data-finish="pure-white"]) :is(#deployment div.deploy-tech-body>div.dep
 html:is([data-finish="pure-white"]) :is(#navGroup-development>button.nav-btn.active>span.ico):not(#x):not(#x){color:#707078!important}
 html:is([data-finish="pure-white"]) :is(#deployBaselineStatus>span,#deployCandidateStatus>span,#deployGithubStatus>span,#deployHinaStatus>span,#deployTechnicalDetails>summary,#deployment div.deploy-card>div.deploy-card-head>div>p,#deployment div.deploy-inbox-card>div.deploy-card-head>div>p,#deployment div.deploy-package-body>div.deploy-package-kpis>div>small,#deployment div>div.hina-qa-head>div.hina-qa-copy>span,#dev div.hani-dev-history-overview>div.hani-history-kpis>div>small,#study table.study-board>tbody>tr>td.study-board-no,#study table.study-board>thead>tr>th.study-board-no):not(#x):not(#x){color:#707080!important}
 html:is([data-finish="pure-white"]) :is(#bookRatingPreview,#movieRatingPreview):not(#x):not(#x){color:#886028!important}
-html:is([data-finish="pure-white"]) :is(#home div.home-today-brief.has-graphic>div.home-today-brief-who>div>small):not(#x):not(#x){color:#9098a0!important}
+html:is([data-finish="pure-white"]) :is(#home div.home-today-brief.has-graphic>div.home-today-brief-who>div>small):not(#x):not(#x){color:#d9c8b8!important}
 html:is([data-finish="pure-white"]) :is(#home div.lu-hero>div.lu-ring>b>small):not(#x):not(#x){color:#98a0a8!important}
 html:is([data-finish="pure-white"]) :is(#lifeTickerTrack>div.life-ticker-group>span.life-ticker-item>b.up):not(#x):not(#x){color:#d08090!important}
 html:is([data-finish="sakura-pink"]) :is(#homeTeamList>button.member.ui26-member.tone-blue:not(.active):not(.is-active):not(.is-on):not([aria-selected="true"]):not([aria-pressed="true"]):not([aria-current="page"])>div.member-copy>span.member-role):not(#x):not(#x){color:#4060c0!important}
@@ -5965,3 +5965,57 @@ html:not([data-finish="titanium-graphite"]):not([data-finish="midnight-black"]) 
 [data-ad=tower] .hani-ad{height:calc(var(--u)*56);background:var(--ad-bg) center/cover}[data-ad=tower] .ad-copy{background:linear-gradient(#0b3c86aa,transparent 50%);text-align:center}[data-ad=tower] .ad-copy>*{left:0;right:0}[data-ad=tower] small{border:0}[data-ad=tower] q{top:auto;bottom:0;padding:.5em;background:#0d2347}[data-ad=tower] .hani-ad>img{right:auto;left:22%;bottom:10%;height:calc(var(--u)*17)}[data-ad=tower] .ad-tag{bottom:auto;top:10px}
 }
 /* 치비 광고 끝 */
+/* 2027 치비툰 계절 그림 (2.9.423) */
+:root #app #home>.ds-main-character-banner{--mcb-scene-position:50% 14%!important;--mcb-scene-position-mobile:64% 14%!important}
+:root #app #sidebarSeasonArtwork{object-fit:cover!important;object-position:50% 50%}
+#aura .season-choice{min-height:0}#aura .season-choice:before{content:none}#aura .season-choice>img{aspect-ratio:2/1;object-fit:cover}
+#seasonColorMatch{margin-top:14px}
+/* 치비 광고 2탄 */
+/* 고급 세단 */
+[data-ad=car] .ad-copy>*{left:calc(var(--u)*5)}[data-ad=car] .ad-copy{background:linear-gradient(90deg,#030a18aa,transparent 55%)}
+[data-ad=car] small{top:calc(var(--u)*3.6);font:600 max(12px,calc(var(--u)*1.5))/1 Arial,sans-serif;letter-spacing:.5em;color:#c9d6ea}
+[data-ad=car] b{top:calc(var(--u)*8);font-size:calc(var(--u)*6.4);font-weight:200;letter-spacing:-.03em;white-space:nowrap}
+[data-ad=car] strong{top:calc(var(--u)*17);font-size:calc(var(--u)*2.2);font-weight:500}[data-ad=car] em{top:calc(var(--u)*21);font-size:max(12px,calc(var(--u)*1.35));color:#b9c6da}
+[data-ad=car] .hani-ad>img{right:5%;bottom:1%;height:calc(var(--u)*20)}
+/* 침대 */
+[data-ad=bed] .ad-copy>*{left:calc(var(--u)*6);color:#4a3b30}
+[data-ad=bed] small{top:calc(var(--u)*4);font-size:max(12px,calc(var(--u)*1.6));font-weight:700;letter-spacing:.2em}
+[data-ad=bed] b{top:calc(var(--u)*7.6);font:700 calc(var(--u)*6.2)/1.2 Batang,"Noto Serif KR",serif}
+[data-ad=bed] strong{top:calc(var(--u)*16.2);font-size:calc(var(--u)*2.4);font-weight:600}[data-ad=bed] em{top:calc(var(--u)*20.6);font-size:max(12px,calc(var(--u)*1.4))}
+[data-ad=bed] .hani-ad>img{right:5%;bottom:11%;height:calc(var(--u)*19);filter:drop-shadow(0 6px 6px #6a543e66)}
+/* 일타 강사 */
+[data-ad=academy] .ad-copy>*{left:calc(var(--u)*4)}
+[data-ad=academy] small{top:calc(var(--u)*3.2);padding:.3em .8em;background:#ffe14a;color:#1c2b1c;font-size:max(12px,calc(var(--u)*1.6));font-weight:900}
+[data-ad=academy] b{top:calc(var(--u)*7);font-size:calc(var(--u)*5.8);font-weight:900;letter-spacing:-.04em;white-space:nowrap}[data-ad=academy] b i{color:#ffe14a}
+[data-ad=academy] strong{top:calc(var(--u)*15);font-size:calc(var(--u)*2.6);font-weight:700;border-bottom:calc(var(--u)*.3) solid #ff6f61}[data-ad=academy] em{top:calc(var(--u)*20.6);font-size:max(12px,calc(var(--u)*1.4))}
+[data-ad=academy] .hani-ad>img{right:5%;bottom:3%;height:calc(var(--u)*21)}
+[data-ad=academy] .ad-tag{left:auto;right:10px}
+/* 경비 회사 */
+[data-ad=security] .ad-copy>*{left:calc(var(--u)*5)}
+[data-ad=security] small{top:calc(var(--u)*4);font:700 max(12px,calc(var(--u)*1.5))/1 Consolas,monospace;letter-spacing:.3em;color:#62e6f5}
+[data-ad=security] b{top:calc(var(--u)*7.6);font-size:calc(var(--u)*5);font-weight:800;line-height:1.2;letter-spacing:-.03em}
+[data-ad=security] em{top:calc(var(--u)*21);font-size:max(12px,calc(var(--u)*1.45));color:#a9ced4}
+[data-ad=security] .hani-ad>img{right:5%;bottom:2%;height:calc(var(--u)*20)}
+/* 커피 */
+[data-ad=coffee] .ad-copy>*{left:calc(var(--u)*5);color:#fbe8cf}
+[data-ad=coffee] small{top:calc(var(--u)*4);font-size:max(12px,calc(var(--u)*1.5));letter-spacing:.25em}
+[data-ad=coffee] b{top:calc(var(--u)*7.6);font:700 calc(var(--u)*4.3)/1.32 Batang,"Noto Serif KR",serif}
+[data-ad=coffee] em{top:calc(var(--u)*21.4);font-size:max(12px,calc(var(--u)*1.4))}
+[data-ad=coffee] .hani-ad>img{right:4%;bottom:3%;height:calc(var(--u)*20)}
+/* 에너지 음료 */
+[data-ad=energy] .ad-copy>*{left:calc(var(--u)*5)}
+[data-ad=energy] small{top:calc(var(--u)*3.6);font:italic 900 max(13px,calc(var(--u)*1.9))/1 Arial,"Malgun Gothic",sans-serif;color:#c6ff2e}
+[data-ad=energy] b{top:calc(var(--u)*7);font-size:calc(var(--u)*6);font-style:italic;font-weight:900;line-height:1.12;letter-spacing:-.05em;transform:skewX(-6deg);transform-origin:0 0}[data-ad=energy] b i{color:#c6ff2e}
+[data-ad=energy] em{top:calc(var(--u)*22);font-size:max(12px,calc(var(--u)*1.35))}
+[data-ad=energy] .hani-ad>img{right:2%;bottom:1%;height:calc(var(--u)*20)}
+@container (max-width:640px){
+:is([data-ad=car],[data-ad=bed],[data-ad=academy],[data-ad=security],[data-ad=coffee],[data-ad=energy]) .ad-copy>*{left:5%}
+:is([data-ad=car],[data-ad=bed],[data-ad=academy],[data-ad=security],[data-ad=coffee],[data-ad=energy]) .hani-ad>img{right:1%;height:calc(var(--u)*16)}
+[data-ad=car] .hani-ad{background-position:82% 50%}[data-ad=car] b{font-size:calc(var(--u)*5.4)}[data-ad=car] .ad-copy{background:linear-gradient(90deg,#030a18d9 30%,transparent 80%)}[data-ad=car] small{letter-spacing:.25em}
+[data-ad=bed] .hani-ad{background-position:90% 50%}[data-ad=bed] .ad-copy{background:linear-gradient(90deg,#f6eee4e6 35%,transparent 70%)}[data-ad=bed] b{font-size:calc(var(--u)*5.4)}
+[data-ad=academy] .hani-ad{background-position:8% 50%}[data-ad=academy] b{font-size:calc(var(--u)*4.6)}[data-ad=academy] strong{top:calc(var(--u)*13.4)}[data-ad=academy] em{top:calc(var(--u)*17.8)}
+[data-ad=security] .hani-ad{background-position:88% 50%}[data-ad=security] .ad-copy{background:linear-gradient(90deg,#02080ce6 35%,transparent 80%)}[data-ad=security] b{font-size:calc(var(--u)*3.9)}[data-ad=security] small{letter-spacing:.12em}
+[data-ad=coffee] .hani-ad{background-position:46% 50%}[data-ad=coffee] .ad-copy{background:linear-gradient(90deg,#1d0a02f2 48%,transparent 88%)}[data-ad=coffee] b{font-size:calc(var(--u)*3.3)}
+[data-ad=energy] .hani-ad{background-position:86% 50%}[data-ad=energy] .ad-copy{background:linear-gradient(90deg,#010a0ce0 30%,transparent 75%)}[data-ad=energy] b{font-size:calc(var(--u)*4.9)}
+}
+/* 치비 광고 2탄 끝 */
