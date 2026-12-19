@@ -6122,7 +6122,7 @@ html:not([data-finish="titanium-graphite"]):not([data-finish="midnight-black"]) 
 @media (max-width:700px){#app #milestones .ms-timeline .ms-card-top{top:9px;gap:2px}#app #milestones .ms-timeline .ms-stars{font-size:10px;letter-spacing:1px;padding:1px 6px}#app #milestones .ms-timeline .ms-rank-chip{font-size:8px;letter-spacing:1.5px;padding:2px 8px}#app #milestones .ms-timeline .ms-new{top:8px;right:8px;font-size:8px;padding:1px 5px}#milestones .ms-badge-art img{top:18%;height:44%}#milestones .ms-badge-art i{left:7%;top:42%;font-size:22px}}
 /* 배지 승격 카드 끝 */
 /* 맛집 지도 */
-body[data-view="food"] #app main.main>#aiBanner{display:none!important}
+body[data-view="food"] #app #aiBanner.ai-banner.ds-integrated-agent{display:none!important}
 :root #app #foodMain{container-type:inline-size;color:var(--text-primary,#15171c);word-break:keep-all}
 :root #app #foodMain :is(h3,h4,p){margin:0}:root #app #foodMain button,:root #app #foodMain a{font:inherit;cursor:pointer}:root #app #foodMain :is(button,a,input):focus-visible{outline:3px solid #e8663d;outline-offset:2px}
 :root #app #foodMain .food-top{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin:16px 0}
