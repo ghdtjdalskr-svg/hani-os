@@ -2011,7 +2011,7 @@ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",
   const m=pageMeta[id]||[id,"","home"];$("title").textContent=m[0];document.body.dataset.view=id;document.body.dataset.canvasGroup=m[2]||"home";const km={home:"대시보드",finance:"재무",health:"건강",growth:"성장",life:"생활",sports:"스포츠",game:"스포츠",work:"업무",team:"AI 팀"};if($("pageKicker"))$("pageKicker").textContent=km[m[2]]||String(id).toUpperCase();setBanner(m[2],id);
   updateFinishScope();
   try{globalThis.renderTabDock?.(id)}catch(e){console.warn("tabDock",e)}
-  try{globalThis.renderHaniAd?.(id)}catch(e){console.warn("haniAd",e)}
+  try{globalThis.renderHaniAd?.(id)}catch(e){console.warn("haniAd",e)}try{globalThis.renderStudioBar?.(id)}catch(e){console.warn("studioBar",e)}
   history.replaceState(null,"",id==="home"?location.href.split("#")[0]:("#"+(organization?"organization/"+organization.tab+(organization.person?"/"+organization.person:""):settings?"settings/"+settings:committee?committeeView+(committeeRoute[1]==="monthly"?"/monthly":""):boardHash||id)));$("app").classList.remove("mobile-open");window.scrollTo({top:0,left:0,behavior:"auto"});
   if(organization?.person&&loginGateUnlocked)window.HaniOrganizationHub?.openPerson(organization.person);
   window.HaniAssetMarket?.sync();
@@ -6944,6 +6944,14 @@ const HANI_ADS=[
 const HANI_AD_SLOTS={home:"#lifeMarketGrid",investment:"",newsroom:".newsroom-4cut",asset:"",ledger:"",diet:"",exercise:"#morningRoutine",procrastination:"",milestones:"",ilbo:"",hanitoon:"",reading:"",study:"",university:"",certificate:"#certBoard",wishlist:"",travel:"#travelKpis",movie:"",game:"#sportsPanel-home",diary:"",organization:""};
 let haniAdsClosed=false;
 function haniAdFor(view,now=new Date()){const names=Object.keys(HANI_AD_SLOTS),list=HANI_ADS.filter(a=>a.go!==view),day=Math.floor((now.getTime()+9*36e5)/864e5);const n=day+names.indexOf(view)*3,ad=list[n%list.length];return ad.alt&&Math.floor(n/list.length)%2?{...ad,html:ad.alt}:ad}
+// 깔끔한 스튜디오 · 탭 머리띠에 담당 치비 한 명 (저장 없음)
+const STUDIO_CHIBI={investment:"ads/chibi-jieun",investmentCommittee:"ads/chibi-jieun",asset:"ads/chibi-jieun",monthEnd:"ads/chibi-jieun",investmentIntake:"ads/chibi-jieun",ledger:"worlds/ledger/jieun-captain",reading:"ads/chibi-minji",newsroom:"ads/chibi-minji",movie:"worlds/movie/haru-usher",wishlist:"ads/chibi-haru",diary:"ads/chibi-haru",exercise:"worlds/exercise/naeun-hike",diet:"ads/chibi-naeun",health:"ads/chibi-naeun",study:"worlds/study/yoonseul-climb",certificate:"ads/chibi-yoonseul",university:"ads/chibi-yoonseul",tasks:"ads/chibi-yuna",calendar:"ads/chibi-yuna",intake:"ads/chibi-yuna",drive:"ads/chibi-yuna",travel:"worlds/travel/sooyeon-travel",milestones:"worlds/milestones/hani-award",game:"ads/chibi-hina2",dev:"ads/chibi-hina",deployment:"ads/chibi-hina",work:"ads/chibi-sua",policy:"ads/chibi-sua",settings:"ads/chibi-hyejin"};
+function renderStudioBar(view){
+  const bar=view!=="home"&&$(view)?.querySelector(":scope>.ds-main-character-banner");if(!bar)return;
+  let chibi=bar.querySelector(":scope>.studio-chibi");if(!chibi){chibi=document.createElement("img");chibi.className="studio-chibi";chibi.alt="";chibi.decoding="async";bar.append(chibi)}
+  const src="./"+"content/"+(STUDIO_CHIBI[view]||"ads/chibi-hani")+"-v1.webp";if(chibi.getAttribute("src")!==src)chibi.src=src;
+}
+// 깔끔한 스튜디오 끝
 function renderHaniAd(view=document.body.dataset.view){
   const root=$(view);if(!root||!(view in HANI_AD_SLOTS))return;
   let slot=root.querySelector(":scope>.hani-ad-slot");
@@ -6980,8 +6988,43 @@ function renderHomeToday(){
   {const dow=new Date().getDay(),btn=$("homeTodayWeekBtn");if(btn)btn.hidden=!(dow===5||dow===6||dow===0)}
   if(!root.dataset.bound){root.dataset.bound="1";$("homeTodayWeekBtn")?.addEventListener("click",()=>{renderHomeWeekly();const d=$("homeWeekly");if(d?.showModal)d.showModal();else if(d)d.setAttribute("open","")});$("homeWeekClose")?.addEventListener("click",()=>$("homeWeekly")?.close?.());$("homeWeekly")?.addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close?.()});$("homeTodayNow").addEventListener("click",e=>{const b=e.target.closest("[data-today-go]");if(b)showView(b.dataset.todayGo)});$("homeTodayYuna").addEventListener("click",()=>$("homeYunaQuick")?.click())}
 }
+// 하니 데일리 · 대시보드 첫 화면 · 이미 있는 기록을 읽기만 (저장 없음)
+function homeDailyArt(name){return "./"+"content/"+name+"-v1.webp"}
+function homeDailyModel(now=new Date()){
+  const m=homeTodayModel(now),wk=homeWeekModel(now),x=crossLinkModel(now),busy=busyWeekModel(now);
+  let late=[];try{late=(window.HaniProcrastination?.project?.(state)||[]).filter(i=>Number.isInteger(i.level)&&i.level>0&&i.id!=="release")}catch(e){late=[]}
+  const steps=(state.exercise||[]).filter(r=>String(r?.date||"")>=wk.mon&&String(r?.date||"")<=m.day).reduce((s,r)=>s+n(r.steps),0);
+  const exam=m.ddays.filter(d=>d.label!=="할 일 마감")[0]||null,latest=officialBrokerLatest(),prev=latest?previousOfficialBroker(latest):null;
+  const total=latest&&investmentAmountKnown(latest)?nullableNum(brokerCalc(latest).total):null,before=prev&&investmentAmountKnown(prev)?nullableNum(brokerCalc(prev).total):null;
+  const move=total!==null&&before>0?(total-before)/before*100:null,first=m.picks[0];
+  const lead=busy.exam?{go:exam?.label==="대학교"?"university":"certificate",head:[busy.exam.k?`시험 ${busy.exam.k}일 전`:"오늘이 시험!","오늘은 공부부터"],sub:busy.exam.name}
+    :first?{go:first.route,head:[`${first.days}일째`,"미뤄진 그 일"],sub:first.title}
+    :m.todayCount?{go:"tasks",head:["회장님,",`${m.todayCount}개만 하면`,"퇴근이에요"],sub:"오늘 마감 할 일"}
+    :{go:"diary",head:["속보!","오늘 할 일","전부 끝"],sub:"한 줄 일기만 남았어요"};
+  return {day:m.day,lead,move,period:latest?Number(String(latest.period).slice(5,7)):0,exam,steps,late:late.length,books:x.books,movies:x.movies};
+}
+function homeDailyMarkup(d){
+  const day=new Date(d.day+"T00:00:00"),num=v=>Number(v).toLocaleString("ko-KR");
+  const pane=(id,go,name,say,big,art,cls="")=>`<button type="button" class="daily-pane" data-pane="${id}" data-daily-go="${esc(go)}"><i>${name}</i><span class="daily-say">${say}</span>${big?`<strong class="${cls}">${big}</strong>`:""}<img src="${homeDailyArt(art)}" alt="" loading="lazy" decoding="async"></button>`;
+  const move=d.move===null?"":(d.move>0?"+":d.move<0?"−":"")+Math.abs(d.move).toFixed(1)+"%";
+  return `<header><h2>HANI DAILY</h2><p>${day.getMonth()+1}월 ${day.getDate()}일 ${"일월화수목금토"[day.getDay()]}요일<br>오늘의 편집장 · 하니</p></header><div class="daily-grid">`
+    +`<button type="button" class="daily-pane" data-pane="lead" data-daily-go="${esc(d.lead.go)}"><i>오늘의 1면</i><b>${d.lead.head.map(esc).join("<br>")}</b><em>${esc(d.lead.sub)}</em><img src="${homeDailyArt("ads/chibi-sooyeon")}" alt="" decoding="async"></button>`
+    +pane("money","investment","경제면",d.move===null?"이번 달 기록을<br>기다리는 중!":d.move>0?"지난달보다 늘었어요!<br>(아직은요)":d.move<0?"항해엔 파도도<br>있는 법이에요":"잔잔한 바다예요",move,"worlds/ledger/jieun-captain",d.move>0?"is-up":d.move<0?"is-down":"")
+    +pane("study",d.exam?.label==="대학교"?"university":d.exam?"certificate":"study","교육면",d.exam?(d.exam.k?`시험까지 ${d.exam.k}일.<br>자고 있을 때가…`:"오늘이에요.<br>저 일어났어요!"):"다음 시험이 없어요.<br>안녕히 주무세요",d.exam?(d.exam.k?"D-"+d.exam.k:"D-DAY"):"","ads/chibi-yoonseul")
+    +pane("sports","exercise","스포츠면",d.steps?"이번 주 이만큼<br>걸었어요!":"이번 주 첫 걸음을<br>기다려요!",d.steps?num(d.steps)+"보":"","worlds/exercise/naeun-hike")
+    +pane("case","procrastination","사건사고",d.late?`미룬 일 ${d.late}건.<br>자수하세요.`:"미룬 일 0건.<br>수상합니다.",d.late?d.late+"건":"","ads/chibi-sua")
+    +pane("culture","reading","문화면",d.books?`올해 ${d.books}권째.<br>말 걸지 마세요.`:"첫 책을 고르는<br>중이에요.",d.movies?`영화 ${d.movies}편`:"","worlds/reading/minji-read")
+    +"</div>";
+}
+function homeDailyOpen(ev){const pane=ev.target.closest("[data-daily-go]");if(pane)showView(pane.dataset.dailyGo)}
+function renderHomeDaily(){
+  const host=$("home");if(!host)return;let html;try{html=homeDailyMarkup(homeDailyModel())}catch(e){console.warn("homeDaily",e);return}
+  let dailySheet=$("homeDaily");if(!dailySheet){dailySheet=document.createElement("section");dailySheet.id="homeDaily";dailySheet.className="home-daily";dailySheet.setAttribute("aria-label","하니 데일리");host.prepend(dailySheet);host.classList.add("has-daily")}
+  dailySheet.onclick=homeDailyOpen;if(dailySheet.dataset.html!==html){dailySheet.innerHTML=html;dailySheet.dataset.html=html}
+}
+// 하니 데일리 끝
 function renderHome(){
-  renderHomeToday();
+  renderHomeToday();renderHomeDaily();
   renderHomeBirthday();
   window.HaniAttendanceBoard?.render();
   syncThemeCollections();
