@@ -57,3 +57,13 @@ test('every card picture ships and nothing is stored', () => {
   for (const p of paths) assert.ok(fs.existsSync(url(`content/${p}.webp`)), p);
   assert.doesNotMatch(src, /localStorage|sessionStorage|\bsave\(|setInterval|setTimeout/);
 });
+
+test('a harder title carries a higher grade', () => {
+  const grade = count => { const {root, render} = shelf(); render({exercise: days(count)}); const card = cards(root).find(x => !x.hidden); return [card.dataset.grade, card.all().find(x => x.has('lb-grade')).textContent]; };
+  assert.deepEqual(grade(1), ['moment', '★★ MOMENT']);
+  assert.deepEqual(grade(42), ['rare', '★★★ RARE']);
+  assert.deepEqual(grade(120), ['epic', '★★★★ EPIC']);
+  assert.deepEqual(grade(365), ['legendary', '★★★★★ LEGENDARY']);
+  const ranks = Object.fromEntries([...src.match(/const RANKS = Object\.freeze\(\{([^}]*)\}/)[1].matchAll(/(\w+):'(\w+)'/g)].map(m => [m[1], m[2].length]));
+  const {render} = shelf(); for (const family of render({}).families) assert.equal(ranks[family.id], family.tiers.length, family.id);
+});
