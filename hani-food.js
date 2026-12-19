@@ -31,6 +31,31 @@
   // 그날이 여행 기간 안이면 그 여행을 찾아요. 이을지는 화면에서 끌 수 있어요.
   const tripOn = (trips, date) => date ? (trips || []).find(t => t && t.startDate && t.startDate <= date && date <= (t.endDate || t.startDate)) || null : null;
   const trips = () => typeof state === 'object' && state ? state.travelTrips || [] : [];
+  // 유나에게 한 말에서 다녀온 맛집만 골라요. 가고 싶은 곳이나 그냥 먹은 음식이면 null.
+  const WISH = /가\s*보고\s*싶|가\s*볼|가야지|나중에|예약|가고\s*싶/, AGAIN = /또\s*(?:가고\s*싶|가\s*볼|가야)\S*/g, wishes = text => WISH.test(String(text || "").replace(AGAIN, "")), VISIT = /다녀왔\S*|갔다\s*왔\S*|갔다\s*옴|들렀\S*|방문했\S*|먹고\s*왔\S*|먹었\S*|갔었?어\S*/;
+  const PLACE = /맛집|식당|카페|[가-힣]집(?=\s|에서|에|을|,|$)/;
+  const isFood = text => PLACE.test(String(text || '')) || kindOf(text).id !== 'etc';
+  const STAR = /별\s*(하나|둘|셋|넷|다섯|[1-5])(?:\s*개|(?=\s|[.,!]|$))/;
+  const starsIn = text => { const m = String(text || '').match(STAR); return m ? ({하나:1, 둘:2, 셋:3, 넷:4, 다섯:5})[m[1]] || Number(m[1]) : 0; };
+  function talk(text) {
+    const s = String(text || '').replace(/\s+/g, ' ').trim();
+    if (wishes(s) || !VISIT.test(s)) return null;
+    const plain = s.replace(/["“”'‘’]/g, '').replace(/(?:별점|평점)\s*\S*\s*[\d.]+\s*점?|\d+\s*점\s*만점에\s*[\d.]+\s*점?/g, ' ').replace(STAR, ' ');
+    const at = plain.match(VISIT); let head = plain.slice(0, at.index), tail = plain.slice(at.index + at[0].length), ate = '';
+    head = head.replace(/20\d{2}[.\/-]\d{1,2}[.\/-]\d{1,2}|\d{1,2}월\s*\d{1,2}일(?:에)?|(?:^|\s)(?:오늘|어제|그제|나|우리|점심에|저녁에|아침에|친구랑|가족이랑|혼자)(?=\s)/g, ' ').replace(/\s+/g, ' ').trim();
+    const spot = head.match(/^(.+?)에서\s+(.+)$/); if (spot) { head = spot[1]; ate = spot[2].replace(/[을를]$/, ''); }
+    else if (/먹었/.test(at[0])) { if (!PLACE.test(head)) return null; }
+    head = head.replace(/(?:에서|에|을|를)$/, '').trim();
+    if (!isFood(head) && !isFood(s)) return null;
+    const x = parse(head.replace(/[,·]/g, ' ')); if (!x || /^(?:(?:여기|거기|저기|이)?\s*(?:맛집|식당|카페)?|밥|점심|저녁)$|(?:할머니|할아버지|친구|부모님|엄마|아빠|이모|삼촌|고모|형|누나|동생|우리|본가|처가)\s*집$/.test(x.name)) return null;
+    const note = [ate, tail.replace(/^[\s.,!~ㅋㅎ]+|[\s.,!~ㅋㅎ]+$/g, '').replace(/\s+/g, ' ')].filter(Boolean).join(', ').slice(0, 80);
+    return {...x, note, kind:kindOf(head + ' ' + note).id};
+  }
+  // 유나의 접수 초안을 장소 기록 모양으로 바꿔요. 날짜가 여행 기간이면 그 여행에 이어요.
+  function fromDesk(draft) {
+    const d = draft.data, e = draft.entities || {}, memo = /^\S+ (?:방문|저장)$/.test(d.reason || '') ? '' : d.reason || '', date = d.expectedDate || '', trip = tripOn(trips(), date);
+    return {...toPlace({name:d.destination, area:e.location || '', note:memo, kind:e.type === '카페' ? 'cafe' : kindOf(d.destination).id}, date, Number(d.rating) || 0, trip), tripName:trip ? tripName(trip) : ''};
+  }
   function fromTravel() {
     const list = typeof travelPlaceRows === 'function' ? travelPlaceRows() : [];
     return list.filter(x => x.place?.name && ['식당', '카페'].includes(travelArchiveGroup(x.place.type))).map(({place, trip, legacy}) => {
@@ -151,5 +176,5 @@
     if (!h.dataset.dated) { h.dataset.dated = '1'; h.addEventListener('change', event => { if (event.target.name !== 'date') return; ui.link = true; h.querySelector('[data-food-linkslot]').innerHTML = linkChip(event.target.value); }); }
     if (!timer) { ui.rolling = false; draw(); }
   }
-  window.HaniFood = Object.freeze({enter, refresh, parse, toPlace, collect, tripOn, summary, order, add, KINDS});
+  window.HaniFood = Object.freeze({enter, refresh, parse, talk, isFood, starsIn, wish:wishes, fromDesk, toPlace, collect, tripOn, summary, order, add, KINDS});
 })();

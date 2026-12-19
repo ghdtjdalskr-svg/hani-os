@@ -56,3 +56,21 @@ test('saving goes only through commit and only touches travelPlaces', () => {
   assert.match(src, /state\.travelPlaces = before; renderAll\(\); return false;/, 'a failed save is undone');
   assert.match(src, /confirmRecordDelete[\s\S]*exportData[\s\S]*filter\(x => x\.id !== id\)/, 'confirm, then backup, then delete');
 });
+
+test('Yuna takes visited only: wishes, plain meals and other places are left alone', () => {
+  const talk = s => plain(api.talk(s));
+  assert.deepEqual(talk('어제 성수 파스타집 다녀왔어 별 다섯 봉골레 최고'), {name: '파스타집', area: '성수', kind: 'west', note: '봉골레 최고'});
+  assert.deepEqual(talk('망원 달빛국수에서 비빔국수 먹었어'), {name: '달빛국수', area: '망원', kind: 'noodle', note: '비빔국수'});
+  assert.equal(talk('판교 하늘초밥 갔다왔어 또 가고 싶다').name, '하늘초밥');
+  for (const s of ['성수 파스타 맛집 가보고 싶어', '점심에 김밥 먹었어', '집에서 라면 먹었어', '병원 다녀왔어', '부산 다녀왔어', '할머니집에 다녀왔어', '여기 맛집 다녀왔어']) assert.equal(talk(s), null, s);
+  assert.deepEqual(['별 다섯', '별 4개', '별로였어'].map(api.starsIn), [5, 4, 0]);
+});
+
+test('the desk keeps its preview and shared save path for food visits', () => {
+  const desk = fs.readFileSync(new URL('../hani-yuna-helpdesk.js', import.meta.url), 'utf8'), main = fs.readFileSync(new URL('../hani-main.js', import.meta.url), 'utf8');
+  const row = plain(api.fromDesk({data: {destination: '구름케이크', reason: '카페 방문', expectedDate: '2026-10-04', rating: 4}, entities: {location: '연남', type: '카페'}}));
+  assert.deepEqual([row.name, row.location, row.type, row.highlight, row.visitDate, row.rating, row.tripId], ['구름케이크', '연남', '카페', '', '2026-10-04', 4, '']);
+  assert.match(desk, /foodVisit\(model\.draft\)\?\{target:"travelPlace"[\s\S]*intakeDuplicateInfo[\s\S]*intakeApplyRow\(row\)/);
+  assert.match(main, /r\.target==="travelPlace"\)state\.travelPlaces\.push\(normalizeTravelPlace/);
+  assert.match(main, /if\(target==="travelPlace"\)\{const hit=\(state\.travelPlaces/, 'the same visit is not saved twice');
+});
