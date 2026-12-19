@@ -6886,12 +6886,41 @@ function renderHomeWeekly(){
   $("homeWeekTiles").innerHTML=m.tiles.map(x=>`<div data-tone="${x.tone}"><small>${esc(x.who)}</small><b>${esc(x.val)}<em>${esc(x.unit)}</em></b><span>${esc(x.sub)}</span></div>`).join("");
   const nx=$("homeWeekNext");nx.hidden=!next;nx.innerHTML=next?`<img src="./assets/profiles/thumb/hani-profile-${esc(next.owner)}-128.webp" alt="" width="46" height="46" loading="lazy"><span><small>다음 주 하나만</small><b>${esc(next.title)}</b><em>${esc(next.staff?.name||"")} · 미룬 일에서 제일 급한 것</em></span>`:"";
 }
+// 유나의 「바쁜 주」 신호 · 앞으로 7일의 시험과 마감을 읽기만 (저장 없음)
+const BUSY_WEEK_DUES=4;
+function busyWeekModel(now=new Date()){
+  const day=careKoreaPeriod(now).day,start=careDateAt(day),left=v=>{const d=/^\d{4}-\d{2}-\d{2}/.test(String(v||""))?String(v).slice(0,10):"";const k=d?Math.round((careDateAt(d)-start)/86400000):NaN;return k>=0&&k<=6?k:-1};
+  const exams=(state.certificates||[]).filter(c=>c?.status==="planned").map(c=>({name:c.name||"자격증 시험",k:left(c.examDate)}));
+  for(const sem of campusSemestersSorted().filter(x=>x.status!=="archived"))for(const e of sem.events||[])if(!e.done&&e.type==="시험")exams.push({name:e.title||"학교 시험",k:left(e.date)});
+  const exam=exams.filter(x=>x.k>=0).sort((a,b)=>a.k-b.k)[0]||null;
+  const dues=(state.tasks||[]).filter(t=>!t.done&&(!taskIsDerived(t)||t.sourceType==="university")&&left(taskDueDay(t))>=0).length;
+  return {busy:!!exam||dues>=BUSY_WEEK_DUES,exam,dues};
+}
+function busyWeekChips(m){return (m.exam?`<em data-tone="exam">📝 ${esc(m.exam.name)} ${m.exam.k?"D-"+m.exam.k:"D-DAY"}</em>`:"")+(m.dues?`<em>📋 7일 안 마감 ${m.dues}</em>`:"")}
+const BUSY_WEEK_TIPS={exercise:{who:"naeun",name:"나은",text:()=>"20분 걷기면 충분해요"},reading:{who:"minji",name:"민지",text:()=>"하루 10쪽만 읽어요"},study:{who:"hina",name:"히나",text:m=>m.exam?"시험 과목부터 먼저 해요":"하루 10분만 해요"}};
+function renderBusyWeek(){
+  const m=busyWeekModel();
+  for(const [id,tip] of Object.entries(BUSY_WEEK_TIPS)){
+    const view=$(id);if(!view)continue;let slot=view.querySelector(":scope>.busy-week");if(!m.busy){if(slot)slot.hidden=true;continue}
+    if(!slot){slot=document.createElement("section");slot.className="busy-week";slot.setAttribute("aria-label","바쁜 주 안내");const head=view.querySelector(":scope>.ds-main-character-banner");view.insertBefore(slot,head?head.nextSibling:view.firstChild)}
+    const html=`<img src="./assets/profiles/thumb/hani-profile-${tip.who}-128.webp" alt="" width="52" height="52" loading="lazy"><div><small>🕐 바쁜 주 · ${tip.name}</small><b>${tip.text(m)}</b></div><span>${busyWeekChips(m)}</span>`;
+    if(slot.dataset.html!==html){slot.innerHTML=html;slot.dataset.html=html}slot.hidden=false;
+  }
+}
+function renderHomeBusyWeek(m){
+  let b;try{b=busyWeekModel()}catch(e){b={busy:false}}
+  const brief=document.querySelector("#homeToday .home-today-brief-who");let slot=$("homeBusyWeek");if(!b.busy||!brief){if(slot)slot.hidden=true;return}
+  if(!slot){slot=document.createElement("em");slot.id="homeBusyWeek";slot.className="home-busy-week";brief.append(slot)}
+  const cut=m.picks.length>1;m.picks=m.picks.slice(0,1);
+  slot.textContent=`🕐 바쁜 주${cut?" · 미룬 일은 하나만":""}`;slot.hidden=false;
+}
 // Today 그래픽 (2.9.385) · 동그라미 + 스티커 칩 + 치비툰 · 읽기만
 const HOME_TOON_FACE=["😊","🥺","😤","🙅","🫣"];
 function renderHomeTodayGraphic(m){const G=window.HaniGraphic,list=$("homeTodayBrief");if(!G||!list)return;let gx=list.parentElement?.querySelector(":scope>.home-today-gx");if(!gx){gx=document.createElement("div");gx.className="home-today-gx";list.insertAdjacentElement("beforebegin",gx);list.parentElement?.classList.add("has-graphic")}let wk=null;try{wk=homeWeekModel()}catch(e){wk=null}const first=m.picks[0],dd=m.ddays.find(x=>x.label!=="할 일 마감"),chips=[first?{icon:HOME_TOON_FACE[Math.min(4,first.level)],text:`${first.title} ${first.days}일`,tone:first.level>=3?"hot":"warm"}:{icon:"🎉",text:"미룬 일 0",tone:"good"},{icon:"📋",text:`오늘 ${m.todayCount} · 주 ${m.weekCount}`,tone:m.todayCount?"warm":""},m.quizN?{icon:"📝",text:`퀴즈 ${m.quizN}`,tone:"warm"}:dd?{icon:"📅",text:`${dd.name||dd.label} ${dd.k?"D-"+dd.k:"D-DAY"}`}:{icon:"✨",text:"기록 하나면 충분",tone:"good"}];const rec=wk?wk.recN:0,html=G.ring(rec/7*100,`${rec}/7`,"이번 주 기록")+G.chips(chips);if(gx.dataset.html!==html){gx.dataset.html=html;gx.innerHTML=html}}
 function homeTodayToon(m){const G=window.HaniGraphic,box=$("homeTodayNow");if(!G||!box||!m.picks.length)return false;const html=G.toon(m.picks.map(i=>({go:i.route,name:i.title,tone:i.level>=3?"hot":"warm",say:`${i.days}일째 ${HOME_TOON_FACE[Math.min(4,i.level)]}`,art:`<span class="hx-pb" data-owner="${esc(i.owner)}" data-level="${Math.min(4,i.level)}"><span class="pb-portrait" aria-hidden="true"></span></span>`})),"지금 할 일");if(box.dataset.html!==html){box.dataset.html=html;box.innerHTML=html}G.bind(box);return true}
 function renderHomeToday(){
   const root=$("homeToday");if(!root)return;const m=homeTodayModel(),d=new Date(m.day+"T00:00:00"),h=new Date().getHours();
+  renderHomeBusyWeek(m);
   $("homeTodayDate").textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
   $("homeTodayPart").textContent=h<11?"아침":h<17?"낮":h<22?"저녁":"밤";
   $("homeTodayBrief").innerHTML=m.brief.map(x=>`<li>${x}</li>`).join("");
@@ -9185,7 +9214,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.420";
+const HANI_DISPLAY_VERSION="2.9.421";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
@@ -10431,7 +10460,7 @@ function renderMonthlyReport(){
 }
 
 
-function renderAll(){try{globalThis.renderHaniYearSwitch?.()}catch(e){console.warn("yearSwitch",e)}try{globalThis.renderStudyCheckin?.()}catch(e){console.warn("studyCheckin",e)}try{globalThis.renderLevelUp?.()}catch(e){console.warn("levelUp",e)}try{globalThis.renderStudyWorld?.()}catch(e){console.warn("studyWorld",e)}try{globalThis.renderMailbox?.()}catch(e){console.warn("mailbox",e)}try{globalThis.renderAchieve?.()}catch(e){console.warn("achieve",e)}try{globalThis.renderCertBoard?.()}catch(e){console.warn("certBoard",e)}try{globalThis.renderMorningRoutine?.()}catch(e){console.warn("morning",e)}try{globalThis.renderCineWorld?.()}catch(e){console.warn("cineWorld",e)}try{globalThis.renderGardenWorld?.()}catch(e){console.warn("gardenWorld",e)}try{globalThis.renderVoyageWorld?.()}catch(e){console.warn("voyageWorld",e)}try{globalThis.renderQuickReview?.()}catch(e){console.warn("quickReview",e)}try{globalThis.renderTasksPraise?.()}catch(e){console.warn("tasksPraise",e)}dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges();renderCrossLinks()}
+function renderAll(){try{globalThis.renderHaniYearSwitch?.()}catch(e){console.warn("yearSwitch",e)}try{globalThis.renderStudyCheckin?.()}catch(e){console.warn("studyCheckin",e)}try{globalThis.renderLevelUp?.()}catch(e){console.warn("levelUp",e)}try{globalThis.renderStudyWorld?.()}catch(e){console.warn("studyWorld",e)}try{globalThis.renderMailbox?.()}catch(e){console.warn("mailbox",e)}try{globalThis.renderAchieve?.()}catch(e){console.warn("achieve",e)}try{globalThis.renderCertBoard?.()}catch(e){console.warn("certBoard",e)}try{globalThis.renderMorningRoutine?.()}catch(e){console.warn("morning",e)}try{globalThis.renderCineWorld?.()}catch(e){console.warn("cineWorld",e)}try{globalThis.renderGardenWorld?.()}catch(e){console.warn("gardenWorld",e)}try{globalThis.renderVoyageWorld?.()}catch(e){console.warn("voyageWorld",e)}try{globalThis.renderQuickReview?.()}catch(e){console.warn("quickReview",e)}try{globalThis.renderTasksPraise?.()}catch(e){console.warn("tasksPraise",e)}dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges();renderCrossLinks();try{globalThis.renderBusyWeek?.()}catch(e){console.warn("busyWeek",e)}}
 function downloadJson(serialized,filename){const blob=new Blob([serialized],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function buildBackupPayload(value,exportedAt,mediaState=null){
   const payload={...value,meta:{...value.meta,lastBackupAt:exportedAt},version:VERSION,exportedAt,
