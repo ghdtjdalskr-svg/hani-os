@@ -43,6 +43,16 @@ test('a visit joins the trip it happened on, and no other', () => {
   assert.equal(api.collect([{...row('가', '제주', 0, '2026-12-01')}, {...row('가', '제주', 4, '2026-10-03'), trip: {id: 'a', name: '제주 여행'}}])[0].trip.id, 'a');
 });
 
-test('the preview stores nothing', () => {
-  assert.doesNotMatch(src, /localStorage|commit\(|saveState|state\.\w+\s*=[^=]|fetch\(/);
+test('a new visit uses only the fields the travel tab already has', () => {
+  assert.deepEqual(plain(api.toPlace(api.parse('연남 구름케이크, 딸기'), '2026-10-04', 5, {id: 'a'})), {type: '카페', name: '구름케이크', location: '연남', highlight: '딸기', visitDate: '2026-10-04', rating: 5, tripId: 'a'});
+  assert.equal(api.toPlace(api.parse('하늘초밥'), '', 0, null).tripId, '');
+  assert.equal(api.toPlace(api.parse('하늘초밥'), '', 0, null).type, '식당');
+});
+
+test('saving goes only through commit and only touches travelPlaces', () => {
+  assert.doesNotMatch(src, /localStorage|fetch\(|supabase/i);
+  assert.deepEqual([...new Set([...src.matchAll(/state\.(\w+)\s*=[^=]/g)].map(m => m[1]))], ['travelPlaces']);
+  assert.equal((src.match(/commit\(/g) || []).length, 1);
+  assert.match(src, /state\.travelPlaces = before; renderAll\(\); return false;/, 'a failed save is undone');
+  assert.match(src, /confirmRecordDelete[\s\S]*exportData[\s\S]*filter\(x => x\.id !== id\)/, 'confirm, then backup, then delete');
 });

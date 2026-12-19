@@ -1,9 +1,9 @@
 (() => {
   'use strict';
-  // 맛집 지도 (미리보기): 새로 담은 곳은 화면 메모리에만 있고, 여행 탭의 식당·카페는 읽기만 해요.
+  // 맛집 기록장: 여행 탭과 같은 장소 기록(state.travelPlaces)을 같이 써요. 새 저장 칸은 없어요.
   const KINDS = Object.freeze([
     {id:'soup', label:'국밥·찌개', emoji:'🍲', tone:'#ffd9b8', re:/국밥|찌개|탕|설렁|해장|전골/},
-    {id:'meat', label:'고기', emoji:'🥩', tone:'#ffc9c4', re:/고기|갈비|삼겹|한우|곱창|족발|치킨|스테이크|구이/},
+    {id:'meat', label:'고기', emoji:'🥩', tone:'#ffc9c4', re:/고기|돼지|닭|오리|갈비|삼겹|한우|곱창|족발|치킨|스테이크|구이/},
     {id:'japan', label:'일식', emoji:'🍣', tone:'#cfe4ff', re:/초밥|스시|일식|라멘|우동|돈카츠|돈까스|소바|오마카세|텐동/},
     {id:'china', label:'중식', emoji:'🥟', tone:'#ffe39a', re:/중식|중국|짜장|짬뽕|마라|딤섬|만두|훠궈/},
     {id:'west', label:'양식', emoji:'🍝', tone:'#ffd2a6', re:/파스타|피자|양식|버거|리조또|브런치|이탈리/},
@@ -33,9 +33,9 @@
   const trips = () => typeof state === 'object' && state ? state.travelTrips || [] : [];
   function fromTravel() {
     const list = typeof travelPlaceRows === 'function' ? travelPlaceRows() : [];
-    return list.filter(x => x.place?.name && ['식당', '카페'].includes(travelArchiveGroup(x.place.type))).map(({place, trip}) => {
+    return list.filter(x => x.place?.name && ['식당', '카페'].includes(travelArchiveGroup(x.place.type))).map(({place, trip, legacy}) => {
       const guess = kindOf(place.name + ' ' + (place.highlight || ''));
-      return {id:'travel-' + place.id, name:place.name, area:place.location || trip?.destination || '', kind:guess.id === 'etc' && travelArchiveGroup(place.type) === '카페' ? 'cafe' : guess.id, note:place.highlight || place.review || '', rating:Number(place.rating) || 0, date:place.visitDate || '', trip:trip ? {id:trip.id, name:tripName(trip)} : null};
+      return {id:place.id, legacy, name:place.name, area:place.location || trip?.destination || '', kind:guess.id === 'etc' && travelArchiveGroup(place.type) === '카페' ? 'cafe' : guess.id, note:place.highlight || place.review || '', rating:Number(place.rating) || 0, date:place.visitDate || '', trip:trip ? {id:trip.id, name:tripName(trip)} : null};
     });
   }
   // 같은 집에 또 가면 카드 한 장에 방문 횟수로 쌓여요.
@@ -46,7 +46,7 @@
     return [...map.values()].map(v => {
       v.sort((a, b) => String(b.date).localeCompare(String(a.date)));
       const rated = v.find(x => x.rating > 0);
-      return {...v[0], rating:rated ? rated.rating : 0, note:v.find(x => x.note)?.note || '', visits:v.length, trip:v.find(x => x.trip)?.trip || null};
+      return {...v[0], rating:rated ? rated.rating : 0, note:v.find(x => x.note)?.note || '', visits:v.length, log:v.map(x => ({id:x.id, date:x.date, rating:x.rating, legacy:!!x.legacy, trip:x.trip || null})), trip:v.find(x => x.trip)?.trip || null};
     });
   }
   const isBest = x => x.rating >= 4.5;
@@ -57,18 +57,28 @@
     return {count:list.length, best:list.filter(isBest).length, area:top && top[1] > 1 ? top[0] : ''};
   }
 
-  const mine = [], ui = {area:'', onlyTrip:false, link:true, sort:'new', pick:null, rolling:false, note:'', star:0};
-  let timer = null, seq = 0;
-  const all = () => collect([...mine, ...fromTravel()]);
+  const ui = {area:'', onlyTrip:false, link:true, sort:'new', pick:null, rolling:false, note:'', star:0};
+  let timer = null;
+  const all = () => collect(fromTravel());
+  const places = () => state.travelPlaces || [];
+  // 새 기록은 여행 탭의 장소 등록과 같은 모양으로 만들어요. 모르는 칸은 비워 둬요.
+  const toPlace = (x, date, rating, trip) => ({type:['cafe', 'cake'].includes(x.kind) ? '카페' : '식당', name:x.name, location:x.area, highlight:x.note, visitDate:date, rating, tripId:trip ? trip.id : ''});
+  // 저장에 실패하면 화면과 기록을 바로 전 상태로 되돌려요.
+  function write(next, message) {
+    const before = state.travelPlaces; state.travelPlaces = next;
+    if (commit(message, false)) return true;
+    state.travelPlaces = before; renderAll(); return false;
+  }
   const kst = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
   const mapUrl = x => 'https://map.naver.com/p/search/' + encodeURIComponent([x.area, x.name].filter(Boolean).join(' '));
   const rate = value => value ? '<span class="food-stars" role="img" aria-label="별점 ' + value + '점">' + [1, 2, 3, 4, 5].map(n => '<i class="' + (n <= Math.round(value) ? 'on' : '') + '">★</i>').join('') + '</span>' : '';
   function card(x) {
     const k = kindById(x.kind), best = isBest(x);
     const trip = x.trip ? '<button type="button" class="food-trip" data-food-trip="' + esc(x.trip.id) + '" aria-label="' + esc(x.trip.name) + ' 여행 기록 보기">✈️ ' + esc(x.trip.name) + '</button>' : '';
+    const log = '<details class="food-log"><summary>고치기' + (x.visits > 1 ? ' · 기록 ' + x.visits : '') + '</summary>' + x.log.map(v => '<div><span>' + esc(v.date ? v.date.replaceAll('-', '.') : '날짜 없음') + (v.rating ? ' ★' + v.rating : '') + '</span>' + (v.legacy ? '<button type="button" data-food-trip="' + esc(v.trip?.id) + '">여행에서 고치기</button>' : '<button type="button" data-food-edit="' + esc(v.id) + '">고치기</button><button type="button" data-food-del="' + esc(v.id) + '">지우기</button>') + '</div>').join('') + '</details>';
     return '<li class="food-card' + (best ? ' is-best' : '') + '" style="--tone:' + k.tone + '"><div class="food-art" aria-hidden="true"><span>' + k.emoji + '</span></div>' + (best ? '<b class="food-best">또 갈 집</b>' : '') + (x.visits > 1 ? '<b class="food-visits">' + x.visits + '번 방문</b>' : '') +
       '<div class="food-body"><small>' + esc([x.area, k.label].filter(Boolean).join(' · ')) + '</small><h4>' + esc(x.name) + '</h4>' + (x.note ? '<p>' + esc(x.note) + '</p>' : '') + rate(x.rating) + trip +
-      '<div class="food-foot"><time>' + esc(x.date ? x.date.replaceAll('-', '.') : '') + '</time><a href="' + esc(mapUrl(x)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(x.name) + ' 네이버 지도에서 찾기">지도</a></div></div></li>';
+      '<div class="food-foot"><time>' + esc(x.date ? x.date.replaceAll('-', '.') : '') + '</time><a href="' + esc(mapUrl(x)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(x.name) + ' 네이버 지도에서 찾기">지도</a></div>' + log + '</div></li>';
   }
   function hero(list) {
     const s = summary(list), best = order(list, 'star').find(isBest), x = ui.pick ? list.find(y => keyOf(y) === ui.pick) : best, k = x && kindById(x.kind), can = list.filter(isBest).length > 1;
@@ -91,6 +101,18 @@
   }
   const host = () => document.getElementById('foodMain');
   function draw() { const h = host(); if (h) h.innerHTML = markup(); }
+  // 다른 곳에서 기록이 바뀌어 다시 그릴 때, 적던 글과 날짜는 지키기.
+  function refresh() {
+    const h = host(), form = h?.querySelector('form'); if (!form || ui.rolling || !h.closest('.view')?.classList.contains('active')) return;
+    const line = form.line.value, date = form.date.value, typing = document.activeElement === form.line; draw();
+    const next = h.querySelector('form'); next.line.value = line; next.date.value = date; h.querySelector('[data-food-linkslot]').innerHTML = linkChip(date); if (typing) next.line.focus({preventScroll:true});
+  }
+  // 지우기도 여행 탭과 같은 순서: 확인 → 전체 백업 → 삭제 → 실패하면 되돌리기.
+  async function remove(id) {
+    const p = places().find(x => x.id === id); if (!p || !await confirmRecordDelete(p, '맛집 기록', '삭제 전 전체 백업을 생성합니다.')) return;
+    const backup = exportData({suffix:'before_delete_travel_place', silent:true}); if (backup !== true && !await backup) return;
+    if (write(places().filter(x => x.id !== id), '맛집 기록을 삭제했습니다.')) { ui.pick = null; ui.note = '「' + p.name + '」 기록을 지웠어요'; draw(); }
+  }
   function roll() {
     const list = all().filter(isBest); if (list.length < 2 || ui.rolling) return;
     const from = list.filter(x => keyOf(x) !== ui.pick), hit = from[Math.floor(Math.random() * from.length)];
@@ -108,6 +130,8 @@
     }
     if (d.foodLink !== undefined) { ui.link = !ui.link; b.parentElement.innerHTML = linkChip(b.form.date.value); return; }
     if (ui.rolling) return;
+    if (d.foodEdit) { const p = places().find(x => x.id === d.foodEdit); if (p) openTravelPlaceModal(p); return; }
+    if (d.foodDel) { remove(d.foodDel); return; }
     if (d.foodTrip) { showView('travel'); openTravelTripDetail(d.foodTrip); return; }
     if (d.foodRoll !== undefined) return roll();
     if (d.foodArea !== undefined) { ui.area = d.foodArea; ui.onlyTrip = false; } else if (d.foodOnly !== undefined) { ui.onlyTrip = !ui.onlyTrip; ui.area = ''; } else if (d.foodSort) ui.sort = d.foodSort; else return;
@@ -117,7 +141,7 @@
     const x = parse(line), status = host()?.querySelector('[role=status]');
     if (!x) { if (status) status.textContent = '가게 이름을 적어 주세요'; return; }
     const day = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : '', t = ui.link ? tripOn(trips(), day) : null;
-    mine.unshift({id:'new-' + ++seq, ...x, rating:ui.star, date:day, trip:t ? {id:t.id, name:tripName(t)} : null});
+    if (!write([...places(), normalizeTravelPlace(toPlace(x, day, ui.star, t))], '맛집을 남겼습니다.')) return;
     const again = all().find(y => keyOf(y) === keyOf(x))?.visits || 1;
     ui.area = ''; ui.onlyTrip = false; ui.link = true; ui.star = 0; ui.pick = null; ui.note = kindById(x.kind).emoji + ' ' + x.name + (again > 1 ? ' ' + again + '번째 방문이에요!' : ' 남겼어요') + (t ? ' · ✈️ ' + tripName(t) : ''); draw(); host()?.querySelector('[name=line]')?.focus({preventScroll:true});
   }
@@ -127,5 +151,5 @@
     if (!h.dataset.dated) { h.dataset.dated = '1'; h.addEventListener('change', event => { if (event.target.name !== 'date') return; ui.link = true; h.querySelector('[data-food-linkslot]').innerHTML = linkChip(event.target.value); }); }
     if (!timer) { ui.rolling = false; draw(); }
   }
-  window.HaniFood = Object.freeze({enter, parse, collect, tripOn, summary, order, add, KINDS});
+  window.HaniFood = Object.freeze({enter, refresh, parse, toPlace, collect, tripOn, summary, order, add, KINDS});
 })();
