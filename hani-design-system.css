@@ -5606,3 +5606,11 @@ html[data-theme="dark"] #app #exercise .morning-routine .mr-ring{background:radi
 #app #homeLevelUp .lu-duo{position:relative;display:block;width:44px;height:44px}
 #app #homeLevelUp .lu-duo img{position:absolute;width:30px;height:30px;border-radius:50%;object-fit:cover;background:#efe7da;box-shadow:0 0 0 2px #fff}
 #app #homeLevelUp .lu-duo img:first-child{left:0;top:0;z-index:1}#app #homeLevelUp .lu-duo img+img{right:0;bottom:0}
+/* 휴대폰 도우미 (2.9.420) — 배너가 그림으로 꽉 차서(2.9.412) 배너 위에 올려 두던 580/620px 자리를 거두고, 작게 오른쪽 아래로. 투자 메뉴는 휴대폰에서 실제로 고정되지 않는데 도우미가 피해 가던 것 정리 */
+@media(max-width:700px){
+  body[data-view]:not([data-view="intake"]) #haniHelperBot{--helper-safe-bottom:0px}
+  body #haniHelperBot[id]{--helper-edge:62px}
+  body #haniHelperBot .hani-helper-art{scale:calc(var(--helper-art-scale)*.795)}
+  #app :is(#certificate,#ledger,#game,#tasks,#investmentCommittee,#investmentIntake,#settings,#travel,#diet,#exercise).view{padding-bottom:96px;scroll-margin-bottom:96px}
+  #app #investment .investment-tabs-main{position:static}
+}
