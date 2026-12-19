@@ -13,7 +13,7 @@ const ctx = vm.createContext({});
 vm.runInContext(`${ads};globalThis.ads=HANI_ADS;globalThis.slots=HANI_AD_SLOTS;globalThis.pick=haniAdFor`, ctx);
 
 test('ads go to real views and never advertise the tab they sit on', () => {
-  assert.equal(ctx.ads.length, 20);
+  assert.equal(ctx.ads.length, 14);
   for (const ad of ctx.ads) assert.ok(html.includes(`<section id="${ad.go}"`), ad.go);
   for (const view of Object.keys(ctx.slots)) {
     assert.ok(html.includes(`<section id="${view}"`), view);
