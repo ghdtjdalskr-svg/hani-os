@@ -75,8 +75,8 @@
     const top = order(list, 'star').filter(y => y.rating > 0).slice(0, 3);
     return '<section class="food-pick" aria-label="맛집 기록 요약"><div class="food-pick-copy"><h3>' + (s.count ? '맛집 ' + s.count + '곳 정복' : '첫 맛집을 남겨요') + '</h3><div class="food-sum">' + (s.best ? '<span>⭐ 또 갈 집 ' + s.best + '</span>' : '') + (s.area ? '<span>📍 ' + esc(s.area) + ' 단골</span>' : '') + '</div>' + (top.length > 1 ? '<ol class="food-rank">' + top.map((y, i) => '<li><b>' + (i + 1) + '</b>' + kindById(y.kind).emoji + ' ' + esc(y.name) + '</li>').join('') + '</ol>' : '') +
       (can ? '<button type="button" class="food-roll" data-food-roll' + (ui.rolling ? ' disabled' : '') + '>' + (ui.rolling ? '고르는 중…' : '또 갈 집 뽑기') + '</button>' : '') + '</div>' +
-      '<div class="food-plate' + (ui.rolling ? ' is-rolling' : '') + '" aria-live="polite"><span class="food-dish" data-food-dish aria-hidden="true">' + (k ? k.emoji : '🍽️') + '</span><div class="food-say"><b>' + esc(ui.rolling ? '두구두구…' : x ? x.name : '나은이가 기다려요') + '</b><span>' + esc(ui.rolling || !x ? '' : ui.pick ? '오늘은 여기 어때요?' : '지금까지 최고의 집') + '</span></div>' +
-      '<img src="./' + 'content/' + 'ads/chibi-naeun-v1.webp" alt="" decoding="async"></div></section>';
+      '<div class="food-plate' + (ui.rolling ? ' is-rolling' : '') + '" aria-live="polite"><span class="food-dish" data-food-dish aria-hidden="true">' + (k ? k.emoji : '🍽️') + '</span><div class="food-say"><b>' + esc(ui.rolling ? '두구두구…' : x ? x.name : '유나가 기다려요') + '</b><span>' + esc(ui.rolling || !x ? '' : ui.pick ? '오늘은 여기 어때요?' : '지금까지 최고의 집') + '</span></div>' +
+      '<img src="./' + 'content/' + 'ads/chibi-yuna-v1.webp" alt="" decoding="async"></div></section>';
   }
   const linkChip = date => { const t = tripOn(trips(), date); return t ? '<button type="button" data-food-link aria-pressed="' + ui.link + '">✈️ ' + esc(tripName(t)) + (ui.link ? '에 함께 남기기' : '과 잇지 않기') + '</button>' : ''; };
   function markup() {
