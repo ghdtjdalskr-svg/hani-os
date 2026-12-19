@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.422",
+      "date": "2026-12-19",
+      "status": "released",
+      "title": "탭마다 치비 광고 8종",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.422 탭마다 치비 광고 8종"
+      }
+    },
+    {
       "id": "v2.9.421",
       "date": "2026-12-19",
       "status": "released",
