@@ -6927,7 +6927,13 @@ const HANI_ADS=[
   {id:"homeshopping",go:"reading",who:"reading/minji-read-v2",html:'<small>● LIVE</small><strong>책장 정리 대행 <i>마지막 방송!</i></strong><b><s>정상가 299,000원</s>0<i>원</i><q>단, 읽느라 안 끝남</q></b><em><u>매진 임박</u>남은 시간 00:00:07 · 상담원 민지 독서 중</em>'},
   {id:"grocery",go:"diet",who:"diet/naeun-garden-v1",html:'<small>나은마트 <i>이번 주 초특가</i></small><strong>아삭 상추</strong><b><q>한 포기</q>980<i>원</i></b><em>※ 치킨은 취급하지 않습니다. 물어보지 마세요.</em>'},
   {id:"travel",go:"travel",who:"travel/sooyeon-travel-v1",html:'<small>수연투어 단독</small><b>호각 투어</b><strong>3박 4일 · 전 일정 집합</strong><em><u>지각 시 호각</u><u>졸면 호각</u><u>환불 문의도 호각</u></em>'},
-  {id:"tower",go:"study",who:"study/yoonseul-climb-v1",html:'<small>윤슬건설 · 선착순 분양</small><b>합격 더 타워</b><strong>전 세대 1층부터 시작</strong><em>엘리베이터 없음 · 계단은 교재로 시공</em><q>역세권 아님. <i>책세권.</i></q>'}];
+  {id:"tower",go:"study",who:"study/yoonseul-climb-v1",html:'<small>윤슬건설 · 선착순 분양</small><b>합격 더 타워</b><strong>전 세대 1층부터 시작</strong><em>엘리베이터 없음 · 계단은 교재로 시공</em><q>역세권 아님. <i>책세권.</i></q>'},
+  {id:"car",go:"organization",who:"hani",html:'<small>HANI MOTORS</small><b>제로백 9시간.</b><strong>월요일 아침 기준입니다.</strong><em>시동은 커피로 걸립니다</em>'},
+  {id:"bed",go:"diary",who:"yoonseul",html:'<small>윤슬 침대</small><b>5분만 더.</b><strong>벌써 3일째.</strong><em>알람은 별매이며, 안 들립니다</em>'},
+  {id:"academy",go:"certificate",who:"hina",html:'<small>히나 어학원 · 일타 강사</small><b>하루 <i>10분</i>의 기적</b><strong>그중 9분은 책 펴기</strong><em>책을 덮는 시간은 포함되지 않습니다</em>'},
+  {id:"security",go:"procrastination",who:"sua",html:'<small>SUA SECURITY</small><b>미룬 일의 탈출을<br>막아 드립니다</b><em>24시간 감시 중 · 회장님 포함</em>'},
+  {id:"coffee",go:"calendar",who:"hyejin",html:'<small>혜진 커피</small><b>회장님 일정은 쓰고,<br>커피는 달게.</b><em>마시는 동안 회의 두 개가 추가됩니다</em>'},
+  {id:"energy",go:"game",who:"sooyeon",html:'<small>수연 에너지</small><b>하프타임은 없다.<br><i>호각은 있다.</i></b><em>카페인 0mg · 잔소리 500mg</em>'}];
 // 값 = 광고를 둘 자리 바로 앞 요소, 빈 값 = 탭 맨 아래 (할 일·설정·배포센터·라운지 등은 목록에 없음)
 const HANI_AD_SLOTS={home:"#lifeMarketGrid",investment:"",newsroom:".newsroom-4cut",asset:"",ledger:"",diet:"",exercise:"#morningRoutine",procrastination:"",milestones:"",ilbo:"",hanitoon:"",reading:"",study:"",university:"",certificate:"#certBoard",wishlist:"",travel:"#travelKpis",movie:"",game:"#sportsPanel-home",diary:"",organization:""};
 let haniAdsClosed=false;
@@ -6941,7 +6947,7 @@ function renderHaniAd(view=document.body.dataset.view){
   if(before?before.nextElementSibling!==slot:root.lastElementChild!==slot)before?before.after(slot):root.append(slot);
   const ad=haniAdFor(view);slot.hidden=false;if(slot.dataset.ad===ad.id)return;
   slot.dataset.ad=ad.id;slot.style.setProperty("--ad-bg","url(./content/ads/"+ad.id+"-v1.webp)");
-  slot.innerHTML='<a class="hani-ad" href="#'+ad.go+'"><span class="ad-copy">'+ad.html+'</span><img src="./content/worlds/'+ad.who+'.webp" alt="" loading="lazy"></a><span class="ad-tag">가상 광고</span><button type="button" class="ad-close" aria-label="광고 모두 닫기">×</button>';
+  slot.innerHTML='<a class="hani-ad" href="#'+ad.go+'"><span class="ad-copy">'+ad.html+'</span><img src="./content/'+(ad.who.includes("/")?"worlds/"+ad.who:"ads/chibi-"+ad.who+"-v1")+'.webp" alt="" loading="lazy"></a><span class="ad-tag">가상 광고</span><button type="button" class="ad-close" aria-label="광고 모두 닫기">×</button>';
   slot.firstChild.onclick=()=>{showView(ad.go);return false};
   slot.lastChild.onclick=()=>{haniAdsClosed=true;document.querySelectorAll(".hani-ad-slot").forEach(x=>{x.hidden=true})};
 }
