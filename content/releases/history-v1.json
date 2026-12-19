@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.420",
+      "date": "2026-12-19",
+      "status": "released",
+      "title": "휴대폰 도우미 위치 정리",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.420 휴대폰 도우미 위치 정리"
+      }
+    },
+    {
       "id": "v2.9.419",
       "date": "2026-12-18",
       "status": "released",
