@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.424",
+      "date": "2026-12-20",
+      "status": "released",
+      "title": "치비 광고 3탄",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.424 치비 광고 3탄"
+      }
+    },
+    {
       "id": "v2.9.423",
       "date": "2026-12-19",
       "status": "released",
