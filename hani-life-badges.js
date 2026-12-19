@@ -75,6 +75,31 @@
     return {owner:family.owner, emoji:tier.emoji, title:tier.title, earned, line:earned ? tier.line : family.earned ? `회장님, 「${tier.title}」 배지가 기다리고 있어요!` : family.cheer, note};
   }
 
+  // Hard badges (EPIC, LEGENDARY) also stand in the milestone collection as derived, never saved, records.
+  const PROMOTE = Object.freeze({walk:['HEALTH', 'exercise'], books:['LIFE', 'reading'], critic:['LIFE', 'reading'], movies:['LIFE', 'movie'], quiz:['STUDY', 'study'], campus:['STUDY', 'university'], tasks:['PROJECT', 'tasks']});
+  const dayOf = value => { const s = String(value || ''); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; const at = Date.parse(s); return Number.isFinite(at) ? kstDay(at) : ''; };
+  function dates(input, id) {
+    const s = input && typeof input === 'object' ? input : {}, read = rows(s.books).filter(b => b && b.status === 'read');
+    if (id === 'walk') { const m = new Map(); for (const r of rows(s.exercise)) if (r && Number(r.steps) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(r.date)) m.set(r.date, (m.get(r.date) || 0) + Number(r.steps)); return [...m].filter(x => x[1] >= 10000).map(x => x[0]); }
+    if (id === 'books') return read.map(b => dayOf(b.readDate || b.completedDate));
+    if (id === 'critic') return read.filter(b => Number(b.rating) >= 4.5).map(b => dayOf(b.readDate || b.completedDate));
+    if (id === 'movies') return rows(s.movies).filter(m => m && m.status === 'watched').map(m => dayOf(m.watchedDate));
+    if (id === 'quiz') return rows(s.learningQuizzes).filter(q => q && q.status === 'completed').map(q => dayOf(q.completedAt));
+    return [];
+  }
+  // The day the title was reached; blank when any counted record has no date, because guessing is worse.
+  const reachedOn = (list, need) => list.length >= need && list.every(Boolean) ? list.slice().sort()[need - 1] : '';
+  function milestones(input, now = Date.now()) {
+    return project(input, now).families.flatMap(family => {
+      const list = dates(input, family.id), [category, view] = PROMOTE[family.id] || ['OTHER', 'milestones'];
+      return family.tiers.map((tier, index) => ({tier, index, key:gradeOf(family.id, index)[1]})).filter(x => family.count >= x.tier.need && (x.key === 'EPIC' || x.key === 'LEGENDARY')).map(({tier, index, key}) => {
+        const date = reachedOn(list, tier.need);
+        return {id:'badge_' + family.id + '_' + index, date, createdAt:date, title:tier.title, category, importance:key === 'LEGENDARY' ? 'HISTORIC' : 'MAJOR', grade:key, summary:tier.line, source:'badge',
+          badge:{family:family.id, emoji:tier.emoji, art:ART[family.id], owner:family.owner, view, label:family.label, need:tier.need + family.unit, now:family.count + family.unit, next:family.tiers[index + 1]?.title || ''}};
+      });
+    });
+  }
+
   let built = null, lastView = null, selected = null;
   function build(root) {
     const make = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text) el.textContent = text; return el; };
@@ -95,7 +120,7 @@
     face.alt = ''; face.width = 44; face.height = 44; face.loading = 'lazy'; face.decoding = 'async';
     body.append(who, line, note); panel.append(face, body);
     root.replaceChildren(head, cards, lock, panel);
-    if (root.parentElement && !root.parentElement.querySelector('.ms-own-title')) root.after(make('h3', 'ms-own-title', '🃏 직접 남긴 인생 기록'));
+    if (root.parentElement && !root.parentElement.querySelector('.ms-own-title')) root.after(make('h3', 'ms-own-title', '🃏 인생 마일스톤'));
     root.addEventListener('click', event => {
       const button = event.target.closest?.('.lb-badge') || event.target.closest?.('.lb-card')?.querySelector('.lb-badge:last-child');
       if (!button || !root.contains(button) || !lastView) return;
@@ -149,5 +174,5 @@
     return view;
   }
 
-  window.HaniLifeBadges = Object.freeze({counts, project, detail, render});
+  window.HaniLifeBadges = Object.freeze({counts, project, detail, milestones, render});
 })();

@@ -21,7 +21,7 @@ const shelf = () => {
   const root = new El('section'), window = {};
   const ctx = vm.createContext({console, Date, window, document: {createElement: tag => new El(tag), querySelector: () => root}});
   ctx.globalThis = ctx; vm.runInContext(src, ctx);
-  return {root, render: state => (window.HaniLifeBadges || ctx.HaniLifeBadges).render(state, Date.parse('2026-12-19T03:00:00Z'))};
+  return {root, api: window.HaniLifeBadges, render: state => (window.HaniLifeBadges || ctx.HaniLifeBadges).render(state, Date.parse('2026-12-19T03:00:00Z'))};
 };
 const days = count => Array.from({length: count}, (_, i) => ({date: new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10), steps: 12000}));
 const cards = root => root.all().filter(el => el.has('lb-card'));
@@ -66,4 +66,25 @@ test('a harder title carries a higher grade', () => {
   assert.deepEqual(grade(365), ['legendary', '★★★★★ LEGENDARY']);
   const ranks = Object.fromEntries([...src.match(/const RANKS = Object\.freeze\(\{([^}]*)\}/)[1].matchAll(/(\w+):'(\w+)'/g)].map(m => [m[1], m[2].length]));
   const {render} = shelf(); for (const family of render({}).families) assert.equal(ranks[family.id], family.tiers.length, family.id);
+});
+test('only hard badges become milestone cards, dated by the record that reached them', () => {
+  const {api} = shelf(), now = Date.parse('2026-12-19T03:00:00Z'), list = state => JSON.parse(JSON.stringify(api.milestones(state, now)));
+  assert.deepEqual(list({exercise: days(42)}), []);
+  const [walk, ...rest] = list({exercise: days(120)});
+  assert.equal(rest.length, 0);
+  assert.deepEqual([walk.id, walk.grade, walk.date, walk.category, walk.source], ['badge_walk_3', 'EPIC', '2026-04-10', 'HEALTH', 'badge']);
+  assert.deepEqual(list({exercise: days(365)}).map(m => m.grade), ['EPIC', 'LEGENDARY']);
+});
+
+test('a missing date stays blank instead of being guessed', () => {
+  const {api} = shelf(), books = Array.from({length: 30}, (_, i) => ({status: 'read', rating: 4, readDate: i ? '2026-11-01' : ''}));
+  assert.deepEqual(api.milestones({books}).map(m => m.date), ['']);
+});
+
+test('promoted badges are shown, never saved or edited', () => {
+  const ms = fs.readFileSync(url('hani-milestones.js'), 'utf8');
+  assert.match(ms, /const items = \(\) => merged\(\)\.items;/);
+  assert.equal((ms.match(/collection\(\)/g) || []).length, 4);
+  const sheet = ms.slice(ms.indexOf('function badgeSheet('), ms.indexOf('const root = ()'));
+  assert.doesNotMatch(sheet, /data-ms-edit|data-ms-delete|persist\(/);
 });

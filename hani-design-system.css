@@ -6114,3 +6114,10 @@ html:not([data-finish="titanium-graphite"]):not([data-finish="midnight-black"]) 
 @media (max-width:700px){.lb-cards{grid-template-columns:1fr 1fr;gap:9px}#app .lb-card{min-height:204px;padding:11px}#app .lb-art{height:66px;right:4px;bottom:24px;max-width:44%}#app .lb-card{min-height:214px}#app .lb-card strong{max-width:100%;font-size:15px}#app .lb-card>small{max-width:100%;font-size:12px}#app .lb-big{font-size:28px}#app .lb-card .lb-chips{max-width:58%}#app .lb-grade{position:static;order:-1;align-self:flex-end;margin:-3px -3px 0 0;padding:3px 8px;font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){#app .lb-card{transition:none}}
 /* 배지 카드 끝 */
+/* 배지 승격 카드 */
+#milestones .ms-card .ms-badge-art{--lb:#ffe6a8;background:radial-gradient(circle at 50% 42%,#fff 0 8%,transparent 46%),repeating-conic-gradient(from 0deg at 50% 42%,#ffffff70 0 9deg,transparent 9deg 18deg),linear-gradient(160deg,#fff,var(--lb) 60%)}
+#milestones .ms-badge-art[data-family=walk]{--lb:#a9dd92}#milestones .ms-badge-art[data-family=books]{--lb:#ffc182}#milestones .ms-badge-art[data-family=critic]{--lb:#f2a9bf}#milestones .ms-badge-art[data-family=movies]{--lb:#ef9d93}#milestones .ms-badge-art[data-family=quiz]{--lb:#a4c6f7}#milestones .ms-badge-art[data-family=campus]{--lb:#c3b0f1}
+#milestones .ms-badge-art img{position:absolute;left:50%;top:19%;width:auto;height:48%;max-width:86%;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 5px 6px #0003)}
+#milestones .ms-badge-art i{position:absolute;z-index:1;left:12%;top:54%;font-size:30px;font-style:normal;line-height:1}
+@media (max-width:700px){#app #milestones .ms-timeline .ms-card-top{top:9px;gap:2px}#app #milestones .ms-timeline .ms-stars{font-size:10px;letter-spacing:1px;padding:1px 6px}#app #milestones .ms-timeline .ms-rank-chip{font-size:8px;letter-spacing:1.5px;padding:2px 8px}#app #milestones .ms-timeline .ms-new{top:8px;right:8px;font-size:8px;padding:1px 5px}#milestones .ms-badge-art img{top:18%;height:44%}#milestones .ms-badge-art i{left:7%;top:42%;font-size:22px}}
+/* 배지 승격 카드 끝 */
