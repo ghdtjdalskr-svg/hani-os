@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import test from 'node:test';
+import vm from 'node:vm';
+
+const url = f => new URL(`../${f}`, import.meta.url);
+const src = fs.readFileSync(url('hani-life-badges.js'), 'utf8');
+
+// Just enough DOM for the shelf.
+class El {
+  constructor(tag) { this.tag = tag; this.children = []; this.parentElement = null; this.dataset = {}; this.style = {}; this.attrs = {}; this.hidden = false; this.textContent = ''; this.className = ''; this.on = {};
+    this.classList = {toggle: (name, on) => { const set = new Set(this.className.split(' ').filter(Boolean)); on ? set.add(name) : set.delete(name); this.className = [...set].join(' '); }}; }
+  append(...kids) { for (const kid of kids) { if (kid.parentElement) kid.parentElement.children = kid.parentElement.children.filter(x => x !== kid); kid.parentElement = this; this.children.push(kid); } }
+  replaceChildren(...kids) { this.children = []; this.append(...kids); }
+  setAttribute(k, v) { this.attrs[k] = v; } getAttribute(k) { return this.attrs[k] ?? null; }
+  addEventListener(type, fn) { this.on[type] = fn; }
+  all() { return this.children.flatMap(kid => [kid, ...kid.all()]); }
+  has(name) { return this.className.split(' ').includes(name); }
+}
+const shelf = () => {
+  const root = new El('section'), window = {};
+  const ctx = vm.createContext({console, Date, window, document: {createElement: tag => new El(tag), querySelector: () => root}});
+  ctx.globalThis = ctx; vm.runInContext(src, ctx);
+  return {root, render: state => (window.HaniLifeBadges || ctx.HaniLifeBadges).render(state, Date.parse('2026-12-19T03:00:00Z'))};
+};
+const days = count => Array.from({length: count}, (_, i) => ({date: new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10), steps: 12000}));
+const cards = root => root.all().filter(el => el.has('lb-card'));
+
+test('no records means no cards, every badge waits below', () => {
+  const {root, render} = shelf(); const view = render({});
+  assert.equal(cards(root).filter(card => !card.hidden).length, 0);
+  const lock = root.all().find(el => el.has('lb-lock'));
+  assert.equal(lock.all().filter(el => el.has('lb-badge')).length, view.max);
+});
+
+test('an earned title becomes one card with its progress', () => {
+  const {root, render} = shelf(); render({exercise: days(42)});
+  const open = cards(root).filter(card => !card.hidden);
+  assert.deepEqual(open.map(card => card.dataset.family), ['walk']);
+  const text = open[0].all().map(el => el.textContent).join(' ');
+  assert.match(text, /지치지 않는 러너/); assert.match(text, /걷기 42일 · 다음까지 58일/);
+  assert.equal(open[0].all().filter(el => el.has('lb-badge')).length, 3);
+  assert.equal(open[0].all().find(el => el.tag === 'i').style.width, '17%');
+});
+
+test('rendering again neither duplicates nor loses badges, and undoing records puts them back', () => {
+  const {root, render} = shelf(); const view = render({exercise: days(42)}); render({exercise: days(42)});
+  const total = () => root.all().filter(el => el.has('lb-badge')).length;
+  assert.equal(total(), view.max);
+  render({}); assert.equal(total(), view.max);
+  assert.equal(cards(root).filter(card => !card.hidden).length, 0);
+});
+
+test('every card picture ships and nothing is stored', () => {
+  const paths = [...src.match(/const ART = Object\.freeze\(\{([^}]*)\}/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
+  assert.equal(paths.length, 7);
+  for (const p of paths) assert.ok(fs.existsSync(url(`content/${p}.webp`)), p);
+  assert.doesNotMatch(src, /localStorage|sessionStorage|\bsave\(|setInterval|setTimeout/);
+});
