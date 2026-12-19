@@ -269,14 +269,19 @@
     const key = 'cat-' + String(m.category || '').toLowerCase();
     return ART.specials[m.id] || (ART.cells.includes(key) ? key : 'cat-other');
   }
+  // A promoted badge draws its own chibi instead of the shared category art.
+  function badgeArt(m) {
+    return '<span class="ms-art ms-badge-art" data-family="' + esc(m.badge.family) + '" aria-hidden="true"><i>' + esc(m.badge.emoji) + '</i><img src="./' + 'content/' + esc(m.badge.art) + '.webp" alt="" loading="lazy" decoding="async"></span>';
+  }
   function art(m) {
+    if (m.badge) return badgeArt(m);
     const key = artKey(m), cell = ART.cells.indexOf(key);
     return '<span class="ms-art" data-ms-art="' + key + '" aria-hidden="true" style="background-position:' + (cell % 4 * 100 / 3) + '% ' + (Math.floor(cell / 4) * 50) + '%"></span>';
   }
   // Goals not reached yet stay in code, so waiting needs no stored field; a saved annotation keeps waiting too.
   const PENDING_IDS = freeze(['milestone_investment_5m']);
   const isPending = m => PENDING_IDS.includes(m.id);
-  const dateText = m => isPending(m) ? '달성 대기' : dateLabel(m.date);
+  const dateText = m => isPending(m) ? '달성 대기' : m.date ? dateLabel(m.date) : '배지 승격';
   const starCount = key => ({LEGENDARY:5,EPIC:4,RARE:3,RECORD:2})[key] || 2;
   function isNew(m, now = Date.now()) {
     const created = Date.parse(m.createdAt);
@@ -306,7 +311,7 @@
     if (!rows.length) return '<li class="ms-empty"><p>' + esc(category === 'ALL' ? '선택한 등급의' : label(CATEGORIES, category) + ' 분야의') + ' 마일스톤은 아직 없어요.</p></li>';
     // Keep each year's collection together, respecting the chosen order within it.
     const years = new Map(), waiting = rows.filter(isPending);
-    rows.filter(m => !isPending(m)).forEach(m => { const year = m.date.slice(0,4); if (!years.has(year)) years.set(year, []); years.get(year).push(m); });
+    rows.filter(m => !isPending(m)).forEach(m => { const year = m.date.slice(0,4) || '날짜 없는 배지'; if (!years.has(year)) years.set(year, []); years.get(year).push(m); });
     return (waiting.length ? '<li class="ms-year">달성 대기</li>' + waiting.map(card).join('') : '') + [...years].map(([year, records]) => '<li class="ms-year">' + esc(year) + '</li>' + records.map(card).join('')).join('');
   }
   const block = (title, body, extra = '') => '<section class="ms-block' + extra + '"><h4>' + esc(title) + '</h4>' + body + '</section>';
@@ -498,6 +503,20 @@
   }
   const ui = {category:'ALL', grade:'ALL', sort:'newest', detail:null, editing:null, returnFocus:null};
   const items = () => merged().items;
+  // What the collection shows: saved and seed records plus hard badges derived from daily records.
+  function collection() {
+    const view = merged(); let badges = [];
+    try { badges = window.HaniLifeBadges?.milestones?.(appState()) || []; } catch (error) { console.warn('badge milestones', error); }
+    return {items:[...view.items, ...badges], hidden:view.hidden};
+  }
+  function badgeSheet(m) {
+    const b = m.badge, grade = gradeInfo(gradeKey(m));
+    return '<div class="ms-sheet"><aside class="ms-sheet-art"><div class="ms-card ms-grade-' + gradeKey(m).toLowerCase() + '">' + face(m) + '</div></aside><article class="ms-sheet-body"><p class="ms-sheet-rank">' + '★'.repeat(starCount(gradeKey(m))) + ' ' + esc(grade.label) + ' · 배지에서 승격</p>' +
+      '<div class="ms-detail-top"><button type="button" class="btn ms-back" data-ms-back>← 마일스톤 목록</button></div><header class="ms-detail-head"><h3 data-ms-detail-title tabindex="-1">' + esc(b.emoji + ' ' + m.title) + '</h3></header>' +
+      '<figure class="ms-comment">' + avatar(b.owner) + '<div><figcaption>' + esc(agentName(b.owner)) + '</figcaption><blockquote>' + paragraphs(m.summary) + '</blockquote></div></figure>' +
+      block('달성 기록', '<p>' + esc(b.label + ' ' + b.need + ' 달성' + (m.date ? ' · ' + dateLabel(m.date) : '') + ' · 지금 ' + b.now) + '</p>' + (b.next ? '<p class="ms-quiet">다음은 「' + esc(b.next) + '」</p>' : '')) +
+      '<div class="ms-links"><button type="button" class="btn sm" data-ms-go="' + esc(b.view) + '">기록 보러 가기 →</button></div></article></div>';
+  }
   const root = () => typeof document === 'undefined' ? null : document.getElementById(VIEW);
   const slot = name => root()?.querySelector('[data-ms-' + name + ']');
   function bindAvatars(host) { host?.querySelectorAll('[data-ms-avatar]').forEach(image => { image.onerror = () => { image.hidden = true; }; if (image.complete && !image.naturalWidth) image.hidden = true; }); }
@@ -508,7 +527,7 @@
     if (filters && !filters.childElementCount) filters.innerHTML = [{id:'ALL',label:'전체'}, ...CATEGORIES].map(c => '<button type="button" class="ms-chip" data-ms-filter="' + c.id + '">' + esc(c.label) + '</button>').join('');
     filters?.querySelectorAll('[data-ms-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.msFilter === ui.category)));
     if (sort && !sort.options.length) sort.innerHTML = SORTS.map(s => option(s.id, s.label, s.id === ui.sort)).join('');
-    const view = merged();
+    const view = collection();
     const grades = slot('grades');
     if (grades) {
       if (!grades.childElementCount) grades.innerHTML = gradeFilters(view.items, ui);
@@ -530,12 +549,12 @@
   }
   const isSaved = id => savedRows().some(x => x?.id === id);
   function openDetail(id, trigger) {
-    const m = items().find(x => x.id === id), host = slot('detail');
+    const m = collection().items.find(x => x.id === id), host = slot('detail');
     if (!m || !host) return;
     resetEncore();
     ui.detail = id;
     if (trigger?.dataset?.msOpen) ui.returnFocus = '[data-ms-open="' + id + '"]';
-    host.innerHTML = detailSheet(m, {deletable:isSaved(id) && !seedIds.includes(id)}); bindAvatars(host); show('detail');
+    host.innerHTML = m.badge ? badgeSheet(m) : detailSheet(m, {deletable:isSaved(id) && !seedIds.includes(id)}); bindAvatars(host); show('detail');
     if (!host.open) host.showModal();
     host.scrollTop = 0;
     host.querySelector('[data-ms-detail-title]')?.focus({preventScroll:true});
@@ -608,7 +627,7 @@
   function refresh() {
     homeCard();
     if (!root()?.classList.contains('active')) return;
-    if (ui.detail && !slot('detail').hidden) { if (items().some(x => x.id === ui.detail)) openDetail(ui.detail); else back(); }
+    if (ui.detail && !slot('detail').hidden) { if (collection().items.some(x => x.id === ui.detail)) openDetail(ui.detail); else back(); }
     else if (slot('form').hidden) renderList();
   }
   function enter() { if (!ui.detail && !ui.editing) { show('list'); renderList(); } }
