@@ -6921,23 +6921,23 @@ function renderBusyWeek(){
 // 치비 광고 (2.9.422) · 탭마다 하나, 매일 바뀜 · 저장 없음, ×는 앱을 다시 열 때까지
 const HANI_ADS=[
   {id:"cinema",go:"movie",who:"movie/haru-usher-v1",html:'<small>HARU CINEMA PRESENTS</small><b>심야 상영</b><strong>팝콘은 이미 반이 비어 있었다</strong><em>범인은 검표원 하루 <u>오늘 밤 대개봉</u></em>'},
-  {id:"outdoor",go:"exercise",who:"exercise/naeun-hike-v1",html:'<b>NAEUN<small>OUTDOOR</small></b><strong>정상은 멀고, 소파는 가깝다.</strong><em>그래도 나간 당신을 위한 자켓. 걸음은 별도 구매.</em>'},
+  {id:"outdoor",go:"exercise",who:"exercise/naeun-hike-v1",html:'<b>NAEUN<small>OUTDOOR</small></b><strong>정상은 멀고, 소파는 가깝다.</strong><em>그래도 나간 당신을 위한 자켓. 걸음은 별도 구매.</em>',alt:'<b>NAEUN<small>OUTDOOR</small></b><strong>정상은 멀고, 소파는 가깝다.</strong><em>결국 소파 위에서 입었습니다.</em>'},
   {id:"shipping",go:"ledger",who:"ledger/jieun-captain-v1",html:'<small>지은 크루즈 · 흑자 항로 7일</small><b>이번 달도<br>무사히 귀항합니다</b><em>적자 해역 우회 · 영수증 지참 시 승선</em>'},
   {id:"luxury",go:"milestones",who:"milestones/hani-award-v1",html:'<small>L’EAU DE</small><b>HANI</b><strong>성취의 향기.</strong><em>기록한 사람에게만 배송됩니다</em>'},
   {id:"homeshopping",go:"reading",who:"reading/minji-read-v2",html:'<small>● LIVE</small><strong>책장 정리 대행 <i>마지막 방송!</i></strong><b><s>정상가 299,000원</s>0<i>원</i><q>단, 읽느라 안 끝남</q></b><em><u>매진 임박</u>남은 시간 00:00:07 · 상담원 민지 독서 중</em>'},
   {id:"grocery",go:"diet",who:"diet/naeun-garden-v1",html:'<small>나은마트 <i>이번 주 초특가</i></small><strong>아삭 상추</strong><b><q>한 포기</q>980<i>원</i></b><em>※ 치킨은 취급하지 않습니다. 물어보지 마세요.</em>'},
   {id:"travel",go:"travel",who:"travel/sooyeon-travel-v1",html:'<small>수연투어 단독</small><b>호각 투어</b><strong>3박 4일 · 전 일정 집합</strong><em><u>지각 시 호각</u><u>졸면 호각</u><u>환불 문의도 호각</u></em>'},
   {id:"tower",go:"study",who:"study/yoonseul-climb-v1",html:'<small>윤슬건설 · 선착순 분양</small><b>합격 더 타워</b><strong>전 세대 1층부터 시작</strong><em>엘리베이터 없음 · 계단은 교재로 시공</em><q>역세권 아님. <i>책세권.</i></q>'},
-  {id:"car",go:"organization",who:"hani",html:'<small>HANI MOTORS</small><b>제로백 9시간.</b><strong>월요일 아침 기준입니다.</strong><em>시동은 커피로 걸립니다</em>'},
+  {id:"car",go:"organization",who:"hani",html:'<small>HANI MOTORS</small><b>제로백 9시간.</b><strong>월요일 아침 기준입니다.</strong><em>시동은 커피로 걸립니다</em>',alt:'<small>HANI MOTORS</small><b>제로백 9시간.</b><strong>아직 주차장도 못 나갔습니다.</strong><em>시승 신청은 내일부터 받습니다</em>'},
   {id:"bed",go:"diary",who:"yoonseul",html:'<small>윤슬 침대</small><b>5분만 더.</b><strong>벌써 3일째.</strong><em>알람은 별매이며, 안 들립니다</em>'},
   {id:"academy",go:"certificate",who:"hina",html:'<small>히나 어학원 · 일타 강사</small><b>하루 <i>10분</i>의 기적</b><strong>그중 9분은 책 펴기</strong><em>책을 덮는 시간은 포함되지 않습니다</em>'},
-  {id:"security",go:"procrastination",who:"sua",html:'<small>SUA SECURITY</small><b>미룬 일의 탈출을<br>막아 드립니다</b><em>24시간 감시 중 · 회장님 포함</em>'},
-  {id:"coffee",go:"calendar",who:"hyejin",html:'<small>혜진 커피</small><b>회장님 일정은 쓰고,<br>커피는 달게.</b><em>마시는 동안 회의 두 개가 추가됩니다</em>'},
-  {id:"energy",go:"game",who:"sooyeon",html:'<small>수연 에너지</small><b>하프타임은 없다.<br><i>호각은 있다.</i></b><em>카페인 0mg · 잔소리 500mg</em>'}];
+  {id:"security",go:"procrastination",who:"sua",html:'<small>SUA SECURITY</small><b>미룬 일의 탈출을<br>막아 드립니다</b><em>24시간 감시 중 · 회장님 포함</em>',alt:'<small>SUA SECURITY</small><b>딴짓하는 순간<br>경보가 울립니다</b><em>방금 울렸습니다</em>'},
+  {id:"coffee",go:"calendar",who:"hyejin",html:'<small>혜진 커피</small><b>회장님 일정은 쓰고,<br>커피는 달게.</b><em>마시는 동안 회의 두 개가 추가됩니다</em>',alt:'<small>혜진 커피</small><b>회의 다섯 개,<br>샷도 다섯 개.</b><em>오늘 일정 기준입니다</em>'},
+  {id:"energy",go:"game",who:"sooyeon",html:'<small>수연 에너지</small><b>하프타임은 없다.<br><i>호각은 있다.</i></b><em>카페인 0mg · 잔소리 500mg</em>',alt:'<small>수연 에너지</small><b>지치면 일단<br><i>뛰면서 쉬세요.</i></b><em>카페인 0mg · 잔소리 500mg</em>'}];
 // 값 = 광고를 둘 자리 바로 앞 요소, 빈 값 = 탭 맨 아래 (할 일·설정·배포센터·라운지 등은 목록에 없음)
 const HANI_AD_SLOTS={home:"#lifeMarketGrid",investment:"",newsroom:".newsroom-4cut",asset:"",ledger:"",diet:"",exercise:"#morningRoutine",procrastination:"",milestones:"",ilbo:"",hanitoon:"",reading:"",study:"",university:"",certificate:"#certBoard",wishlist:"",travel:"#travelKpis",movie:"",game:"#sportsPanel-home",diary:"",organization:""};
 let haniAdsClosed=false;
-function haniAdFor(view,now=new Date()){const names=Object.keys(HANI_AD_SLOTS),list=HANI_ADS.filter(a=>a.go!==view),day=Math.floor((now.getTime()+9*36e5)/864e5);return list[(day+names.indexOf(view)*3)%list.length]}
+function haniAdFor(view,now=new Date()){const names=Object.keys(HANI_AD_SLOTS),list=HANI_ADS.filter(a=>a.go!==view),day=Math.floor((now.getTime()+9*36e5)/864e5);const n=day+names.indexOf(view)*3,ad=list[n%list.length];return ad.alt&&Math.floor(n/list.length)%2?{...ad,html:ad.alt}:ad}
 function renderHaniAd(view=document.body.dataset.view){
   const root=$(view);if(!root||!(view in HANI_AD_SLOTS))return;
   let slot=root.querySelector(":scope>.hani-ad-slot");

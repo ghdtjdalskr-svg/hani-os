@@ -34,3 +34,11 @@ test('focus screens and the lounge carry no ads', () => {
 test('ads store nothing', () => {
   assert.doesNotMatch(cut('const HANI_ADS=[', 'function renderHomeBusyWeek('), /localStorage|saveState|state\.\w+\s*=[^=]/);
 });
+
+test('an ad with a second line shows both lines over time', () => {
+  for (const ad of ctx.ads.filter(a => a.alt)) {
+    const seen = new Set();
+    for (let d = 0; d < 60; d++) { const a = ctx.pick('wishlist', new Date(Date.UTC(2027, 0, 1 + d))); if (a.id === ad.id) seen.add(a.html); }
+    assert.deepEqual([...seen].sort(), [ad.html, ad.alt].sort(), ad.id);
+  }
+});
