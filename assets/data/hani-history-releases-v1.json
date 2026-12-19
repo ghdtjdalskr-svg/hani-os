@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.426",
+      "date": "2026-12-20",
+      "status": "released",
+      "title": "배지 카드 · 마일스톤 승격",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.426 배지 카드 · 마일스톤 승격"
+      }
+    },
+    {
       "id": "v2.9.425",
       "date": "2026-12-20",
       "status": "released",
