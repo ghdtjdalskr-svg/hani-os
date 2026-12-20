@@ -5,8 +5,8 @@
   const LAUNCH = Date.parse('2027-01-01T00:00+09:00'), PROMO_END = Date.parse('2027-01-16T00:00+09:00');
   const ART = './' + 'content/skins/', ADS = './' + 'content/ads/';
   const SKINS = Object.freeze({
-    stationery: {name: '하니 문방구', base: 'porcelain-cream', font: ['Jua', 'jua-v1.woff2'], bar: '#e0261a', line: '세상에서 제일 얇은 공책'},
-    nightbuilding: {name: '하니 빌딩의 밤', base: 'midnight-black', font: ['Do Hyeon', 'dohyeon-v1.woff2'], bar: '#0d1230', line: '야근은 없어요. 불만 켜 뒀어요'}
+    stationery: {name: '하니 문방구', base: 'porcelain-cream', font: ['Jua', './assets/fonts/jua-v1.woff2'], bar: '#e0261a', line: '세상에서 제일 얇은 공책'},
+    nightbuilding: {name: '하니 빌딩의 밤', base: 'midnight-black', font: ['Do Hyeon', './assets/fonts/dohyeon-v1.woff2'], bar: '#0d1230', line: '야근은 없어요. 불만 켜 뒀어요'}
   });
   const CHOICES = Object.freeze([['daynight', '낮밤 자동', '아침 7시 문방구, 저녁 6시 빌딩의 밤'], ['stationery', SKINS.stationery.name, SKINS.stationery.line], ['nightbuilding', SKINS.nightbuilding.name, SKINS.nightbuilding.line]]);
   const root = document.documentElement, $ = id => document.getElementById(id), fonts = new Set();
@@ -21,7 +21,7 @@
   function loadFont([name, file]) {
     if (fonts.has(name) || typeof FontFace === 'undefined') return;
     fonts.add(name);
-    new FontFace(name, `url(${ART}${file})`, {display: 'swap'}).load().then(face => document.fonts.add(face), () => fonts.delete(name));
+    new FontFace(name, `url(${file})`, {display: 'swap'}).load().then(face => document.fonts.add(face), () => fonts.delete(name));
   }
   // applySignatureFinish 가 부릅니다. 새 테마면 겉옷을 입히고 바탕이 될 디자인을, 아니면 겉옷을 벗기고 '' 를 돌려줘요.
   function dress(value) {

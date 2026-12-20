@@ -94,5 +94,6 @@ test('app is wired once and every art and font file is present', () => {
   assert.equal(html.split('./hani-skins.css').length - 1, 1);
   assert.ok(html.indexOf('./hani-skins.js') < html.indexOf('./hani-main.js'));
   assert.ok(!/localStorage|hani_os_life_v23|addEventListener|setInterval|googleapis/.test(source));
-  for (const f of ['skins/screen-day-v1.webp', 'skins/screen-night-v1.webp', 'skins/jua-v1.woff2', 'skins/dohyeon-v1.woff2', 'ads/launch27-v1.webp', 'ads/launch27-teaser-v1.webp']) assert.ok(existsSync(new URL('../content/' + f, import.meta.url)), f);
+  for (const f of ['jua', 'dohyeon']) assert.ok(existsSync(new URL('../assets/fonts/' + f + '-v1.woff2', import.meta.url)), f);
+  for (const f of ['skins/screen-day-v1.webp', 'skins/screen-night-v1.webp', 'ads/launch27-v1.webp', 'ads/launch27-teaser-v1.webp']) assert.ok(existsSync(new URL('../content/' + f, import.meta.url)), f);
 });
