@@ -55,11 +55,15 @@
 #app #home>#homeFinds{order:-31;grid-column:1/-1;margin:0 0 16px}
 #app .home-finds>h3{margin:0 0 12px;font-size:20px;letter-spacing:-.03em;color:var(--text-primary)}
 #app .ins-finds{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
-#app .ins-finds button{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border-radius:16px;border:1px solid var(--border-subtle);background:var(--surface-raised);color:var(--text-primary);font:inherit;text-align:left;cursor:pointer}
-#app .ins-finds button:hover{border-color:var(--ins-on)}
-#app .ins-finds img{flex:none;object-fit:contain}
-#app .ins-finds span{min-width:0}
-#app .ins-finds small,#app .ins-finds em{display:block;font-size:13px;font-style:normal;line-height:1.4;color:var(--text-secondary);overflow-wrap:anywhere}
-#app .ins-finds small{font-weight:700}
-#app .ins-finds b{display:block;margin:2px 0 4px;font-size:18px;line-height:1.3;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
+#app .ins-finds button,#app .ins-memory{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border-radius:16px;border:1px solid var(--border-subtle);background:var(--surface-raised);color:var(--text-primary);font:inherit;text-align:left;cursor:pointer}
+#app .ins-finds button:hover,#app .ins-memory:hover{border-color:var(--ins-on)}
+#app .ins-finds img,#app .ins-memory img{flex:none;object-fit:contain}
+#app .ins-finds span,#app .ins-memory span{min-width:0}
+#app .ins-finds small,#app .ins-finds em,#app .ins-memory small,#app .ins-memory em{display:block;font-size:13px;font-style:normal;line-height:1.4;color:var(--text-secondary);overflow-wrap:anywhere}
+#app .ins-finds small,#app .ins-memory small{font-weight:700}
+#app .ins-finds b,#app .ins-memory b{display:block;margin:2px 0 4px;font-size:18px;line-height:1.3;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
 @container (max-width:760px){#app .ins-finds{grid-auto-flow:row;gap:8px}#app .ins-finds button{padding:10px 12px}}
+/* 1년 전 오늘 — 이번 주의 발견 아래 한 줄 */
+#app .ins-memory{width:100%;border-style:dashed}
+#app .ins-finds+.ins-memory{margin-top:12px}
+#app .ins-memory img.is-cover{width:48px;height:68px;margin:0 8px;border-radius:6px;object-fit:cover}
