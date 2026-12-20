@@ -1981,7 +1981,7 @@ function selectSettingsTab(tab){
 }
 const INVESTMENT_COMMITTEE_VIEW='investmentCommittee';
 function showView(id){
-  if(id==="home"||id==="aura")syncThemeCollections();
+  if(id==="home"||id==="aura"){syncThemeCollections();globalThis.HaniSkins?.refresh()}
   window.HANI_GOAL_PROGRESS?.syncGoalEditor?.(id);
   const ORGANIZATION_VIEW_ID='organization',SETTINGS_VIEW_ID='settings';
   const committeeView=typeof INVESTMENT_COMMITTEE_VIEW==='string'?INVESTMENT_COMMITTEE_VIEW:'investmentCommittee';
@@ -2597,7 +2597,7 @@ let initialFinish="porcelain-cream";
 try{initialFinish=localStorage.getItem("hani_os_signature_finish_v1")||initialFinish}catch(e){}
 applySignatureFinish(initialFinish);
 $("signatureFinishChoices")?.addEventListener("change",event=>{
-  if(event.target.matches('input[name="signatureFinish"]'))applySignatureFinish(event.target.value,true);
+  if(event.target.matches('input[name="signatureFinish"]')){globalThis.HaniSkins?.release();applySignatureFinish(event.target.value,true)}
 });
 applySeasonTheme(initialSeason,false);
 $("seasonCollectionChoices")?.addEventListener("change",event=>{
@@ -2992,7 +2992,7 @@ function initLoginGate(){
     applySeasonTheme(btn.dataset.loginTheme,true);
     syncLoginThemeButtons();
   });
-  if($("loginGateFinish"))$("loginGateFinish").onchange=e=>{applySignatureFinish(e.target.value,true);syncLoginThemeButtons()};
+  if($("loginGateFinish"))$("loginGateFinish").onchange=e=>{globalThis.HaniSkins?.release();applySignatureFinish(e.target.value,true);syncLoginThemeButtons()};
   if($("loginGateOffline"))$("loginGateOffline").onclick=()=>loginGateEnterApp("offline-local");
   if($("offlineEntryLogin"))$("offlineEntryLogin").onclick=offlineEntryLogin;
   if($("loginGateSubmit"))$("loginGateSubmit").onclick=loginGateSubmit;
@@ -6995,7 +6995,7 @@ function renderHaniAd(view=document.body.dataset.view){
   if(!slot){slot=document.createElement("aside");slot.className="hani-ad-slot";slot.setAttribute("aria-label","가상 광고")}
   const before=HANI_AD_SLOTS[view]&&root.querySelector(":scope>"+HANI_AD_SLOTS[view]);
   if(before?before.nextElementSibling!==slot:root.lastElementChild!==slot)before?before.after(slot):root.append(slot);
-  const ad=haniAdFor(view);slot.hidden=false;if(slot.dataset.ad===ad.id)return;
+  const ad=globalThis.HaniSkins?.ad(view)||haniAdFor(view);slot.hidden=false;if(slot.dataset.ad===ad.id)return;
   slot.dataset.ad=ad.id;slot.style.setProperty("--ad-bg","url(./content/ads/"+ad.id+"-v1.webp)");
   slot.innerHTML='<a class="hani-ad" href="#'+ad.go+'"><span class="ad-copy">'+ad.html+'</span><img src="./content/'+(ad.who.includes("/")?"worlds/"+ad.who:"ads/chibi-"+ad.who+"-v1")+'.webp" alt="" loading="lazy"></a><span class="ad-tag">가상 광고</span><button type="button" class="ad-close" aria-label="광고 모두 닫기">×</button>';
   slot.firstChild.onclick=()=>{showView(ad.go);return false};
