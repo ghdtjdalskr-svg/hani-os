@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.433",
+      "date": "2026-12-20",
+      "status": "released",
+      "title": "하니툰 최신순 · 공개일 예약",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.433 하니툰 최신순 · 공개일 예약"
+      }
+    },
+    {
       "id": "v2.9.432",
       "date": "2026-12-20",
       "status": "released",
