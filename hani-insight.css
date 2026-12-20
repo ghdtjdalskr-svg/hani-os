@@ -29,6 +29,15 @@
 #app .ins-vs span{font-size:13px;font-weight:700;color:var(--text-primary)}
 #app .ins-vs small{display:block;font-size:12px;font-weight:500;color:var(--text-secondary)}
 #app .ins-vs b{font-size:18px;letter-spacing:-.02em;color:var(--text-primary);white-space:nowrap}
+#app .ins-marks{display:flex;gap:6px}
+#app .ins-marks div{flex:1;min-width:0;text-align:center;font-size:12px;color:var(--text-secondary)}
+#app .ins-marks i{display:grid;place-items:center;height:38px;margin-bottom:4px;border-radius:10px;border:1px solid var(--border-subtle);font-style:normal;font-size:18px;font-weight:800;color:var(--text-secondary)}
+#app .ins-marks .is-ok i{border-color:transparent;background:var(--ins-off);color:var(--text-primary)}
+#app .ins-share{display:flex;gap:2px;height:16px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--ins-off) 45%,transparent)}
+#app .ins-share i{display:block;background:var(--ins-off)}
+#app .ins-share .is-on{background:var(--ins-on)}
+#app .ins-name{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--text-primary);overflow-wrap:anywhere}
+#app .ins-vs span{min-width:0;overflow-wrap:anywhere}
 #app .ins-line{width:100%;height:auto;overflow:visible}
 #app .ins-line line{stroke:var(--ins-on);stroke-width:2;stroke-linecap:round}
 #app .ins-line circle{fill:var(--text-primary);fill-opacity:.45}
