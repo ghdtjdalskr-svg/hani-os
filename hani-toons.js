@@ -352,6 +352,10 @@
             }
             const ids = new Set(known.map(item => item.id));
             items = known.concat(added.filter(item => !ids.has(item.id)));
+            // Newest first; an episode dated in the future stays hidden until that day in Korea.
+            const today = koreaDate();
+            items = items.filter(item => !item.date || item.date <= today)
+              .sort((x, y) => (y.date || '').localeCompare(x.date || ''));
             loaded = true;
             failed = false;
           } catch {
