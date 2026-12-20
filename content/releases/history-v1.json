@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.428",
+      "date": "2026-12-20",
+      "status": "released",
+      "title": "유나의 맛집 탐방 그림",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.428 유나의 맛집 탐방 그림"
+      }
+    },
+    {
       "id": "v2.9.427",
       "date": "2026-12-20",
       "status": "released",
