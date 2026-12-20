@@ -1,0 +1,44 @@
+/* 분석 한 장 — 운동·다이어트 탭 맨 위. 색은 모두 테마 변수에서 가져와요. */
+#app .insight-sheet{container-type:inline-size;--ins-on:var(--structure-accent,#79674c);--ins-off:color-mix(in srgb,var(--text-primary,#333) 22%,transparent)}
+#app .insight-sheet[hidden],#app .ins-react[hidden]{display:none}
+#app .ins-head{display:flex;align-items:center;gap:14px;margin:0 0 16px}
+#app .ins-head img{flex:none;object-fit:contain}
+#app .ins-head small{display:block;font-size:13px;font-weight:700;color:var(--text-secondary)}
+#app .ins-head h3{margin:2px 0 0;font-size:26px;line-height:1.3;letter-spacing:-.035em;color:var(--text-primary);word-break:keep-all;text-wrap:balance}
+#app .ins-cards{display:grid;grid-template-columns:repeat(var(--ins-n,4),minmax(0,1fr));gap:12px}
+#app .ins-card{display:flex;flex-direction:column;min-width:0;padding:16px;border-radius:16px;background:var(--surface-raised);border:1px solid var(--border-subtle)}
+#app .ins-card h4{margin:0;font-size:13px;font-weight:700;color:var(--text-secondary)}
+#app .ins-big{margin:4px 0 12px;font-size:20px;font-weight:800;line-height:1.3;letter-spacing:-.03em;color:var(--text-primary);word-break:keep-all}
+#app .ins-note{margin:auto 0 0;padding-top:10px;font-size:13px;line-height:1.45;color:var(--text-secondary);word-break:keep-all}
+#app .is-waiting .ins-big{color:var(--text-secondary)}
+#app .ins-fill{height:10px;border-radius:99px;background:var(--ins-off);overflow:hidden}
+#app .ins-fill i{display:block;height:100%;border-radius:99px;background:var(--ins-on)}
+#app .ins-pair{display:grid;gap:8px}
+#app .ins-pair div{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:12px;color:var(--text-secondary)}
+#app .ins-pair i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--ins-off)}
+#app .ins-pair i.is-on{background:var(--ins-on)}
+#app .ins-pair b{font-size:13px;color:var(--text-primary);font-variant-numeric:tabular-nums}
+#app .ins-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:88px}
+#app .ins-week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:0;font-size:12px;color:var(--text-secondary)}
+#app .ins-week i{width:100%;max-width:22px;min-height:3px;border-radius:4px 4px 0 0;background:var(--ins-off)}
+#app .ins-week span{flex:none;height:20px;line-height:22px}
+#app .ins-week .is-best i{background:var(--ins-on)}
+#app .ins-week .is-best,#app .ins-week .is-worst{font-weight:800;color:var(--text-primary)}
+#app .ins-vs{display:grid;gap:8px}
+#app .ins-vs div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--border-subtle)}
+#app .ins-vs span{font-size:13px;font-weight:700;color:var(--text-primary)}
+#app .ins-vs small{display:block;font-size:12px;font-weight:500;color:var(--text-secondary)}
+#app .ins-vs b{font-size:18px;letter-spacing:-.02em;color:var(--text-primary);white-space:nowrap}
+#app .ins-line{width:100%;height:auto;overflow:visible}
+#app .ins-line line{stroke:var(--ins-on);stroke-width:2;stroke-linecap:round}
+#app .ins-line circle{fill:var(--text-primary);fill-opacity:.45}
+#app .ins-react{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface-raised);border:1px solid var(--border-subtle);font-size:14px;font-weight:700;line-height:1.45;color:var(--text-primary);word-break:keep-all}
+#app .ins-react.is-new{animation:ins-pop .45s ease-out}
+@keyframes ins-pop{0%{transform:scale(.96);opacity:.2}60%{transform:scale(1.02)}100%{transform:none;opacity:1}}
+@container (max-width:900px){#app .ins-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#app .ins-cards[style*="--ins-n:3"] .ins-card:last-child{grid-column:1/-1}}
+@container (max-width:520px){#app .ins-cards,#app .ins-cards[style]{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -4px;padding:0 4px 6px}#app .ins-card{flex:0 0 82%;scroll-snap-align:start}#app .ins-head h3{font-size:20px}#app .ins-head img{width:60px;height:60px}}
+@media (prefers-reduced-motion:reduce){#app .ins-react.is-new{animation:none}}
+#app .ins-fold{margin-top:12px}
+#app .ins-fold summary{width:fit-content;min-height:38px;padding:8px 4px;cursor:pointer;font-size:14px;font-weight:700;color:var(--text-secondary)}
+#app .ins-fold>.card{margin:0;padding:0;border:0;background:none;box-shadow:none}
+#app .ins-fold>.card>.sh{display:none}
