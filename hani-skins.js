@@ -13,10 +13,11 @@
   const root = document.documentElement, $ = id => document.getElementById(id), fonts = new Set();
   let chosen = '', dismissed = false, adClosed = false, scene = 0;
 
+  const known = id => Object.prototype.hasOwnProperty.call(SKINS, id);
   const phase = (now = Date.now()) => now < LAUNCH ? 'teaser' : now < PROMO_END ? 'launch' : 'after';
   const dday = (now = Date.now()) => Math.max(0, Math.round((LAUNCH + 324e5 - (Math.floor((now + 324e5) / 864e5) * 864e5)) / 864e5));
-  const resolve = (id, hour = new Date().getHours()) => id === 'daynight' ? (hour >= 7 && hour < 18 ? 'stationery' : 'nightbuilding') : SKINS[id] ? id : '';
-  const isChoice = id => id === 'daynight' || !!SKINS[id];
+  const resolve = (id, hour = new Date().getHours()) => id === 'daynight' ? (hour >= 7 && hour < 18 ? 'stationery' : 'nightbuilding') : known(id) ? id : '';
+  const isChoice = id => id === 'daynight' || known(id);
 
   function loadFont([name, file]) {
     if (fonts.has(name) || typeof FontFace === 'undefined') return;

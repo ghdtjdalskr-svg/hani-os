@@ -158,3 +158,6 @@
 :root[data-skin="nightbuilding"] body #app#app#app :is(#voyageWorld .vw-head h4,#sportsPanel-madrid .sports-team-header h3,#certBoard .cb-head h4,#gardenWorld .gw-head h4,#morningRoutine .mr-head h4,.ledger-jieun-comment h4,#movieStats .value,.deploy-approval-copy b){color:var(--text-primary)!important}
 :root[data-skin="nightbuilding"] body #app#app#app :is(.home-kpi:is(.finance-tone,.exercise-tone,.health-tone) .kpi-head em,#sidebar .side-bottom .txt,#sidebar .foot,.ds-agent-comment.ds-jieun small,#deployPackageIngest summary span,.qr-head small,.asset-capture-account-first :is(small,span),.asset-account-edit-row span,.member-role,.hani-remote-collapse,.ledger-comment-head span){color:var(--text-secondary)!important}
 :root[data-skin][data-finish] body #app#app#app#app :is(.pill.finance.finance,.ai-team-mood .pill.pill){background:var(--control-soft)!important;color:var(--text-primary)!important}
+/* 2027년은 계절 대신 신제품으로: 「해빙의 정원」 예고는 화면에서만 쉬어요 (자료는 그대로) */
+#themeCollectionHome[data-collection="thaw-2027q1"],.theme-collection-choice[data-collection="thaw-2027q1"]{display:none!important}
+.theme-collection-list:not(:has(>:not([data-collection="thaw-2027q1"]))){display:none}
