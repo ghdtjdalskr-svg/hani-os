@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.431",
+      "date": "2026-12-20",
+      "status": "released",
+      "title": "2027 테마 6종 지금 열기",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.431 2027 테마 6종 지금 열기"
+      }
+    },
+    {
       "id": "v2.9.430",
       "date": "2026-12-20",
       "status": "released",
