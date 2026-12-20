@@ -307,13 +307,13 @@
     if (!last) return {need:4, have:0};
     const same = rows.filter(q => q.subject === last.subject); if (same.length < 4) return {need:4 - same.length, have:same.length, name:last.subject};
     const half = Math.min(5, Math.floor(same.length / 2)), rate = xs => total(xs, 'correct') / total(xs, 'total') * 100;
-    const now = rate(same.slice(-half)), past = rate(same.slice(-half * 2, -half)); return {name:last.subject, now, past, diff:now - past, half};
+    const now = rate(same.slice(-half)), past = rate(same.slice(-half * 2, -half)); return {name:last.subject, date:last.date, now, past, diff:now - past, half};
   }
 
   // ---------- 독서 ----------
   function analyseReading({books, goal, asOf}) {
     const all = Array.isArray(books) ? books : [], read = all.filter(b => b && b.status === 'read' && isDay(b.completedDate) && b.completedDate <= asOf).map(b => ({date:b.completedDate, topic:String(b.topic || '').trim() || '기타', rating:Number(b.rating) > 0 ? Number(b.rating) : null})).sort((a, b) => a.date.localeCompare(b.date));
-    const wish = all.filter(b => b && b.status !== 'read'), out = {count:read.length, wish:wish.length}, year = asOf.slice(0, 4), recent = between(read, shift(asOf, -179), asOf);
+    const wish = all.filter(b => b && b.status !== 'read'), out = {count:read.length, wish:wish.length, last:read.at(-1)?.date || ''}, year = asOf.slice(0, 4), recent = between(read, shift(asOf, -179), asOf);
     const so = read.filter(b => b.date.startsWith(year)).length, left = (at(year + '-12-31') - at(asOf)) / DAY;
     if (recent.length < 3) out.pace = {need:3 - recent.length, have:recent.length};
     else {
@@ -372,6 +372,42 @@
   const studySheet = r => personSheet('yoonseul', '윤슬의 공부 분석 한 장', studyLine(r), studyCards(r));
   const readingSheet = (r, asOf) => personSheet('minji', '민지의 독서 분석 한 장', readingLine(r, asOf), readingCards(r, asOf));
 
+  // ---------- 이번 주의 발견: 여섯 장에서 뚜렷한 것만 최대 3개 (한 기록에서 하나씩) ----------
+  // 달라진 것(change)이 먼저예요. 늘 같은 습관(habit)은 주마다 돌아가며 빈자리만 채워요.
+  function findings({walk, ledger, asset, study, reading, asOf}) {
+    const list = [], add = (go, who, name, kind, score, big, note) => list.push({go, who, name, kind, score:Math.min(1, score), big, note});
+    const x = walk?.recent, w = walk?.week, l = walk?.link, t = walk?.trend;
+    if (x && !x.need && Math.abs(x.rate) >= 10) add('exercise', 'naeun', '운동', 'change', Math.abs(x.rate) / 50, '평소보다 ' + Math.round(Math.abs(x.rate)) + '% ' + (x.rate > 0 ? '더' : '덜') + ' 걸었어요', '최근 7일 하루 평균 ' + steps(round100(x.now)));
+    if (w?.clear) add('exercise', 'naeun', '운동', 'habit', 0, w.best.name + '요일에 가장 많이 걸어요', w.worst.name + '요일보다 하루 ' + steps(round100(w.best.value - w.worst.value)) + ' 많아요');
+    if (l?.clear && l.gap < 0) add('diet', 'naeun', '체중', 'habit', 0, '더 걸은 주에 체중이 더 줄었어요', (l.high.weeks + l.low.weeks) + '주 비교 · 다른 이유도 있을 수 있어요');
+    // 다시 재지 않은 지 2주가 넘으면 "요즘"이라고 말하지 않아요.
+    if (t?.week !== undefined && Math.abs(t.week) >= .2 && t.last.date >= shift(asOf, -13)) add('diet', 'naeun', '체중', 'change', Math.abs(t.week), '일주일에 ' + kg(Math.abs(t.week)) + '씩 ' + (t.week < 0 ? '줄고' : '늘고') + ' 있어요', t.eta ? '이 흐름이면 ' + korean(t.eta) + '쯤 목표' : '최근 6주 흐름');
+    if (ledger?.fresh && !ledger.need && ledger.count) {
+      const up = ledger.up[0], down = ledger.down[0], top = up && down ? (up.diff >= -down.diff ? up : down) : up || down, base = Math.max(ledger.usual, 1);
+      if (top && Math.abs(top.diff) >= 30000) add('ledger', 'jieun', '가계부', 'change', Math.abs(top.diff) / base * 5, top.name + ', 평소보다 ' + man(top.diff) + (top.diff > 0 ? ' 더 썼어요' : ' 덜 썼어요'), monthName(ledger.month) + (ledger.open ? ' 지금까지' : ' 결산') + ' · 평소 ' + man(top.usual));
+      if (ledger.days?.clear) add('ledger', 'jieun', '가계부', 'habit', 0, ledger.days.best.name + '요일에 돈을 가장 많이 써요', '최근 3달 · 하루 ' + man(ledger.days.best.value));
+    }
+    if (asset?.fresh && asset.prev) {
+      const diff = asset.last.total - asset.prev.total, rate = asset.prev.total > 0 ? diff / asset.prev.total * 100 : 0, goal = asset.pace;
+      if (Math.abs(rate) >= 3) add('asset', 'jieun', '자산', 'change', Math.abs(rate) / 15, '자산이 ' + Math.abs(rate).toFixed(1) + '% ' + (rate > 0 ? '늘었어요' : '줄었어요'), monthName(asset.prev.period) + ' 기록과 비교 · 넣은 돈 포함');
+      if (goal?.wait && goal.wait <= 12) add('asset', 'jieun', '자산', 'habit', 0, '다음 고지까지 약 ' + goal.wait + '달', man(goal.goal) + ' · 지금 속도가 이어진다면');
+    }
+    const s = study?.recent, q = study?.quiz;
+    if (study?.streak >= 3) add('study', 'yoonseul', '공부', 'change', .3 + study.streak / 20, study.streak + '일째 이어서 공부 중이에요', s && !s.need ? '최근 7일 ' + minutes(s.now) : '오늘도 10분이면 이어져요');
+    else if (s && !s.need && s.now && Math.abs(s.diff) >= 30) add('study', 'yoonseul', '공부', 'change', Math.abs(s.diff) / 180, '평소보다 ' + minutes(Math.abs(s.diff)) + (s.diff > 0 ? ' 더 공부했어요' : ' 덜 공부했어요'), '최근 7일 ' + minutes(s.now));
+    if (q && !q.need && q.date >= shift(asOf, -13) && Math.abs(q.diff) >= 8) add('study', 'yoonseul', '공부', 'change', Math.abs(q.diff) / 30, '퀴즈 점수가 ' + Math.round(Math.abs(q.diff)) + '점 ' + (q.diff > 0 ? '올랐어요' : '내려갔어요'), q.name + ' · 최근 ' + q.half + '번 평균 ' + Math.round(q.now) + '점');
+    if (study?.week?.clear) add('study', 'yoonseul', '공부', 'habit', 0, study.week.best.name + '요일에 공부가 잘돼요', '최근 ' + study.week.weeks + '주 기록');
+    const p = reading?.pace, o = reading?.oldest;
+    if (p && !p.need && reading.last >= shift(asOf, -6)) add('reading', 'minji', '독서', 'change', .45, '이번 주에 올해 ' + p.soFar + '권째를 끝냈어요', '약 ' + Math.max(1, Math.round(p.every)) + '일에 한 권 읽는 중');
+    if (reading?.taste?.kind) add('reading', 'minji', '독서', 'habit', 0, reading.taste.kind.name + '에 별점이 후해요', '평균 ★' + reading.taste.kind.rating.toFixed(1));
+    if (o?.days >= 60) add('reading', 'minji', '독서', 'habit', 0, o.days + '일째 기다리는 책이 있어요', o.title);
+    const turn = Math.floor(at(monday(asOf)) / DAY / 7), habits = list.filter(f => f.kind === 'habit'), rest = habits.map((_, i) => habits[(i + turn) % habits.length]);
+    const out = [], seen = new Set();
+    for (const f of [...list.filter(f => f.kind === 'change').sort((a, b) => b.score - a.score), ...rest]) { if (out.length === 3) break; if (!seen.has(f.go)) { seen.add(f.go); out.push(f); } }
+    return out;
+  }
+  const findsSheet = list => '<h3>이번 주의 발견</h3><div class="ins-finds">' + list.map(f => '<button type="button" data-ins-go="' + f.go + '"><img src="./content/ads/chibi-' + f.who + '-v1.webp" alt="" width="64" height="64" loading="lazy"><span><small>' + f.name + '</small><b>' + esc(f.big) + '</b><em>' + esc(f.note) + '</em></span></button>').join('') + '</div>';
+
   // ---------- 화면에 붙이기 (자리는 한 번만 만들고 내용만 바꿔요) ----------
   const $ = id => document.getElementById(id);
   function slot(id, tag, cls, label, place) { let el = $(id); if (!el) { el = document.createElement(tag); el.id = id; el.className = cls; if (label) el.setAttribute('aria-label', label); place(el); } return el; }
@@ -381,16 +417,18 @@
     const now = daily(state.body, 'weight', today()).at(-1)?.value, list = [state.goals?.weight1, state.goals?.weight2].map(Number).filter(v => v > 0);
     return list.find(v => !now || v < now) || list.at(-1) || null;
   }
+  const ledgerMonths = () => ledgerSorted().map(m => { const p = m.periodStart && m.periodEnd ? m : ledgerSettlementPeriod(m.month); return {month:m.month, start:p.periodStart, end:p.periodEnd, target:ledgerCalc(m).targetT, items:m.items}; });
+  const assetMonths = () => { const flows = state.investmentCashFlows || []; return officialBrokerSorted().map(s => { const c = brokerCalc(s); return {period:s.period, total:c.total, pnl:c.pnl, flow:c.flow.net, flowKnown:c.flow.net !== 0 || flows.some(x => (x.date || '').startsWith(s.period)), holdings:brokerAggregatedHoldings(s).map(h => ({key:h.key, name:h.name, evaluation:h.evaluation, pnl:h.pnl}))}; }); };
+  const studyNow = asOf => { const names = new Map((state.learningProjects || []).map(p => [p.id, p.name])), quizzes = (state.learningQuizzes || []).filter(q => q?.status === 'completed' && Number.isFinite(Date.parse(q.completedAt))).map(q => { const all = Number(q.total) || (q.questions || []).length; return {date:iso(Date.parse(q.completedAt) + 9 * 3600000), subject:names.get(q.projectId) || '퀴즈', total:all, correct:q.correctCount != null ? Number(q.correctCount) : q.score != null ? all * Number(q.score) / 100 : NaN}; }); return analyseStudy({checkins:state.studyCheckins, quizzes, asOf}); };
+  const readingNow = asOf => analyseReading({books:state.books, goal:Math.max(1, Math.round(Number(state.goals?.readingAnnual) || Number(state.goals?.reading) || 30)), asOf});
   function refreshMoney() {
     if (typeof state !== 'object' || !state) return;
     const board = document.querySelector('#ledgerMonthly>.ledger-market-board'), grid = document.querySelector('#assetOverviewPanel>.grid');
     if (board) {
-      const months = ledgerSorted().map(m => { const p = m.periodStart && m.periodEnd ? m : ledgerSettlementPeriod(m.month); return {month:m.month, start:p.periodStart, end:p.periodEnd, target:ledgerCalc(m).targetT, items:m.items}; });
-      fill(slot('insight-ledger', 'section', 'card full insight-sheet', '분석 한 장', el => board.before(el)), ledgerSheet(analyseLedger({months, month:ledgerCurrentMonthKey(), asOf:today()})));
+      fill(slot('insight-ledger', 'section', 'card full insight-sheet', '분석 한 장', el => board.before(el)), ledgerSheet(analyseLedger({months:ledgerMonths(), month:ledgerCurrentMonthKey(), asOf:today()})));
     }
     if (grid) {
-      const flows = state.investmentCashFlows || [], months = officialBrokerSorted().map(s => { const c = brokerCalc(s); return {period:s.period, total:c.total, pnl:c.pnl, flow:c.flow.net, flowKnown:c.flow.net !== 0 || flows.some(x => (x.date || '').startsWith(s.period)), holdings:brokerAggregatedHoldings(s).map(h => ({key:h.key, name:h.name, evaluation:h.evaluation, pnl:h.pnl}))}; });
-      fill(slot('insight-asset', 'section', 'card full insight-sheet', '분석 한 장', el => grid.prepend(el)), assetSheet(analyseAsset({months})));
+      fill(slot('insight-asset', 'section', 'card full insight-sheet', '분석 한 장', el => grid.prepend(el)), assetSheet(analyseAsset({months:assetMonths()})));
     }
   }
   function refreshLearning() {
@@ -398,20 +436,30 @@
     const past = !!globalThis.haniYearPast?.(), asOf = today(), check = $('studyCheckin'), grid = document.querySelector('#reading>.grid');
     if (check) {
       const panel = slot('insight-study', 'section', 'card insight-sheet', '분석 한 장', el => check.after(el)); panel.hidden = past;
-      const names = new Map((state.learningProjects || []).map(p => [p.id, p.name])), quizzes = (state.learningQuizzes || []).filter(q => q?.status === 'completed' && Number.isFinite(Date.parse(q.completedAt))).map(q => { const all = Number(q.total) || (q.questions || []).length; return {date:iso(Date.parse(q.completedAt) + 9 * 3600000), subject:names.get(q.projectId) || '퀴즈', total:all, correct:q.correctCount != null ? Number(q.correctCount) : q.score != null ? all * Number(q.score) / 100 : NaN}; });
-      if (!past) fill(panel, studySheet(analyseStudy({checkins:state.studyCheckins, quizzes, asOf})));
+      if (!past) fill(panel, studySheet(studyNow(asOf)));
     }
     if (grid) {
       const panel = slot('insight-reading', 'section', 'card full insight-sheet', '분석 한 장', el => grid.prepend(el)); panel.hidden = past;
-      const goal = Math.max(1, Math.round(Number(state.goals?.readingAnnual) || Number(state.goals?.reading) || 30));
-      if (!past) fill(panel, readingSheet(analyseReading({books:state.books, goal, asOf}), asOf));
+      if (!past) fill(panel, readingSheet(readingNow(asOf), asOf));
     }
+  }
+  // 대시보드 · 하니 데일리 바로 아래. 뚜렷한 발견이 없으면 자리째 숨겨요.
+  function refreshFinds(walk, asOf) {
+    const after = $('homeDaily'); if (!after) return;
+    const panel = slot('homeFinds', 'section', 'card insight-sheet home-finds', '이번 주의 발견', el => after.after(el)); if (!walk) { panel.hidden = true; return; }
+    const ledgers = ledgerMonths(), ledger = analyseLedger({months:ledgers, month:asOf.slice(0, 7) > (ledgers.at(-1)?.month || '') ? asOf.slice(0, 7) : ledgers.reduce((a, m) => m.month > a ? m.month : a, ''), asOf}), asset = analyseAsset({months:assetMonths()});
+    // 지난 결산·지난 투자 기록은 한 달 반까지만 "요즘 이야기"로 봐요.
+    ledger.fresh = !!ledger.count && ledgers.some(m => m.month === ledger.month && m.end >= shift(asOf, -45)); asset.fresh = !!asset.count && monthNo(asOf) - monthNo(asset.last.period) <= 1;
+    const list = findings({walk, ledger, asset, study:studyNow(asOf), reading:readingNow(asOf), asOf}); panel.hidden = !list.length; if (!list.length) return;
+    panel.onclick = event => { const go = event.target.closest('[data-ins-go]')?.dataset.insGo; if (go) showView(go); };
+    fill(panel, findsSheet(list));
   }
   function refresh() {
     refreshMoney();
     refreshLearning();
     if (typeof state !== 'object' || !state) return;
     const past = !!globalThis.haniYearPast?.(), asOf = today(), r = past ? null : analyse({exercise:state.exercise, body:state.body, target:target(), asOf});
+    try { refreshFinds(r, asOf); } catch (error) { console.warn('finds', error); }
     for (const [tab, save, react] of [['exercise', 'addExercise', walkReaction], ['diet', 'addBody', weighReaction]]) {
       const grid = document.querySelector(`#${tab} .grid`), button = $(save)?.closest('.form-actions'); if (!grid) continue;
       const panel = slot('insight-' + tab, 'section', 'card full insight-sheet', '분석 한 장', el => grid.prepend(el));
@@ -427,6 +475,6 @@
       line.hidden = !text; fill(line, esc(text));
     }
   }
-  window.HaniInsight = Object.freeze({refresh, refreshMoney, analyseStudy, analyseReading, studySheet, readingSheet, analyseLedger, analyseAsset, ledgerSheet, assetSheet, analyse, walkLine, bodyLine, walkReaction, weighReaction, sheet});
+  window.HaniInsight = Object.freeze({refresh, refreshMoney, findings, findsSheet, analyseStudy, analyseReading, studySheet, readingSheet, analyseLedger, analyseAsset, ledgerSheet, assetSheet, analyse, walkLine, bodyLine, walkReaction, weighReaction, sheet});
   try { refresh(); } catch (error) { console.warn('insight', error); }
 })();
