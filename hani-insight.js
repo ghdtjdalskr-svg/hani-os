@@ -406,7 +406,29 @@
     for (const f of [...list.filter(f => f.kind === 'change').sort((a, b) => b.score - a.score), ...rest]) { if (out.length === 3) break; if (!seen.has(f.go)) { seen.add(f.go); out.push(f); } }
     return out;
   }
-  const findsSheet = list => '<h3>이번 주의 발견</h3><div class="ins-finds">' + list.map(f => '<button type="button" data-ins-go="' + f.go + '"><img src="./content/ads/chibi-' + f.who + '-v1.webp" alt="" width="64" height="64" loading="lazy"><span><small>' + f.name + '</small><b>' + esc(f.big) + '</b><em>' + esc(f.note) + '</em></span></button>').join('') + '</div>';
+  const findsSheet = list => !list.length ? '' : '<h3>이번 주의 발견</h3><div class="ins-finds">' + list.map(f => '<button type="button" data-ins-go="' + f.go + '"><img src="./content/ads/chibi-' + f.who + '-v1.webp" alt="" width="64" height="64" loading="lazy"><span><small>' + f.name + '</small><b>' + esc(f.big) + '</b><em>' + esc(f.note) + '</em></span></button>').join('') + '</div>';
+
+  // ---------- 1년 전 오늘: 앞뒤 3일까지 찾고, 없으면 2·3년 전 → 반년 전 → 100일 전 순서로 넘어가요 ----------
+  const yearsAgo = (date, n) => { const y = Number(date.slice(0, 4)) - n, d = y + date.slice(4); return isDay(d) ? d : y + '-02-28'; };
+  function memory({books, movies, trips, places, certificates, diaries, exercise, asOf}) {
+    const rows = [], list = xs => Array.isArray(xs) ? xs.filter(Boolean) : [], star = v => Number(v) > 0 ? '★' + Number(v).toFixed(1) : '';
+    const add = (go, who, date, end, big, note, item, light) => { if (isDay(date) && date < asOf) rows.push({go, who, date, end:isDay(end) && end > date ? end : date, big, note, item, light}); };
+    for (const x of list(trips)) if (x.name || x.destination) add('travel', 'sooyeon', x.startDate, x.endDate, (x.name || x.destination) + ', 여행 중이었어요', x.name && x.destination ? x.destination : '');
+    for (const x of list(certificates)) if (x.status === 'pass' && x.name) add('certificate', 'hina', x.resultDate || x.examDate, '', x.name + ', 합격한 날이에요', '');
+    for (const x of list(books)) if (x.status === 'read' && x.title) add('reading', 'minji', x.completedDate, '', '『' + x.title + '』 다 읽었어요', star(x.rating), x);
+    for (const x of list(movies)) if (x.status === 'watched' && x.title) add('movie', 'haru', x.watchedDate, '', '「' + x.title + '」 봤어요', star(x.rating), x);
+    for (const x of list(places)) if (x.name) add(/맛집|음식|식당|카페/.test(x.type || '') ? 'food' : 'travel', /맛집|음식|식당|카페/.test(x.type || '') ? 'yuna' : 'sooyeon', x.visitDate, '', x.name + ', 다녀왔어요', [x.location, star(x.rating)].filter(Boolean).join(' · '));
+    // 일기는 내용도 제목도 꺼내지 않아요. 걸음과 일기는 다른 기록이 없을 때만 나와요.
+    for (const x of list(diaries)) add('diary', 'hani', x.date, '', '일기를 남긴 날이에요', '눌러서 다시 읽기', null, true);
+    for (const x of daily(exercise, 'steps', asOf)) if (x.value >= 10000) add('exercise', 'naeun', x.date, '', steps(x.value) + '를 걸은 날이에요', '', null, true);
+    for (const [name, day] of [['1년 전', yearsAgo(asOf, 1)], ['2년 전', yearsAgo(asOf, 2)], ['3년 전', yearsAgo(asOf, 3)], ['반년 전', shift(asOf, -182)], ['100일 전', shift(asOf, -100)]]) {
+      const near = rows.filter(x => x.date <= shift(day, 3) && x.end >= shift(day, -3)), exact = near.filter(x => x.date <= day && day <= x.end), pool = [exact.filter(x => !x.light), near.filter(x => !x.light), exact, near].find(xs => xs.length);
+      // 여러 개면 날마다 돌아가며 하나씩 (같은 날에는 그대로)
+      if (pool) { const x = pool[at(asOf) / DAY % pool.length], same = x.date <= day && day <= x.end; return {...x, when:name + (same ? ' 오늘' : ' 이맘때'), day:same ? day : x.date}; }
+    }
+    return null;
+  }
+  const memorySheet = m => '<button type="button" class="ins-memory" data-ins-go="' + m.go + '"><img src="./content/ads/chibi-' + m.who + '-v1.webp" alt="" width="64" height="64"><span><small>' + m.when + ' · ' + m.day.slice(0, 4) + '년 ' + korean(m.day) + '</small><b>' + esc(m.big) + '</b>' + (m.note ? '<em>' + esc(m.note) + '</em>' : '') + '</span></button>';
 
   // ---------- 화면에 붙이기 (자리는 한 번만 만들고 내용만 바꿔요) ----------
   const $ = id => document.getElementById(id);
@@ -450,9 +472,11 @@
     const ledgers = ledgerMonths(), ledger = analyseLedger({months:ledgers, month:asOf.slice(0, 7) > (ledgers.at(-1)?.month || '') ? asOf.slice(0, 7) : ledgers.reduce((a, m) => m.month > a ? m.month : a, ''), asOf}), asset = analyseAsset({months:assetMonths()});
     // 지난 결산·지난 투자 기록은 한 달 반까지만 "요즘 이야기"로 봐요.
     ledger.fresh = !!ledger.count && ledgers.some(m => m.month === ledger.month && m.end >= shift(asOf, -45)); asset.fresh = !!asset.count && monthNo(asOf) - monthNo(asset.last.period) <= 1;
-    const list = findings({walk, ledger, asset, study:studyNow(asOf), reading:readingNow(asOf), asOf}); panel.hidden = !list.length; if (!list.length) return;
+    const list = findings({walk, ledger, asset, study:studyNow(asOf), reading:readingNow(asOf), asOf}), past = memory({books:state.books, movies:state.movies, trips:state.travelTrips, places:state.travelPlaces, certificates:state.certificates, diaries:state.diaries, exercise:state.exercise, asOf}); panel.hidden = !list.length && !past; if (panel.hidden) return;
     panel.onclick = event => { const go = event.target.closest('[data-ins-go]')?.dataset.insGo; if (go) showView(go); };
-    fill(panel, findsSheet(list));
+    fill(panel, findsSheet(list) + (past ? memorySheet(past) : ''));
+    // 책 표지나 포스터가 있으면 치비 대신 그 그림을 보여 줘요.
+    const cover = past?.item && mediaImage(past.item, past.go === 'reading' ? 'cover' : 'poster'), art = panel.querySelector('.ins-memory img'); if (cover && art.getAttribute('src') !== cover) { art.src = cover; art.className = 'is-cover'; }
   }
   function refresh() {
     refreshMoney();
@@ -475,6 +499,6 @@
       line.hidden = !text; fill(line, esc(text));
     }
   }
-  window.HaniInsight = Object.freeze({refresh, refreshMoney, findings, findsSheet, analyseStudy, analyseReading, studySheet, readingSheet, analyseLedger, analyseAsset, ledgerSheet, assetSheet, analyse, walkLine, bodyLine, walkReaction, weighReaction, sheet});
+  window.HaniInsight = Object.freeze({refresh, refreshMoney, memory, memorySheet, findings, findsSheet, analyseStudy, analyseReading, studySheet, readingSheet, analyseLedger, analyseAsset, ledgerSheet, assetSheet, analyse, walkLine, bodyLine, walkReaction, weighReaction, sheet});
   try { refresh(); } catch (error) { console.warn('insight', error); }
 })();
