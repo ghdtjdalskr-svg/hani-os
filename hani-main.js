@@ -4039,6 +4039,7 @@ function renderLedger(){
   document.querySelectorAll("[data-ledger-month-delete]").forEach(b=>b.onclick=async()=>{const r=state.ledgerMonths.find(x=>x.id===b.dataset.ledgerMonthDelete);if(!r)return;if(!await confirmRecordDelete(r,'월간 소비 결산','이 결산의 모든 소비 항목도 삭제됩니다.'))return;state.ledgerMonths=state.ledgerMonths.filter(x=>x.id!==r.id);if(state.ui.ledgerMonth===r.month)state.ui.ledgerMonth=monthKeyNow();commit("월간 소비 결산을 삭제했습니다.")});
   renderSpendReviews();
   setTimeout(drawLedgerTrend,30);
+  try{window.HaniInsight?.refreshMoney?.()}catch(e){console.warn("insight",e)}
 }
 function drawLedgerTrend(){
   const canvas=$("ledgerTrendChart");if(!canvas)return;

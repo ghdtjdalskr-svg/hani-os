@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  // 분석 한 장: 이미 있는 운동·체중 기록을 읽어서 계산만 해요. 저장하지 않아요.
+  // 분석 한 장: 이미 있는 운동·체중·가계부·투자 기록을 읽어서 계산만 해요. 저장하지 않아요.
   // 기록이 모자라면 결론 대신 "얼마나 더 모이면 되는지"를 보여 줘요.
   const DAY = 86400000, WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
@@ -99,6 +99,62 @@
     return {walks:walks.length, weights:weights.length, latest:latestWalk(walks), recent:recentWalk(walks, asOf), week:weekdays(walks, asOf), month:monthEnd(walks, asOf), trend:weightTrend(weights, target, asOf), link:link(walks, weights, asOf), makeup:makeup(body, asOf), lastWeight:weights.at(-1) || null, prevWeight:weights.at(-2) || null};
   }
 
+  // ---------- 가계부: 고른 달을 "평소"(앞선 최대 6개월의 가운데 값)와 견줘요. 큰 지출 한 달이 평소를 부풀리지 않게요 ----------
+  const man = value => { const v = Math.round(Math.abs(value) / 10000); return v >= 10000 ? (v / 10000).toFixed(v % 10000 ? 2 : 0).replace(/0$/, '') + '억원' : v.toLocaleString('ko-KR') + '만원'; };
+  const signedMan = value => Math.round(Math.abs(value) / 10000) === 0 ? '그대로' : signed(value, man);
+  const monthNo = month => Number(month.slice(0, 4)) * 12 + Number(month.slice(5, 7)), monthName = month => Number(month.slice(5, 7)) + '월';
+  const middle = list => { const s = [...list].sort((a, b) => a - b), i = s.length >> 1; return s.length % 2 ? s[i] : (s[i - 1] + s[i]) / 2; };
+  const real = items => items.filter(x => x.category !== 'finance').reduce((sum, x) => sum + x.amount - (x.reimbursement || 0), 0);
+  const subs = items => { const map = new Map(); for (const x of items) if (x.category === 'variable') { const key = x.subcategory || '기타'; map.set(key, (map.get(key) || 0) + x.amount - (x.reimbursement || 0)); } return map; };
+  function analyseLedger({months, month, asOf}) {
+    const rows = (Array.isArray(months) ? months : []).filter(m => m.items.length && m.month <= month).sort((a, b) => a.month.localeCompare(b.month)), now = rows.at(-1);
+    if (!now) return {count:0};
+    // 아직 안 끝난 달이면, 앞선 달도 같은 날짜까지만 잘라서 견줘요.
+    const open = now.end >= asOf, day = open ? (at(asOf) - at(now.start)) / DAY : Infinity;
+    const cut = m => open ? m.items.filter(x => !isDay(x.date) || (at(x.date) - at(m.start)) / DAY <= day) : m.items;
+    const past = rows.filter(m => monthNo(m.month) < monthNo(now.month) && monthNo(m.month) >= monthNo(now.month) - 6), out = {count:rows.length, month:now.month, open, left:open ? (at(now.end) - at(asOf)) / DAY : 0, spent:real(cut(now)), past:past.length};
+    const done = rows.filter(m => m.end < asOf && monthNo(m.month) > monthNo(now.month) - 6);
+    out.goal = {months:done.map(m => ({month:m.month, spent:real(m.items), target:m.target, ok:real(m.items) <= m.target})), need:Math.max(0, 3 - done.length)};
+    out.days = spendDays(rows.filter(m => monthNo(m.month) > monthNo(now.month) - 3), asOf);
+    if (past.length < 3) return {...out, need:3 - past.length};
+    out.usual = middle(past.map(m => real(cut(m)))); out.diff = out.spent - out.usual; out.rate = out.usual > 0 ? out.diff / out.usual * 100 : null;
+    const mine = subs(cut(now)), before = past.map(m => subs(cut(m))), names = new Set([...mine.keys(), ...before.flatMap(m => [...m.keys()])]);
+    const moves = [...names].map(name => { const value = mine.get(name) || 0, usual = middle(before.map(m => m.get(name) || 0)); return {name, value, usual, diff:value - usual}; }).filter(x => Math.abs(x.diff) >= 10000 && Math.abs(x.diff) >= x.usual * .15);
+    out.up = moves.filter(x => x.diff > 0).sort((a, b) => b.diff - a.diff).slice(0, 2); out.down = moves.filter(x => x.diff < 0).sort((a, b) => a.diff - b.diff).slice(0, out.up.length > 1 ? 1 : 2);
+    return out;
+  }
+  // 요일별 유동비: 그 요일 하루 평균. 큰 지출 한 번을 빼도 1등일 때만 습관이라고 말해요.
+  function spendDays(months, asOf) {
+    const items = months.flatMap(m => m.items.filter(x => x.category === 'variable' && isDay(x.date) && x.date <= asOf && x.date >= m.start && x.date <= m.end));
+    if (months.length < 2 || items.length < 40) return {need:Math.max(40 - items.length, 1), have:Math.min(items.length, 39)};
+    const seen = Array(7).fill(0); for (const m of months) for (let d = m.start; d <= m.end && d <= asOf; d = shift(d, 1)) seen[weekday(d)]++;
+    const days = [1, 2, 3, 4, 5, 6, 0].map(day => { const xs = items.filter(x => weekday(x.date) === day).map(x => x.amount - (x.reimbursement || 0)), sum = xs.reduce((a, x) => a + x, 0); return {day, name:WEEKDAYS[day], value:seen[day] ? sum / seen[day] : 0, trimmed:seen[day] ? (sum - Math.max(0, ...xs)) / seen[day] : 0}; });
+    const sorted = [...days].sort((a, b) => b.value - a.value), best = sorted[0], worst = sorted.at(-1), mean = avg(days.map(d => d.value));
+    return {days, best, worst, mean, clear:mean > 0 && best.value >= mean * 1.3 && best.trimmed > sorted[1].trimmed};
+  }
+
+  // ---------- 자산: 늘어난 만큼이 넣은 돈인지 시세인지 ----------
+  function analyseAsset({months}) {
+    const byMonth = new Map(); for (const m of Array.isArray(months) ? months : []) if (Number.isFinite(m.total)) byMonth.set(m.period, m);
+    const rows = [...byMonth.values()].sort((a, b) => a.period.localeCompare(b.period)), last = rows.at(-1), prev = rows.at(-2);
+    if (!last) return {count:0};
+    const out = {count:rows.length, last, prev:prev || null}, held = last.holdings.filter(h => h.evaluation > 0).sort((a, b) => b.evaluation - a.evaluation);
+    const sum = held.reduce((s, h) => s + h.evaluation, 0); if (held.length && sum > 0) out.focus = {name:held[0].name, share:held[0].evaluation / sum * 100, top3:held.slice(0, 3).reduce((s, h) => s + h.evaluation, 0) / sum * 100, count:held.length};
+    if (!prev) return out;
+    const from = rows.find(m => monthNo(m.period) >= monthNo(last.period) - 6), span = rows.filter(m => m.period > from.period), change = last.total - from.total, gap = monthNo(last.period) - monthNo(from.period);
+    out.change = {from:from.period, months:gap, total:change};
+    // 기간의 모든 달에 입출금 기록이 있으면 그걸 쓰고, 없으면 평가손익이 변한 만큼을 시세로 봐요.
+    if (span.length === gap && span.every(m => m.flowKnown)) { const put = span.reduce((s, m) => s + m.flow, 0); Object.assign(out.change, {way:'flow', put, market:change - put}); }
+    else if (Number.isFinite(from.pnl) && Number.isFinite(last.pnl)) { const market = last.pnl - from.pnl; Object.assign(out.change, {way:'pnl', put:change - market, market}); }
+    const old = new Map(prev.holdings.map(h => [h.key, h])), moves = last.holdings.filter(h => Number.isFinite(h.pnl) && old.has(h.key) && Number.isFinite(old.get(h.key).pnl)).map(h => ({name:h.name, diff:h.pnl - old.get(h.key).pnl})).filter(x => Math.abs(x.diff) >= 5000).sort((a, b) => b.diff - a.diff);
+    out.moves = {up:moves.filter(x => x.diff > 0)[0] || null, down:moves.filter(x => x.diff < 0).at(-1) || null, since:prev.period};
+    if (rows.length >= 4 && gap >= 3) {
+      const pace = change / gap, step = last.total < 1e8 ? 1e7 : 5e7, goal = (Math.floor(last.total / step) + 1) * step, wait = Math.ceil((goal - last.total) / pace - 1e-9);
+      out.pace = {month:pace, goal, wait:pace > 0 && wait <= 36 ? wait : null};
+    }
+    return out;
+  }
+
   // ---------- 말로 풀기 ----------
   const flat = week => Math.abs(week) < .1;
   function walkLine(r) {
@@ -171,6 +227,58 @@
     return `<header class="ins-head"><img src="./content/ads/chibi-naeun-v1.webp" alt="" width="76" height="76"><div><small>나은의 분석 한 장</small><h3>${esc(diet ? bodyLine(r) : walkLine(r))}</h3></div></header><div class="ins-cards" style="--ins-n:${cards.length}">${cards.join('')}</div>`;
   }
 
+  // ---------- 돈 카드 ----------
+  const vs = rows => '<div class="ins-vs">' + rows.map(r => '<div><span>' + esc(r.name) + (r.sub ? '<small>' + esc(r.sub) + '</small>' : '') + '</span><b>' + esc(r.text) + '</b></div>').join('') + '</div>';
+  function ledgerLine(r) {
+    if (!r.count) return '가계부 확정본을 넣어 주시면 제가 읽어 드릴게요';
+    if (r.need) return r.need + '달만 더 모이면 평소와 견줘 드릴게요';
+    const head = monthName(r.month) + (r.open ? ' 지금까지는' : '은');
+    return r.rate === null || Math.abs(r.rate) < 5 ? head + ' 평소만큼 쓰셨어요' : head + ' 평소보다 ' + man(r.diff) + (r.diff > 0 ? ' 더' : ' 덜') + ' 쓰셨어요';
+  }
+  function ledgerCards(r) {
+    if (!r.count) return [waiting('평소와 비교', 0, 4, '결산 4달이 모이면 보여요')];
+    const usual = r.need ? waiting('평소와 비교', 4 - r.need, 4, '결산 ' + r.need + '달이 더 모이면 보여요')
+      : card('', '평소와 비교', Math.abs(r.rate ?? 0) < 5 ? '평소만큼' : signedMan(r.diff), pair([{name:monthName(r.month), size:Math.max(0, r.spent), text:man(r.spent), on:true}, {name:'평소', size:r.usual, text:man(r.usual)}]), r.open ? '앞선 ' + r.past + '달도 같은 날짜까지만 · ' + r.left + '일 남음' : '실질 지출 · 앞선 ' + r.past + '달의 가운데 값');
+    const list = r.need ? [] : [...r.up, ...r.down];
+    const moved = r.need ? waiting('평소와 달라진 곳', 4 - r.need, 4, '어디가 늘고 줄었는지 찾아 드릴게요')
+      : !list.length ? card('', '평소와 달라진 곳', '크게 달라진 곳 없음', '', '유동비 소분류마다 평소와 비슷해요')
+      : card('', '평소와 달라진 곳', r.up.length ? esc(r.up[0].name) + ' 쪽이 늘었어요' : esc(r.down[0].name) + ' 쪽이 줄었어요', vs(list.map(x => ({name:x.name, sub:'평소 ' + man(x.usual), text:signedMan(x.diff)}))), '유동비 · 앞선 ' + r.past + '달과 비교');
+    const g = r.goal, ok = g.months.filter(m => m.ok).length;
+    const goal = g.need ? waiting('목표 지킨 달', 3 - g.need, 3, '끝난 달이 ' + g.need + '달 더 모이면 보여요')
+      : card('', '목표 지킨 달', g.months.length + '달 중 ' + ok + '번', '<div class="ins-marks">' + g.months.map(m => '<div class="' + (m.ok ? 'is-ok' : '') + '" title="' + m.month + ' 실질 ' + man(m.spent) + ' / 목표 ' + man(m.target) + '"><i>' + (m.ok ? '○' : '×') + '</i><span>' + monthName(m.month) + '</span></div>').join('') + '</div>', '실질 지출이 목표 안이면 ○');
+    const d = r.days, top = d.need ? 1 : Math.max(...d.days.map(x => x.value), 1);
+    const days = d.need ? waiting('쓰는 요일', d.have, 40, '유동비 기록 40건이 모이면 보여요')
+      : card('', '쓰는 요일', d.clear ? d.best.name + '요일에 가장 많이' : '요일 차이 없음', '<div class="ins-week">' + d.days.map(x => '<div class="' + (d.clear && x === d.best ? 'is-best' : '') + '" title="' + x.name + '요일 하루 평균 ' + man(x.value) + '"><i style="height:' + Math.max(0, x.value / top * 100).toFixed(0) + '%"></i><span>' + x.name + '</span></div>').join('') + '</div>', d.clear ? '하루 ' + man(d.best.value) + ' · 평균은 ' + man(d.mean) : '최근 3달 유동비 하루 평균');
+    return [usual, moved, goal, days];
+  }
+  function assetLine(r) {
+    if (!r.count) return '월간 투자 기록을 남기면 제가 읽어 드릴게요';
+    const c = r.change; if (!c) return '다음 달 기록부터 견줘 드릴게요';
+    const when = c.months + '달 동안 ';
+    if (Math.abs(c.total) < 10000) return when + '자산이 거의 그대로예요';
+    if (c.market === undefined) return when + man(c.total) + (c.total > 0 ? ' 늘었어요' : ' 줄었어요');
+    if (c.total > 0) return when + man(c.total) + ' 늘었어요, ' + (c.market > c.put ? '시세 덕이 더 커요' : '넣은 돈 덕이 더 커요');
+    return when + man(c.total) + ' 줄었어요, ' + (c.market < c.put ? '시세 영향이 더 커요' : '뺀 돈이 더 커요');
+  }
+  function assetCards(r) {
+    const c = r.change, m = r.moves, f = r.focus, p = r.pace;
+    const why = !c ? waiting('늘어난 이유', r.count, 2, '월간 기록이 두 번 모이면 보여요')
+      : c.market === undefined ? card('', '늘어난 이유', signedMan(c.total), '', '평가손익을 적으면 시세 몫을 나눠 드려요')
+      : card('', c.total < 0 ? '줄어든 이유' : '늘어난 이유', signedMan(c.total), pair([{name:c.put < 0 ? '뺀 돈' : '넣은 돈', size:Math.abs(c.put), text:signedMan(c.put)}, {name:'시세', size:Math.abs(c.market), text:signedMan(c.market), on:true}]), c.way === 'flow' ? monthName(c.from) + '부터 · 입출금 기록 기준' : monthName(c.from) + '부터 · 어림 계산, 판 종목 손익은 넣은 돈에 섞여요');
+    const list = m ? [m.up, m.down].filter(Boolean) : [];
+    const moved = !m ? waiting('이번 달 움직인 종목', r.count, 2, '다음 달 기록부터 보여요')
+      : !list.length ? card('', '이번 달 움직인 종목', '크게 움직인 종목 없음', '', monthName(m.since) + ' 기록과 비교')
+      : card('', '이번 달 움직인 종목', m.up && (!m.down || m.up.diff >= -m.down.diff) ? '오른 힘이 더 컸어요' : '내린 힘이 더 컸어요', vs(list.map(x => ({name:x.name, sub:x.diff > 0 ? '가장 많이 벌어 줬어요' : '가장 많이 빠졌어요', text:signedMan(x.diff)}))), monthName(m.since) + ' 기록보다 평가손익이 변한 만큼');
+    const focus = !f ? waiting('얼마나 모여 있나', 0, 1, '종목을 적으면 보여요')
+      : card('', '얼마나 모여 있나', '1등이 ' + f.share.toFixed(0) + '%', '<div class="ins-share" role="img" aria-label="1등 ' + f.share.toFixed(0) + '%, 상위 3개 ' + f.top3.toFixed(0) + '%"><i class="is-on" style="width:' + f.share.toFixed(1) + '%"></i><i style="width:' + Math.max(0, f.top3 - f.share).toFixed(1) + '%"></i></div><p class="ins-name">' + esc(f.name) + '</p>', f.count > 3 ? '상위 3개 합치면 ' + f.top3.toFixed(0) + '% · 모두 ' + f.count + '종목' : '모두 ' + f.count + '종목');
+    const pace = !p ? waiting('다음 고지', Math.min(r.count, 3), 4, '월간 기록이 4번 모이면 보여요')
+      : card('', '다음 고지', man(p.goal), pair([{name:'지금', size:r.last.total, text:man(r.last.total), on:true}, {name:'고지', size:p.goal, text:man(p.goal)}]), p.wait ? '한 달에 ' + man(p.month) + '씩 이어지면 약 ' + p.wait + '달 뒤' : '남은 거리 ' + man(p.goal - r.last.total));
+    return [why, moved, focus, pace];
+  }
+  const moneySheet = (small, line, cards) => '<header class="ins-head"><img src="./content/ads/chibi-jieun-v1.webp" alt="" width="76" height="76"><div><small>' + small + '</small><h3>' + esc(line) + '</h3></div></header><div class="ins-cards" style="--ins-n:' + cards.length + '">' + cards.join('') + '</div>';
+  const ledgerSheet = r => moneySheet('지은의 가계부 분석 한 장', ledgerLine(r), ledgerCards(r));
+  const assetSheet = r => moneySheet('지은의 자산 분석 한 장', assetLine(r), assetCards(r));
+
   // ---------- 화면에 붙이기 (자리는 한 번만 만들고 내용만 바꿔요) ----------
   const $ = id => document.getElementById(id);
   function slot(id, tag, cls, label, place) { let el = $(id); if (!el) { el = document.createElement(tag); el.id = id; el.className = cls; if (label) el.setAttribute('aria-label', label); place(el); } return el; }
@@ -180,7 +288,20 @@
     const now = daily(state.body, 'weight', today()).at(-1)?.value, list = [state.goals?.weight1, state.goals?.weight2].map(Number).filter(v => v > 0);
     return list.find(v => !now || v < now) || list.at(-1) || null;
   }
+  function refreshMoney() {
+    if (typeof state !== 'object' || !state) return;
+    const board = document.querySelector('#ledgerMonthly>.ledger-market-board'), grid = document.querySelector('#assetOverviewPanel>.grid');
+    if (board) {
+      const months = ledgerSorted().map(m => { const p = m.periodStart && m.periodEnd ? m : ledgerSettlementPeriod(m.month); return {month:m.month, start:p.periodStart, end:p.periodEnd, target:ledgerCalc(m).targetT, items:m.items}; });
+      fill(slot('insight-ledger', 'section', 'card full insight-sheet', '분석 한 장', el => board.before(el)), ledgerSheet(analyseLedger({months, month:ledgerCurrentMonthKey(), asOf:today()})));
+    }
+    if (grid) {
+      const flows = state.investmentCashFlows || [], months = officialBrokerSorted().map(s => { const c = brokerCalc(s); return {period:s.period, total:c.total, pnl:c.pnl, flow:c.flow.net, flowKnown:c.flow.net !== 0 || flows.some(x => (x.date || '').startsWith(s.period)), holdings:brokerAggregatedHoldings(s).map(h => ({key:h.key, name:h.name, evaluation:h.evaluation, pnl:h.pnl}))}; });
+      fill(slot('insight-asset', 'section', 'card full insight-sheet', '분석 한 장', el => grid.prepend(el)), assetSheet(analyseAsset({months})));
+    }
+  }
   function refresh() {
+    refreshMoney();
     if (typeof state !== 'object' || !state) return;
     const past = !!globalThis.haniYearPast?.(), asOf = today(), r = past ? null : analyse({exercise:state.exercise, body:state.body, target:target(), asOf});
     for (const [tab, save, react] of [['exercise', 'addExercise', walkReaction], ['diet', 'addBody', weighReaction]]) {
@@ -198,6 +319,6 @@
       line.hidden = !text; fill(line, esc(text));
     }
   }
-  window.HaniInsight = Object.freeze({refresh, analyse, walkLine, bodyLine, walkReaction, weighReaction, sheet});
+  window.HaniInsight = Object.freeze({refresh, refreshMoney, analyseLedger, analyseAsset, ledgerSheet, assetSheet, analyse, walkLine, bodyLine, walkReaction, weighReaction, sheet});
   try { refresh(); } catch (error) { console.warn('insight', error); }
 })();
