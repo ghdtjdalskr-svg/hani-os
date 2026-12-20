@@ -97,3 +97,19 @@ test('app is wired once and every art and font file is present', () => {
   for (const f of ['jua', 'dohyeon']) assert.ok(existsSync(new URL('../assets/fonts/' + f + '-v1.woff2', import.meta.url)), f);
   for (const f of ['skins/screen-day-v1.webp', 'skins/screen-night-v1.webp', 'ads/launch27-v1.webp', 'ads/launch27-teaser-v1.webp']) assert.ok(existsSync(new URL('../content/' + f, import.meta.url)), f);
 });
+
+test('the lineup offers six looks plus automatic day and night, all locked until launch', () => {
+  const locked = boot('2026-12-31T23:59:00+09:00');
+  const open = boot('2027-01-01T00:00:00+09:00');
+  const bases = {stationery: 'porcelain-cream', nightbuilding: 'midnight-black', arcade: 'midnight-black', poster: 'midnight-black', glass: 'porcelain-cream', bignumber: 'pure-white'};
+  for (const [id, base] of Object.entries(bases)) {
+    assert.equal(locked.skins.wear(id), false, id);
+    assert.equal(open.skins.wear(id), true, id);
+    assert.deepEqual([open.dataset.skin, open.dataset.finish], [id, base]);
+    assert.deepEqual(open.writes.at(-1), [KEY, id]);
+    assert.ok(read('hani-skins.css').includes(`:root[data-skin="${id}"][data-skin][data-finish]{`), id);
+  }
+  open.skins.takeOff();
+  assert.deepEqual([open.dataset.skin, open.dataset.finish], [undefined, 'sakura-pink']);
+  for (const id of ['arcade', 'poster', 'glass', 'bignumber']) assert.ok(existsSync(new URL(`../content/skins/screen-${id}-v1.webp`, import.meta.url)), id);
+});
