@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  // 분석 한 장: 이미 있는 운동·체중·가계부·투자 기록을 읽어서 계산만 해요. 저장하지 않아요.
+  // 분석 한 장: 이미 있는 운동·체중·가계부·투자·공부·독서 기록을 읽어서 계산만 해요. 저장하지 않아요.
   // 기록이 모자라면 결론 대신 "얼마나 더 모이면 되는지"를 보여 줘요.
   const DAY = 86400000, WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
@@ -279,6 +279,99 @@
   const ledgerSheet = r => moneySheet('지은의 가계부 분석 한 장', ledgerLine(r), ledgerCards(r));
   const assetSheet = r => moneySheet('지은의 자산 분석 한 장', assetLine(r), assetCards(r));
 
+  // ---------- 공부: 안 한 날은 0분으로 세요 (체크인은 한 날만 남으니까요) ----------
+  const minutes = value => value >= 60 ? Math.floor(value / 60) + '시간' + (Math.round(value % 60) ? ' ' + Math.round(value % 60) + '분' : '') : Math.round(value) + '분';
+  const total = (list, key) => list.reduce((sum, x) => sum + x[key], 0);
+  function analyseStudy({checkins, quizzes = [], asOf}) {
+    const rows = (Array.isArray(checkins) ? checkins : []).filter(x => x && isDay(x.date) && x.date <= asOf && Number(x.minutes) > 0).map(x => ({date:x.date, subject:String(x.subject || '').trim() || '기타 공부', min:Number(x.minutes)})).sort((a, b) => a.date.localeCompare(b.date));
+    const out = {count:rows.length, quiz:quizTrend(quizzes, asOf)}; if (!rows.length) return out;
+    const days = new Set(rows.map(x => x.date)), old = (at(asOf) - at(rows[0].date)) / DAY + 1; out.days = days.size;
+    let d = days.has(asOf) ? asOf : shift(asOf, -1), streak = 0; while (days.has(d)) { streak++; d = shift(d, -1); } out.streak = streak;
+    // 기록을 시작한 지 2주가 지나야 "평소"를 말해요. 평소는 앞선 최대 4주의 한 주 평균이에요.
+    const weeks = Math.min(4, Math.floor((old - 7) / 7));
+    if (weeks < 1) out.recent = {need:14 - old, have:old};
+    else { const now = total(between(rows, shift(asOf, -6), asOf), 'min'), past = total(between(rows, shift(asOf, -6 - weeks * 7), shift(asOf, -7)), 'min') / weeks; out.recent = {now, past, weeks, diff:now - past}; }
+    const span = Math.min(84, Math.floor(old / 7) * 7), used = between(rows, shift(asOf, 1 - span), asOf), used2 = new Set(used.map(x => x.date));
+    if (span < 28 || used2.size < 10) out.week = {need:Math.max(10 - used2.size, 1), have:Math.min(used2.size, 9)};
+    else {
+      const list = [1, 2, 3, 4, 5, 6, 0].map(day => { const xs = used.filter(x => weekday(x.date) === day); return {day, name:WEEKDAYS[day], times:new Set(xs.map(x => x.date)).size, value:total(xs, 'min') / (span / 7)}; }), sorted = [...list].sort((a, b) => b.value - a.value), mean = avg(list.map(x => x.value));
+      out.week = {days:list, best:sorted[0], weeks:span / 7, clear:sorted[0].value >= mean * 1.4 && sorted[0].times >= 3};
+    }
+    const month = between(rows, shift(asOf, -29), asOf), by = new Map(); for (const x of month) by.set(x.subject, (by.get(x.subject) || 0) + x.min);
+    out.subjects = {total:total(month, 'min'), list:[...by].map(([name, min]) => ({name, min})).sort((a, b) => b.min - a.min)};
+    return out;
+  }
+  // 퀴즈: 가장 최근에 푼 과목 안에서만 견줘요 (과목이 다르면 어려운 정도도 달라서요)
+  function quizTrend(quizzes, asOf) {
+    const rows = (Array.isArray(quizzes) ? quizzes : []).filter(q => q && isDay(q.date) && q.date <= asOf && q.total > 0 && q.correct >= 0 && q.correct <= q.total).sort((a, b) => a.date.localeCompare(b.date)), last = rows.at(-1);
+    if (!last) return {need:4, have:0};
+    const same = rows.filter(q => q.subject === last.subject); if (same.length < 4) return {need:4 - same.length, have:same.length, name:last.subject};
+    const half = Math.min(5, Math.floor(same.length / 2)), rate = xs => total(xs, 'correct') / total(xs, 'total') * 100;
+    const now = rate(same.slice(-half)), past = rate(same.slice(-half * 2, -half)); return {name:last.subject, now, past, diff:now - past, half};
+  }
+
+  // ---------- 독서 ----------
+  function analyseReading({books, goal, asOf}) {
+    const all = Array.isArray(books) ? books : [], read = all.filter(b => b && b.status === 'read' && isDay(b.completedDate) && b.completedDate <= asOf).map(b => ({date:b.completedDate, topic:String(b.topic || '').trim() || '기타', rating:Number(b.rating) > 0 ? Number(b.rating) : null})).sort((a, b) => a.date.localeCompare(b.date));
+    const wish = all.filter(b => b && b.status !== 'read'), out = {count:read.length, wish:wish.length}, year = asOf.slice(0, 4), recent = between(read, shift(asOf, -179), asOf);
+    const so = read.filter(b => b.date.startsWith(year)).length, left = (at(year + '-12-31') - at(asOf)) / DAY;
+    if (recent.length < 3) out.pace = {need:3 - recent.length, have:recent.length};
+    else {
+      // 속도는 최근 반년 기준. 기록을 시작한 지 반년이 안 됐으면 시작한 날부터 재요.
+      const days = Math.max(30, Math.min(180, (at(asOf) - at(read[0].date)) / DAY + 1)), perDay = recent.length / days;
+      out.pace = {perDay, every:1 / perDay, soFar:so, end:Math.floor(so + perDay * left + 1e-9), left, goal, recent:recent.length, days:Math.round(days)};
+    }
+    const topics = new Map(); for (const b of read) { const t = topics.get(b.topic) || {name:b.topic, count:0, rated:[]}; t.count++; if (b.rating) t.rated.push(b.rating); topics.set(b.topic, t); }
+    const list = [...topics.values()].map(t => ({name:t.name, count:t.count, rating:t.rated.length >= 2 ? avg(t.rated) : null})).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'ko'));
+    const rated = list.filter(t => t.rating !== null).sort((a, b) => b.rating - a.rating);
+    out.taste = read.length < 5 ? {need:5 - read.length, have:read.length} : {list, kind:rated.length >= 2 && rated[0].rating - rated.at(-1).rating >= .3 ? rated[0] : null};
+    const waiting = wish.map(b => ({title:String(b.title || '').trim(), since:Number.isFinite(Date.parse(b.createdAt)) ? iso(Date.parse(b.createdAt) + 9 * 3600000) : ''})).filter(b => b.title && b.since && b.since <= asOf).sort((a, b) => a.since.localeCompare(b.since))[0];
+    if (waiting) out.oldest = {title:waiting.title, days:(at(asOf) - at(waiting.since)) / DAY};
+    return out;
+  }
+
+  // ---------- 공부·독서 카드 ----------
+  function studyLine(r) {
+    if (!r.count) return '체크인 한 번이면 제가 흐름을 찾아 드릴게요';
+    if (r.streak >= 3) return r.streak + '일째 이어서 공부하고 있어요';
+    const x = r.recent; if (x.need) return '조금만 더 모이면 평소와 견줘 드릴게요';
+    if (!x.now) return '이번 주는 쉬어 가는 중이에요, 10분부터 어때요?';
+    return Math.abs(x.diff) < 10 ? '요즘 일주일, 평소만큼 꾸준해요' : '요즘 일주일, 평소보다 ' + minutes(Math.abs(x.diff)) + (x.diff > 0 ? ' 더 공부하셨어요' : ' 덜 공부하셨어요');
+  }
+  function studyCards(r) {
+    const x = r.recent, w = r.week, s = r.subjects, q = r.quiz;
+    const recent = !x || x.need ? waiting('최근 7일', x ? x.have : 0, 14, '체크인을 시작하고 2주가 지나면 견줘요')
+      : card('', '최근 7일', minutes(x.now), pair([{name:'최근 7일', size:x.now, text:minutes(x.now), on:true}, {name:'평소', size:x.past, text:minutes(x.past)}]), '앞선 ' + x.weeks + '주의 한 주 평균과 비교');
+    const top = w?.days ? Math.max(...w.days.map(d => d.value), 1) : 1;
+    const week = !w || w.need ? waiting('공부가 잘되는 요일', w ? w.have : 0, 10, '4주 동안 10일만 공부하면 보여요')
+      : card('', '공부가 잘되는 요일', w.clear ? w.best.name + '요일에 가장 많이' : '요일 차이 없음', '<div class="ins-week">' + w.days.map(d => '<div class="' + (w.clear && d === w.best ? 'is-best' : '') + '" title="' + d.name + '요일 하루 평균 ' + minutes(d.value) + '"><i style="height:' + (d.value / top * 100).toFixed(0) + '%"></i><span>' + d.name + '</span></div>').join('') + '</div>', '최근 ' + w.weeks + '주 · ' + w.best.name + '요일 평균 ' + minutes(w.best.value));
+    const subject = !s || !s.list.length ? waiting('무엇을 했나', 0, 1, '최근 한 달 체크인이 있으면 보여요')
+      : card('', '무엇을 했나', s.list.length === 1 ? '한 과목에 집중' : '1등이 ' + Math.round(s.list[0].min / s.total * 100) + '%', vs(s.list.slice(0, 3).map(v => ({name:v.name, text:minutes(v.min)}))), '최근 30일 · 모두 ' + minutes(s.total));
+    const quiz = q.need ? waiting('퀴즈 실력', q.have, 4, '같은 과목 퀴즈 ' + q.need + '번만 더 풀면 보여요')
+      : card('', '퀴즈 실력', Math.abs(q.diff) < 3 ? '비슷하게 유지 중' : Math.round(Math.abs(q.diff)) + '점 ' + (q.diff > 0 ? '올랐어요' : '내려갔어요'), pair([{name:'최근 ' + q.half + '번', size:q.now, text:Math.round(q.now) + '점', on:true}, {name:'그 전', size:q.past, text:Math.round(q.past) + '점'}]), esc(q.name) + ' 퀴즈끼리 비교');
+    return [recent, week, subject, quiz];
+  }
+  function readingLine(r, asOf) {
+    const p = r.pace; if (!r.count) return '완독한 책을 남기면 제가 흐름을 찾아 드릴게요';
+    if (p.need) return '최근 반년 완독이 ' + p.need + '권 더 모이면 속도를 알려 드릴게요';
+    if (p.soFar >= p.goal) return '올해 목표 ' + p.goal + '권, 벌써 넘으셨어요';
+    return p.left < 1 ? '올해는 ' + p.soFar + '권으로 마무리예요' : '이 속도면 올해 ' + p.end + '권쯤 읽어요' + (p.end >= p.goal ? ', 목표에 닿아요' : '');
+  }
+  function readingCards(r, asOf) {
+    const p = r.pace, t = r.taste;
+    const year = p.need ? waiting('올해 예상', p.have, 3, '최근 반년 완독이 ' + p.need + '권 더 필요해요')
+      : card('', '올해 예상', '약 ' + p.end + '권', pair([{name:'지금까지', size:p.soFar, text:p.soFar + '권', on:true}, {name:'연말 예상', size:p.end, text:p.end + '권', on:true}, {name:'목표', size:p.goal, text:p.goal + '권'}]), '요즘 약 ' + Math.max(1, Math.round(p.every)) + '일에 한 권 · ' + p.left + '일 남음');
+    const taste = t.need ? waiting('좋아하는 장르', t.have, 5, '완독 ' + t.need + '권만 더 모이면 보여요')
+      : card('', '좋아하는 장르', t.kind ? '별점 1등은 ' + esc(t.kind.name) : '가장 많이 읽은 건 ' + esc(t.list[0].name), vs(t.list.slice(0, 3).map(x => ({name:x.name, sub:x.rating === null ? '' : '평균 ★' + x.rating.toFixed(1), text:x.count + '권'}))), '별점은 두 권 이상 매긴 장르만');
+    const months = p.need || !r.wish ? null : r.wish * p.every / 30.4;
+    const wait = !r.wish ? card('', '기다리는 책', '읽기 목록이 비었어요', '', '읽고 싶은 책을 담아 두면 세어 드려요')
+      : card('', '기다리는 책', r.wish + '권', r.oldest && r.oldest.days >= 14 ? vs([{name:r.oldest.title, sub:'가장 오래 기다렸어요', text:r.oldest.days + '일째'}]) : '', months === null ? '속도가 나오면 몇 달치인지 알려 드려요' : months < 1 ? '지금 속도면 한 달 안에 다 읽어요' : '지금 속도면 약 ' + Math.round(months) + '달치예요');
+    return [year, taste, wait];
+  }
+  const personSheet = (who, small, line, cards) => moneySheet(small, line, cards).replace('chibi-jieun-v1', 'chibi-' + who + '-v1');
+  const studySheet = r => personSheet('yoonseul', '윤슬의 공부 분석 한 장', studyLine(r), studyCards(r));
+  const readingSheet = (r, asOf) => personSheet('minji', '민지의 독서 분석 한 장', readingLine(r, asOf), readingCards(r, asOf));
+
   // ---------- 화면에 붙이기 (자리는 한 번만 만들고 내용만 바꿔요) ----------
   const $ = id => document.getElementById(id);
   function slot(id, tag, cls, label, place) { let el = $(id); if (!el) { el = document.createElement(tag); el.id = id; el.className = cls; if (label) el.setAttribute('aria-label', label); place(el); } return el; }
@@ -300,8 +393,23 @@
       fill(slot('insight-asset', 'section', 'card full insight-sheet', '분석 한 장', el => grid.prepend(el)), assetSheet(analyseAsset({months})));
     }
   }
+  function refreshLearning() {
+    if (typeof state !== 'object' || !state) return;
+    const past = !!globalThis.haniYearPast?.(), asOf = today(), check = $('studyCheckin'), grid = document.querySelector('#reading>.grid');
+    if (check) {
+      const panel = slot('insight-study', 'section', 'card insight-sheet', '분석 한 장', el => check.after(el)); panel.hidden = past;
+      const names = new Map((state.learningProjects || []).map(p => [p.id, p.name])), quizzes = (state.learningQuizzes || []).filter(q => q?.status === 'completed' && Number.isFinite(Date.parse(q.completedAt))).map(q => { const all = Number(q.total) || (q.questions || []).length; return {date:iso(Date.parse(q.completedAt) + 9 * 3600000), subject:names.get(q.projectId) || '퀴즈', total:all, correct:q.correctCount != null ? Number(q.correctCount) : q.score != null ? all * Number(q.score) / 100 : NaN}; });
+      if (!past) fill(panel, studySheet(analyseStudy({checkins:state.studyCheckins, quizzes, asOf})));
+    }
+    if (grid) {
+      const panel = slot('insight-reading', 'section', 'card full insight-sheet', '분석 한 장', el => grid.prepend(el)); panel.hidden = past;
+      const goal = Math.max(1, Math.round(Number(state.goals?.readingAnnual) || Number(state.goals?.reading) || 30));
+      if (!past) fill(panel, readingSheet(analyseReading({books:state.books, goal, asOf}), asOf));
+    }
+  }
   function refresh() {
     refreshMoney();
+    refreshLearning();
     if (typeof state !== 'object' || !state) return;
     const past = !!globalThis.haniYearPast?.(), asOf = today(), r = past ? null : analyse({exercise:state.exercise, body:state.body, target:target(), asOf});
     for (const [tab, save, react] of [['exercise', 'addExercise', walkReaction], ['diet', 'addBody', weighReaction]]) {
@@ -319,6 +427,6 @@
       line.hidden = !text; fill(line, esc(text));
     }
   }
-  window.HaniInsight = Object.freeze({refresh, refreshMoney, analyseLedger, analyseAsset, ledgerSheet, assetSheet, analyse, walkLine, bodyLine, walkReaction, weighReaction, sheet});
+  window.HaniInsight = Object.freeze({refresh, refreshMoney, analyseStudy, analyseReading, studySheet, readingSheet, analyseLedger, analyseAsset, ledgerSheet, assetSheet, analyse, walkLine, bodyLine, walkReaction, weighReaction, sheet});
   try { refresh(); } catch (error) { console.warn('insight', error); }
 })();
