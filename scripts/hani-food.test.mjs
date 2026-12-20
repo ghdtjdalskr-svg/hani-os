@@ -1,3 +1,4 @@
+import {readFileSync, existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
@@ -73,4 +74,12 @@ test('the desk keeps its preview and shared save path for food visits', () => {
   assert.match(desk, /foodVisit\(model\.draft\)\?\{target:"travelPlace"[\s\S]*intakeDuplicateInfo[\s\S]*intakeApplyRow\(row\)/);
   assert.match(main, /r\.target==="travelPlace"\)state\.travelPlaces\.push\(normalizeTravelPlace/);
   assert.match(main, /if\(target==="travelPlace"\)\{const hit=\(state\.travelPlaces/, 'the same visit is not saved twice');
+});
+
+test('art sheet: cell order matches KINDS, emoji stays as fallback, yuna pose files exist on main', () => {
+  const code = readFileSync(new URL('../hani-food.js', import.meta.url), 'utf8');
+  const ids = [...code.matchAll(/\{id:'(\w+)', label:/g)].map(m => m[1]);
+  assert.deepEqual(ids, ['soup', 'meat', 'japan', 'china', 'west', 'snack', 'noodle', 'cake', 'cafe', 'bar', 'korean', 'etc']);
+  assert.match(code, /class="food-ico"[^\n]*k\.emoji/);
+  for (const f of ['foods', 'yuna-bite', 'yuna-empty', 'yuna-explore', 'yuna-photo']) assert.ok(existsSync(new URL('../content/worlds/food/' + f + '-v1.webp', import.meta.url)), f);
 });
