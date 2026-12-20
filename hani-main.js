@@ -2581,13 +2581,13 @@ function updateFinishScope(){
 }
 function applySignatureFinish(value,saveChoice=false){
   const names={"porcelain-cream":"Porcelain Cream","pure-white":"Pure White","titanium-graphite":"Titanium Graphite","midnight-black":"Midnight Black","sakura-pink":"Sakura Pink","alpine-blue":"Alpine Blue"};
-  const finish=Object.prototype.hasOwnProperty.call(names,value)?value:"porcelain-cream";
-  document.documentElement.dataset.finish=finish;
+  const finish=Object.prototype.hasOwnProperty.call(names,value)||globalThis.HaniSkins?.isChoice(value)?value:"porcelain-cream";
+  document.documentElement.dataset.finish=globalThis.HaniSkins?.dress(finish)||finish;
   updateFinishScope();
   syncSeasonCollection();
   document.querySelectorAll('input[name="signatureFinish"]').forEach(input=>{input.checked=input.value===finish});
   const status=$("signatureFinishStatus");
-  if(status)status.textContent=`${names[finish]} · 전체 공통 화면 적용`;
+  if(status)status.textContent=`${names[finish]||"2027 신제품"} · 전체 공통 화면 적용`;
   if(saveChoice){
     try{localStorage.setItem("hani_os_signature_finish_v1",finish)}
     catch(e){if(status)status.textContent="현재 화면에만 적용됐습니다. 이 브라우저에서는 설정 저장이 제한됩니다."}
@@ -2597,7 +2597,7 @@ let initialFinish="porcelain-cream";
 try{initialFinish=localStorage.getItem("hani_os_signature_finish_v1")||initialFinish}catch(e){}
 applySignatureFinish(initialFinish);
 $("signatureFinishChoices")?.addEventListener("change",event=>{
-  if(event.target.matches('input[name="signatureFinish"]')){globalThis.HaniSkins?.release();applySignatureFinish(event.target.value,true)}
+  if(event.target.matches('input[name="signatureFinish"]'))applySignatureFinish(event.target.value,true);
 });
 applySeasonTheme(initialSeason,false);
 $("seasonCollectionChoices")?.addEventListener("change",event=>{
@@ -2992,7 +2992,7 @@ function initLoginGate(){
     applySeasonTheme(btn.dataset.loginTheme,true);
     syncLoginThemeButtons();
   });
-  if($("loginGateFinish"))$("loginGateFinish").onchange=e=>{globalThis.HaniSkins?.release();applySignatureFinish(e.target.value,true);syncLoginThemeButtons()};
+  if($("loginGateFinish"))$("loginGateFinish").onchange=e=>{applySignatureFinish(e.target.value,true);syncLoginThemeButtons()};
   if($("loginGateOffline"))$("loginGateOffline").onclick=()=>loginGateEnterApp("offline-local");
   if($("offlineEntryLogin"))$("offlineEntryLogin").onclick=offlineEntryLogin;
   if($("loginGateSubmit"))$("loginGateSubmit").onclick=loginGateSubmit;

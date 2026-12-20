@@ -1,8 +1,7 @@
 (() => {
   'use strict';
   // 2027 신제품 테마 「낮과 밤」 · 생활 기록은 읽지도 쓰지도 않아요.
-  // 저장은 고른 테마 이름 한 칸(hani_os_skin_v1)뿐이고, 회장님이 버튼을 눌렀을 때만 씁니다.
-  const KEY = 'hani_os_skin_v1';
+  // 새 저장 칸도 없어요. 기본 디자인 6종과 똑같이 applySignatureFinish 한 길로만 고르고 기억합니다.
   const LAUNCH = Date.parse('2027-01-01T00:00+09:00'), PROMO_END = Date.parse('2027-01-16T00:00+09:00');
   const ART = './' + 'content/skins/', ADS = './' + 'content/ads/';
   const SKINS = Object.freeze({
@@ -11,7 +10,7 @@
   });
   const CHOICES = Object.freeze([['daynight', '낮밤 자동', '아침 7시 문방구, 저녁 6시 빌딩의 밤'], ['stationery', SKINS.stationery.name, SKINS.stationery.line], ['nightbuilding', SKINS.nightbuilding.name, SKINS.nightbuilding.line]]);
   const root = document.documentElement, $ = id => document.getElementById(id), fonts = new Set();
-  let chosen = '', dismissed = false, adClosed = false, scene = 0;
+  let chosen = '', before = '', dismissed = false, scene = 0;
 
   const known = id => Object.prototype.hasOwnProperty.call(SKINS, id);
   const phase = (now = Date.now()) => now < LAUNCH ? 'teaser' : now < PROMO_END ? 'launch' : 'after';
@@ -24,40 +23,38 @@
     fonts.add(name);
     new FontFace(name, `url(${ART}${file})`, {display: 'swap'}).load().then(face => document.fonts.add(face), () => fonts.delete(name));
   }
-  function paint() {
-    const id = resolve(chosen), skin = SKINS[id];
-    if (!skin) return;
-    if (root.dataset.skin !== id) {
-      root.dataset.skin = id;
-      applySignatureFinish(skin.base);
-      loadFont(skin.font);
+  // applySignatureFinish 가 부릅니다. 새 테마면 겉옷을 입히고 바탕이 될 디자인을, 아니면 겉옷을 벗기고 '' 를 돌려줘요.
+  function dress(value) {
+    const id = isChoice(value) && phase() !== 'teaser' ? resolve(value) : '';
+    const undressed = chosen && !id;
+    chosen = id ? value : '';
+    if (!id) {
+      delete root.dataset.skin;
+      if (undressed) renderShelf();
+      if (isChoice(value)) return 'porcelain-cream';
+      before = value;
+      return '';
     }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', skin.bar);
+    root.dataset.skin = id;
+    loadFont(SKINS[id].font);
+    return SKINS[id].base;
   }
-  // 기본 디자인 6종 중 하나를 직접 고르면 신제품 테마는 벗어요.
-  function release() {
+  // 「낮밤 자동」은 화면을 옮길 때 시간을 보고 갈아입어요. 저장은 하지 않아요.
+  function paint() {
     if (!chosen) return;
-    chosen = '';
-    delete root.dataset.skin;
-    store();
-    renderShelf();
-  }
-  function store() {
-    try { localStorage.setItem(KEY, chosen); } catch (e) { console.warn('skin', e); }
+    if (root.dataset.skin !== resolve(chosen)) applySignatureFinish(chosen);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', SKINS[resolve(chosen)].bar);
   }
   function wear(id) {
     if (!isChoice(id) || phase() === 'teaser') return false;
-    chosen = id;
+    applySignatureFinish(id, true);
     paint();
-    store();
     renderShelf();
     return true;
   }
   function takeOff() {
-    release();
-    let finish = 'porcelain-cream';
-    try { finish = localStorage.getItem('hani_os_signature_finish_v1') || finish; } catch (e) { /* 기본값 사용 */ }
-    applySignatureFinish(finish);
+    applySignatureFinish(before || 'porcelain-cream', true);
+    renderShelf();
   }
 
   // ---- 제품 사진 (실제 화면을 찍은 것) ----
@@ -136,7 +133,7 @@
     const locked = phase() === 'teaser', key = [locked, dday(), chosen].join();
     if (shelf.dataset.key === key) return;
     shelf.dataset.key = key;
-    shelf.innerHTML = `<header><h3>2027 신제품</h3><button type="button" data-show>${locked ? '티저 보기' : '발표회 보기'}</button></header><div class="sk-row">${CHOICES.map(([id, name, line]) => `<button type="button" class="sk-item" data-wear="${id}" aria-pressed="${chosen === id}"${locked ? ' disabled' : ''}><span class="sk-pic">${id !== 'nightbuilding' ? shot('day', locked) : ''}${id !== 'stationery' ? shot('night', locked) : ''}</span><b>${name}</b><small>${locked ? '1월 1일 출시' : chosen === id ? '지금 쓰는 중' : line}</small></button>`).join('')}</div>${chosen ? '<button type="button" class="sk-off" data-off>원래 디자인으로 돌아가기</button>' : ''}`;
+    shelf.innerHTML = `<header><h3>2027 신제품</h3><button type="button" data-show>${locked ? '티저 보기' : '발표회 보기'}</button></header><div class="sk-row">${CHOICES.map(([id, name, line]) => `<button type="button" class="sk-item" data-wear="${id}" aria-pressed="${chosen === id}"${locked ? ' disabled' : ''}><span class="sk-pic">${id !== 'nightbuilding' ? shot('day', locked) : ''}${id !== 'stationery' ? shot('night', locked) : ''}</span><b>${name}</b><small>${locked ? '1월 1일 출시' : chosen === id ? '지금 쓰는 중' : line}</small></button>`).join('')}</div>${chosen ? '<button type="button" class="sk-off" data-off>기본 디자인으로 돌아가기</button>' : ''}`;
     shelf.querySelector('[data-show]').onclick = openKeynote;
     bindWear(shelf);
     const off = shelf.querySelector('[data-off]');
@@ -156,10 +153,5 @@
   function refresh() {
     try { paint(); renderHero(); renderShelf(); } catch (e) { console.warn('skins', e); }
   }
-  try {
-    const saved = localStorage.getItem(KEY) || '';
-    if (isChoice(saved) && phase() !== 'teaser') chosen = saved;
-  } catch (e) { /* 저장을 못 읽으면 원래 디자인 */ }
-  globalThis.HaniSkins = Object.freeze({phase, dday, resolve, wear, takeOff, release, refresh, ad, openKeynote, current: () => chosen});
-  refresh();
+  globalThis.HaniSkins = Object.freeze({phase, dday, resolve, isChoice, dress, wear, takeOff, refresh, ad, openKeynote, current: () => chosen});
 })();
