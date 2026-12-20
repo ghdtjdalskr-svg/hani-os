@@ -97,21 +97,25 @@
   const kst = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
   const mapUrl = x => 'https://map.naver.com/p/search/' + encodeURIComponent([x.area, x.name].filter(Boolean).join(' '));
   const rate = value => value ? '<span class="food-stars" role="img" aria-label="별점 ' + value + '점">' + [1, 2, 3, 4, 5].map(n => '<i class="' + (n <= Math.round(value) ? 'on' : '') + '">★</i>').join('') + '</span>' : '';
+  const ART = './' + 'content/' + 'worlds/food/';
+  const cell = k => { const i = KINDS.indexOf(k); return '--x:' + i % 4 * 100 / 3 + '%;--y:' + Math.floor(i / 4) * 50 + '%'; };
+  const pic = k => '<span class="food-ico" aria-hidden="true" style="' + cell(k) + '">' + k.emoji + '</span>';
+  const pose = list => ui.rolling || ui.pick ? 'explore' : !list.length ? 'empty' : ui.fresh ? 'photo' : 'bite';
   function card(x) {
     const k = kindById(x.kind), best = isBest(x);
     const trip = x.trip ? '<button type="button" class="food-trip" data-food-trip="' + esc(x.trip.id) + '" aria-label="' + esc(x.trip.name) + ' 여행 기록 보기">✈️ ' + esc(x.trip.name) + '</button>' : '';
     const log = '<details class="food-log"><summary>고치기' + (x.visits > 1 ? ' · 기록 ' + x.visits : '') + '</summary>' + x.log.map(v => '<div><span>' + esc(v.date ? v.date.replaceAll('-', '.') : '날짜 없음') + (v.rating ? ' ★' + v.rating : '') + '</span>' + (v.legacy ? '<button type="button" data-food-trip="' + esc(v.trip?.id) + '">여행에서 고치기</button>' : '<button type="button" data-food-edit="' + esc(v.id) + '">고치기</button><button type="button" data-food-del="' + esc(v.id) + '">지우기</button>') + '</div>').join('') + '</details>';
-    return '<li class="food-card' + (best ? ' is-best' : '') + '" style="--tone:' + k.tone + '"><div class="food-art" aria-hidden="true"><span>' + k.emoji + '</span></div>' + (best ? '<b class="food-best">또 갈 집</b>' : '') + (x.visits > 1 ? '<b class="food-visits">' + x.visits + '번 방문</b>' : '') +
+    return '<li class="food-card' + (best ? ' is-best' : '') + '" style="--tone:' + k.tone + '"><div class="food-art" aria-hidden="true">' + pic(k) + '</div>' + (best ? '<b class="food-best">또 갈 집</b>' : '') + (x.visits > 1 ? '<b class="food-visits">' + x.visits + '번 방문</b>' : '') +
       '<div class="food-body"><small>' + esc([x.area, k.label].filter(Boolean).join(' · ')) + '</small><h4>' + esc(x.name) + '</h4>' + (x.note ? '<p>' + esc(x.note) + '</p>' : '') + rate(x.rating) + trip +
       '<div class="food-foot"><time>' + esc(x.date ? x.date.replaceAll('-', '.') : '') + '</time><a href="' + esc(mapUrl(x)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(x.name) + ' 네이버 지도에서 찾기">지도</a></div>' + log + '</div></li>';
   }
   function hero(list) {
-    const s = summary(list), best = order(list, 'star').find(isBest), x = ui.pick ? list.find(y => keyOf(y) === ui.pick) : best, k = x && kindById(x.kind), can = list.filter(isBest).length > 1;
+    const s = summary(list), best = order(list, 'star').find(isBest), x = ui.pick ? list.find(y => keyOf(y) === ui.pick) : list.find(y => keyOf(y) === ui.fresh) || best, k = x && kindById(x.kind), can = list.filter(isBest).length > 1;
     const top = order(list, 'star').filter(y => y.rating > 0).slice(0, 3);
-    return '<section class="food-pick" aria-label="맛집 기록 요약"><div class="food-pick-copy"><h3>' + (s.count ? '맛집 ' + s.count + '곳 정복' : '첫 맛집을 남겨요') + '</h3><div class="food-sum">' + (s.best ? '<span>⭐ 또 갈 집 ' + s.best + '</span>' : '') + (s.area ? '<span>📍 ' + esc(s.area) + ' 단골</span>' : '') + '</div>' + (top.length > 1 ? '<ol class="food-rank">' + top.map((y, i) => '<li><b>' + (i + 1) + '</b>' + kindById(y.kind).emoji + ' ' + esc(y.name) + '</li>').join('') + '</ol>' : '') +
+    return '<section class="food-pick" aria-label="맛집 기록 요약"><div class="food-pick-copy"><h3>' + (s.count ? '맛집 ' + s.count + '곳 정복' : '첫 맛집을 남겨요') + '</h3><div class="food-sum">' + (s.best ? '<span>⭐ 또 갈 집 ' + s.best + '</span>' : '') + (s.area ? '<span>📍 ' + esc(s.area) + ' 단골</span>' : '') + '</div>' + (top.length > 1 ? '<ol class="food-rank">' + top.map((y, i) => '<li><b>' + (i + 1) + '</b>' + pic(kindById(y.kind)) + ' ' + esc(y.name) + '</li>').join('') + '</ol>' : '') +
       (can ? '<button type="button" class="food-roll" data-food-roll' + (ui.rolling ? ' disabled' : '') + '>' + (ui.rolling ? '고르는 중…' : '또 갈 집 뽑기') + '</button>' : '') + '</div>' +
-      '<div class="food-plate' + (ui.rolling ? ' is-rolling' : '') + '" aria-live="polite"><span class="food-dish" data-food-dish aria-hidden="true">' + (k ? k.emoji : '🍽️') + '</span><div class="food-say"><b>' + esc(ui.rolling ? '두구두구…' : x ? x.name : '유나가 기다려요') + '</b><span>' + esc(ui.rolling || !x ? '' : ui.pick ? '오늘은 여기 어때요?' : '지금까지 최고의 집') + '</span></div>' +
-      '<img src="./' + 'content/' + 'ads/chibi-yuna-v1.webp" alt="" decoding="async"></div></section>';
+      '<div class="food-plate' + (ui.rolling ? ' is-rolling' : '') + '" aria-live="polite"><span class="food-dish" data-food-dish>' + pic(k || kindById('etc')) + '</span><div class="food-say"><b>' + esc(ui.rolling ? '두구두구…' : x ? x.name : '유나가 기다려요') + '</b><span>' + esc(ui.rolling || !x ? '' : ui.pick ? '오늘은 여기 어때요?' : ui.fresh ? '방금 남긴 집' : '지금까지 최고의 집') + '</span></div>' +
+      '<img src="' + ART + 'yuna-' + pose(list) + '-v1.webp" alt="" decoding="async"></div></section>';
   }
   const linkChip = date => { const t = tripOn(trips(), date); return t ? '<button type="button" data-food-link aria-pressed="' + ui.link + '">✈️ ' + esc(tripName(t)) + (ui.link ? '에 함께 남기기' : '과 잇지 않기') + '</button>' : ''; };
   function markup() {
@@ -136,7 +140,7 @@
   async function remove(id) {
     const p = places().find(x => x.id === id); if (!p || !await confirmRecordDelete(p, '맛집 기록', '삭제 전 전체 백업을 생성합니다.')) return;
     const backup = exportData({suffix:'before_delete_travel_place', silent:true}); if (backup !== true && !await backup) return;
-    if (write(places().filter(x => x.id !== id), '맛집 기록을 삭제했습니다.')) { ui.pick = null; ui.note = '「' + p.name + '」 기록을 지웠어요'; draw(); }
+    if (write(places().filter(x => x.id !== id), '맛집 기록을 삭제했습니다.')) { ui.pick = null; ui.fresh = null; ui.note = '「' + p.name + '」 기록을 지웠어요'; draw(); }
   }
   function roll() {
     const list = all().filter(isBest); if (list.length < 2 || ui.rolling) return;
@@ -144,7 +148,7 @@
     const end = () => { timer = null; ui.rolling = false; ui.pick = keyOf(hit); draw(); host()?.querySelector('[data-food-roll]')?.focus({preventScroll:true}); };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return end();
     ui.rolling = true; draw(); let i = 0;
-    const step = () => { const dish = host()?.querySelector('[data-food-dish]'); if (dish) dish.textContent = KINDS[i % (KINDS.length - 1)].emoji; timer = ++i < 14 ? setTimeout(step, 60 + i * 9) : setTimeout(end, 160); };
+    const step = () => { const dish = host()?.querySelector('[data-food-dish]'); if (dish) dish.innerHTML = pic(KINDS[i % (KINDS.length - 1)]); timer = ++i < 14 ? setTimeout(step, 60 + i * 9) : setTimeout(end, 160); };
     step();
   }
   function click(event) {
@@ -168,10 +172,11 @@
     const day = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : '', t = ui.link ? tripOn(trips(), day) : null;
     if (!write([...places(), normalizeTravelPlace(toPlace(x, day, ui.star, t))], '맛집을 남겼습니다.')) return;
     const again = all().find(y => keyOf(y) === keyOf(x))?.visits || 1;
-    ui.area = ''; ui.onlyTrip = false; ui.link = true; ui.star = 0; ui.pick = null; ui.note = kindById(x.kind).emoji + ' ' + x.name + (again > 1 ? ' ' + again + '번째 방문이에요!' : ' 남겼어요') + (t ? ' · ✈️ ' + tripName(t) : ''); draw(); host()?.querySelector('[name=line]')?.focus({preventScroll:true});
+    ui.area = ''; ui.onlyTrip = false; ui.link = true; ui.star = 0; ui.pick = null; ui.fresh = keyOf(x); ui.note = kindById(x.kind).emoji + ' ' + x.name + (again > 1 ? ' ' + again + '번째 방문이에요!' : ' 남겼어요') + (t ? ' · ✈️ ' + tripName(t) : ''); draw(); host()?.querySelector('[name=line]')?.focus({preventScroll:true});
   }
   function enter() {
     const h = host(); if (!h) return;
+    if (!h.dataset.art) { h.dataset.art = '1'; const sheet = new Image(); sheet.onload = () => { h.style.setProperty('--food-sheet', 'url("' + sheet.src + '")'); h.classList.add('has-art'); }; sheet.src = ART + 'foods-v1.webp'; }
     if (!h.dataset.bound) { h.dataset.bound = '1'; h.addEventListener('click', click); h.addEventListener('submit', event => { event.preventDefault(); if (!ui.rolling) add(event.target.line.value, event.target.date.value); }); }
     if (!h.dataset.dated) { h.dataset.dated = '1'; h.addEventListener('change', event => { if (event.target.name !== 'date') return; ui.link = true; h.querySelector('[data-food-linkslot]').innerHTML = linkChip(event.target.value); }); }
     if (!timer) { ui.rolling = false; draw(); }
