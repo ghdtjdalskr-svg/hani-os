@@ -379,3 +379,4 @@
 :root:is([data-skin="glass"],[data-skin="bignumber"]) body #app#app :is(.life-card-market.flat,.ms-home-card :is(.ms-eyebrow,time,.ms-quote),.sports-legacy-note :is(small,label),.ca-person-label b,.deploy-kicker){color:var(--text-secondary)!important}
 :root[data-skin="poster"] body #app#app#app :is(div.monthly-report-shell > div.monthly-report-tabs > button.monthly-report-tab > small,#monthlyReportMonthlyPanel > div.monthly-report-controls > label.monthly-report-period,#monthlyReportQuarterlyPanel > div > div.monthly-report-future-head > span,#monthlyReportAnnualPanel > div.monthly-report-future-head > span,#game > p.sports-source-note){color:var(--text-secondary)!important}
 :root[data-skin="bignumber"] body #app#app#app :is(section.ca-visual-story > div.ca-orbit > div.ca-orbit-center > b){color:var(--text-secondary)!important}
+@media (max-width:700px){.sk-keynote[data-scene=price] .sk-say{height:316px}.sk-keynote[data-scene=price] .sk-stage{bottom:356px}}
