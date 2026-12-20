@@ -24,11 +24,11 @@ function boot(now, finish = 'sakura-pink') {
   return {skins: ctx.HaniSkins, apply: ctx.applySignatureFinish, dataset, store, writes};
 }
 test('before launch: countdown in Korean days, locked, nothing written', () => {
-  const h = boot('2026-12-20T23:59:00+09:00', 'stationery');
+  const h = boot('2026-12-19T23:59:00+09:00', 'stationery');
   assert.equal(h.skins.phase(), 'teaser');
-  assert.equal(h.skins.dday(), 12);
-  assert.equal(h.skins.dday(Date.parse('2026-12-21T00:00:00+09:00')), 11);
-  assert.equal(h.skins.dday(Date.parse('2026-12-31T23:59:59+09:00')), 1);
+  assert.equal(h.skins.dday(), 1);
+  assert.equal(h.skins.dday(Date.parse('2026-12-18T00:00:00+09:00')), 2);
+  assert.equal(h.skins.dday(Date.parse('2026-12-19T23:59:59+09:00')), 1);
   assert.equal(h.skins.wear('stationery'), false);
   assert.equal(h.dataset.skin, undefined);
   assert.equal(h.dataset.finish, 'porcelain-cream');
@@ -36,11 +36,11 @@ test('before launch: countdown in Korean days, locked, nothing written', () => {
 });
 
 test('launch opens at midnight KST and the campaign ends after two weeks', () => {
-  const {skins} = boot('2027-01-01T00:00:00+09:00');
+  const {skins} = boot('2026-12-20T00:00:00+09:00');
   assert.equal(skins.phase(), 'launch');
-  assert.equal(skins.phase(Date.parse('2026-12-31T23:59:59+09:00')), 'teaser');
-  assert.equal(skins.phase(Date.parse('2027-01-15T23:59:59+09:00')), 'launch');
-  assert.equal(skins.phase(Date.parse('2027-01-16T00:00:00+09:00')), 'after');
+  assert.equal(skins.phase(Date.parse('2026-12-19T23:59:59+09:00')), 'teaser');
+  assert.equal(skins.phase(Date.parse('2027-01-03T23:59:59+09:00')), 'launch');
+  assert.equal(skins.phase(Date.parse('2027-01-04T00:00:00+09:00')), 'after');
   assert.equal(skins.ad('travel', Date.parse('2027-02-01T00:00:00+09:00')), null);
 });
 
@@ -75,13 +75,13 @@ test('the six existing designs behave exactly as before, and unknown values stil
   assert.equal(h.dataset.finish, 'porcelain-cream');
   assert.deepEqual(h.writes, []);
 });
-test('launch ad rotates through tabs and hides the product until launch', () => {
+test('launch ad rotates through tabs while the themes are on sale', () => {
   const {skins} = boot('2026-12-22T10:00:00+09:00');
   const tabs = ['investment', 'asset', 'ledger', 'diet', 'exercise', 'reading', 'study', 'travel', 'movie', 'diary'];
   for (const day of ['2026-12-21', '2026-12-22', '2026-12-23']) {
     const shown = tabs.map(t => skins.ad(t, Date.parse(day + 'T12:00:00+09:00'))).filter(Boolean);
     assert.ok(shown.length > 0 && shown.length < tabs.length, day);
-    for (const ad of shown) { assert.equal(ad.id, 'launch27-teaser'); assert.equal(ad.go, 'aura'); }
+    for (const ad of shown) { assert.equal(ad.id, 'launch27'); assert.equal(ad.go, 'aura'); }
   }
 });
 
@@ -98,9 +98,9 @@ test('app is wired once and every art and font file is present', () => {
   for (const f of ['skins/screen-day-v1.webp', 'skins/screen-night-v1.webp', 'ads/launch27-v1.webp', 'ads/launch27-teaser-v1.webp']) assert.ok(existsSync(new URL('../content/' + f, import.meta.url)), f);
 });
 
-test('the lineup offers six looks plus automatic day and night, all locked until launch', () => {
-  const locked = boot('2026-12-31T23:59:00+09:00');
-  const open = boot('2027-01-01T00:00:00+09:00');
+test('the lineup offers six looks plus automatic day and night, open right away on 20 December', () => {
+  const locked = boot('2026-12-19T23:59:00+09:00');
+  const open = boot('2026-12-20T00:00:00+09:00');
   const bases = {stationery: 'porcelain-cream', nightbuilding: 'midnight-black', arcade: 'midnight-black', poster: 'midnight-black', glass: 'porcelain-cream', bignumber: 'pure-white'};
   for (const [id, base] of Object.entries(bases)) {
     assert.equal(locked.skins.wear(id), false, id);

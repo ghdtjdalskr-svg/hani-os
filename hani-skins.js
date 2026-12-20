@@ -2,7 +2,7 @@
   'use strict';
   // 2027 신제품 테마 6종 · 생활 기록은 읽지도 쓰지도 않아요.
   // 새 저장 칸도 없어요. 기본 디자인 6종과 똑같이 applySignatureFinish 한 길로만 고르고 기억합니다.
-  const LAUNCH = Date.parse('2027-01-01T00:00+09:00'), PROMO_END = Date.parse('2027-01-16T00:00+09:00');
+  const LAUNCH = Date.parse('2026-12-20T00:00+09:00'), PROMO_END = Date.parse('2027-01-04T00:00+09:00');
   const ART = './' + 'content/skins/', ADS = './' + 'content/ads/';
   const SKINS = Object.freeze({
     stationery: {name: '하니 문방구', base: 'porcelain-cream', font: ['Jua', './assets/fonts/jua-v1.woff2'], bar: '#e0261a', line: '세상에서 제일 얇은 공책'},
@@ -112,18 +112,18 @@
     if (hero.dataset.key === key) return;
     hero.dataset.key = key;
     const locked = now === 'teaser';
-    hero.innerHTML = `<div class="sk-copy"><small>HANI OS 2027 신제품</small><h3><span>낮에는 문방구.</span><span>밤에는 빌딩.</span></h3><p>${locked ? '새 테마 여섯 벌. 1월 1일 0시, 전 세계 한 명에게 동시 출시' : '새 테마 여섯 벌, 오늘 출시. 대기 줄은 없습니다'}</p><div class="sk-go"><button type="button" data-show>${locked ? '티저 보기' : '발표회 보기'}</button>${locked ? `<b>${dday() ? 'D-' + dday() : '오늘 밤'}</b>` : '<b>0원</b>'}</div></div>${shot('stationery', locked)}${shot('nightbuilding', locked)}<img class="sk-chibi" src="${ADS}chibi-hani-v1.webp" alt="" loading="lazy"><button type="button" class="sk-x" data-close aria-label="신제품 광고 닫기">×</button>`;
+    hero.innerHTML = `<div class="sk-copy"><small>HANI OS 2027 신제품</small><h3><span>낮에는 문방구.</span><span>밤에는 빌딩.</span></h3><p>${locked ? '새 테마 여섯 벌. 곧 전 세계 한 명에게 동시 출시' : '새 테마 여섯 벌, 지금 판매 중. 대기 줄은 없습니다'}</p><div class="sk-go"><button type="button" data-show>${locked ? '티저 보기' : '발표회 보기'}</button>${locked ? `<b>${dday() ? 'D-' + dday() : '오늘 밤'}</b>` : '<b>0원</b>'}</div></div>${shot('stationery', locked)}${shot('nightbuilding', locked)}<img class="sk-chibi" src="${ADS}chibi-hani-v1.webp" alt="" loading="lazy"><button type="button" class="sk-x" data-close aria-label="신제품 광고 닫기">×</button>`;
     hero.querySelector('[data-show]').onclick = openKeynote;
     hero.querySelector('[data-close]').onclick = () => { dismissed = true; hero.hidden = true; };
   }
 
   // ---- 신제품 발표회 ----
   const SCENES = locked => locked ? [
-    ['open', 'hani', '회장님, 올해 신제품은<br>한 개가 아닙니다.', '하니 전무 · 무대에서 조금 떨리는 중'],
-    ['both', '', '여섯 벌입니다.', '자세한 건 1월 1일에 공개합니다. 유나가 이미 다 말했지만요'],
+    ['open', 'hani', '회장님, 2027 신제품은<br>한 개가 아닙니다.', '하니 전무 · 무대에서 조금 떨리는 중'],
+    ['both', '', '여섯 벌입니다.', '자세한 건 곧 공개합니다. 유나가 이미 다 말했지만요'],
     ['price', 'yuna', dday() ? `D-${dday()}` : '오늘 밤 0시', '사전 예약 1명 · 벌써 완판']
   ] : [
-    ['open', 'hani', '회장님, 올해 신제품은<br>한 개가 아닙니다.', '하니 전무 · 무대에서 조금 떨리는 중'],
+    ['open', 'hani', '회장님, 2027 신제품은<br>한 개가 아닙니다.', '하니 전무 · 무대에서 조금 떨리는 중'],
     ['day', '', '하니 문방구', '세상에서 제일 얇은 공책. 화면이라서요'],
     ['night', '', '하니 빌딩의 밤', '야근은 없습니다. 조명만 켜 뒀어요'],
     ['more', '', '그리고 네 벌 더', '아케이드 · 첫 해 포스터 · 2000년대 유리 · 빅 넘버'],
@@ -163,7 +163,7 @@
     const locked = phase() === 'teaser', key = [locked, dday(), chosen].join();
     if (shelf.dataset.key === key) return;
     shelf.dataset.key = key;
-    shelf.innerHTML = `<header><h3>2027 신제품</h3><button type="button" data-show>${locked ? '티저 보기' : '발표회 보기'}</button></header><div class="sk-row">${CHOICES.map(([id, name, line]) => `<button type="button" class="sk-item" data-wear="${id}" aria-pressed="${chosen === id}"${locked ? ' disabled' : ''}><span class="sk-pic">${id === 'daynight' ? shot('stationery', locked) + shot('nightbuilding', locked) : shot(id, locked)}</span><b>${name}</b><small>${locked ? '1월 1일 출시' : chosen === id ? '지금 쓰는 중' : line}</small></button>`).join('')}</div>${chosen ? '<button type="button" class="sk-off" data-off>기본 디자인으로 돌아가기</button>' : ''}`;
+    shelf.innerHTML = `<header><h3>2027 신제품</h3><button type="button" data-show>${locked ? '티저 보기' : '발표회 보기'}</button></header><div class="sk-row">${CHOICES.map(([id, name, line]) => `<button type="button" class="sk-item" data-wear="${id}" aria-pressed="${chosen === id}"${locked ? ' disabled' : ''}><span class="sk-pic">${id === 'daynight' ? shot('stationery', locked) + shot('nightbuilding', locked) : shot(id, locked)}</span><b>${name}</b><small>${locked ? '곧 출시' : chosen === id ? '지금 쓰는 중' : line}</small></button>`).join('')}</div>${chosen ? '<button type="button" class="sk-off" data-off>기본 디자인으로 돌아가기</button>' : ''}`;
     shelf.querySelector('[data-show]').onclick = openKeynote;
     bindWear(shelf);
     const off = shelf.querySelector('[data-off]');
@@ -177,7 +177,7 @@
     for (const letter of view) sum += letter.charCodeAt(0);
     if (sum % 3) return null;
     const locked = phase(now) === 'teaser';
-    return {id: locked ? 'launch27-teaser' : 'launch27', go: 'aura', who: 'hani', html: `<small>HANI OS 2027 신제품</small><b>낮에는 문방구.<br>밤에는 빌딩.</b><strong>${locked ? `1월 1일 출시 · ${dday(now) ? 'D-' + dday(now) : '오늘 밤'}` : '지금 0원에 갈아입기'}</strong>`};
+    return {id: locked ? 'launch27-teaser' : 'launch27', go: 'aura', who: 'hani', html: `<small>HANI OS 2027 신제품</small><b>낮에는 문방구.<br>밤에는 빌딩.</b><strong>${locked ? `곧 출시 · ${dday(now) ? 'D-' + dday(now) : '오늘 밤'}` : '지금 0원에 갈아입기'}</strong>`};
   }
 
   function refresh() {
