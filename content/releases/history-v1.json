@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.430",
+      "date": "2026-12-20",
+      "status": "released",
+      "title": "2027 테마 6종 골라 입기",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.430 2027 테마 6종 골라 입기"
+      }
+    },
+    {
       "id": "v2.9.429",
       "date": "2026-12-20",
       "status": "released",
