@@ -1,4 +1,21 @@
 {
   "v": 1,
-  "items": []
+  "items": [
+    {
+      "id": "newyear-2027",
+      "series": "새해 특집",
+      "episode": "2027",
+      "title": "작심삼일 방지 위원회",
+      "date": "2027-01-01",
+      "parts": [
+        "newyear-1-1",
+        "newyear-1-2",
+        "newyear-1-3"
+      ],
+      "thumb": "newyear-1",
+      "width": 800,
+      "height": 8178,
+      "bytes": 1185028
+    }
+  ]
 }
