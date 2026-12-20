@@ -1981,7 +1981,7 @@ function selectSettingsTab(tab){
 }
 const INVESTMENT_COMMITTEE_VIEW='investmentCommittee';
 function showView(id){
-  if(id==="home"||id==="aura")syncThemeCollections();
+  if(id==="home"||id==="aura"){syncThemeCollections();globalThis.HaniSkins?.refresh()}
   window.HANI_GOAL_PROGRESS?.syncGoalEditor?.(id);
   const ORGANIZATION_VIEW_ID='organization',SETTINGS_VIEW_ID='settings';
   const committeeView=typeof INVESTMENT_COMMITTEE_VIEW==='string'?INVESTMENT_COMMITTEE_VIEW:'investmentCommittee';
@@ -2581,13 +2581,13 @@ function updateFinishScope(){
 }
 function applySignatureFinish(value,saveChoice=false){
   const names={"porcelain-cream":"Porcelain Cream","pure-white":"Pure White","titanium-graphite":"Titanium Graphite","midnight-black":"Midnight Black","sakura-pink":"Sakura Pink","alpine-blue":"Alpine Blue"};
-  const finish=Object.prototype.hasOwnProperty.call(names,value)?value:"porcelain-cream";
-  document.documentElement.dataset.finish=finish;
+  const finish=Object.prototype.hasOwnProperty.call(names,value)||globalThis.HaniSkins?.isChoice(value)?value:"porcelain-cream";
+  document.documentElement.dataset.finish=globalThis.HaniSkins?.dress(finish)||finish;
   updateFinishScope();
   syncSeasonCollection();
   document.querySelectorAll('input[name="signatureFinish"]').forEach(input=>{input.checked=input.value===finish});
   const status=$("signatureFinishStatus");
-  if(status)status.textContent=`${names[finish]} · 전체 공통 화면 적용`;
+  if(status)status.textContent=`${names[finish]||"2027 신제품"} · 전체 공통 화면 적용`;
   if(saveChoice){
     try{localStorage.setItem("hani_os_signature_finish_v1",finish)}
     catch(e){if(status)status.textContent="현재 화면에만 적용됐습니다. 이 브라우저에서는 설정 저장이 제한됩니다."}
@@ -6995,7 +6995,7 @@ function renderHaniAd(view=document.body.dataset.view){
   if(!slot){slot=document.createElement("aside");slot.className="hani-ad-slot";slot.setAttribute("aria-label","가상 광고")}
   const before=HANI_AD_SLOTS[view]&&root.querySelector(":scope>"+HANI_AD_SLOTS[view]);
   if(before?before.nextElementSibling!==slot:root.lastElementChild!==slot)before?before.after(slot):root.append(slot);
-  const ad=haniAdFor(view);slot.hidden=false;if(slot.dataset.ad===ad.id)return;
+  const ad=globalThis.HaniSkins?.ad(view)||haniAdFor(view);slot.hidden=false;if(slot.dataset.ad===ad.id)return;
   slot.dataset.ad=ad.id;slot.style.setProperty("--ad-bg","url(./content/ads/"+ad.id+"-v1.webp)");
   slot.innerHTML='<a class="hani-ad" href="#'+ad.go+'"><span class="ad-copy">'+ad.html+'</span><img src="./content/'+(ad.who.includes("/")?"worlds/"+ad.who:"ads/chibi-"+ad.who+"-v1")+'.webp" alt="" loading="lazy"></a><span class="ad-tag">가상 광고</span><button type="button" class="ad-close" aria-label="광고 모두 닫기">×</button>';
   slot.firstChild.onclick=()=>{showView(ad.go);return false};
@@ -9309,7 +9309,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.428";
+const HANI_DISPLAY_VERSION="2.9.429";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
