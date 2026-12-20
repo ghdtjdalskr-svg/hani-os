@@ -147,7 +147,7 @@
     if (span.length === gap && span.every(m => m.flowKnown)) { const put = span.reduce((s, m) => s + m.flow, 0); Object.assign(out.change, {way:'flow', put, market:change - put}); }
     else if (Number.isFinite(from.pnl) && Number.isFinite(last.pnl)) { const market = last.pnl - from.pnl; Object.assign(out.change, {way:'pnl', put:change - market, market}); }
     const old = new Map(prev.holdings.map(h => [h.key, h])), moves = last.holdings.filter(h => Number.isFinite(h.pnl) && old.has(h.key) && Number.isFinite(old.get(h.key).pnl)).map(h => ({name:h.name, diff:h.pnl - old.get(h.key).pnl})).filter(x => Math.abs(x.diff) >= 5000).sort((a, b) => b.diff - a.diff);
-    out.moves = {up:moves.filter(x => x.diff > 0)[0] || null, down:moves.filter(x => x.diff < 0).at(-1) || null, since:prev.period};
+    out.moves = {up:moves.filter(x => x.diff > 0)[0] || null, down:moves.filter(x => x.diff < 0).at(-1) || null, since:prev.period, sum:moves.reduce((s, x) => s + x.diff, 0)};
     if (rows.length >= 4 && gap >= 3) {
       const pace = change / gap, step = last.total < 1e8 ? 1e7 : 5e7, goal = (Math.floor(last.total / step) + 1) * step, wait = Math.ceil((goal - last.total) / pace - 1e-9);
       out.pace = {month:pace, goal, wait:pace > 0 && wait <= 36 ? wait : null};
@@ -268,7 +268,7 @@
     const list = m ? [m.up, m.down].filter(Boolean) : [];
     const moved = !m ? waiting('이번 달 움직인 종목', r.count, 2, '다음 달 기록부터 보여요')
       : !list.length ? card('', '이번 달 움직인 종목', '크게 움직인 종목 없음', '', monthName(m.since) + ' 기록과 비교')
-      : card('', '이번 달 움직인 종목', m.up && (!m.down || m.up.diff >= -m.down.diff) ? '오른 힘이 더 컸어요' : '내린 힘이 더 컸어요', vs(list.map(x => ({name:x.name, sub:x.diff > 0 ? '가장 많이 벌어 줬어요' : '가장 많이 빠졌어요', text:signedMan(x.diff)}))), monthName(m.since) + ' 기록보다 평가손익이 변한 만큼');
+      : card('', '이번 달 움직인 종목', '모두 합쳐 ' + signedMan(m.sum), vs(list.map(x => ({name:x.name, sub:x.diff > 0 ? '가장 많이 벌어 줬어요' : '가장 많이 빠졌어요', text:signedMan(x.diff)}))), monthName(m.since) + ' 기록보다 평가손익이 변한 만큼');
     const focus = !f ? waiting('얼마나 모여 있나', 0, 1, '종목을 적으면 보여요')
       : card('', '얼마나 모여 있나', '1등이 ' + f.share.toFixed(0) + '%', '<div class="ins-share" role="img" aria-label="1등 ' + f.share.toFixed(0) + '%, 상위 3개 ' + f.top3.toFixed(0) + '%"><i class="is-on" style="width:' + f.share.toFixed(1) + '%"></i><i style="width:' + Math.max(0, f.top3 - f.share).toFixed(1) + '%"></i></div><p class="ins-name">' + esc(f.name) + '</p>', f.count > 3 ? '상위 3개 합치면 ' + f.top3.toFixed(0) + '% · 모두 ' + f.count + '종목' : '모두 ' + f.count + '종목');
     const pace = !p ? waiting('다음 고지', Math.min(r.count, 3), 4, '월간 기록이 4번 모이면 보여요')

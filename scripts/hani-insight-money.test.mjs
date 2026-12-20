@@ -57,7 +57,7 @@ test('평가손익을 모르면 시세 몫을 지어내지 않는다', () => {
 test('움직인 종목은 두 달 모두 가진 종목끼리만 견준다', () => {
   const h = (key, pnl, evaluation = 1e6) => ({key, name:key, pnl, evaluation});
   const r = I.analyseAsset({months:[snap('2026-11', 1e7, 0, {holdings:[h('가', 0), h('나', 5e5)]}), snap('2026-12', 1e7, 0, {holdings:[h('가', 3e5, 3e6), h('나', 1e5), h('새로', 9e5)]})]});
-  assert.equal(r.moves.up.name, '가'); assert.equal(r.moves.down.name, '나'); assert.equal(Math.round(r.focus.share), 60);
+  assert.equal(r.moves.up.name, '가'); assert.equal(r.moves.down.name, '나'); assert.equal(r.moves.sum, -1e5); assert.equal(Math.round(r.focus.share), 60);
 });
 test('다음 고지는 늘고 있을 때만 시기를 말한다', () => {
   const run = step => I.analyseAsset({months:[0, 1, 2, 3].map(i => snap(add('2026-09', i), 55e6 + step * i, 0))}).pace;
