@@ -1,0 +1,163 @@
+/* 2027 새해 테마 (겉옷) — :root[data-skin] 이 있을 때만 보여요. 기존 6종 디자인은 그대로.
+   arcade · nightbuilding 은 midnight-black 위에, stationery 는 porcelain-cream 위에 입힙니다. */
+
+/* ===== 공통 ===== */
+:root[data-skin] #app .season-frame-band{visibility:hidden!important}
+:root[data-skin] #app #sidebarSeasonArtwork{filter:none}
+
+/* ===== 1. 하니 문방구 ===== */
+:root[data-skin="stationery"][data-skin][data-finish]{--surface-canvas:#f4faff;--surface-page:#f4faff;--surface-panel:#fff;--surface-raised:#f1f7ff;--surface-glow:#fff;--text-primary:#1b1b1f;--text-secondary:#4a4e5a;--text-muted:#5c6170;--border-subtle:#d5e3f3;--border-strong:#8fa6c2;--control-accent:#c81e13;--control-accent-secondary:#ff5a4d;--control-soft:#fff2b8;--structure-accent:#c81e13;--structure-on-accent:#fff;--skin-head:Jua,"SUIT Variable",sans-serif}
+:root[data-skin="stationery"] body #app,:root[data-skin="stationery"] body #app>.main{background:linear-gradient(#cfe4fb 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,#cfe4fb 1px,transparent 1px) 0 0/32px 100%,#f4faff!important}
+:root[data-skin="stationery"] #app :is(h1,h2,h3,h4,.btn,.nav-btn .txt,.group-head .name,.stat b,.money-kpi b,.tab){font-family:var(--skin-head)!important;font-weight:400!important;letter-spacing:-.01em!important}
+:root[data-skin="stationery"] body #app>.side{background:radial-gradient(circle at 100% 50%,#f4faff 0 8px,transparent 9px) 0 0/100% 40px,#e0261a!important;border:0!important;box-shadow:none!important}
+:root[data-skin="stationery"] body #app .side :is(.nav-btn,.group-head),:root[data-skin="stationery"] body #app .side :is(.nav-btn,.group-head) :is(.txt,.name,small,.arrow,.dashboard-arrow){color:#fff!important}
+:root[data-skin="stationery"] body #app .side :is(.nav-btn,.group-head,.group){background:none!important;border-color:transparent!important;box-shadow:none!important}
+:root[data-skin="stationery"] body #app .side .group-body{border-color:#ffffff66!important}
+:root[data-skin="stationery"] body #app .side .nav-btn .ico{background:#fff!important;color:#e0261a!important}
+:root[data-skin="stationery"] body #app .side .nav-btn.active{background:#ffd90f!important;border-radius:5px!important;transform:rotate(-1.2deg);box-shadow:0 3px 0 #0003!important}
+:root[data-skin="stationery"] body #app .side .nav-btn.active :is(.txt,small,.dashboard-arrow){color:#1b1b1f!important}
+:root[data-skin="stationery"] body #app .side .nav-btn.active::before{display:none!important}
+:root[data-skin="stationery"] body #app .side .txt{font-size:15px!important}
+:root[data-skin="stationery"] body #app .sidebar-team-mini{background:#fff!important;border:0!important;border-radius:6px!important;padding:8px!important;transform:rotate(-1deg);box-shadow:0 5px 0 #0002!important}
+:root[data-skin="stationery"] body #app .sidebar-brand-hero{background:#fff!important;border:0!important;border-radius:6px!important;box-shadow:0 4px 0 #0002!important}
+:root[data-skin="stationery"] body #app .sidebar-brand-hero h1{color:#e0261a!important;font-size:24px!important}
+:root[data-skin="stationery"] body #app .top{background:#fff!important;border:0!important;border-radius:10px!important;box-shadow:0 4px 0 #1a7bff33!important}
+:root[data-skin="stationery"] body #app .view:not(#home)>.ds-main-character-banner{background:#ffd90f!important;border:0!important;border-radius:10px!important;box-shadow:0 5px 0 #0002!important;transform:rotate(-.4deg);overflow:visible!important}
+:root[data-skin="stationery"] body #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__title{font:400 38px/1.1 Jua!important;color:#e0261a!important;-webkit-text-stroke:9px #fff;paint-order:stroke fill}
+:root[data-skin="stationery"] body #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__description{font:400 18px/1.4 Jua!important;color:#1b1b1f!important}
+:root[data-skin="stationery"] #app .studio-chibi{height:118px;bottom:4px}
+:root[data-skin="stationery"] #app :is(.studio-chibi,#homeDaily .daily-pane>img,#foodMain .food-plate img,.hani-chibi-note img){filter:drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 3px #fff) drop-shadow(0 -3px #fff) drop-shadow(0 4px 4px #0003)!important}
+:root[data-skin="stationery"] body #app .view .card{border:0!important;border-radius:10px!important;box-shadow:0 5px 0 #1b3a5c1f!important}
+:root[data-skin="stationery"] body #app .view .grid>.card:not(.ledger-market-board)::before{content:"";position:absolute;left:34px;top:-11px;width:92px;height:24px;background:#1a7bffb3;transform:rotate(-3deg);z-index:2}
+:root[data-skin="stationery"] body #app .view .grid>.card{position:relative;overflow:visible!important}
+:root[data-skin="stationery"] body #app .view .grid>.card:nth-child(3n+2)::before{background:#17b978b3!important;left:auto!important;right:44px;transform:rotate(4deg)!important}:root[data-skin="stationery"] body #app .view .grid>.card:nth-child(3n)::before{background:#ff8fb8d9!important}
+:root[data-skin="stationery"] body #app .btn:not(.ghost){border-radius:8px!important}
+:root[data-skin="stationery"] #app #home>#homeDaily{background:#ffd90f;border-radius:12px;box-shadow:0 6px 0 #0002;padding:26px 26px 28px;position:relative;overflow:visible}
+:root[data-skin="stationery"] #app #homeDaily::before,:root[data-skin="stationery"] #app #homeDaily::after{content:"";position:absolute;top:-13px;left:56px;width:140px;height:32px;background:#1a7bffcc;transform:rotate(-4deg)}:root[data-skin="stationery"] #app #homeDaily::after{left:auto;right:64px;background:#17b978cc;transform:rotate(4deg)}
+:root[data-skin="stationery"] #app #homeDaily header{border:0}:root[data-skin="stationery"] #app #homeDaily h2{font:400 60px/1 Jua!important;color:#e0261a!important;-webkit-text-stroke:13px #fff;paint-order:stroke fill;letter-spacing:0!important;padding-left:6px}
+:root[data-skin="stationery"] #app #homeDaily header p{font:400 16px/1.4 Jua}
+:root[data-skin="stationery"] #app #homeDaily .daily-pane{border:0;border-radius:10px;box-shadow:0 5px 0 #0002;overflow:visible}
+:root[data-skin="stationery"] #app #homeDaily .daily-pane:nth-child(odd){transform:rotate(-.9deg)}:root[data-skin="stationery"] #app #homeDaily .daily-pane:nth-child(even){transform:rotate(.8deg)}:root[data-skin="stationery"] #app #homeDaily .daily-pane:hover{transform:translateY(-4px)}
+:root[data-skin="stationery"] #app #homeDaily [data-pane=lead]{background:#fff linear-gradient(#ffd3d3 1.5px,transparent 1.5px) 0 12px/100% 30px!important}:root[data-skin="stationery"] #app #homeDaily [data-pane=money]{background:#7fd0ff!important}:root[data-skin="stationery"] #app #homeDaily [data-pane=study]{background:#ff9cc0!important}:root[data-skin="stationery"] #app #homeDaily [data-pane=sports]{background:#8fe39a!important}:root[data-skin="stationery"] #app #homeDaily [data-pane=case]{background:#c3a6ff!important}:root[data-skin="stationery"] #app #homeDaily [data-pane=culture]{background:#ffb347!important}
+:root[data-skin="stationery"] #app #homeDaily i{left:14px;top:12px;border-radius:99px;background:#fff;color:#1b1b1f!important;font:400 15px/1.3 Jua}
+:root[data-skin="stationery"] #app #homeDaily .daily-say{left:14px;top:54px;border:0;border-radius:14px;font:400 17px/1.35 Jua}
+:root[data-skin="stationery"] #app #homeDaily [data-pane=lead] b{font-family:Jua;font-weight:400;letter-spacing:0;color:#e0261a!important}:root[data-skin="stationery"] #app #homeDaily strong{font-family:Jua;font-weight:400}:root[data-skin="stationery"] #app #homeDaily [data-pane=lead] em{border-radius:8px;background:#1a5fd0;font:400 16px/1.35 Jua}
+
+/* ===== 2. 하니 빌딩의 밤 ===== */
+:root[data-skin="nightbuilding"][data-skin][data-finish]{--surface-canvas:#0a0e28;--surface-page:#0e1334;--surface-panel:#131942;--surface-raised:#1b2253;--surface-glow:#1b2253;--text-primary:#fff6e0;--text-secondary:#c9d0f6;--text-muted:#b4bde9;--border-subtle:#414c93;--border-strong:#7883cb;--control-accent:#ffcf4d;--control-accent-secondary:#ffe08a;--control-soft:#2b315f;--structure-accent:#ffcf4d;--structure-on-accent:#3b2400;--skin-head:"Do Hyeon","SUIT Variable",sans-serif}
+:root[data-skin="nightbuilding"] body #app,:root[data-skin="nightbuilding"] body #app>.main{background:radial-gradient(circle at 12% 18%,#fff 0 1.3px,transparent 1.8px) 0 0/190px 130px,radial-gradient(circle at 70% 60%,#9db0ff 0 1px,transparent 1.6px) 0 0/120px 96px,linear-gradient(#0d1230,#232c68 900px)!important}
+:root[data-skin="nightbuilding"] #app :is(h1,h2,h3,h4,.btn,.nav-btn .txt,.group-head .name,.stat b,.money-kpi b,.tab){font-family:var(--skin-head)!important;font-weight:400!important;letter-spacing:0!important}
+:root[data-skin="nightbuilding"] body #app>.side{background:linear-gradient(90deg,#141a3f,#1e2554 12%,#1e2554 88%,#141a3f)!important;border-right:5px solid #070a1f!important;box-shadow:none!important}
+:root[data-skin="nightbuilding"] body #app .side :is(.nav-btn,.group-head,.group){background:none!important;border-color:transparent!important;box-shadow:none!important}
+:root[data-skin="nightbuilding"] body #app .side .nav-btn .txt{color:#d4dafb!important;font-size:15px!important}:root[data-skin="nightbuilding"] body #app .side .group-head .name{color:#ffd873!important;font-size:17px!important}
+:root[data-skin="nightbuilding"] body #app .side .group-body .nav-btn{min-height:38px!important}
+:root[data-skin="nightbuilding"] body #app .side .nav-btn .ico{width:27px!important;height:27px!important;margin-left:-5px;border-radius:50%!important;border:2px solid #6670b4!important;background:#0f1436!important;color:#b9c4ff!important;display:grid;place-items:center}
+:root[data-skin="nightbuilding"] body #app .side .nav-btn .ico svg{width:14px!important;height:14px!important}
+:root[data-skin="nightbuilding"] body #app .side .nav-btn.active .ico{background:#ffcf4d!important;color:#3b2400!important;border-color:#fff3cf!important;box-shadow:0 0 18px #ffcf4d!important}:root[data-skin="nightbuilding"] body #app .side .nav-btn.active .txt{color:#ffe9ae!important}:root[data-skin="nightbuilding"] body #app .side .nav-btn.active::before{display:none!important}
+:root[data-skin="nightbuilding"] body #app :is(.sidebar-team-mini,.sidebar-brand-hero){background:#0f1436!important;border:3px solid #070a1f!important;border-radius:6px!important;box-shadow:none!important}
+:root[data-skin="nightbuilding"] body #app .sidebar-brand-hero::before,:root[data-skin="nightbuilding"] body #app .sidebar-brand-hero::after{display:none!important}
+:root[data-skin="nightbuilding"] body #app .sidebar-brand-hero h1{color:#fff6da!important;font-size:24px!important;text-shadow:0 0 5px #ff9f43,0 0 18px #ff6a3d}
+:root[data-skin="nightbuilding"] body #app .top{background:#1e2554!important;border:3px solid #070a1f!important;border-radius:8px!important;box-shadow:none!important}
+:root[data-skin="nightbuilding"] body #app .view:not(#home)>.ds-main-character-banner{background:linear-gradient(#0000 78%,#0003 78%),linear-gradient(90deg,#ffd98a,#ffc27a)!important;border:6px solid #2a3166!important;border-radius:4px!important;box-shadow:0 0 34px #ffcf4d40!important}
+:root[data-skin="nightbuilding"] body #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__title{font:400 36px/1.1 "Do Hyeon"!important;color:#3a2410!important}:root[data-skin="nightbuilding"] body #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__description{font:400 18px/1.4 "Do Hyeon"!important;color:#5a3a17!important}
+:root[data-skin="nightbuilding"] body #app .view .card{border:5px solid #070a1f!important;border-top:10px solid #7681c4!important;border-radius:4px!important;box-shadow:none!important}
+:root[data-skin="nightbuilding"] body #app .btn{border-radius:6px!important}
+:root[data-skin="nightbuilding"] #app #home>#homeDaily{border-radius:0;padding:0 0 30px;background:linear-gradient(transparent 178px,#070a1f 178px 182px,#7681c4 182px 194px,#555f9c 194px);color:#fff6da;}
+:root[data-skin="nightbuilding"] #app #homeDaily header{position:relative;height:178px;box-sizing:border-box;margin:0 0 34px;padding:22px 26px 0;border:0;align-items:flex-start;justify-content:flex-start;flex-direction:column;gap:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg stroke='%23ff6fa8' stroke-width='4' stroke-linecap='round'%3E%3Cpath id='a' d='M0-14V-46M0 14V46M-14 0H-46M14 0H46M-10-10-33-33M10 10 33 33M10-10 33-33M-10 10-33 33'/%3E%3C/g%3E%3C/svg%3E") 60% 8px/104px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg stroke='%237fe3ff' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M0-14V-46M0 14V46M-14 0H-46M14 0H46M-10-10-33-33M10 10 33 33M10-10 33-33M-10 10-33 33'/%3E%3C/g%3E%3C/svg%3E") 95% 0/142px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg stroke='%23ffd24d' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M0-14V-46M0 14V46M-14 0H-46M14 0H46M-10-10-33-33M10 10 33 33M10-10 33-33M-10 10-33 33'/%3E%3C/g%3E%3C/svg%3E") 77% 92px/64px no-repeat}
+:root[data-skin="nightbuilding"] #app #homeDaily h2{font:400 74px/1 "Do Hyeon"!important;letter-spacing:0!important;color:#fff6da!important;text-shadow:0 0 6px #ff9f43,0 0 26px #ff6a3d}:root[data-skin="nightbuilding"] #app #homeDaily header p{text-align:left;color:#c9d0f6!important;font:400 18px/1.4 "Do Hyeon"}:root[data-skin="nightbuilding"] #app #homeDaily header p br{display:inline}
+:root[data-skin="nightbuilding"] #app #homeDaily .daily-grid{padding:0 26px}
+:root[data-skin="nightbuilding"] #app #homeDaily .daily-pane{border:7px solid #2a3166;color:#3a2410!important}:root[data-skin="nightbuilding"] #app #homeDaily .daily-pane::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:#0003}:root[data-skin="nightbuilding"] #app #homeDaily .daily-pane::before{content:"";position:absolute;right:20%;top:0;width:120px;height:100%;background:linear-gradient(#fff9,transparent 86%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
+:root[data-skin="nightbuilding"] #app #homeDaily .daily-pane>img{z-index:1;bottom:8px}:root[data-skin="nightbuilding"] #app #homeDaily .daily-pane:hover{transform:none;filter:brightness(1.07)}
+:root[data-skin="nightbuilding"] #app #homeDaily [data-pane=lead]{background:#ffd98a!important}:root[data-skin="nightbuilding"] #app #homeDaily [data-pane=money]{background:#9fe0d2!important}:root[data-skin="nightbuilding"] #app #homeDaily [data-pane=study]{background:#ffa9b4!important}:root[data-skin="nightbuilding"] #app #homeDaily [data-pane=sports]{background:#c9ec9d!important}:root[data-skin="nightbuilding"] #app #homeDaily [data-pane=case]{background:#d3baf2!important}:root[data-skin="nightbuilding"] #app #homeDaily [data-pane=culture]{background:#ffc0a3!important}
+:root[data-skin="nightbuilding"] #app #homeDaily i{background:#2a3166;color:#ffe9ae!important;font:400 16px/1.3 "Do Hyeon"}:root[data-skin="nightbuilding"] #app #homeDaily .daily-say{border:0;border-radius:8px;font:400 17px/1.35 "Do Hyeon"}
+:root[data-skin="nightbuilding"] #app #homeDaily [data-pane=lead] b{font-family:"Do Hyeon";font-weight:400;letter-spacing:0;color:#3a2410!important}:root[data-skin="nightbuilding"] #app #homeDaily strong{font-family:"Do Hyeon";font-weight:400}:root[data-skin="nightbuilding"] #app #homeDaily [data-pane=lead] em{background:#3a2410;font:400 16px/1.35 "Do Hyeon"}
+:root[data-skin="nightbuilding"] body #app #haniContextRemote{background:#141a3f!important;border-color:#070a1f!important}
+
+/* ===== 읽기 · 휴대폰 다듬기 ===== */
+:root[data-skin] body #app #sidebar .nav-btn .ico{flex:none!important}
+:root[data-skin="stationery"] body #app #sidebar .group :is(.nav-btn,.group-head) :is(.txt,.name,.arrow){color:#fff!important;opacity:1!important}
+:root[data-skin="stationery"] body #app #sidebar .group .nav-btn.active .txt{color:#1b1b1f!important}
+:root[data-skin="stationery"] body #app #sidebar .nav-home .nav-btn{background:#fff!important;border-radius:6px!important;margin-bottom:5px;box-shadow:0 3px 0 #0002!important}:root[data-skin="stationery"] body #app #sidebar .nav-home .nav-btn :is(.txt,small,.ico,.dashboard-arrow){color:#1b1b1f!important}
+:root[data-skin="stationery"] body #app #sidebar .nav-home .nav-btn.active{background:#ffd90f!important}
+:root[data-skin="nightbuilding"] body #app #sidebar .nav-home .nav-btn.active{background:#39437f!important}
+:root[data-skin] #app #home>.ds-main-character-banner :is(.ds-main-character-banner__title,.ds-main-character-banner__description,.ds-main-character-banner__eyebrow){color:#1b1b1f!important;text-shadow:none!important}
+:root[data-skin="nightbuilding"] body .tab-dock{background:#1e2554!important;border-color:#070a1f!important}:root[data-skin="arcade"] body .tab-dock{background:#100b55!important;border-top:4px solid #000!important}:root:is([data-skin="nightbuilding"],[data-skin="arcade"]) body .tab-dock button:not([aria-current="true"]),:root:is([data-skin="nightbuilding"],[data-skin="arcade"]) body .tab-dock button:not([aria-current="true"]) *{color:#e6e8ff!important}
+@media (max-width:700px){
+:root[data-skin] #app #home #homeDaily h2{font-size:42px!important;white-space:nowrap}
+:root[data-skin="stationery"] #app #home>#homeDaily{padding:22px 14px 18px}:root[data-skin="stationery"] #app #home #homeDaily h2{-webkit-text-stroke-width:9px}:root[data-skin="stationery"] #app #home #homeDaily::before{left:26px;width:96px}:root[data-skin="stationery"] #app #home #homeDaily::after{right:26px;width:96px}
+:root[data-skin] #app #home #homeDaily header{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px}:root[data-skin] #app #home #homeDaily header p{text-align:left;font-size:14px}
+:root[data-skin="nightbuilding"] #app #home #homeDaily header{padding:34px 16px 0;background-size:62px,84px,40px;background-position:74% 4px,98% 18px,80% 108px}:root[data-skin="nightbuilding"] #app #home #homeDaily .daily-grid{padding:0 12px}:root[data-skin="nightbuilding"] #app #home #homeDaily .daily-pane{border-width:5px}
+:root[data-skin] #app #home #homeDaily .daily-say{font-size:14px;padding:7px 10px}
+:root[data-skin] #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__title{font-size:26px!important}:root[data-skin] #app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__description{font-size:14px!important}:root[data-skin] #app .studio-chibi{height:80px}
+}
+
+/* ===== 2027 신제품 출시 광고 · 발표회 · 진열대 ===== */
+.sk-hero{--q:1cqw;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:430px;order:-30;grid-column:1/-1;margin:0 0 16px;border-radius:18px;color:#1b1b1f;background:linear-gradient(#d9a90033 2px,transparent 2px) 0 0/100% 34px,#ffd90f}
+.sk-hero[hidden]{display:none}
+.sk-hero::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(64% 0,100% 0,100% 100%,44% 100%);background:radial-gradient(circle at 20% 20%,#fff 0 1.4px,transparent 2px) 0 0/130px 90px,radial-gradient(circle at 70% 70%,#9db0ff 0 1px,transparent 1.7px) 0 0/90px 70px,linear-gradient(#0d1230,#2b3680)}
+.sk-hero .sk-copy{position:absolute;left:36px;top:34px;z-index:3;max-width:44%}
+.sk-hero .sk-copy small{display:block;font:800 15px/1.4 "SUIT Variable","Malgun Gothic",sans-serif;color:#1b1b1f}
+.sk-hero .sk-copy h3{margin:8px 0 12px!important;font:900 clamp(30px,5.1cqw,52px)/1.14 "SUIT Variable","Malgun Gothic",sans-serif!important;letter-spacing:-.03em!important;color:#1b1b1f!important}
+.sk-hero .sk-copy h3 span{display:block;white-space:nowrap}.sk-hero .sk-copy h3 span:first-child{color:#c81e13}
+.sk-hero .sk-copy p{margin:0;font:700 16px/1.5 "SUIT Variable","Malgun Gothic",sans-serif;color:#1b1b1f;word-break:keep-all;max-width:290px}
+.sk-hero .sk-go{display:flex;align-items:center;gap:16px;margin-top:20px}.sk-hero .sk-go b{font:900 34px/1 "SUIT Variable",sans-serif;color:#c81e13}
+:root #app .sk-hero .sk-go button,.sk-keynote .sk-next,.sk-keynote .sk-wear button{min-height:48px;padding:0 26px;border:0;border-radius:99px;background:#1b1b1f;color:#fff;font:800 17px/1 "SUIT Variable","Malgun Gothic",sans-serif;cursor:pointer}
+.sk-device{position:relative;display:block;aspect-ratio:1440/900;border:8px solid #17181d;border-radius:14px;background:#17181d;box-shadow:0 18px 40px #0007;overflow:hidden}
+.sk-device img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:6px}
+.sk-device.is-locked img{filter:blur(13px) saturate(1.2);transform:scale(1.08)}
+.sk-hero .sk-device{position:absolute;z-index:1;width:40%}.sk-hero .sk-day{right:27%;bottom:26px;transform:rotate(-5deg)}.sk-hero .sk-night{right:-3%;top:30px;transform:rotate(5deg)}
+.sk-hero .sk-chibi{position:absolute;z-index:2;right:3%;bottom:-8px;height:200px;width:auto;filter:drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 3px #fff) drop-shadow(0 -3px #fff) drop-shadow(0 6px 8px #0006)}
+:root .sk-x{position:absolute!important;right:14px;top:14px;z-index:5;width:44px;height:44px;min-height:44px!important;padding:0!important;display:grid;place-items:center;border:0!important;border-radius:50%!important;background:#0009!important;color:#fff!important;font:400 26px/1 sans-serif!important;cursor:pointer}
+:is(.sk-hero,.sk-keynote,.sk-shelf) button:focus-visible{outline:3px solid #1a7bff;outline-offset:3px}
+@container (max-width:720px){.sk-hero .sk-copy{left:20px;top:22px;max-width:calc(100% - 80px)}.sk-hero .sk-copy h3{font-size:34px!important}.sk-hero .sk-copy p{font-size:15px;max-width:240px}.sk-hero .sk-device{width:60%}.sk-hero .sk-day{right:auto;left:-5%;bottom:24px}.sk-hero .sk-night{right:-8%;top:auto;bottom:70px}.sk-hero .sk-chibi{height:128px;right:2%}}
+@media (max-width:700px){.sk-hero{height:520px}.sk-hero::before{clip-path:polygon(100% 50%,100% 100%,0 100%,0 74%)}}
+
+.sk-keynote{width:min(980px,calc(100vw - 24px));height:min(680px,calc(100dvh - 24px));max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:22px;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 50% 64%,#39437f 0,#10142e 46%,#05060d 78%)}
+.sk-keynote::backdrop{background:#000c}
+.sk-keynote[data-scene=day]{background:linear-gradient(#d9a90033 2px,transparent 2px) 0 0/100% 34px,#ffd90f;color:#1b1b1f}
+.sk-keynote[data-scene=night]{background:radial-gradient(circle at 20% 20%,#fff 0 1.4px,transparent 2px) 0 0/150px 110px,linear-gradient(#0d1230,#2b3680)}
+.sk-keynote .sk-stage{position:absolute;inset:30px 24px 274px;display:flex;align-items:flex-end;justify-content:center;gap:20px}
+.sk-keynote .sk-stage::after{content:"";position:absolute;bottom:-14px;left:50%;width:360px;height:34px;border-radius:50%;background:#0006;filter:blur(10px);transform:translateX(-50%);z-index:-1}
+.sk-keynote .sk-host{height:100%;max-height:340px;width:auto;object-fit:contain}
+.sk-keynote .sk-device{height:100%;width:auto;max-width:100%;animation:sk-rise .7s cubic-bezier(.2,.8,.2,1) both}
+.sk-keynote[data-scene=both] .sk-device{width:46%;height:auto}
+.sk-keynote .sk-host{animation:sk-rise .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sk-rise{from{opacity:0;transform:translateY(40px) scale(.94)}}
+.sk-keynote .sk-say{position:absolute;left:24px;right:24px;bottom:22px;height:236px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;text-align:center}
+.sk-keynote h2{margin:0!important;font:900 clamp(28px,5vw,48px)/1.18 "SUIT Variable","Malgun Gothic",sans-serif!important;letter-spacing:-.03em!important;color:inherit!important;word-break:keep-all}.sk-keynote h2 s{font-size:.5em;font-weight:600;color:#aeb6e6;margin-right:8px}
+.sk-keynote p{margin:0;font:600 17px/1.5 "SUIT Variable","Malgun Gothic",sans-serif;color:inherit;word-break:keep-all}
+.sk-keynote .sk-next,.sk-keynote .sk-wear button{background:#fff;color:#12142a}.sk-keynote[data-scene=day] .sk-next{background:#1b1b1f;color:#fff}
+.sk-keynote .sk-wear{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.sk-keynote .sk-wear button:first-child{background:#ffcf4d}
+.sk-keynote .sk-dots{display:flex;gap:8px;margin-top:auto}.sk-keynote .sk-dots i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.3}.sk-keynote .sk-dots i.on{opacity:1}
+@media (max-width:700px){.sk-keynote{height:min(620px,calc(100dvh - 24px))}.sk-keynote .sk-stage{inset:66px 14px 290px}.sk-keynote .sk-device{width:100%;height:auto}.sk-keynote .sk-say{height:246px;left:16px;right:16px}.sk-keynote .sk-wear{gap:8px}.sk-keynote .sk-wear button{padding:0 18px}}
+@media (prefers-reduced-motion:reduce){.sk-keynote :is(.sk-device,.sk-host){animation:none}}
+
+.sk-shelf{margin:0 0 24px;container-type:inline-size}
+.sk-shelf header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.sk-shelf h3{margin:0!important;font-size:24px!important;color:var(--text-primary)!important}
+:root #app .sk-shelf header button,:root #app .sk-shelf .sk-off{min-height:44px;padding:0 18px;border:1px solid var(--border-strong);border-radius:99px;background:var(--surface-panel);color:var(--text-primary);font-weight:700;cursor:pointer}
+.sk-shelf .sk-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+:root #app .sk-shelf .sk-item{display:block;min-width:0;padding:10px 10px 14px;text-align:left;border:2px solid var(--border-subtle);border-radius:14px;background:var(--surface-panel);color:var(--text-primary);cursor:pointer;opacity:1}
+:root #app .sk-shelf .sk-item[aria-pressed=true]{border-color:var(--control-accent);box-shadow:0 0 0 2px var(--control-accent)}:root #app .sk-shelf .sk-item:disabled{cursor:default}
+.sk-shelf .sk-pic{position:relative;display:block;aspect-ratio:16/10;margin-bottom:10px;border-radius:8px;overflow:hidden}.sk-shelf .sk-device{position:absolute;inset:0;aspect-ratio:auto;border-width:4px;border-radius:8px;box-shadow:none}
+.sk-shelf [data-wear=daynight] .sk-night{clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)}
+.sk-shelf .sk-item b{display:block;font-size:17px;line-height:1.4;color:var(--text-primary)}.sk-shelf .sk-item small{display:block;font-size:13px;line-height:1.45;color:var(--text-secondary);white-space:normal;word-break:keep-all}
+:root #app .sk-shelf .sk-off{margin-top:14px}
+@container (max-width:560px){.sk-shelf .sk-row{grid-template-columns:1fr}:root #app .sk-shelf .sk-item{display:grid;grid-template-columns:128px 1fr;column-gap:14px;align-items:center;padding:10px}.sk-shelf .sk-pic{grid-row:1/3;margin:0}.sk-shelf .sk-item b{align-self:end}.sk-shelf .sk-item small{align-self:start}}
+
+[data-ad^=launch27] .hani-ad{background-position:center}
+[data-ad^=launch27] .hani-ad>img{right:1.5%;bottom:-2%;height:calc(var(--u)*15)}
+[data-ad^=launch27] .ad-copy small{left:4%;top:13%;font-size:max(12px,calc(var(--u)*1.5));font-weight:800;color:#1b1b1f}
+[data-ad^=launch27] .ad-copy b{left:4%;top:23%;font-size:calc(var(--u)*4.4);font-weight:900;line-height:1.16;color:#c81e13}
+[data-ad^=launch27] .ad-copy strong{left:4%;top:68%;padding:.5em 1em;border-radius:99px;background:#1b1b1f;font-size:max(12px,calc(var(--u)*1.7));font-weight:800;color:#fff}
+:root[data-skin] #app #auraCurrentCombination{display:none}
+/* 글씨 또렷하게 */
+:root[data-skin] #app#app#app .pill:not([style*="background"]){background:var(--control-soft)!important;color:var(--text-primary)!important}
+:root[data-skin="nightbuilding"] body #app#app :is(#haniContextRemote .hani-remote-item.is-alert .hani-remote-icon,.hani-history-toolbar button.is-active){color:#3b2400!important}
+:root[data-skin="stationery"] body #app#app #sidebar#sidebar :is(.group-head .arrow,.side-bottom .nav-btn:not(.active) :is(.txt,.arrow),.foot){color:#fff!important;opacity:1!important}
+:root[data-skin="stationery"] body #app#app#app .toon-shell .toon-header .toon-tagline{color:#5f5140!important}
+:root[data-skin="nightbuilding"] body #app#app#app :is(#voyageWorld .vw-head h4,#sportsPanel-madrid .sports-team-header h3,#certBoard .cb-head h4,#gardenWorld .gw-head h4,#morningRoutine .mr-head h4,.ledger-jieun-comment h4,#movieStats .value,.deploy-approval-copy b){color:var(--text-primary)!important}
+:root[data-skin="nightbuilding"] body #app#app#app :is(.home-kpi:is(.finance-tone,.exercise-tone,.health-tone) .kpi-head em,#sidebar .side-bottom .txt,#sidebar .foot,.ds-agent-comment.ds-jieun small,#deployPackageIngest summary span,.qr-head small,.asset-capture-account-first :is(small,span),.asset-account-edit-row span,.member-role,.hani-remote-collapse,.ledger-comment-head span){color:var(--text-secondary)!important}
+:root[data-skin][data-finish] body #app#app#app#app :is(.pill.finance.finance,.ai-team-mood .pill.pill){background:var(--control-soft)!important;color:var(--text-primary)!important}
+/* 2027년은 계절 대신 신제품으로: 「해빙의 정원」 예고는 화면에서만 쉬어요 (자료는 그대로) */
+#themeCollectionHome[data-collection="thaw-2027q1"],.theme-collection-choice[data-collection="thaw-2027q1"]{display:none!important}
+.theme-collection-list:not(:has(>:not([data-collection="thaw-2027q1"]))){display:none}
