@@ -1287,6 +1287,7 @@ function validateStoredRecords(raw){
   lists.push("boardPosts","boardComments","milestones");
   lists.push("studyCheckins");
   lists.push("morningRoutine");
+  lists.push("campaignEntries");
   for(const key of lists){
     if(raw[key]===undefined)continue;
     if(!Array.isArray(raw[key])||raw[key].some(row=>!row||typeof row!=="object"||Array.isArray(row)))throw new Error("Invalid saved record list");
@@ -7436,6 +7437,7 @@ function cloudHasMeaningfulLocalData(value=state){
   arrays.push("boardPosts","boardComments");
   arrays.push("studyCheckins");
   arrays.push("morningRoutine");
+  arrays.push("campaignEntries");
   if(arrays.some(k=>Array.isArray(d[k])&&d[k].length>0))return true;
   if(String(d.calendarUrl||"").trim())return true;
   if(d.pageNotes&&Object.values(d.pageNotes).some(v=>String(v||"").trim()))return true;
@@ -9310,7 +9312,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.437";
+const HANI_DISPLAY_VERSION="2.9.438";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
@@ -10556,7 +10558,7 @@ function renderMonthlyReport(){
 }
 
 
-function renderAll(){try{window.HaniFood?.refresh()}catch(e){console.warn("food",e)}try{globalThis.renderHaniYearSwitch?.()}catch(e){console.warn("yearSwitch",e)}try{globalThis.renderStudyCheckin?.()}catch(e){console.warn("studyCheckin",e)}try{globalThis.renderLevelUp?.()}catch(e){console.warn("levelUp",e)}try{globalThis.renderStudyWorld?.()}catch(e){console.warn("studyWorld",e)}try{globalThis.renderMailbox?.()}catch(e){console.warn("mailbox",e)}try{globalThis.renderAchieve?.()}catch(e){console.warn("achieve",e)}try{globalThis.renderCertBoard?.()}catch(e){console.warn("certBoard",e)}try{globalThis.renderMorningRoutine?.()}catch(e){console.warn("morning",e)}try{globalThis.renderCineWorld?.()}catch(e){console.warn("cineWorld",e)}try{globalThis.renderGardenWorld?.()}catch(e){console.warn("gardenWorld",e)}try{globalThis.renderVoyageWorld?.()}catch(e){console.warn("voyageWorld",e)}try{globalThis.renderQuickReview?.()}catch(e){console.warn("quickReview",e)}try{globalThis.renderTasksPraise?.()}catch(e){console.warn("tasksPraise",e)}dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges();renderCrossLinks();try{globalThis.renderBusyWeek?.()}catch(e){console.warn("busyWeek",e)}try{window.HaniInsight?.refresh()}catch(e){console.warn("insight",e)}try{globalThis.renderHaniAd?.()}catch(e){console.warn("haniAd",e)}}
+function renderAll(){try{window.HaniFood?.refresh()}catch(e){console.warn("food",e)}try{globalThis.renderHaniYearSwitch?.()}catch(e){console.warn("yearSwitch",e)}try{globalThis.renderStudyCheckin?.()}catch(e){console.warn("studyCheckin",e)}try{globalThis.renderLevelUp?.()}catch(e){console.warn("levelUp",e)}try{globalThis.renderStudyWorld?.()}catch(e){console.warn("studyWorld",e)}try{globalThis.renderMailbox?.()}catch(e){console.warn("mailbox",e)}try{globalThis.renderAchieve?.()}catch(e){console.warn("achieve",e)}try{globalThis.renderCertBoard?.()}catch(e){console.warn("certBoard",e)}try{globalThis.renderMorningRoutine?.()}catch(e){console.warn("morning",e)}try{globalThis.renderCineWorld?.()}catch(e){console.warn("cineWorld",e)}try{globalThis.renderGardenWorld?.()}catch(e){console.warn("gardenWorld",e)}try{globalThis.renderVoyageWorld?.()}catch(e){console.warn("voyageWorld",e)}try{globalThis.renderQuickReview?.()}catch(e){console.warn("quickReview",e)}try{globalThis.renderTasksPraise?.()}catch(e){console.warn("tasksPraise",e)}dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges();renderCrossLinks();try{globalThis.renderBusyWeek?.()}catch(e){console.warn("busyWeek",e)}try{window.HaniInsight?.refresh()}catch(e){console.warn("insight",e)}try{window.HaniCampaign?.refresh()}catch(e){console.warn("campaign",e)}try{globalThis.renderHaniAd?.()}catch(e){console.warn("haniAd",e)}}
 function downloadJson(serialized,filename){const blob=new Blob([serialized],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function buildBackupPayload(value,exportedAt,mediaState=null){
   const payload={...value,meta:{...value.meta,lastBackupAt:exportedAt},version:VERSION,exportedAt,
