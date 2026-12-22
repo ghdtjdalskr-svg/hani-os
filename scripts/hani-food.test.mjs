@@ -120,7 +120,8 @@ test('photos of every visit gather on one card and know their own record', () =>
 test('photo files: private owner folder, never overwritten, label removed before the file', () => {
   const sql = fs.readFileSync(new URL('../docs/sql/2026-12-22-hani-food-photos.sql', import.meta.url), 'utf8').replace(/--.*$/gm, '');
   assert.match(sql, /'hani-food-photos', 'hani-food-photos', false, 409600/);
-  assert.equal((sql.match(/foldername\(name\)\)\[1\] = \(select auth\.uid\(\)\)::text/g) || []).length, 3);
+  assert.equal((sql.match(/\(select auth\.uid\(\)\) = '[0-9a-f-]{36}'::uuid/g) || []).length, 3, 'one owner only');
+  assert.equal((sql.match(/is_anonymous'\), 'false'\) = 'false'/g) || []).length, 3);
   assert.doesNotMatch(sql, /for update|for all|to anon|to public|alter table|drop table|delete from/i);
   assert.match(src, /upsert:false/); assert.doesNotMatch(src, /upsert:true|getPublicUrl/);
   assert.match(src, /if \(!write\(next, '사진을 지웠습니다\.'\)\) return;\n\s+await sweep/);
