@@ -6170,6 +6170,14 @@ body[data-view="food"] #app #aiBanner.ai-banner.ds-integrated-agent{display:none
 @media (prefers-reduced-motion:reduce){:root #app #foodMain .food-dish{animation:none!important}}
 :root #app #intake #yunaFoodSwitch{grid-column:2;justify-self:start;min-height:32px!important;padding:4px 0;border:0;background:transparent;color:inherit;font-size:13px;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 /* 맛집 지도 끝 */
+/* 맛집 더 적기 (2.9.439): 반 별 · 메뉴 · 위치 · 소감 */
+:root #app #foodMain .food-stars{align-items:center}:root #app #foodMain .food-stars .half{background:linear-gradient(90deg,#e5a100 50%,#a9a39a 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root #app #foodMain .food-stars em{margin-left:6px;color:var(--text-secondary,#555b69);font-size:13px;font-style:normal;font-weight:700}:root #app #foodMain .food-row .food-stars em{min-width:34px;font-size:15px;color:var(--text-primary,#15171c)}:root #app #foodMain .food-stars em:empty{display:none}
+:root #app #foodMain .food-more{border-radius:14px;background:var(--surface-raised,#f7f8fa)}:root #app #foodMain .food-more summary{min-height:44px;padding:11px 14px;color:var(--text-primary,#15171c);font-size:15px;font-weight:700;cursor:pointer;list-style-position:inside}
+:root #app #foodMain .food-more label{display:flex;flex-direction:column;gap:4px;padding:0 14px 12px;color:var(--text-secondary,#555b69);font-size:13px;font-weight:700}:root #app #foodMain .food-more input{min-height:46px;background:var(--surface-panel,#fff)}
+:root #app #foodMain .food-more textarea{width:100%;min-height:84px;padding:10px 14px;border:2px solid var(--border-strong,#a9aebb);border-radius:14px;background:var(--surface-panel,#fff);color:var(--text-primary,#15171c);font:inherit;font-size:16px;font-weight:400;line-height:1.5;resize:vertical}
+:root #app #foodMain .food-body .food-menu{color:var(--text-primary,#15171c);font-weight:700;overflow-wrap:anywhere}:root #app #foodMain .food-body .food-review{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+/* 맛집 더 적기 끝 */
 /* 2027 캠페인 (2.9.438): 홈 「오늘은 이것 하나」 + 위시리스트 「하루 취향 탐험대」 */
 #app #homeCampaign[hidden],#app #campaignExplore[hidden]{display:none!important}
 #app #homeCampaign{display:grid;gap:12px;margin:16px 0;align-items:start;color:var(--text-primary,#292a2d)}

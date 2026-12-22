@@ -50,6 +50,24 @@ test('a new visit uses only the fields the travel tab already has', () => {
   assert.equal(api.toPlace(api.parse('하늘초밥'), '', 0, null).type, '식당');
 });
 
+test('half stars: tap again for a half, third tap clears; ratings stay in 0.5 steps', () => {
+  assert.deepEqual([api.nextStar(0, 4), api.nextStar(4, 4), api.nextStar(3.5, 4), api.nextStar(3.5, 5), api.nextStar(5, 2)], [4, 3.5, 0, 5, 2]);
+  assert.deepEqual([4.5, 4.3, 7, -1, 'x'].map(api.half), [4.5, 4.5, 5, 0, 0]);
+  assert.equal(api.toPlace(api.parse('하늘초밥'), '', 4.5, null).rating, 4.5);
+});
+
+test('more: menu, place and review go into the travel tab fields that already exist', () => {
+  const x = plain(api.toPlace(api.parse('성수 파스타집, 친구 추천'), '2026-12-22', 4.5, null, {menu: ' 봉골레 ', area: '서울 성수동', review: '면이 쫄깃했다'}));
+  assert.deepEqual([x.highlight, x.location, x.review, x.rating], ['봉골레', '서울 성수동', '친구 추천 · 면이 쫄깃했다', 4.5]);
+  assert.deepEqual(Object.keys(x).sort(), ['highlight', 'location', 'name', 'rating', 'review', 'tripId', 'type', 'visitDate'], 'no new storage field');
+  assert.equal('review' in plain(api.toPlace(api.parse('하늘초밥'), '', 0, null, {})), false, 'empty review adds nothing');
+  const card = plain(api.collect([{...row('가', '성수', 4, '2026-01-01'), menu: '', review: '두 번째'}, {...row('가', '성수', 0, '2026-02-01'), menu: '라멘', review: ''}]))[0];
+  assert.deepEqual([card.menu, card.review], ['라멘', '두 번째']);
+  const main = fs.readFileSync(new URL('../hani-main.js', import.meta.url), 'utf8');
+  assert.match(main, /function normalizeTravelReview[^\n]*rating:Math\.round\(rating\*2\)\/2,review:String\(x\.review/, 'saving keeps halves and review');
+  assert.match(main, /function normalizeTravelPlace[^\n]*highlight:String\(x\.highlight/);
+});
+
 test('saving goes only through commit and only touches travelPlaces', () => {
   assert.doesNotMatch(src, /localStorage|fetch\(|supabase/i);
   assert.deepEqual([...new Set([...src.matchAll(/state\.(\w+)\s*=[^=]/g)].map(m => m[1]))], ['travelPlaces']);
