@@ -101,3 +101,28 @@ test('art sheet: cell order matches KINDS, emoji stays as fallback, yuna pose fi
   assert.match(code, /class="food-ico"[^\n]*k\.emoji/);
   for (const f of ['foods', 'yuna-bite', 'yuna-empty', 'yuna-explore', 'yuna-photo']) assert.ok(existsSync(new URL('../content/worlds/food/' + f + '-v1.webp', import.meta.url)), f);
 });
+
+test('photo labels survive loading and travel-tab edits; records without photos keep their old shape', () => {
+  const main = fs.readFileSync(new URL('../hani-main.js', import.meta.url), 'utf8'), line = n => main.split(/\r?\n/).find(l => l.startsWith('function ' + n + '('));
+  const make = vm.runInNewContext(line('normalizeTravelReview') + '\n' + line('normalizeTravelPlace') + '\nnormalizeTravelPlace', {uid: () => 'new'});
+  const id = '0f8fad5b-d9cb-469f-a165-70867728950e', one = plain(make({id: 'p', name: '가', photos: [{id, at: 'T'}, {id: '../x'}, null]}));
+  assert.deepEqual(one.photos, [{id, at: 'T'}], 'bad labels never become a file path');
+  assert.deepEqual(plain(make(one)), one);
+  assert.equal('photos' in make({id: 'p', name: '가'}), false);
+  assert.deepEqual(Object.assign({...one}, plain(make({id: 'p', name: '고침'}))).photos, one.photos, 'editing in the travel tab keeps photos');
+});
+
+test('photos of every visit gather on one card and know their own record', () => {
+  const card = plain(api.collect([{...row('가', '성수', 4, '2026-01-01'), id: 'a', photos: [{id: '1'}]}, {...row('가', '성수', 0, '2026-02-01'), id: 'b', photos: [{id: '2'}]}]))[0];
+  assert.deepEqual(card.photos, [{id: '2', place: 'b', date: '2026-02-01'}, {id: '1', place: 'a', date: '2026-01-01'}]);
+});
+
+test('photo files: private owner folder, never overwritten, label removed before the file', () => {
+  const sql = fs.readFileSync(new URL('../docs/sql/2026-12-22-hani-food-photos.sql', import.meta.url), 'utf8').replace(/--.*$/gm, '');
+  assert.match(sql, /'hani-food-photos', 'hani-food-photos', false, 409600/);
+  assert.equal((sql.match(/\(select auth\.uid\(\)\) = '[0-9a-f-]{36}'::uuid/g) || []).length, 3, 'one owner only');
+  assert.equal((sql.match(/is_anonymous'\), 'false'\) = 'false'/g) || []).length, 3);
+  assert.doesNotMatch(sql, /for update|for all|to anon|to public|alter table|drop table|delete from/i);
+  assert.match(src, /upsert:false/); assert.doesNotMatch(src, /upsert:true|getPublicUrl/);
+  assert.match(src, /if \(!write\(next, '사진을 지웠습니다\.'\)\) return;\n\s+await sweep/);
+});

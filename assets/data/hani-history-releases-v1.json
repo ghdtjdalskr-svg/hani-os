@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.440",
+      "date": "2026-12-23",
+      "status": "released",
+      "title": "맛집 사진 보관함",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.440 맛집 사진 보관함"
+      }
+    },
+    {
       "id": "v2.9.439",
       "date": "2026-12-22",
       "status": "released",
