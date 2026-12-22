@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.439",
+      "date": "2026-12-22",
+      "status": "released",
+      "title": "맛집 반 별 · 더 적기",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.439 맛집 반 별 · 더 적기"
+      }
+    },
+    {
       "id": "v2.9.438",
       "date": "2026-12-21",
       "status": "released",
