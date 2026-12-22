@@ -5438,7 +5438,7 @@
     if(!actorBubble.hidden||kidsVisits.current()||staffChats?.current())closeBubble(true,true);
   }
   root.addEventListener('click',activateActor);
-  root.addEventListener('keydown',event=>{if(event.target.closest?.('[data-room-view]'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();activateActor(event)}else if(event.key==='Escape'){closeToy();closeTreasure();closeDailyPoll();closePhotobooth();closeBubble(true,true)}});
+  root.addEventListener('keydown',event=>{if(event.target.closest?.('[data-room-view]'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();activateActor(event)}else if(event.key==='Escape'){closeTreasure();closeDailyPoll();closePhotobooth();closeBubble(true,true)}if(event.key==='Escape')closeToy()});
   profileLink.addEventListener('click',event=>{if(typeof showView==='function'){event.preventDefault();showView('organization/people/'+bubblePerson)}});
   // The existing roster is also a touch-sized entry to the same bubble.
   for(const actor of actors.values()){actor.officeRow.setAttribute('role','button');actor.officeRow.tabIndex=0;actor.officeRow.addEventListener('click',event=>tapActor(actor,event));actor.officeRow.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();tapActor(actor,event)}})}
@@ -6348,7 +6348,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       map.dataset.mask='none';
       for(const entry of plates)entry.plate.hidden=entry.floor!==floor.id||!isFloor;
       for(const entry of deskProps){entry.prop.hidden=entry.floor!==floor.id||!isFloor;if(!entry.prop.hidden&&!entry.prop.src)entry.prop.src=entry.src}
-      updatePhotobooth();updateDailyPoll();updateTreasure();updateLiveProps(floor,background,isFloor);updateQueenFrame();updateMuseum();updateBarista();updateDeskGift();updateToys();
+      updatePhotobooth();updateDailyPoll();updateTreasure();updateLiveProps(floor,background,isFloor);updateQueenFrame();updateToys();updateMuseum();updateBarista();updateDeskGift();
       updateAtmosphere(Date.now());
       scheduleFloorBubble();
     });
