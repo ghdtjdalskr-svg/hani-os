@@ -540,11 +540,100 @@
     const sulking = known.filter(item => item.level > 0), seen = new Set(), picks = (sulking.length ? sulking : known).filter(item => !seen.has(item.owner) && seen.add(item.owner)).slice(0, 3);
     const cuts = picks.map(item => ({go: item.route, name: item.staff.name, tone: item.level >= 3 ? 'hot' : item.level > 0 ? 'warm' : 'calm', say: item.level > 0 ? `${item.days}일째… ${TOON_FACE[item.level]}` : '고마워 😊', art: `<span class="pb-toon-art" data-owner="${item.owner}" data-level="${item.level}"><span class="pb-portrait" aria-hidden="true"></span></span>`}));
     const counts = [0, 1, 2, 3, 4].map(level => model.filter(item => item.level === level).length);
-    const html = (cuts.length ? G.toon(cuts, '오늘의 한 컷') : '') + G.chips(counts.map((n, level) => ({icon: TOON_FACE[level], text: `${TOON_SHORT[level]} ${n}`, title: `${level}단계 · ${LABELS[level]}`, tone: !n ? 'dim' : level >= 3 ? 'hot' : level > 0 ? 'warm' : 'good'})));
+    const html = (cuts.length ? G.toon(cuts, '오늘의 한 컷') : '') + G.chips(counts.map((n, level) => ({icon: TOON_FACE[level], text: `${TOON_SHORT[level]} ${n}`, title: `${level}단계 · ${LABELS[level]}`, tone: !n ? 'dim' : level >= 3 ? 'hot' : level > 0 ? 'warm' : 'good'}))) + copierDoor(lastState);
     if (slot.dataset.html !== html) { slot.dataset.html = html; slot.innerHTML = html; }
     G.bind(slot);
+    const door = slot.querySelector('[data-pb-copier]');
+    if (door) door.onclick = () => { showView('agentReview'); if (window.haniOfficeCopier) window.haniOfficeCopier(); else window.haniOfficeCopierWanted = true; };
   }
-  window.HaniProcrastination = Object.freeze({project, elapsed, stage, render});
+  // ---------- 미룬 일 먹는 복사기 (12/23): 오늘 날짜가 남은 기록만 읽어요. 저장도 기억도 없어서 새로고침해도 같은 종이가 나와요. ----------
+  // 할 일은 끝낸 시각이 기록에 없어서 재료로 쓰지 않아요.
+  const FEED = Object.freeze({
+    quiz:['퀴즈','📝','hina','회장님! 오늘 퀴즈 푸신 거 다 봤어용♡'],
+    wrong:['오답 복습','🖍️','yoonseul','회장님, 오늘 오답 다시 보셨죠? 멋져요!'],
+    spend:['소비 리뷰','🧾','haru','회장님, 오늘 후기 남기신 거 읽었어요.'],
+    study:['공부','📖','yoonseul','회장님, 오늘 공부 도장 찍으셨던데요!'],
+    steps:['걸음','👟','naeun','회장님, 오늘 걸으셨죠? 소문 다 났어요!'],
+    workout:['근력 운동','💪','sooyeon','회장님, 오늘 운동하셨다면서요? 최고예요!'],
+    weight:['체중','⚖️','naeun','회장님, 오늘 체중계랑 화해하셨네요!'],
+    book:['책','📚','minji','회장님, 오늘 책 한 권 끝내셨다면서요?'],
+    movie:['영화·드라마','🎬','minji','회장님, 오늘 보신 작품 얘기 해 주세요!'],
+    food:['맛집','🍽️','yuna','회장님! 오늘 맛집 다녀오신 거 저도 알아요!'],
+    diary:['일기','✍️','hani','회장님, 오늘도 한 줄 남겨 주셨네요♡'],
+    morning:['모닝루틴','☀️','naeun','회장님, 오늘 아침 루틴 확인했어요!']
+  });
+  // [재료, 제목, 내용, 말하는 직원, 한마디]
+  const PAGES = [
+    ['quiz+spend','이번 소비, 정답입니까?','① 정답 ② 오답 ③ 이미 뜯어서 채점 불가','haru','③번이 가장 많이 나왔어요.'],
+    ['wrong+spend','같은 물건을 또 산 이유','오답노트에 옮겨 적으려다 장바구니에 옮겨 적었습니다.','haru','복습은 좋은데 재구매는 천천히요.'],
+    ['quiz+wrong','틀린 문제의 사과문','「헷갈리게 생겨서 죄송합니다. 다음엔 쉽게 나오겠습니다.」','hina','드디어 문제가 먼저 사과했어용!'],
+    ['quiz+steps','걸으면서 찍은 답','왼발은 ①번, 오른발은 ②번. 멈춰 서면 ③번입니다.','hina','이 방법은 시험장에서 쓰면 안 돼용!'],
+    ['quiz+food','맛집 필기시험','문제 1. 다음 중 또 갈 집을 모두 고르시오. (전부 정답)','yuna','이 시험은 제가 만점이에요!'],
+    ['quiz+movie','결말 맞히기 모의고사','보기에 결말이 적혀 있어 시험이 취소되었습니다.','minji','스포일러는 반칙이에요!'],
+    ['wrong+diary','어제의 나에게 보내는 정오표','「괜찮다」를 「꽤 잘했다」로 고칩니다.','yoonseul','이건 바로 고쳐 둘게요.'],
+    ['wrong+book','책갈피의 자백','꽂힌 자리와 읽은 자리가 다르다는 사실을 인정합니다.','yoonseul','다들 한 번쯤은 그래요.'],
+    ['spend+food','영수증 감정 결과','맛있게 드신 소비는 충동구매로 보지 않습니다.','haru','맛있게 쓰셨으면 후회 없는 픽이에요.'],
+    ['spend+steps','걸어가서 산 물건의 배송비','회장님의 다리가 전액 부담하였습니다.','naeun','다리에게 스트레칭으로 갚아 주세요!'],
+    ['spend+diary','물건이 쓴 일기','「오늘 드디어 후기를 받았다. 일기장 첫 줄에 적어 둔다.」','haru','읽다가 조금 뭉클했어요.'],
+    ['spend+movie','팝콘 구매 심의서','영화의 일부로 인정하여 심의 없이 통과시킵니다.','jieun','이 건은 즉시 승인이에요.'],
+    ['steps+food','산책 맛집 코스 완주증','잘 걷고 잘 드셨습니다. 두 기록 모두 전액 적립됩니다.','yuna','이 코스, 저도 따라가 보고 싶어요!'],
+    ['steps+movie','엔딩 크레딧 산책로','주인공보다 회장님이 더 많이 걸으셨습니다.','minji','다음 작품 주연은 회장님이세요!'],
+    ['steps+book','걸어 다니는 독서왕','한 걸음에 한 줄씩 읽으면 전봇대를 만납니다.','naeun','걸을 땐 앞을 봐 주세요!'],
+    ['steps+weight','체중계의 출석 확인서','「오늘도 걷고 들러 주셨군요. 출석 도장 찍어 드립니다.」','naeun','물 한 잔 드시고 편하게 쉬세요!'],
+    ['workout+food','근육이 낸 주문서','단백질 하나, 추가로 회장님 칭찬 하나.','sooyeon','칭찬은 제가 배달할게요!'],
+    ['workout+quiz','근육통 받아쓰기','「악」을 세 번 정확하게 쓰시오.','sooyeon','쓰셨으면 오늘 운동은 합격이에요!'],
+    ['workout+study','근육과 두뇌의 합동 훈련','팔도 쓰고 머리도 써서 오늘은 전신 운동으로 처리합니다.','yoonseul','몸도 머리도 튼튼한 하루네요!'],
+    ['workout+weight','근육의 전입신고서','오늘부로 입주 완료. 짐은 천천히 풀겠습니다.','sooyeon','장기 거주 확정! 오늘 페이스 최고예요!'],
+    ['book+movie','원작과 영화의 합의서','「둘 다 재미있었다」로 원만히 합의합니다.','minji','역사적인 순간이에요. 찰칵!'],
+    ['book+food','맛있는 책 감별서','국물 자국이 있는 쪽이 가장 재미있는 부분입니다.','minji','그 장면, 저도 궁금해요!'],
+    ['movie+diary','회장님 하루 예고편','「평범한 하루인 줄 알았다. 그런데…」 (다음 편은 내일)','minji','내일도 개봉해 주세요!'],
+    ['food+diary','배부른 날의 문장','「맛있었다」 한 줄이면 충분합니다. 나머지는 배가 기억합니다.','hani','그 한 줄이 제일 좋아요♡'],
+    ['study+food','집중력 재료표','공부 한 숟갈, 간식 두 숟갈. 순서가 바뀌면 낮잠이 됩니다.','yoonseul','순서가 정말 중요해요.'],
+    ['study+movie','다음 화 자동재생 금지령','공부 다음에 한 편. 한 편 다음에… 다음 화.','yoonseul','금지령이 십 초 만에 풀렸어요.'],
+    ['morning+steps','아침형 신발 인증서','주인보다 먼저 일어나 현관에서 기다렸습니다.','naeun','신발이 정말 부지런하네요!'],
+    ['morning+diary','아침과 저녁의 교대 근무표','아침 회장님이 저녁 회장님께 하루를 잘 넘겼습니다.','hani','두 분 다 수고하셨어요♡'],
+    ['quiz','히나의 긴급 연구 결과','문제를 푼 사람은 간식을 먹을 자격이 있다.','hina','제가 연구했으니까 확실해용♡'],
+    ['wrong','오답 퇴사 신고','「다시 풀리는 바람에 이만 물러납니다.」','yoonseul','붙잡지 않기로 했어요.'],
+    ['spend','물건이 받은 성적표','태도 양호, 쓸모 양호. 오늘 후기까지 받아 우등생 확정.','haru','꼼꼼히 돌아보시니 다음 픽도 든든해요.'],
+    ['study','의자 근무 확인서','위 의자는 회장님을 끝까지 모셨음을 확인합니다.','yoonseul','방석도 같이 표창할까요?'],
+    ['steps','오늘 걸음의 행방','냉장고 앞 왕복은 산책으로 인정합니다. 한 번만요.','naeun','두 번째부터는 간식이에요!'],
+    ['workout','내일의 근육통 예약 확인','예약이 완료되었습니다. 취소는 스트레칭으로 가능합니다.','sooyeon','취소 수수료는 없어요!'],
+    ['weight','체중계 근무 일지','오늘도 발자국 두 개를 받았다. 단골손님이 생긴 것 같다.','naeun','오늘도 기록해 주셔서 든든해요!'],
+    ['book','마지막 장의 소감','「여기까지 와 주신 분은 정말 오랜만입니다.」','minji','감동 실화예요. 컷!'],
+    ['movie','관객 한 명의 기립 박수','소파에서 일어나신 김에 물도 드셨습니다.','minji','완벽한 엔딩이에요!'],
+    ['food','빈 그릇의 진술','「저는 원래 비어 있었습니다.」 (국물 자국 발견)','yuna','제가 봤어요! 아니에요!'],
+    ['diary','오늘 하루 초판 발행서','분량은 한 줄이지만 회장님 전용 한정판입니다.','hani','첫 번째 독자 자리는 제가 맡을게요♡'],
+    ['morning','아침이 보낸 감사장','「알람보다 먼저 저를 챙겨 주셔서 감사합니다.」','naeun','내일 아침도 만나요!']
+  ].map(([need, title, body, who, say]) => Object.freeze({need:need.split('+'), title, body, who, say}));
+  const STAMPS = ['참 잘했어요','결재 완료','오늘의 특종','원본 대조필','긴급 접수','회장님 전용','보존 기한 평생','복사기 극찬'];
+  function feed(input, now = new Date().toISOString()) {
+    const s = object(input) ? input : {}, day = dayNumber(now), is = value => elapsed(value, now) === 0, count = {}, detail = {};
+    const name = (list, key, wrap) => { const v = String(list.at(-1)?.[key] || '').trim(); return v ? wrap[0] + (v.length > 14 ? v.slice(0, 13) + '…' : v) + wrap[1] + (list.length > 1 ? ' 외 ' + (list.length - 1) : '') : ''; };
+    count.quiz = rows(s.learningQuizzes).filter(q => q.status === 'completed' && is(q.completedAt)).length;
+    count.wrong = rows(s.learningWrongAnswers).filter(w => ['reviewed','retry_completed','mastered'].includes(w.reviewStatus) && (is(w.lastRetryAt) || is(w.reviewedAt))).length;
+    count.spend = rows(s.spendReviews).flatMap(r => rows(r.reviews)).filter(r => is(r.date)).length;
+    count.study = rows(s.studyCheckins).filter(r => is(r.date)).length;
+    const walked = rows(s.exercise).filter(r => is(r.date) && positive(r.steps)).reduce((sum, r) => sum + Number(r.steps), 0);
+    count.steps = walked ? 1 : 0; detail.steps = Math.round(walked).toLocaleString('ko-KR') + '보';
+    count.workout = rows(s.exercise).some(r => is(r.date) && r.strength === true) || rows(s.strength).some(r => is(r.date)) ? 1 : 0;
+    count.weight = rows(s.body).some(r => is(r.date) && positive(r.weight)) ? 1 : 0;
+    const books = rows(s.books).filter(r => r.status === 'read' && is(r.completedDate || r.readDate)), movies = rows(s.movies).filter(r => r.status === 'watched' && is(r.watchedDate)), foods = rows(s.travelPlaces).filter(r => /맛집|음식|식당|카페/.test(r.type || '') && is(r.visitDate));
+    count.book = books.length; detail.book = name(books, 'title', ['『', '』']);
+    count.movie = movies.length; detail.movie = name(movies, 'title', ['「', '」']);
+    count.food = foods.length; detail.food = name(foods, 'name', ['', '']);
+    count.diary = rows(s.diaries).some(r => is(r.date)) ? 1 : 0;
+    count.morning = rows(s.morningRoutine).some(r => is(r.date) && rows(r.items).some(x => x.done)) ? 1 : 0;
+    const items = Object.keys(FEED).filter(id => count[id]).map(id => ({id, label:FEED[id][0], icon:FEED[id][1], who:FEED[id][2], line:FEED[id][3], count:count[id], text:detail[id] || FEED[id][0] + (count[id] > 1 ? ' ' + count[id] : '')}));
+    const fits = PAGES.filter(p => p.need.every(id => count[id])), pairs = fits.filter(p => p.need.length > 1), solos = fits.filter(p => p.need.length === 1);
+    const turn = list => list.map((_, i) => list[(i + day) % list.length]);
+    return {key:day + '|' + items.map(x => x.id).join('+'), items, stamps:STAMPS.map((_, i) => STAMPS[(i + day) % STAMPS.length]), pages:[...turn(pairs), ...turn(solos)]};
+  }
+  // 말줄임 없이 한 줄: 오늘 넣은 기록이 있을 때만 사무실로 가는 문이 보여요.
+  function copierDoor(state) {
+    const items = feed(state).items; if (!items.length) return '';
+    return `<button type="button" class="pb-copier" data-pb-copier><span class="pb-copier-ico" aria-hidden="true">🖨️</span><span><b>복사기가 오늘 기록을 삼켰어요</b><small>${items.slice(0, 3).map(x => x.icon + ' ' + x.label).join(' · ')}${items.length > 3 ? ' 외 ' + (items.length - 3) + '개' : ''}</small></span><em>종이 꺼내기 →</em></button>`;
+  }
+  window.HaniProcrastination = Object.freeze({project, elapsed, stage, render, feed, today:() => feed(typeof state === 'object' ? state : null)});
   // A direct hash entry can precede this script during initial boot.
   if (typeof document !== 'undefined' && document.body?.dataset.view === 'procrastination' && typeof state !== 'undefined') render(state);
 })();
