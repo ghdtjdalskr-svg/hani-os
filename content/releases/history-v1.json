@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.442",
+      "date": "2026-12-23",
+      "status": "released",
+      "title": "숫자 덜 치기와 최근처럼 수정",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.442 숫자 덜 치기와 최근처럼 수정"
+      }
+    },
+    {
       "id": "v2.9.441",
       "date": "2026-12-23",
       "status": "released",
