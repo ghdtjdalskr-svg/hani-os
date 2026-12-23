@@ -5269,12 +5269,14 @@
     if(staffChats?.current()||floorSnapshot?.groupScene)return;
     if(!autoBubbleEntry||map.dataset.art==='loading'||!sceneVisible())return;
     autoBubbleEntry=false;
-    if(autoBubbleQuiet()||Date.now()-(autoBubbleFloors.get(activeFloor)??-Infinity)<60000)return;
+    if(autoBubbleQuiet()||Date.now()-(autoBubbleFloors.get(activeFloor)??-Infinity)<60000&&!recordNote())return;
     const floor=activeFloor,serial=bubbleSerial;
     queueBubbleTimer(()=>{
       if(serial!==bubbleSerial||floor!==activeFloor)return;
       bubbleTimer=null;
-      if(autoBubbleQuiet()||Date.now()-(autoBubbleFloors.get(floor)??-Infinity)<60000)return;
+      const note=recordNote();
+      if(autoBubbleQuiet()||Date.now()-(autoBubbleFloors.get(floor)??-Infinity)<60000&&!note)return;
+      if(note){copierNoted.set(floor,note.key);autoBubbleFloors.set(floor,Date.now());showBubble(note.actor,{speaker:note.actor.dataset.person,line:note.line,record:true},4500,true);return}
       const eligible=[...actors.values()].filter(actor=>!actor.hidden&&!actor.officeTravel&&actor.dataset.walking!=='true'&&!actor.dataset.pose?.startsWith('walk')&&actor.querySelector('.hani-office-prop').textContent.trim());
       const preferred=eligible.filter(actor=>['💬','📱'].includes(actor.querySelector('.hani-office-prop').textContent.trim()));
       const pool=(preferred.length?preferred:eligible).sort((a,b)=>a.dataset.person.localeCompare(b.dataset.person));
@@ -5293,7 +5295,7 @@
   function actionRunning(actor){return meeting||!!actor.officeTravel||actor.dataset.walking==='true'||!!actor.dataset.event||actor.dataset.action&&actor.dataset.action!=='base-work'}
   function bubbleText(actor){
     if(bubbleSelection?.kidsVisit||bubbleSelection?.staffChat||bubbleSelection?.groupScene)return bubbleSelection.name+' · '+bubbleSelection.line;
-    if(bubbleSelection?.affinity)return actor.dataset.name+' · '+bubbleSelection.line;
+    if(bubbleSelection?.affinity||bubbleSelection?.record)return actor.dataset.name+' · '+bubbleSelection.line;
     if(actor.dataset.resident)return actor.dataset.name+' · '+(bubbleSelection?.line||actor.dataset.line);
     if(bubbleSelection&&(bubbleSelection.drama||bubbleSelection.ownerEvent||!actionRunning(actor))){const speaker=actors.get(bubbleSelection.speaker);return (speaker?.dataset.name||actor.dataset.name)+' · '+actor.querySelector('.hani-office-status').dataset.full+' · '+bubbleSelection.line}
     return actor.dataset.name+' · '+statusNames[actor.dataset.status]+' · '+actor.querySelector('.hani-office-status').dataset.full;
@@ -5403,6 +5405,7 @@
     if(!dismissOnly&&treasureButton.contains(event.target)){openTreasure();return}
     if(!dismissOnly&&nearBar.contains(event.target)){const b=event.target.closest?.('[data-near]');if(b)ctlNearAction(b.dataset.near,event);return}
     if(!dismissOnly&&liftPicker.contains(event.target)){const b=event.target.closest?.('[data-lift-floor]');if(b&&!b.disabled)ctlRide(b.dataset.liftFloor);return}
+    if(toyCard.contains(event.target)){if(!dismissOnly)toyClick(event);return}
     if(boothCard.contains(event.target)){if(!dismissOnly&&(event.target===boothCard||event.target.closest?.('.hani-office-photobooth-close')===boothClose))closePhotobooth();return}
     if(treasureCard.contains(event.target)){if(!dismissOnly){if(event.target.closest?.('.hani-office-treasure-go')===treasureGo)goTreasure();else if(event.target===treasureCard||event.target.closest?.('.hani-office-treasure-close')===treasureClose)closeTreasure()}return}
     if(pollCard.contains(event.target)){if(!dismissOnly){const pick=event.target.closest?.('[data-poll-side]');if(pick&&pollChoices.contains(pick))voteDailyPoll(pick.dataset.pollSide);else if(event.target===pollCard||event.target.closest?.('.hani-office-poll-close')===pollClose)closeDailyPoll()}return}
@@ -5424,6 +5427,8 @@
     if(actor&&actorLayer.contains(actor)){if(!dismissOnly)tapActor(actor,event);return}
     const link=event.target.closest?.('[data-room-view]');
     if(link&&root.contains(link)){if(!dismissOnly){const room=building.floorRegistry.get(activeFloor)?.rooms.find(r=>r.id===link.dataset.room);if(link.dataset.roomFloor===activeFloor&&room?.menuLink.choices.some(c=>c.view===link.dataset.roomView)&&typeof showView==='function'){event.preventDefault?.();closeBubble();showView(link.dataset.roomView)}}return}
+    if(event.target.closest?.('.hani-office-copier')===copier){if(!dismissOnly)openCopier();return}
+    if(event.target.closest?.('.hani-office-court')===courtScreen){if(!dismissOnly)openCourt();return}
     if(event.target.closest?.('.hani-office-photobooth')===booth){if(!dismissOnly)openPhotobooth();return}
     if(event.target.closest?.('.hani-office-desk-gift')===deskGift){if(!dismissOnly)openDeskGift();return}
     if(event.target.closest?.('.hani-office-barista')===baristaButton){if(!dismissOnly)openBaristaBubble(event);return}
@@ -5433,7 +5438,7 @@
     if(!actorBubble.hidden||kidsVisits.current()||staffChats?.current())closeBubble(true,true);
   }
   root.addEventListener('click',activateActor);
-  root.addEventListener('keydown',event=>{if(event.target.closest?.('[data-room-view]'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();activateActor(event)}else if(event.key==='Escape'){closeTreasure();closeDailyPoll();closePhotobooth();closeBubble(true,true)}});
+  root.addEventListener('keydown',event=>{if(event.target.closest?.('[data-room-view]'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();activateActor(event)}else if(event.key==='Escape'){closeTreasure();closeDailyPoll();closePhotobooth();closeBubble(true,true)}if(event.key==='Escape')closeToy()});
   profileLink.addEventListener('click',event=>{if(typeof showView==='function'){event.preventDefault();showView('organization/people/'+bubblePerson)}});
   // The existing roster is also a touch-sized entry to the same bubble.
   for(const actor of actors.values()){actor.officeRow.setAttribute('role','button');actor.officeRow.tabIndex=0;actor.officeRow.addEventListener('click',event=>tapActor(actor,event));actor.officeRow.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();tapActor(actor,event)}})}
@@ -5735,7 +5740,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
   const treasureKids=[0,1].map(()=>{const row=document.createElement('div'),chibi=document.createElement('span'),talk=document.createElement('p'),name=document.createElement('b'),line=document.createElement('span');row.className='hani-office-treasure-kid';chibi.className='hani-office-treasure-chibi';chibi.setAttribute('aria-hidden','true');talk.className='hani-office-treasure-talk';name.className='hani-office-treasure-name';line.className='hani-office-treasure-line';talk.append(name,line);row.append(chibi,talk);treasureList.append(row);return {row,chibi,name,line}});
   treasureSheet.append(treasureTitle,treasureClose,treasurePrize,treasureList,treasureGo,treasureNote);treasureCard.append(treasureSheet);root.append(treasureCard);
   function treasureChibi(el,id,pose,side){
-    const entry=hdEntries.get(id)||spriteEntries.get(id),frame=entry?.frames?.length&&entry.cell&&entry.atlas?entry.frames.find(f=>f.name===pose+'-'+side)||entry.frames.find(f=>f.name==='standing-'+side)||entry.frames[0]:null;
+    const entry=hdEntries.get(id)||spriteEntries.get(id),frame=entry?.frames?.length&&entry.cell&&entry.atlas?entry.frames.find(f=>f.name===pose+'-'+side)||entry.frames.find(f=>f.name==='standing-'+side)||entry.frames.find(f=>f.name===pose)||entry.frames[0]:null;
     el.hidden=!frame;if(!frame)return;
     const [aw,ah]=entry.atlas,[cw,ch]=entry.cell;el.style.backgroundImage='url("'+HaniBuildingScene.spriteSource(id,entry)+'")';el.style.backgroundSize=(aw/cw*100)+'% '+(ah/ch*100)+'%';el.style.backgroundPosition=(frame.rect[0]/((aw-cw)||1)*100)+'% '+(frame.rect[1]/((ah-ch)||1)*100)+'%';el.style.setProperty('--chibi-ratio',String(cw/ch));
   }
@@ -5775,6 +5780,82 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     prop.onload=()=>{prop.dataset.loaded='true'};prop.onerror=()=>{prop.dataset.loaded='false'};
     map.append(prop);deskProps.push({prop,floor:floor.id,src:building.deskPropArt[entry.id]});
   }
+  // 12/23: two toys on 4F. The copier prints a silly page from what the chairman recorded today; the meeting-room screen opens the star-rating trial.
+  // Both read HaniProcrastination.today() and HaniInsight.court(). Score, page number and "already seen" live in memory only. Nothing stored.
+  const toyEsc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const COPIER_SVG='<svg viewBox="0 0 120 96" aria-hidden="true"><path d="M34 6h48l4 20H30z" fill="#fff" stroke="#8c7fa6" stroke-width="2"/><rect x="10" y="24" width="100" height="26" rx="6" fill="#efeaf7" stroke="#6f6190" stroke-width="2.5"/><rect x="16" y="50" width="88" height="42" rx="6" fill="#d9cfeb" stroke="#6f6190" stroke-width="2.5"/><rect x="78" y="30" width="24" height="13" rx="3" fill="#3f3558"/><circle cx="85" cy="36.5" r="2.6" fill="#8ff0c4"/><circle cx="95" cy="36.5" r="2.6" fill="#8ff0c4"/><path d="M84 41q6 4 12 0" stroke="#ffc9e3" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="26" y="58" width="68" height="7" rx="3.5" fill="#4b3f68"/><path class="toy-out" d="M34 61h52v24H34z" fill="#fff" stroke="#8c7fa6" stroke-width="2"/></svg>';
+  const copier=document.createElement('button'),courtScreen=document.createElement('button'),toyCard=document.createElement('div'),toySheet=document.createElement('div'),toyClose=document.createElement('button'),toyBody=document.createElement('div');
+  copier.type='button';copier.className='hani-office-copier';copier.hidden=true;copier.innerHTML=COPIER_SVG;
+  courtScreen.type='button';courtScreen.className='hani-office-court';courtScreen.hidden=true;courtScreen.innerHTML='<span>⚖️ 별점 재판</span>';courtScreen.setAttribute('aria-label','4층 회의실 화면 · 회장님의 별점 재판');
+  // Measured on floor-4f-217.webp (1672x941): on top of the low cabinet at the lower right, and the black meeting-room screen.
+  for(const [el,x,y,w,h] of [[copier,1424,772,112,90],[courtScreen,1240,470,168,46]]){el.style.left=(x/(building.art?.width||1672)*100)+'%';el.style.top=(y/(building.art?.height||941)*100)+'%';el.style.width=(w/(building.art?.width||1672)*100)+'%';el.style.height=(h/(building.art?.height||941)*100)+'%';map.append(el)}
+  toyCard.className='hani-office-toy-card';toyCard.hidden=true;toyCard.setAttribute('role','dialog');toyCard.setAttribute('aria-modal','true');toySheet.className='hani-office-toy-sheet';toyClose.type='button';toyClose.className='hani-office-toy-close';toyClose.textContent='✕';toyClose.setAttribute('aria-label','닫기');toyBody.className='hani-office-toy-body';toySheet.append(toyClose,toyBody);toyCard.append(toySheet);root.append(toyCard);
+  let copierSeen='',copierPage=0,toyFrom=null,trial=null;
+  const copierNoted=new Map(),copierToday=()=>{try{return window.HaniProcrastination?.today?.()||null}catch(_){return null}};
+  function updateToys(){
+    const hidden=activeFloor!=='4f'||map.dataset.art!=='floor';if(courtScreen.hidden!==hidden)courtScreen.hidden=hidden;if(copier.hidden!==hidden)copier.hidden=hidden;if(hidden)return;
+    const feed=copierToday(),n=feed?.items.length||0,paper=!n?'none':feed.key===copierSeen?'read':'new';
+    if(copier.dataset.paper!==paper){copier.dataset.paper=paper;copier.setAttribute('aria-label','미룬 일 먹는 복사기 · '+(paper==='new'?'새 종이가 나왔어요':paper==='read'?'오늘 종이 다시 보기':'오늘은 아직 배고파요'))}
+  }
+  const toyTalk=(name,line)=>'<div class="hani-office-toy-talk"><span class="hani-office-treasure-chibi" data-toy-chibi aria-hidden="true"></span><p><b>'+toyEsc(name)+'</b><span>'+toyEsc(line)+'</span></p></div>';
+  const toyFace=(who,pose)=>{const el=toyBody.querySelector('[data-toy-chibi]');if(el)treasureChibi(el,who,pose,'right')};
+  function openToy(from){closeBubble();lastBubbleTap=Date.now();autoBubbleEntry=false;toyFrom=from;toyCard.hidden=false;toyClose.focus?.()}
+  function closeToy(refocus=true){if(toyCard.hidden)return;toyCard.hidden=true;if(refocus&&toyFrom&&!toyFrom.hidden)toyFrom.focus?.()}
+  function renderCopier(again=false){
+    const feed=copierToday(),items=feed?.items||[],pages=feed?.pages||[];toyCard.setAttribute('aria-label','미룬 일 먹는 복사기');toyCard.dataset.toy='copier';
+    if(!pages.length){
+      toyBody.innerHTML='<b class="hani-office-toy-title">🖨️ 미룬 일 먹는 복사기</b><div class="hani-office-toy-machine" data-hungry="true">'+COPIER_SVG+'</div><p class="hani-office-toy-lead">꼬르륵… 오늘은 아직 빈속이에요.</p>'+toyTalk('유나','아무 기록이나 하나 넣어 주시면 이상한 종이가 나와요!')+'<button type="button" class="hani-office-treasure-go" data-toy="feed">미룬 일 하나 먹이러 가기</button>'+courtDoor();
+      toyFace('yuna','wave');return;
+    }
+    const page=pages[copierPage%pages.length],number=copierPage%pages.length+1;
+    toyBody.innerHTML='<b class="hani-office-toy-title">🖨️ 미룬 일 먹는 복사기</b><div class="hani-office-toy-chips">'+items.map(x=>'<span data-used="'+page.need.includes(x.id)+'">'+x.icon+' '+toyEsc(x.text)+'</span>').join('')+'</div><div class="hani-office-toy-machine" data-run="'+(again?'again':'first')+'">'+COPIER_SVG+'</div><article class="hani-office-toy-page"><small>HANI GROUP 복사실 · 분류 불가 문서</small><h3>'+toyEsc(page.title)+'</h3><p>'+toyEsc(page.body)+'</p><i>'+toyEsc(feed.stamps[(number-1)%feed.stamps.length])+'</i></article>'+toyTalk(PHOTO_NAMES[page.who]||page.who,page.say)+(pages.length>1?'<button type="button" class="hani-office-treasure-go" data-toy="page">한 장 더 뽑기 ('+number+'/'+pages.length+')</button>':'')+'<small class="hani-office-treasure-note">기록을 더 넣으면 다른 종이도 나와요</small>'+courtDoor();
+    toyFace(page.who,number%2?'cheer':'wave');copierSeen=feed.key;updateToys();
+  }
+  function openCopier(){if(document.getElementById('app')?.classList.contains('login-locked'))return;copierPage=0;openToy(copier);renderCopier()}
+  function trialToday(){
+    const day=new Date(Date.now()+32400000).toISOString().slice(0,10);
+    // Records may arrive after the first look, so an empty docket is asked again.
+    if(trial?.day!==day||!trial.cases.length){let cases=[];try{cases=window.HaniInsight?.court?.(day)||[]}catch(_){cases=[]}trial={day,cases,round:0,wins:0,pick:null}}
+    return trial;
+  }
+  function trialPics(){
+    const c=trial?.cases[trial.round];if(toyCard.hidden||toyCard.dataset.toy!=='court'||!c)return;
+    toyBody.querySelectorAll('.hani-office-toy-pic').forEach((el,i)=>{const src=c.sides[i]?.image();if(!src||el.querySelector('img[data-cover]'))return;const img=document.createElement('img');img.dataset.cover='true';img.alt='';img.onerror=()=>img.remove();img.src=src;el.append(img)});
+  }
+  globalThis.addEventListener?.('hani-media-ready',trialPics);
+  function renderTrial(){
+    const t=trialToday(),c=t.cases[t.round],title='<b class="hani-office-toy-title">⚖️ 회장님의 별점 재판</b>';toyCard.setAttribute('aria-label','회장님의 별점 재판');toyCard.dataset.toy='court';
+    if(!t.cases.length){toyBody.innerHTML=title+'<p class="hani-office-toy-lead">아직 재판할 사건이 없어요.</p>'+toyTalk('채원','책·영화·맛집·소비 후기에 서로 다른 별점이 두 개만 있으면 바로 열겠습니다.');toyFace('taeo','standing');return}
+    if(!c){const all=t.wins===t.cases.length;toyBody.innerHTML=title+'<p class="hani-office-toy-score">'+t.cases.length+'건 중 <b>'+t.wins+'건</b> 정답</p>'+toyTalk('채원',all?'기억력이 증거로 채택됐습니다. 회장님, 전부 맞히셨습니다!':t.wins*2>=t.cases.length?'과거의 회장님도 꽤 믿을 만한 증인이었습니다.':'취향이 그만큼 새로워지셨다는 뜻입니다. 무죄입니다.')+'<small class="hani-office-treasure-note">내일 새 사건이 접수돼요 · 결과는 저장하지 않아요</small>';toyFace('taeo',all?'cheer':'bow');return}
+    const done=t.pick!==null,right=t.pick===c.answer,stars=v=>'★ '+(Math.round(v*10)/10);
+    toyBody.innerHTML=title+'<small class="hani-office-toy-count">사건 '+(t.round+1)+'/'+t.cases.length+' · '+c.icon+' '+c.kind+'</small><p class="hani-office-toy-lead">'+toyEsc(c.question)+'</p><div class="hani-office-toy-sides">'+c.sides.map((s,i)=>'<button type="button" data-toy="pick" data-side="'+i+'"'+(done?' disabled data-win="'+(i===c.answer)+'"':'')+' data-mine="'+(t.pick===i)+'"><span class="hani-office-toy-pic">'+c.icon+'</span><b>'+toyEsc(s.name)+'</b>'+(done?'<em>'+stars(s.score)+'</em><small>'+s.date.replaceAll('-','.')+(s.first?'<br>처음엔 '+stars(s.first).replace(' ',''):'')+'</small>':'<small>이쪽이요!</small>')+'</button>').join('')+'</div>'+(done?toyTalk(PHOTO_NAMES[c.who]||c.who,right?(c.gap>=2?'정답! 이건 헷갈릴 수가 없죠.':'정답! 이 작은 차이를 기억하시네요!'):c.gap>=2?'이의 있습니다! 과거의 회장님은 정반대였어요.':'아깝다! 정말 조금 차이였어요.')+'<button type="button" class="hani-office-treasure-go" data-toy="next">'+(t.round+1<t.cases.length?'다음 사건':'판결 듣기')+'</button>':'');
+    trialPics();
+    if(done)toyFace(c.who,right?'cheer':'point');
+  }
+  function openCourt(){if(courtScreen.hidden||!sceneVisible()||document.getElementById('app')?.classList.contains('login-locked'))return;openToy(courtScreen);renderTrial()}
+  const toyFocus=what=>(toyBody.querySelector('[data-toy="'+what+'"]')||toyClose).focus?.();
+  const courtReady=()=>{try{return !!window.HaniInsight?.court?.(new Date(Date.now()+32400000).toISOString().slice(0,10)).length}catch(_){return false}};
+  const courtDoor=()=>courtReady()?'<button type="button" class="hani-office-toy-link" data-toy="court">⚖️ 별점 재판도 열려 있어요</button>':'';
+  function toyClick(event){
+    const b=event.target.closest?.('[data-toy]'),what=b&&toyBody.contains(b)?b.dataset.toy:'';
+    if(event.target===toyCard||event.target.closest?.('.hani-office-toy-close')===toyClose)closeToy();
+    else if(what==='feed'){closeToy(false);if(typeof showView==='function')showView('procrastination')}
+    else if(what==='page'){copierPage++;renderCopier(true);toyFocus('page')}
+    else if(what==='pick'&&trial&&trial.pick===null){trial.pick=Number(b.dataset.side);if(trial.pick===trial.cases[trial.round].answer)trial.wins++;renderTrial();toyFocus('next')}
+    else if(what==='next'&&trial){trial.round++;trial.pick=null;renderTrial();toyFocus('pick')}
+    else if(what==='court'){renderTrial();toyFocus('pick')}
+  }
+  // Once per floor and per set of today's records, someone on the floor mentions it first. The owner speaks when present.
+  function recordNote(){
+    const feed=copierToday();if(!feed?.items.length||copierNoted.get(activeFloor)===feed.key)return null;
+    const here=[...actors.values()].filter(a=>!a.hidden&&!a.dataset.resident&&!['seongmin','mir'].includes(a.dataset.person)&&a.dataset.visitor!=='true'&&!a.officeTravel&&a.dataset.walking!=='true');if(!here.length)return null;
+    for(const item of feed.items){const actor=here.find(a=>a.dataset.person===item.who);if(actor)return {key:feed.key,actor,line:item.icon+' '+item.line}}
+    // 히나는 자기 말투가 따로 있어서 남의 기록 이야기는 다른 직원이 해요
+    const others=here.filter(a=>a.dataset.person!=='hina');if(!others.length)return null;
+    const item=feed.items[Math.floor(Date.now()/60000)%feed.items.length],actor=others.sort((a,b)=>a.dataset.person.localeCompare(b.dataset.person))[Math.floor(Date.now()/60000)%others.length];
+    return {key:feed.key,actor,line:item.icon+' 회장님, 오늘 '+item.label+' 기록하셨죠? 복사기가 신났어요!'};
+  }
+  window.haniOfficeCopier=openCopier;if(window.haniOfficeCopierWanted){window.haniOfficeCopierWanted=false;queueMicrotask(openCopier)}
   // Annual KST windows are read-only; the exclusive end includes Dec 26 23:59.
   // Future events add a row/atlas using the five shared CSS atlas rectangle presets.
   const officeEventCalendar=Object.freeze([
@@ -6267,7 +6348,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
       map.dataset.mask='none';
       for(const entry of plates)entry.plate.hidden=entry.floor!==floor.id||!isFloor;
       for(const entry of deskProps){entry.prop.hidden=entry.floor!==floor.id||!isFloor;if(!entry.prop.hidden&&!entry.prop.src)entry.prop.src=entry.src}
-      updatePhotobooth();updateDailyPoll();updateTreasure();updateLiveProps(floor,background,isFloor);updateQueenFrame();updateMuseum();updateBarista();updateDeskGift();
+      updatePhotobooth();updateDailyPoll();updateTreasure();updateLiveProps(floor,background,isFloor);updateQueenFrame();updateToys();updateMuseum();updateBarista();updateDeskGift();
       updateAtmosphere(Date.now());
       scheduleFloorBubble();
     });
@@ -6333,7 +6414,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     const floor=floorSnapshot.floors.find(f=>f.id===activeFloor),selected=meeting&&activeFloor==="2f"?selectedAgents():null;
     const entries=selected?building.assignSeats(activeFloor,selected.map(id=>({id,activity:"meeting"}))):meeting&&activeFloor==='4f'&&selectedAgents().includes('mir')?building.assignSeats(activeFloor,[...floor.visible.filter(p=>p.id!=='mir'),{id:'mir',activity:'meeting'}]):[...floor.visible,...(meeting?[]:(floorSnapshot.visitors||[]).filter(v=>v.floor===activeFloor))];
     const nextKey=floorSnapshot.day+":"+activeFloor+":"+entries.map(p=>p.id+"/"+p.activity+"/"+p.seat?.id+"/"+p.actionId+"/"+p.eventId+"/"+p.outingId+"/"+p.line+"/"+p.state+"/"+(p.walking?'walk':p.pose)).join(",")+":"+Boolean(selected)+":"+Math.floor(floorSnapshot.minutes/5);
-    updateQueenFrame(now.getTime());updateMuseum(now.getTime());updateBarista();
+    updateQueenFrame(now.getTime());updateMuseum(now.getTime());updateBarista();updateToys();
     updateDeskGift(now);updatePhotobooth();updateDailyPoll();updateTreasure();if(!force&&nextKey===layoutKey){updateGroupSceneBubble();return}
     const sameFloor=displayedFloor===activeFloor;displayedFloor=activeFloor;
     for(const [id,list] of roomLabels)list.hidden=id!==activeFloor;
@@ -6342,7 +6423,7 @@ const roomPlateTones=Object.freeze({"convenience":["green","🏪"],"lobby|INFO D
     for(const entry of plates)entry.plate.hidden=entry.floor!==activeFloor||map.dataset.art!=='floor';
     if(!sameFloor)for(const entry of deskProps)entry.prop.hidden=true;
     if(!sameFloor)foregrounds.forEach(img=>{img.hidden=true});
-    setBackground(floor);updatePhotobooth();updateDailyPoll();updateTreasure();updateQueenFrame(now.getTime());updateMuseum(now.getTime());updateBarista();updateDeskGift(now);
+    setBackground(floor);updatePhotobooth();updateDailyPoll();updateTreasure();updateQueenFrame(now.getTime());updateMuseum(now.getTime());updateBarista();updateDeskGift(now);updateToys();
     for(const entry of plannedRows)entry.row.hidden=entry.floor!==activeFloor;
     // Reuse the scheduler's exact formal/outing legs; never predict a route.
     const formal=building.scheduler&&!meeting?building.scheduler.plan(day,presence):[];

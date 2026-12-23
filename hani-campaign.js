@@ -38,10 +38,11 @@
     }
     return out;
   }
-  function exerciseWeek(exercise, start, asOf) {
+  function exerciseWeek(exercise, start, asOf, year) {
     const end = shift(start, 6), strong = new Set(), walk = new Map();
     for (const r of Array.isArray(exercise) ? exercise : []) {
-      if (!r || !isDay(r.date) || r.date < start || r.date > end || r.date > asOf) continue;
+      // 새해 첫 주는 월요일이 지난해에 걸려요. 지난해 운동은 올해 점수에 넣지 않아요.
+      if (!r || !isDay(r.date) || r.date < start || r.date > end || r.date > asOf || !r.date.startsWith(year)) continue;
       if (r.strength) strong.add(r.date);
       walk.set(r.date, (walk.get(r.date) || 0) + num(r.steps));
     }
@@ -59,7 +60,7 @@
     for (let w = first; w <= nowWeek; w = shift(w, 7)) {
       let count = 0;
       for (let k = 0; k < 7; k++) { const d = shift(w, k); if (d.startsWith(year) && days.has(d)) count++; }
-      const auto = exerciseWeek(exercise, w, asOf), rest = rests.has(w);
+      const auto = exerciseWeek(exercise, w, asOf, year), rest = rests.has(w);
       weeks.push({week: w, days: count, auto, rest, kept: count >= 3 || auto.ok, current: w === nowWeek});
     }
     const kept = weeks.filter(w => w.kept).length;

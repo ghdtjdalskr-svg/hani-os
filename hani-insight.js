@@ -430,6 +430,33 @@
   }
   const memorySheet = m => '<button type="button" class="ins-memory" data-ins-go="' + m.go + '"><img src="./content/ads/chibi-' + m.who + '-v1.webp" alt="" width="64" height="64"><span><small>' + m.when + ' · ' + m.day.slice(0, 4) + '년 ' + korean(m.day) + '</small><b>' + esc(m.big) + '</b>' + (m.note ? '<em>' + esc(m.note) + '</em>' : '') + '</span></button>';
 
+  // ---------- 회장님의 별점 재판 (12/23): 별점이 다른 두 기록 중 더 준 쪽 맞히기. 하루 최대 5건, 저장 없음 ----------
+  const COURT_DAILY = 5;
+  function courtCases({books, movies, places, spends, day}) {
+    const list = xs => Array.isArray(xs) ? xs.filter(x => x && typeof x === 'object') : [], kinds = [];
+    const add = (kind, icon, who, question, rows) => {
+      // 같은 이름은 가장 최근 것 하나만. 점수가 두 가지 이상일 때만 사건이 돼요.
+      const by = new Map(); for (const x of rows.filter(x => x.name && x.score > 0 && isDay(x.date) && x.date <= day).sort((a, b) => a.date.localeCompare(b.date))) by.set(x.name, x);
+      const all = [...by.values()]; if (new Set(all.map(x => x.score)).size > 1) kinds.push({kind, icon, who, question, all});
+    };
+    const star = '어느 쪽에 별을 더 줬을까요?', text = v => String(v || '').trim();
+    add('책', '📚', 'minji', star, list(books).filter(x => x.status === 'read').map(x => ({name:text(x.title), score:Number(x.rating) || 0, date:x.completedDate || x.readDate, item:x, field:'cover'})));
+    add('영화·드라마', '🎬', 'minji', star, list(movies).filter(x => x.status === 'watched').map(x => ({name:text(x.title), score:Number(x.rating) || 0, date:x.watchedDate, item:x, field:'poster'})));
+    add('맛집', '🍽️', 'yuna', star, list(places).filter(x => /맛집|음식|식당|카페/.test(x.type || '')).map(x => ({name:text(x.name), score:Number(x.rating) || 0, date:x.visitDate})));
+    add('소비', '🧾', 'haru', '마지막 후기에서 더 만족한 쪽은?', list(spends).map(x => { const r = list(x.reviews).filter(v => isDay(v.date) && v.date <= day).sort((a, b) => a.date.localeCompare(b.date)), last = r.at(-1); return {name:text(x.name), score:last ? Number(last.score) || 0 : 0, date:last?.date, first:r.length > 1 && Number(r[0].score) !== Number(last.score) ? Number(r[0].score) : 0}; }));
+    let seed = 2166136261; for (const c of day + '|court') seed = Math.imul(seed ^ c.charCodeAt(0), 16777619) >>> 0;
+    const next = size => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return (seed >>> 8) % size; }, out = [], seen = new Set();
+    for (let tries = 0; kinds.length && out.length < COURT_DAILY && tries < 60; tries++) {
+      const k = kinds[(at(day) / DAY + tries) % kinds.length], a = k.all[next(k.all.length)], foes = k.all.filter(x => x.score !== a.score && !seen.has(k.kind + [a.name, x.name].sort().join('|')));
+      if (!foes.length) continue;
+      const b = foes[next(foes.length)]; seen.add(k.kind + [a.name, b.name].sort().join('|'));
+      out.push({kind:k.kind, icon:k.icon, who:k.who, question:k.question, sides:[a, b], answer:a.score > b.score ? 0 : 1, gap:Math.abs(a.score - b.score)});
+    }
+    return out;
+  }
+  // 표지는 나중에 도착할 수 있어서 그릴 때마다 물어봐요
+  const court = (day = today()) => typeof state !== 'object' || !state ? [] : courtCases({books:state.books, movies:state.movies, places:state.travelPlaces, spends:state.spendReviews, day}).map(c => ({...c, sides:c.sides.map(({item, field, ...x}) => ({...x, image:() => item && typeof mediaImage === 'function' ? mediaImage(item, field) || '' : ''}))}));
+
   // ---------- 화면에 붙이기 (자리는 한 번만 만들고 내용만 바꿔요) ----------
   const $ = id => document.getElementById(id);
   function slot(id, tag, cls, label, place) { let el = $(id); if (!el) { el = document.createElement(tag); el.id = id; el.className = cls; if (label) el.setAttribute('aria-label', label); place(el); } return el; }
@@ -499,6 +526,6 @@
       line.hidden = !text; fill(line, esc(text));
     }
   }
-  window.HaniInsight = Object.freeze({refresh, refreshMoney, memory, memorySheet, findings, findsSheet, analyseStudy, analyseReading, studySheet, readingSheet, analyseLedger, analyseAsset, ledgerSheet, assetSheet, analyse, walkLine, bodyLine, walkReaction, weighReaction, sheet});
+  window.HaniInsight = Object.freeze({refresh, refreshMoney, court, courtCases, memory, memorySheet, findings, findsSheet, analyseStudy, analyseReading, studySheet, readingSheet, analyseLedger, analyseAsset, ledgerSheet, assetSheet, analyse, walkLine, bodyLine, walkReaction, weighReaction, sheet});
   try { refresh(); } catch (error) { console.warn('insight', error); }
 })();
