@@ -7,7 +7,8 @@
     {"number": 5, "date": "2026-11-23", "file": "data/hani-ilbo/005.json"},
     {"number": 6, "date": "2026-11-30", "file": "data/hani-ilbo/006.json"},
     {"number": 7, "date": "2026-12-14", "file": "data/hani-ilbo/007.json"},
-    {"number": 8, "date": "2026-12-21", "file": "data/hani-ilbo/008.json"}
+    {"number": 8, "date": "2026-12-21", "file": "data/hani-ilbo/008.json"},
+    {"number": 9, "date": "2026-12-28", "file": "data/hani-ilbo/009.json"}
   ],
   "extras": [
     {"id": "seoyun-m9", "date": "2026-11-08", "file": "data/hani-ilbo/extra-m9.json", "title": "서윤 M9 특별 합류 · 시총은 천천히"}
