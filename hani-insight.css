@@ -80,7 +80,8 @@
 #app #milestones .hg-head p b{font-size:38px;line-height:1;color:#ffd98a;margin-right:2px}
 #app #milestones .hg-band{display:block;width:100%;height:auto;overflow:visible}
 #app #milestones .hg-dust circle{fill:#cfc8f2}
-#app #milestones .hg-stars circle{fill:#e9e6ff;opacity:.62;animation:hgTwinkle 5s ease-in-out infinite}
+#app #milestones .hg-stars circle{fill:#e9e6ff;opacity:.72}
+#app #milestones .hg-stars .hg-s3,#app #milestones .hg-stars .hg-s4{animation:hgTwinkle 5s ease-in-out infinite}
 #app #milestones .hg-stars .hg-s2{fill:#d5ecff;opacity:.8}
 #app #milestones .hg-stars .hg-s3{fill:#fff;opacity:.95}
 #app #milestones .hg-stars .hg-s4{fill:#fff6d6;opacity:1}
@@ -88,7 +89,12 @@
 #app #milestones .hg-stars .hg-now circle{fill:#fff3cf;opacity:1;filter:drop-shadow(0 0 7px #ffd98a)}
 #app #milestones .hg-stars .hg-now circle:first-child{fill:#ffd98a;opacity:.25;transform-box:fill-box;transform-origin:center;animation:hgPulse 2.6s ease-in-out infinite}
 @keyframes hgPulse{50%{transform:scale(1.45);opacity:.1}}
-@keyframes hgTwinkle{50%{opacity:1}}
+@keyframes hgTwinkle{50%{opacity:.6}}
+#app #milestones .hg-link{pointer-events:none}
+#app #milestones .hg-link path{fill:none;stroke:#ffe3a6;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.62}
+#app #milestones .hg-link circle{fill:#ffe3a6;opacity:.95}
+#app #milestones .hg-ring{fill:none;stroke:#fff;stroke-width:2;pointer-events:none}
+#app #milestones .hg-band{cursor:pointer}
 #app #milestones .hg-m{cursor:pointer;outline:none}
 #app #milestones .hg-m rect{fill:transparent}
 #app #milestones .hg-m text{fill:#b9b0dd;text-anchor:middle;font-weight:600}
@@ -106,6 +112,12 @@
 #app #milestones .hg-pick img{width:84px;height:84px;object-fit:contain;flex:none}
 #app #milestones .hg-pick b{font-size:18px;color:#fff}
 #app #milestones .hg-pick em{font-style:normal;font-size:12px;font-weight:700;color:#3a2a05;background:#ffd98a;border-radius:99px;padding:3px 9px;margin-left:8px;vertical-align:2px}
+#app #milestones .hg-streak{margin-left:12px;font-size:13px;color:#ffe3a6;white-space:nowrap}
+#app #milestones .hg-hint{margin:8px 0 0;font-size:12px;color:#b9b0dd}
+#app #milestones .hg-steps{display:inline-flex;gap:6px;margin-left:12px;vertical-align:middle}
+#app #milestones .hg-steps button{all:unset;box-sizing:border-box;cursor:pointer;min-width:40px;min-height:36px;padding:0 12px;border-radius:99px;text-align:center;font-size:13px;font-weight:700;line-height:36px;color:#f6f1ff;background:rgba(255,255,255,.14)}
+#app #milestones .hg-steps button:disabled{opacity:.35;cursor:default}
+#app #milestones .hg-steps button:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
 #app #milestones .hg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #app #milestones .hg-chips span{font-size:13px;color:#e9e3ff;background:rgba(255,255,255,.1);border-radius:99px;padding:5px 11px;white-space:nowrap}
 #app #milestones .hg-chips span b{font-size:14px;color:#fff}
@@ -134,7 +146,11 @@
 @media(max-width:760px){
 #app #milestones .hg{padding:18px 14px 16px;border-radius:20px}
 #app #milestones .hg-head h3{font-size:23px}
-#app #milestones .hg-head p{margin-left:auto}
+#app #milestones .hg-head p{margin-left:auto;text-align:right}
+#app #milestones .hg-streak{display:block;margin:4px 0 0;font-size:12px}
+#app #milestones .hg-steps{display:flex;margin:8px 0 0}
+#app #milestones .hg-steps button{min-height:40px;line-height:40px}
+#app #milestones .hg-chips span{white-space:normal}
 #app #milestones .hg-head .hg-stats{margin-left:0;width:100%}
 #app #milestones .hg-pick{align-items:flex-start}
 #app #milestones .hg-pick img{width:60px;height:60px}
