@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.444",
+      "date": "2026-12-25",
+      "status": "released",
+      "title": "나의 별자리",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.444 나의 별자리"
+      }
+    },
+    {
       "id": "v2.9.443",
       "date": "2026-12-24",
       "status": "released",
