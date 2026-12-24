@@ -5270,7 +5270,7 @@ body[data-view="weeklyBoard"] #app main.main>#aiBanner{display:none!important}
 @media (prefers-reduced-motion:no-preference){#app #exerciseWorld .sw-me{transition:left 1.2s ease,top 1.2s ease}}
 /* 올해 레벨 · LEVEL UP (2.9.401) — Today 아래 카드, 2027년부터 */
 #app #homeLevelUp[hidden]{display:none!important}
-#app #homeLevelUp{display:grid;gap:10px;margin:16px 0}
+#app #homeLevelUp{order:-28;display:grid;gap:10px;margin:16px 0}
 #app #homeLevelUp .lu-hero{background:linear-gradient(150deg,#2a2440,#3d3360);color:#fbf8f3;border-radius:22px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
 #app #homeLevelUp .lu-ring{width:88px;height:88px;position:relative}
 #app #homeLevelUp .lu-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -6195,7 +6195,7 @@ body[data-view="food"] #app #aiBanner.ai-banner.ds-integrated-agent{display:none
 /* 맛집 사진 끝 */
 /* 2027 캠페인 (2.9.438): 홈 「오늘은 이것 하나」 + 위시리스트 「하루 취향 탐험대」 */
 #app #homeCampaign[hidden],#app #campaignExplore[hidden]{display:none!important}
-#app #homeCampaign{display:grid;gap:12px;margin:16px 0;align-items:start;color:var(--text-primary,#292a2d)}
+#app #homeCampaign{order:-31;display:grid;gap:12px;margin:16px 0;align-items:start;color:var(--text-primary,#292a2d)}
 #app #homeCampaign .cp-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--text-secondary,#62646b)}
 #app #homeCampaign .cp-k{font-weight:800;letter-spacing:.08em}
 #app #homeCampaign .cp-title{margin:0;font-size:24px;font-weight:800;line-height:1.3;color:var(--text-primary,#292a2d)}
@@ -6246,7 +6246,7 @@ body[data-view="food"] #app #aiBanner.ai-banner.ds-integrated-agent{display:none
 #app #homeCampaign{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-auto-flow:row dense;column-gap:14px}
 #app #homeCampaign .cp-top,#app #homeCampaign .cp-title,#app #homeCampaign .cp-foot{grid-column:1/-1}
 #app #homeCampaign .cp-air,#app #homeCampaign .cp-rest{grid-column:1}
-#app #homeCampaign .cp-card,#app #homeCampaign .cp-haru{grid-column:2}
+#app #homeCampaign .cp-card,#app #homeCampaign .cp-haru{grid-column:2;align-self:stretch;align-content:center}#app #homeCampaign .cp-air{grid-row:span 2}
 }
 #app #campaignExplore{display:grid;gap:12px;color:var(--text-primary,#292a2d)}
 #app #campaignExplore .cp-who h3{margin:0;font-size:21px;font-weight:800}
