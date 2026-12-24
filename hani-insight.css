@@ -67,3 +67,82 @@
 #app .ins-memory{width:100%;border-style:dashed}
 #app .ins-finds+.ins-memory{margin-top:12px}
 #app .ins-memory img.is-cover{width:48px;height:68px;margin:0 8px;border-radius:6px;object-fit:cover}
+/* 나의 별자리 — 마일스톤 탭 맨 위 (hani-insight.js의 HaniGrowth) */
+#app #milestones .hg{order:1;position:relative;overflow:hidden;border-radius:24px;padding:22px 24px 20px;color:#f6f1ff;background:radial-gradient(120% 90% at 78% 0%,#4a3d8f 0%,transparent 60%),radial-gradient(90% 80% at 10% 100%,#23457d 0%,transparent 62%),#17153a;display:grid;gap:10px}
+#app #milestones .hg-head{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap}
+#app #milestones .hg-head .hg-stats{margin-left:auto}
+#app #milestones .hg-haze{fill:none;stroke:#8d7be0;opacity:.13;stroke-linecap:round;filter:blur(9px)}
+#app #milestones .hg-stars .hg-s3,#app #milestones .hg-stars .hg-s4{filter:drop-shadow(0 0 4px #fff)}
+#app #milestones .hg-head small{font-size:14px;font-weight:700;color:#ffd98a}
+#app #milestones .hg-head h3{margin:2px 0 0;font-size:28px;line-height:1.2;font-weight:800;color:#fff}
+#app #milestones .hg-head p{margin:0;font-size:15px;color:#d8d0f4}
+#app #milestones .hg-head p{align-self:flex-end}
+#app #milestones .hg-head p b{font-size:38px;line-height:1;color:#ffd98a;margin-right:2px}
+#app #milestones .hg-band{display:block;width:100%;height:auto;overflow:visible}
+#app #milestones .hg-dust circle{fill:#cfc8f2}
+#app #milestones .hg-stars circle{fill:#e9e6ff;opacity:.62;animation:hgTwinkle 5s ease-in-out infinite}
+#app #milestones .hg-stars .hg-s2{fill:#d5ecff;opacity:.8}
+#app #milestones .hg-stars .hg-s3{fill:#fff;opacity:.95}
+#app #milestones .hg-stars .hg-s4{fill:#fff6d6;opacity:1}
+#app #milestones .hg-stars .is-on{opacity:1;fill:#ffe9b0}
+#app #milestones .hg-stars .hg-now circle{fill:#fff3cf;opacity:1;filter:drop-shadow(0 0 7px #ffd98a)}
+#app #milestones .hg-stars .hg-now circle:first-child{fill:#ffd98a;opacity:.25;transform-box:fill-box;transform-origin:center;animation:hgPulse 2.6s ease-in-out infinite}
+@keyframes hgPulse{50%{transform:scale(1.45);opacity:.1}}
+@keyframes hgTwinkle{50%{opacity:1}}
+#app #milestones .hg-m{cursor:pointer;outline:none}
+#app #milestones .hg-m rect{fill:transparent}
+#app #milestones .hg-m text{fill:#b9b0dd;text-anchor:middle;font-weight:600}
+#app #milestones .hg-m:hover rect,#app #milestones .hg-m:focus-visible rect{fill:rgba(255,255,255,.05)}
+#app #milestones .hg-m.is-on rect{fill:rgba(255,255,255,.09)}
+#app #milestones .hg-m.is-on text{fill:#ffd98a;font-weight:800}
+#app #milestones .hg-m.is-later{cursor:default;opacity:.45}
+#app #milestones .hg-g{pointer-events:none}
+#app #milestones .hg-g text{fill:#3a2a05;text-anchor:middle;font-weight:800}
+#app #milestones .hg-tag{fill:#ffd98a}
+#app #milestones .hg-line{stroke:#ffd98a;stroke-width:1;stroke-dasharray:2 4;fill:none;opacity:.8}
+#app #milestones .hg-halo{fill:#ffd98a;opacity:.2}
+#app #milestones .hg-star{fill:#ffd257;stroke:#fff3cf;stroke-width:1;stroke-linejoin:round}
+#app #milestones .hg-pick{display:flex;gap:14px;align-items:center;min-width:0}
+#app #milestones .hg-pick img{width:84px;height:84px;object-fit:contain;flex:none}
+#app #milestones .hg-pick b{font-size:18px;color:#fff}
+#app #milestones .hg-pick em{font-style:normal;font-size:12px;font-weight:700;color:#3a2a05;background:#ffd98a;border-radius:99px;padding:3px 9px;margin-left:8px;vertical-align:2px}
+#app #milestones .hg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#app #milestones .hg-chips span{font-size:13px;color:#e9e3ff;background:rgba(255,255,255,.1);border-radius:99px;padding:5px 11px;white-space:nowrap}
+#app #milestones .hg-chips span b{font-size:14px;color:#fff}
+#app #milestones .hg-chips .is-gold{background:rgba(255,217,138,.2);color:#ffe3a6}
+#app #milestones .hg-stats{display:flex;gap:8px}
+#app #milestones .hg-stats button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.1);display:flex;align-items:center;gap:7px;min-height:44px}
+#app #milestones .hg-stats button:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+#app #milestones .hg-stats i{font-style:normal;font-size:18px}
+#app #milestones .hg-stats b{font-size:22px;line-height:1.1;color:#fff}
+#app #milestones .hg-stats small{font-size:12px;color:#d8d0f4}
+/* 탭 순서: 별자리 → 이룬 카드 → 올해 앨범·배지 */
+#app #milestones .ms-archive:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+#app #milestones .ms-archive>.ms-motto{display:none}
+#app #milestones .ms-archive>.ms-own-title{order:2;margin:8px 0 -6px}
+#app #milestones .ms-archive>.ms-tiers{order:3;margin:0}
+#app #milestones .ms-archive>.ms-toolbar{order:4;margin:0}
+#app #milestones .ms-archive>.ms-session{order:5}
+#app #milestones .ms-archive>.ms-timeline{order:6}
+#app #milestones .ms-archive>.ach-album{order:7;margin:0}
+#app #milestones .ms-archive>.lb-shelf{order:8;margin:0}
+@media(min-width:1100px){
+#app #milestones .ms-archive:has(>.ach-album:not([hidden])){grid-template-columns:minmax(0,9fr) minmax(0,11fr);align-items:start}
+#app #milestones .ms-archive:has(>.ach-album:not([hidden]))>:not(.ach-album):not(.lb-shelf){grid-column:1/-1}
+#app #milestones .ms-archive:has(>.ach-album:not([hidden]))>.lb-shelf .lb-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+#app #milestones .hg{padding:18px 14px 16px;border-radius:20px}
+#app #milestones .hg-head h3{font-size:23px}
+#app #milestones .hg-head p{margin-left:auto}
+#app #milestones .hg-head .hg-stats{margin-left:0;width:100%}
+#app #milestones .hg-pick{align-items:flex-start}
+#app #milestones .hg-pick img{width:60px;height:60px}
+#app #milestones .hg-stats button{flex:1;min-width:0;padding:8px 6px;justify-content:center;gap:5px}
+#app #milestones .hg-stats b{font-size:18px;white-space:nowrap}
+#app #milestones .hg-stats small{white-space:nowrap;font-size:11.5px}
+#app #milestones .hg-stats i{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#app #milestones .hg-stars circle{animation:none}}
+/* 올해 읽은 책·본 작품은 별자리에서 달마다 보여요 */
+#app #milestones>.xlink{display:none}

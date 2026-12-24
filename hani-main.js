@@ -11129,3 +11129,5 @@ globalThis.HaniGeminiReportCatalog=Object.freeze({"reports":[{"title":"데이터
 let haniDaySeen=today();
 function haniDayTurn(){const now=today();if(now===haniDaySeen||document.activeElement?.matches?.('input,textarea,select,[contenteditable="true"]')||document.querySelector('dialog[open]'))return;haniDaySeen=now;renderAll()}
 setInterval(haniDayTurn,30000);
+// 나의 별자리에 쓰는 그해 출석 도장 수. 읽기만 해요.
+function haniStampCount(year){return (window.HaniAttendance?.load(localStorage).state.days||[]).filter(d=>d.startsWith(year+"-")).length}
