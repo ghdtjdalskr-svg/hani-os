@@ -130,7 +130,7 @@
       ? `<p class="cp-note">운동 기록에서 이번 주 <b>${esc(week.auto.text)}</b>을 찾았어요 → 「운동한 주」 자동 인정. 다시 입력하지 않아도 돼요.</p>`
       : week.rest ? `<p class="cp-note">이번 주는 쉼표예요 🌿 미션 계산에서 빠져요.</p>`
       : h.returning ? `<p class="cp-note">쉬는 동안 깎인 점수는 없어요. 「연속 기록」 대신 올해 이어온 주로 세요.</p>` : '';
-    const health = `<section class="cp-card"><div class="cp-row"><b>💪 건강·생활</b><em>${h.xp} / ${MAX_XP} XP</em></div>${bar(h.xp)}<p>올해 이어온 주 <b>${h.kept}주</b> · 모닝루틴 이번 주 <b>${week.days}일</b>/3일${h.reopen ? ` · 🌱 다시 오프닝 ${h.reopen}번` : ''}</p>${auto}${weeksFold(h)}</section>`;
+    const health = `<section class="cp-card"><div class="cp-row"><b>🎤 아침 방송</b><em>${h.xp} / ${MAX_XP} XP</em></div>${bar(h.xp)}<p>올해 이어온 주 <b>${h.kept}주</b> · 모닝루틴 이번 주 <b>${week.days}일</b>/3일${h.reopen ? ` · 🌱 다시 오프닝 ${h.reopen}번` : ''}</p>${auto}${weeksFold(h)}</section>`;
     const c = e.current, haruLine = c ? `${quarterLabel(c.quarter)} 「${esc(c.topic)}」 · ${c.step}/5단계` : `${quarterLabel(e.quarter)} 탐험 주제를 정해요 →`;
     const haru = `<button type="button" class="cp-card cp-haru" data-cp-go="wishlist">${face('haru', 44)}<span class="cp-haru-t"><span class="cp-row"><b>🛍️ 취향 탐험대</b><em>${e.xp} / ${MAX_XP} XP</em></span><small>${haruLine}</small></span></button>`;
     return `${head}<h3 class="cp-title">회장님, 오늘은<br>이것 하나면 돼요</h3>${naeun}${health}${haru}<p class="cp-foot">다른 캠페인은 2~3월에 차례로 열려요</p>`;

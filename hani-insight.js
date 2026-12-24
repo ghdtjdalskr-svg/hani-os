@@ -398,7 +398,7 @@
     if (q && !q.need && q.date >= shift(asOf, -13) && Math.abs(q.diff) >= 8) add('study', 'yoonseul', '공부', 'change', Math.abs(q.diff) / 30, '퀴즈 점수가 ' + Math.round(Math.abs(q.diff)) + '점 ' + (q.diff > 0 ? '올랐어요' : '내려갔어요'), q.name + ' · 최근 ' + q.half + '번 평균 ' + Math.round(q.now) + '점');
     if (study?.week?.clear) add('study', 'yoonseul', '공부', 'habit', 0, study.week.best.name + '요일에 공부가 잘돼요', '최근 ' + study.week.weeks + '주 기록');
     const p = reading?.pace, o = reading?.oldest;
-    if (p && !p.need && reading.last >= shift(asOf, -6)) add('reading', 'minji', '독서', 'change', .45, '이번 주에 올해 ' + p.soFar + '권째를 끝냈어요', '약 ' + Math.max(1, Math.round(p.every)) + '일에 한 권 읽는 중');
+    if (p && !p.need && p.soFar > 0 && reading.last >= shift(asOf, -6)) add('reading', 'minji', '독서', 'change', .45, '이번 주에 올해 ' + p.soFar + '권째를 끝냈어요', '약 ' + Math.max(1, Math.round(p.every)) + '일에 한 권 읽는 중');
     if (reading?.taste?.kind) add('reading', 'minji', '독서', 'habit', 0, reading.taste.kind.name + '에 별점이 후해요', '평균 ★' + reading.taste.kind.rating.toFixed(1));
     if (o?.days >= 60) add('reading', 'minji', '독서', 'habit', 0, o.days + '일째 기다리는 책이 있어요', o.title);
     const turn = Math.floor(at(monday(asOf)) / DAY / 7), habits = list.filter(f => f.kind === 'habit'), rest = habits.map((_, i) => habits[(i + turn) % habits.length]);
