@@ -1923,7 +1923,14 @@ window.HaniMotion = Object.freeze({completion, trackGoal, countUp, refresh:refre
     }
     // Floating UI reserves space on both sizes; ordinary scrolling controls never do.
     const floating = el => ['fixed', 'sticky'].includes(getComputedStyle(el).position);
-    const controls = [...document.querySelectorAll('*')].filter(el => floating(el) && !(desktop && el === rail));
+    // Skip hidden subtrees (the inactive tabs) whole: nothing inside them can reserve space.
+    let hiddenRoot = null;
+    const controls = [...document.querySelectorAll('*')].filter(el => {
+      if (hiddenRoot?.contains(el)) return false;
+      const style = getComputedStyle(el);
+      if (style.display === 'none') { hiddenRoot = el; return false; }
+      return ['fixed', 'sticky'].includes(style.position) && !(desktop && el === rail);
+    });
     // Open rail bounds the main column above. In mini mode only its controls reserve space,
     // preserving the existing viewport-corner placement over the rail's inert background.
     if (rail && floating(rail)) controls.push(...rail.querySelectorAll('button,summary,a[href],input,textarea,select,[role="button"]'));
