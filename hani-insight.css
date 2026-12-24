@@ -259,6 +259,6 @@
 #app #game .sports-update-policy b{font-size:11px!important}
 /* 휴대폰 가계부: 날짜와 분류가 두 줄로 끊기지 않게 */
 @media(max-width:760px){
-#app #ledger td:first-child,#app #ledger .money-category-pill{white-space:nowrap}
+#app #ledger td:first-child,#app #ledger .money-category-pill{white-space:nowrap!important}
 #app #ledger td:first-child{font-size:12px;letter-spacing:-.02em}
 }
