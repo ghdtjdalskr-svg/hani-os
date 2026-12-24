@@ -83,3 +83,35 @@ test('stamp count reads the attendance record and does not write', () => {
   assert.equal(box.haniStampCount('2025'), 0);
   assert.equal(writes, 0);
 });
+
+test('the yearly shape links the brightest star of each month and breaks at empty months', () => {
+  const day = (m, d) => '2026-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  const move = [[1, 2], [1, 9], [2, 3], [4, 4], [5, 5]].map(([m, d]) => ({ date: day(m, d), steps: 1 }));
+  const v = project({ exercise: move, body: [{ date: day(1, 9), weight: 80 }] });
+  assert.equal(v.brightest.slice(0, 5).join(), [day(1, 9), day(2, 3), '', day(4, 4), day(5, 5)].join());
+  const html = G.markup(v, 0, false, { milestones: 0, badges: 0, stickers: null, stamps: 0 });
+  const path = html.match(/class="hg-link"><path d="([^"]+)"/)[1];
+  assert.equal((path.match(/M/g) || []).length, 2);
+  assert.equal((path.match(/L/g) || []).length, 2);
+});
+
+test('longest streak crosses months, and the sign needs ten stars', () => {
+  const run = Array.from({ length: 12 }, (_, i) => ({ date: new Date(Date.UTC(2026, 0, 27 + i)).toISOString().slice(0, 10), content: 'x' }));
+  const v = project({ diaries: run });
+  assert.equal(JSON.stringify(v.streak), JSON.stringify({ n: 12, from: '2026-01-27', to: '2026-02-07' }));
+  assert.equal(v.sign, '일기장자리');
+  assert.equal(project({ diaries: run.slice(0, 9) }).sign, '');
+  assert.equal(project({}).streak.n, 0);
+});
+
+test('one star opens that day: titles escaped, diary text never shown', () => {
+  const saved = { books: [{ status: 'read', completedDate: '2026-03-04', title: '<b>책</b>' }, { status: 'wish', completedDate: '2026-03-04', title: 'no' }],
+    diaries: [{ date: '2026-03-04', title: '비밀 제목', content: '비밀 내용' }], exercise: [{ date: '2026-03-05', steps: 10 }] };
+  const v = project(saved, [{ date: '2026-03-09', title: '첫 합격' }]), detail = G.dayDetail(saved, '2026-03-04');
+  assert.equal(detail.map(x => x.text).join(), '<b>책</b>,일기');
+  const html = G.markup(v, 2, true, { milestones: 1, badges: 0, stickers: null, stamps: 0, day: '2026-03-04', detail });
+  assert.ok(html.includes('3월 4일 (수)') && html.includes('&lt;b&gt;책&lt;/b&gt;') && !html.includes('비밀'));
+  assert.match(html, /data-hg-step="-1"[^>]* disabled/);
+  assert.equal(v.stops.join(), '2026-03-04,2026-03-05,2026-03-09');
+  assert.equal((html.match(/class="hg-ring"/g) || []).length, 1);
+});
