@@ -9323,7 +9323,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.443";
+const HANI_DISPLAY_VERSION="2.9.444";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
@@ -11129,3 +11129,5 @@ globalThis.HaniGeminiReportCatalog=Object.freeze({"reports":[{"title":"데이터
 let haniDaySeen=today();
 function haniDayTurn(){const now=today();if(now===haniDaySeen||document.activeElement?.matches?.('input,textarea,select,[contenteditable="true"]')||document.querySelector('dialog[open]'))return;haniDaySeen=now;renderAll()}
 setInterval(haniDayTurn,30000);
+// 나의 별자리에 쓰는 그해 출석 도장 수. 읽기만 해요.
+function haniStampCount(year){return (window.HaniAttendance?.load(localStorage).state.days||[]).filter(d=>d.startsWith(year+"-")).length}

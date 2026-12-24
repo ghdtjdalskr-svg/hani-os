@@ -627,10 +627,11 @@
   function refresh() {
     homeCard();
     if (!root()?.classList.contains('active')) return;
+    window.HaniGrowth?.refresh();
     if (ui.detail && !slot('detail').hidden) { if (collection().items.some(x => x.id === ui.detail)) openDetail(ui.detail); else back(); }
     else if (slot('form').hidden) renderList();
   }
-  function enter() { if (!ui.detail && !ui.editing) { show('list'); renderList(); } }
+  function enter() { if (!ui.detail && !ui.editing) { show('list'); renderList(); } window.HaniGrowth?.refresh(); }
   const seedErrors = SEED.flatMap((m, i) => validate(m, {ids:SEED.slice(0, i).map(x => x.id)}).map(e => m.id + ': ' + e));
   window.HaniMilestones = Object.freeze({enter, refresh, homeCard, validate, sorted, filtered, gradeFilters, homePick, featured, compactMetric, nextId, list, card, detail, homeCardMarkup, readForm, merged, writeBlockReason, persist,
     CATEGORIES, IMPORTANCE, GRADES, SORTS, SEED, ART, artKey, isPending, starCount, isNew, detailSheet, seedErrors});

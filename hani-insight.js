@@ -529,3 +529,113 @@
   window.HaniInsight = Object.freeze({refresh, refreshMoney, court, courtCases, memory, memorySheet, findings, findsSheet, analyseStudy, analyseReading, studySheet, readingSheet, analyseLedger, analyseAsset, ledgerSheet, assetSheet, analyse, walkLine, bodyLine, walkReaction, weighReaction, sheet});
   try { refresh(); } catch (error) { console.warn('insight', error); }
 })();
+/* 나의 별자리 — 마일스톤 탭 맨 위. 이미 적은 기록을 읽어 하루에 별 하나를 켜요. 저장 없음. */
+(() => {
+  'use strict';
+  const DAY = 86400000, rows = v => Array.isArray(v) ? v : [];
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const isDay = v => /^\d{4}-\d{2}-\d{2}$/.test(v);
+  const num = d => Date.parse(d + 'T00:00:00Z') / DAY, iso = n => new Date(n * DAY).toISOString().slice(0, 10);
+  // 시각이 붙은 값은 한국 날짜로 바꿔요. 날짜를 모르면 세지 않아요.
+  const dayOf = v => { const s = String(v || ''); if (isDay(s)) return s; const t = Date.parse(s); return Number.isFinite(t) ? new Date(t + 32400000).toISOString().slice(0, 10) : ''; };
+  const hash = n => { let x = Math.imul(n ^ 0x9e3779b9, 0x45d9f3b); x ^= x >>> 15; x = Math.imul(x, 0x45d9f3b); return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
+  const KINDS = [
+    ['move', '🏃', '운동·걸음', '일', s => rows(s.exercise).filter(r => Number(r?.steps) > 0 || r?.strength === true).map(r => r.date)],
+    ['body', '⚖️', '체중', '번', s => rows(s.body).filter(r => Number(r?.weight) > 0).map(r => r.date)],
+    ['morning', '☀️', '모닝루틴', '일', s => rows(s.morningRoutine).filter(r => rows(r?.items).some(i => i?.done)).map(r => r.date)],
+    ['study', '✏️', '공부', '일', s => [...rows(s.studyCheckins).map(r => r?.date), ...rows(s.learningQuizzes).filter(q => q?.status === 'completed').map(q => q.completedAt)]],
+    ['book', '📚', '다 읽은 책', '권', s => rows(s.books).filter(b => b?.status === 'read').map(b => b.completedDate || b.readDate)],
+    ['movie', '🎬', '본 영화', '편', s => rows(s.movies).filter(m => m?.status === 'watched').map(m => m.watchedDate)],
+    ['diary', '📔', '일기', '편', s => rows(s.diaries).filter(d => String(d?.content || '').trim()).map(d => d.date)]
+  ];
+  const PER_ITEM = new Set(['book', 'movie']);
+
+  function project(state, year, today, milestones) {
+    const days = new Map(), months = Array.from({length:12}, () => ({stars:0, kinds:{}}));
+    for (const [id, , , , pick] of KINDS) {
+      const list = pick(state || {}).map(dayOf).filter(d => d.startsWith(year) && d <= today);
+      for (const d of PER_ITEM.has(id) ? list : new Set(list)) { const m = months[+d.slice(5, 7) - 1]; m.kinds[id] = (m.kinds[id] || 0) + 1; }
+      for (const d of new Set(list)) days.set(d, (days.get(d) || 0) + 1);
+    }
+    for (const d of days.keys()) months[+d.slice(5, 7) - 1].stars++;
+    const gold = milestones.filter(m => isDay(m.date) && m.date.startsWith(year) && m.date <= today).sort((a, b) => a.date.localeCompare(b.date));
+    const top = months.reduce((best, m, i) => m.stars > months[best].stars ? i : best, 0);
+    return {year, today, days, months, gold, stars:days.size, top};
+  }
+
+  const starPath = (x, y, r) => { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; d += (i ? 'L' : 'M') + (x + q * Math.cos(a)).toFixed(1) + ' ' + (y + q * Math.sin(a)).toFixed(1); } return d + 'z'; };
+
+  // 한 줄 = 여러 달. PC는 1년을 한 줄로, 휴대폰은 6개월씩 두 줄로 그려요.
+  function band(view, from, to, W, H, picked, opt) {
+    const y = view.year, start = num(`${y}-${String(from + 1).padStart(2, '0')}-01`), end = to === 11 ? num(`${+y + 1}-01-01`) : num(`${y}-${String(to + 2).padStart(2, '0')}-01`);
+    const pad = opt.pad, X = n => pad + (n - start + .5) / (end - start) * (W - pad * 2), mid = H * .56;
+    const Y = n => { const t = (n - start) / (end - start), w = (n + 3) % 7; return mid - Math.sin(t * Math.PI * 1.7 + opt.phase) * opt.wave + (w - 3) * opt.gap + (hash(n) - .5) * opt.gap * 1.1; };
+    let dust = '', stars = '', labels = '', gold = '';
+    for (let n = start; n < end; n++) {
+      const d = iso(n), c = view.days.get(d) || 0, x = X(n).toFixed(1), yy = Y(n).toFixed(1), on = +d.slice(5, 7) - 1 === picked;
+      if (!c) { dust += `<circle cx="${x}" cy="${yy}" r="${opt.r * .5}" opacity="${d > view.today ? .13 : .26}"/>`; continue; }
+      const r = opt.r * [0, .95, 1.3, 1.65, 2][Math.min(4, c)];
+      stars += `<circle class="hg-s${Math.min(4, c)}${on ? ' is-on' : ''}" cx="${x}" cy="${yy}" r="${r.toFixed(1)}" style="animation-delay:${(hash(n * 7) * 5).toFixed(1)}s"/>`;
+    }
+    for (let m = from; m <= to; m++) {
+      const a = num(`${y}-${String(m + 1).padStart(2, '0')}-01`), b = m === 11 ? num(`${+y + 1}-01-01`) : num(`${y}-${String(m + 2).padStart(2, '0')}-01`), x = (X(a) + X(b - 1)) / 2, w = X(b) - X(a), future = iso(a) > view.today;
+      labels += `<g class="hg-m${m === picked ? ' is-on' : ''}${future ? ' is-later' : ''}"${future ? '' : ` data-hg-month="${m}" role="button" tabindex="0" aria-label="${m + 1}월, 별 ${view.months[m].stars}개"`}><rect x="${(X(a) - w / 60).toFixed(1)}" y="0" width="${w.toFixed(1)}" height="${H}" rx="14"/><text x="${x.toFixed(1)}" y="${H - opt.font * .8}" font-size="${opt.font}">${m + 1}월</text></g>`;
+    }
+    const haze = Array.from({length:41}, (_, i) => { const n = start + (end - start - 1) * i / 40, t = (n - start) / (end - start); return (i ? 'L' : 'M') + X(n).toFixed(1) + ' ' + (mid - Math.sin(t * Math.PI * 1.7 + opt.phase) * opt.wave).toFixed(1); }).join('');
+    const last = [...view.days.keys()].sort().pop(), ln = last ? num(last) : -1;
+    if (ln >= start && ln < end) { const x = X(ln).toFixed(1), yy = Y(ln).toFixed(1); stars += `<g class="hg-now"><circle cx="${x}" cy="${yy}" r="${opt.r * 5}"/><circle cx="${x}" cy="${yy}" r="${opt.r * 2.3}"/></g>`; }
+    const lanes = [];
+    for (const g of view.gold) {
+      const n = num(g.date); if (n < start || n >= end) continue;
+      const x = X(n), yy = Y(n), name = g.title.length > opt.max ? g.title.slice(0, opt.max - 1) + '…' : g.title, len = [...name].reduce((s, c) => s + (c.charCodeAt(0) > 255 ? 1 : .56), 0) * opt.font + 14;
+      const left = Math.max(6, Math.min(W - len - 6, x - len / 2)); let lane = 0; while (lanes[lane] !== undefined && lanes[lane] > left - 6) lane++; lanes[lane] = left + len;
+      const ly = opt.font * 1.5 + lane * opt.font * 2;
+      gold += `<g class="hg-g"><path class="hg-line" d="M${x.toFixed(1)} ${(ly + opt.font * .65).toFixed(1)}V${(yy - opt.r * 5).toFixed(1)}"/><circle class="hg-halo" cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${opt.r * 7}"/><path class="hg-star" d="${starPath(x, yy, opt.r * 4)}"/><rect class="hg-tag" x="${left.toFixed(1)}" y="${(ly - opt.font * 1.05).toFixed(1)}" width="${len.toFixed(1)}" height="${opt.font * 1.7}" rx="${opt.font * .85}"/><text x="${(left + len / 2).toFixed(1)}" y="${(ly + opt.font * .16).toFixed(1)}" font-size="${opt.font}">${esc(name)}</text></g>`;
+    }
+    return `<svg class="hg-band" viewBox="0 0 ${W} ${H}" role="group" aria-label="${from + 1}월부터 ${to + 1}월까지의 별"><path class="hg-haze" d="${haze}" stroke-width="${opt.gap * 7}"/><path class="hg-haze" d="${haze}" stroke-width="${opt.gap * 3.4}"/>${labels}<g class="hg-dust">${dust}</g><g class="hg-stars">${stars}</g>${gold}</svg>`;
+  }
+
+  function markup(view, picked, narrow, extra) {
+    const m = view.months[picked], chips = KINDS.filter(k => m.kinds[k[0]]).map(k => `<span>${k[1]} ${k[2]} <b>${m.kinds[k[0]]}</b>${k[3]}</span>`).join('');
+    const goldHere = view.gold.filter(g => +g.date.slice(5, 7) - 1 === picked).map(g => `<span class="is-gold">🌟 ${esc(g.title)}</span>`).join('');
+    const sky = narrow
+      ? band(view, 0, 5, 340, 190, picked, {pad:12, wave:16, gap:9.5, r:1.9, font:11, max:13, phase:.3}) + band(view, 6, 11, 340, 190, picked, {pad:12, wave:16, gap:9.5, r:1.9, font:11, max:13, phase:2})
+      : band(view, 0, 11, 1000, 300, picked, {pad:18, wave:46, gap:16, r:3, font:13, max:18, phase:.4});
+    const stat = (e, n, t, go) => `<button type="button" data-hg-go="${go}"><i>${e}</i><b>${n}</b><small>${t}</small></button>`;
+    return `<div class="hg-head"><div><small>${esc(view.year)}</small><h3>나의 별자리</h3></div><p><b>${view.stars}</b>개의 별</p><div class="hg-stats">${stat('🏆', extra.milestones, '마일스톤', '[data-ms-list]')}${stat('🏅', extra.badges, '배지', '[data-life-badges]')}${extra.stickers === null ? stat('📮', extra.stamps, '출석 도장', '#attendanceBoard') : stat('🎟️', extra.stickers, '스티커', '#achieveAlbum')}</div></div><div class="hg-sky">${sky}</div>
+<div class="hg-foot"><div class="hg-pick"><img src="./content/worlds/milestones/hani-award-v1.webp" alt="" width="96" height="96" loading="lazy"><div><b>${picked + 1}월${picked === view.top && view.stars > 1 ? '<em>가장 반짝인 달</em>' : ''}</b><div class="hg-chips">${goldHere}${chips || '<span>아직 별이 없어요</span>'}</div></div></div></div>`;
+  }
+
+  const records = () => typeof state !== 'undefined' && state && typeof state === 'object' ? state : null;
+  let pickedMonth = null, pickedYear = '';
+  const host = () => typeof document === 'undefined' ? null : document.querySelector('#milestones [data-ms-archive]');
+  // 숫자는 각 기능이 이미 세는 값을 그대로 받아 써요. 하나가 없어도 별은 그려요.
+  function context(saved) {
+    const safe = (fn, fallback) => { try { return fn() ?? fallback; } catch (error) { console.warn('growth', error); return fallback; } };
+    const now = safe(() => globalThis.today(), dayOf(new Date().toISOString())), year = String(safe(() => globalThis.haniYear(), now.slice(0, 4))), M = window.HaniMilestones, B = window.HaniLifeBadges;
+    const list = [...safe(() => M.merged().items.filter(m => !M.isPending(m)), []), ...safe(() => B.milestones(saved), [])];
+    return {now, year, list, badges:safe(() => B.project(saved).total, 0),
+      stickers:safe(() => globalThis.stepWorldOn(), false) ? safe(() => globalThis.achieveEarned(year).size, 0) : null,
+      stamps:safe(() => globalThis.haniStampCount(year), 0)};
+  }
+  function refresh() {
+    const box = host(), saved = records(); if (!box || !saved || !document.getElementById('milestones').classList.contains('active')) return null;
+    let slot = document.getElementById('growthSky');
+    if (!slot) { slot = document.createElement('section'); slot.id = 'growthSky'; slot.className = 'hg'; slot.setAttribute('aria-label', '나의 별자리'); box.prepend(slot); }
+    const c = context(saved), view = project(saved, c.year, c.now, c.list); if (pickedYear !== c.year) { pickedYear = c.year; pickedMonth = null; }
+    const html = markup(view, pickedMonth ?? view.top, matchMedia('(max-width:760px)').matches, {...c, milestones:view.gold.length});
+    if (slot.dataset.html !== html) { const month = document.activeElement?.closest?.('#growthSky [data-hg-month]')?.dataset.hgMonth; slot.innerHTML = html; slot.dataset.html = html; if (month !== undefined) slot.querySelector('[data-hg-month="' + month + '"]')?.focus({preventScroll:true}); }
+    slot.onclick = choose; slot.onkeydown = choose;
+    return view;
+  }
+  function choose(event) {
+    if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+    const month = event.target.closest('[data-hg-month]'), go = event.type === 'click' ? event.target.closest('[data-hg-go]') : null;
+    if (go) { const stamp = go.dataset.hgGo === '#attendanceBoard'; if (stamp) globalThis.showView?.('home'); document.querySelector((stamp ? '' : '#milestones ') + go.dataset.hgGo)?.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+    if (!month) return;
+    if (event.type === 'keydown') event.preventDefault();
+    pickedMonth = Number(month.dataset.hgMonth); refresh();
+  }
+  window.HaniGrowth = Object.freeze({project, markup, refresh});
+  if (typeof matchMedia === 'function') matchMedia('(max-width:760px)').addEventListener?.('change', refresh);
+})();
