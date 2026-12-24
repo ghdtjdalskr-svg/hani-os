@@ -52,7 +52,7 @@
 #app .ins-fold>.card{margin:0;padding:0;border:0;background:none;box-shadow:none}
 #app .ins-fold>.card>.sh{display:none}
 /* 이번 주의 발견 — 대시보드, 하니 데일리 바로 아래 */
-#app #home>#homeFinds{order:-31;grid-column:1/-1;margin:0 0 16px}
+#app #home>#homeFinds{order:-30;grid-column:1/-1;margin:0 0 16px}
 #app .home-finds>h3{margin:0 0 12px;font-size:20px;letter-spacing:-.03em;color:var(--text-primary)}
 #app .ins-finds{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
 #app .ins-finds button,#app .ins-memory{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border-radius:16px;border:1px solid var(--border-subtle);background:var(--surface-raised);color:var(--text-primary);font:inherit;text-align:left;cursor:pointer}

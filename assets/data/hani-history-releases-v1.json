@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.443",
+      "date": "2026-12-24",
+      "status": "released",
+      "title": "1월 1일 새해 화면 준비",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.443 1월 1일 새해 화면 준비"
+      }
+    },
+    {
       "id": "v2.9.442",
       "date": "2026-12-23",
       "status": "released",
