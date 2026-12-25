@@ -21,10 +21,15 @@ const RELEASE_LOG_FILTER_PROPS = ["내용", "버전", "반영일"];
 // 📮 하니 우체통 (읽기 전용). 처리 여부는 앱이 기억하고 노션은 바꾸지 않는다.
 const MAILBOX_FILTER_PROPS = ["이름", "종류", "가격", "링크", "날짜", "메모", "보낸 사람", "상태"];
 const MAILBOX_PAGE_SIZE = 50;
-const MAILBOX_KINDS = new Set(["위시", "책", "영화", "드라마", "할 일"]);
+const MAILBOX_KINDS = new Set(["위시", "책", "영화", "드라마", "할 일", "운동", "체중", "맛집", "공부"]);
 const MAILBOX_FROM = new Set(["하루", "민지", "회장님"]);
 const MAILBOX_MEMO_LEN = 300;
 const MAILBOX_LINK_LEN = 500;
+// 날짜를 안 적은 줄은 넣은 날(한국 시간)을 써요. UTC로 자르면 아침 9시 전 기록이 전날로 가요.
+const kstDay = (iso: unknown): string => {
+  const ms = Date.parse(String(iso ?? ""));
+  return Number.isFinite(ms) ? new Date(ms + 9 * 3_600_000).toISOString().slice(0, 10) : "";
+};
 
 // 담당 표기 매핑 (요구사항 기준)
 const OWNER_LABEL_MAP: Record<string, string> = {
@@ -367,7 +372,7 @@ Deno.serve(async (req) => {
           date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : "",
           memo: clipText(plainTextProp(props["메모"]), MAILBOX_MEMO_LEN),
           from: MAILBOX_FROM.has(from) ? from : "",
-          createdAt: String(page?.created_time || "").slice(0, 10),
+          createdAt: kstDay(page?.created_time),
         });
       }
       return json(req, { ok: true, checkedAt: new Date().toISOString(), truncated: result.truncated, items });
