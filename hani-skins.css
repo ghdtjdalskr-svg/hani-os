@@ -160,7 +160,7 @@
 :root[data-skin="poster"] #app #home #homeDaily [data-pane=lead] em{border-radius:99px;background:#4a0f12;padding:8px 18px}
 :root[data-skin="poster"] body #app #haniContextRemote{background:#04383c!important;border-color:#0b6b70!important}
 @media (max-width:700px){
-:root[data-skin="poster"] #app #home >#homeDaily{padding:22px 14px 16px;background:radial-gradient(circle at 78% 190px,#ff3d1f 0 90px,transparent 91px),linear-gradient(#ff8a66 0 70px,#ffa47c 70px 130px,#ffc295 130px 190px,#0b6b70 190px 230px,#095b60 230px)}
+:root[data-skin="poster"] #app #home >#homeDaily{padding:22px 14px 16px;background:radial-gradient(circle at calc(100% - 104px) 172px,#ff3d1f 0 72px,transparent 73px),linear-gradient(#ff8a66 0 70px,#ffa47c 70px 130px,#ffc295 130px 381px,transparent 381px)}
 :root[data-skin="poster"] #app #home #homeDaily header{height:126px;margin-bottom:22px}
 :root[data-skin="poster"] #app #home #homeDaily h2{font-size:50px!important}
 :root[data-skin="poster"] #app #home #homeDaily .daily-pane:not([data-pane=lead]){border-radius:90px 90px 18px 18px}

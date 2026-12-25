@@ -1792,7 +1792,7 @@ window.HaniMotion = Object.freeze({completion, trackGoal, countUp, refresh:refre
       const ended = drag; drag = null;
       if (event.type === 'pointerup') {
         suppressClick = true;
-        if (ended.moved) writePosition(position);
+        if (ended.moved) { writePosition(position); schedulePlace(); }
         else if (!root.hidden) toggle();
       } else if (ended.moved) { position = ended.previous; place(); }
       if (face.hasPointerCapture(event.pointerId)) face.releasePointerCapture(event.pointerId);
@@ -1948,6 +1948,14 @@ window.HaniMotion = Object.freeze({completion, trackGoal, countUp, refresh:refre
     }
     const proposed = position ? {left: viewport.left + position.x * viewport.width, top: viewport.top + position.y * viewport.height} :
       slot(column, obstacles, size) || slot(fallback, [], size) || {left:column.left, top:viewport.top};
+    // A moved helper keeps its saved spot, but on phones it steps off the top and bottom bars.
+    if (position && !desktop && !drag) {
+      const boxes = els => [...els].filter(el => el && !root.contains(el) && visible(el)).map(el => el.getBoundingClientRect());
+      const bars = boxes([document.querySelector('#app .top'), ...controls]).filter(b => b.width >= viewport.width / 2 && b.height <= viewport.height / 4)
+        .concat(boxes(document.querySelectorAll('#tabPills button')).filter(b => b.left < proposed.left + size && b.right > proposed.left)).sort((a, b) => a.top - b.top);
+      for (const b of bars) if (proposed.top < b.bottom && proposed.top + size > b.top)
+        proposed.top = b.top < viewport.top + viewport.height / 2 ? b.bottom + 8 : b.top - size - 8;
+    }
     const box = clampBox(proposed.left, proposed.top, viewport, size);
     root.style.left = box.left + 'px'; root.style.top = box.top + 'px';
     const bounds = position ? viewport : column, gap = 12;
