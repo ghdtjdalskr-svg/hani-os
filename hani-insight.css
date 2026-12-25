@@ -262,3 +262,127 @@
 #app #ledger td:first-child,#app #ledger .money-category-pill{white-space:nowrap!important}
 #app #ledger td:first-child{font-size:12px;letter-spacing:-.02em}
 }
+
+/* HANI 송년의 밤 — 연말결산 무대 */
+.yr{--yr-bg:#123c36;--yr-ink:#fff6e3;--yr-pop:#f3b63f;--yr-soft:#fff6e326;--yr-head:"Black Han Sans","SUIT Variable",sans-serif;border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--yr-bg);color:var(--yr-ink);font-family:"SUIT Variable",sans-serif;overflow:hidden;transition:background .35s}
+.yr[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.yr::backdrop{background:#000}
+.yr[data-act=days]{--yr-bg:#1d2b53;--yr-pop:#ffd35c}
+.yr[data-act=health]{--yr-bg:#f2c230;--yr-ink:#2b2410;--yr-pop:#d1361f;--yr-soft:#2b24101f}
+.yr[data-act=money]{--yr-bg:#0f4c75;--yr-pop:#ffb454}
+.yr[data-act=books]{--yr-bg:#f0a08a;--yr-ink:#3b1210;--yr-pop:#8f1d2c;--yr-soft:#3b12101f}
+.yr[data-act=movies]{--yr-bg:#7a1220;--yr-pop:#ffcf5a}
+.yr[data-act=study]{--yr-bg:#dfe7d0;--yr-ink:#20301c;--yr-pop:#3f7a34;--yr-soft:#20301c1c}
+.yr[data-act=food]{--yr-bg:#5a3a86;--yr-pop:#ffc24a}
+.yr[data-act=travel]{--yr-bg:#8fd0e6;--yr-ink:#0d2f45;--yr-pop:#d2431f;--yr-soft:#0d2f451f}
+.yr[data-act=tasks]{--yr-bg:#efe6d6;--yr-ink:#33241d;--yr-pop:#b83b5e;--yr-soft:#33241d1c}
+.yr header{display:flex;align-items:center;gap:14px;padding:max(12px,env(safe-area-inset-top)) clamp(16px,4vw,40px) 6px}
+.yr-dots{flex:1;display:flex;gap:5px}
+.yr-dots i{flex:1;height:4px;border-radius:4px;background:var(--yr-soft)}
+.yr-dots i.is-on{background:var(--yr-ink)}
+.yr button{font:700 16px/1.2 "SUIT Variable",sans-serif;min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--yr-soft);color:var(--yr-ink);box-shadow:none;cursor:pointer}
+.yr button:disabled{opacity:.35;cursor:default}
+.yr button:focus-visible{outline:3px solid var(--yr-pop);outline-offset:3px}
+.yr header button{width:48px;padding:0;font-size:26px;font-weight:500;background:none}
+.yr nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px clamp(16px,4vw,40px) max(14px,env(safe-area-inset-bottom))}
+.yr nav [data-yr=next]{background:var(--yr-ink);color:var(--yr-bg);min-width:132px}
+.yr-count{font-size:14px;font-variant-numeric:tabular-nums}
+.yr-page{overflow:auto;overscroll-behavior:contain;width:100%;max-width:1180px;margin:auto;padding:8px clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:clamp(24px,5vw,72px);align-content:center;max-height:100%;box-sizing:border-box}
+.yr-head,.yr-data{grid-column:1;min-width:0}
+.yr-head{align-self:end}
+.yr-data{align-self:start}
+.yr-stage{grid-column:2;grid-row:1/3;align-self:center}
+.yr h2{margin:0;font:400 clamp(30px,3.6vw,50px)/1.16 var(--yr-head);color:inherit;letter-spacing:-.01em;text-wrap:balance;word-break:keep-all}
+.yr-kicker{margin:0 0 8px;font-size:15px;font-weight:700;color:inherit}
+.yr-big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:10px 0 20px;font:400 clamp(60px,8.6vw,124px)/1 var(--yr-head);letter-spacing:-.03em;color:var(--yr-pop);font-variant-numeric:tabular-nums}
+.yr-big.is-long{font-size:clamp(46px,6.2vw,88px)}
+.yr-big em{font:700 clamp(17px,1.7vw,23px)/1 "SUIT Variable",sans-serif;letter-spacing:0;color:var(--yr-ink);white-space:nowrap}
+.yr small{font-size:14px;color:inherit}
+.yr-bars>div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(4px,.7vw,9px);height:clamp(84px,17vh,150px);margin-top:8px}
+.yr-bars i{display:flex;flex-direction:column;justify-content:flex-end;gap:5px;font-style:normal;text-align:center}
+.yr-bars b{display:block;height:calc((100% - 22px)*var(--h));min-height:3px;border-radius:5px 5px 0 0;background:var(--yr-ink);opacity:.42;transform-origin:bottom;animation:yr-grow .6s cubic-bezier(.2,.8,.3,1) both}
+.yr-bars .is-top b{background:var(--yr-pop);opacity:1}
+.yr-bars .is-none b{opacity:.18}
+.yr-bars span{font-size:13px;line-height:17px}
+.yr-bars+.yr-list{margin-top:18px}
+.yr-list ol{list-style:none;margin:6px 0 0;padding:0}
+.yr-list li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--yr-soft);font-size:clamp(17px,1.5vw,20px);font-weight:700}
+.yr-list li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yr-list li b{color:var(--yr-pop);white-space:nowrap}
+.yr dl{display:flex;flex-wrap:wrap;gap:12px 32px;margin:20px 0 0}
+.yr dt{font-size:14px}
+.yr dd{margin:2px 0 0;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.yr-foot{margin:14px 0 0;font-size:14px}
+.yr-stage{position:relative;display:grid;justify-items:center;gap:20px;padding-bottom:26px}
+.yr-stage::after{content:"";position:absolute;z-index:0;left:4%;right:4%;bottom:0;height:64px;border-radius:50%;background:var(--yr-soft)}
+.yr-art{position:relative;z-index:1;height:clamp(190px,44vh,420px);width:auto;max-width:100%;object-fit:contain;animation:yr-in .5s cubic-bezier(.2,.8,.3,1) both}
+.yr-art.is-photo{height:clamp(150px,28vh,250px);aspect-ratio:1;border-radius:50%;object-fit:cover}
+.yr-say{position:relative;z-index:1;margin:0;padding:18px 22px;border-radius:20px;background:#fffdf7;color:#23201b;width:100%;max-width:440px;box-sizing:border-box}
+.yr-say::after{content:"";position:absolute;left:50%;bottom:-13px;border:14px solid transparent;border-bottom:0;border-top-color:#fffdf7;transform:translateX(-50%)}
+.yr-say p{margin:4px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.5;font-weight:700;color:inherit;word-break:keep-all}
+.yr-say footer{margin-top:12px;padding-top:12px;border-top:1px dashed #c9bfa9;font-size:16px;line-height:1.5;color:inherit;word-break:keep-all}
+.yr-award{position:absolute;z-index:2;right:2%;bottom:18px;padding:10px 14px;border-radius:10px;background:var(--yr-pop);color:var(--yr-bg);font-size:18px;line-height:1.2;font-weight:900;transform:rotate(-5deg)}
+.yr[data-act=health] .yr-award,.yr[data-act=books] .yr-award,.yr[data-act=study] .yr-award,.yr[data-act=travel] .yr-award,.yr[data-act=tasks] .yr-award{color:#fff}
+.yr-cover{grid-column:1/-1;text-align:center}
+.yr-cover h2{font-size:clamp(68px,13vw,176px);line-height:.98;color:var(--yr-pop);letter-spacing:-.03em;white-space:nowrap}
+.yr-lead{margin:18px 0 26px;font-size:clamp(17px,1.7vw,22px);line-height:1.55;color:inherit}
+.yr-crew{display:flex;justify-content:center;align-items:flex-end}
+.yr-crew .yr-art{height:clamp(110px,27vh,250px);min-width:0;margin:0 -10px}
+.yr-crew .yr-art.is-photo{height:clamp(74px,14vh,120px);margin:0 6px 8px}
+.yr-crew .yr-art:nth-child(2n){animation-delay:.08s}
+.yr-cal{display:grid;grid-template-columns:22px repeat(31,minmax(0,1fr));gap:3px;align-items:center}
+.yr-cal span{font-size:12px;line-height:1;text-align:right;padding-right:4px}
+.yr-cal i{aspect-ratio:1;border-radius:3px;background:var(--yr-soft)}
+.yr-cal i[data-n="1"]{background:#7f8fc9}
+.yr-cal i[data-n="2"]{background:#c4a75a}
+.yr-cal i[data-n="3"]{background:#eebf4c}
+.yr-cal i[data-n="4"]{background:#fff0b8}
+.yr-cal i[data-n=x]{background:none;box-shadow:inset 0 0 0 1px var(--yr-soft)}
+.yr-cal .is-off{visibility:hidden}
+.yr-prizes{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.yr-prizes li{display:flex;align-items:center;gap:12px;min-width:0}
+.yr-prizes .yr-art{height:66px;width:66px}
+.yr-prizes .yr-art.is-photo{height:56px;width:56px;margin:0 5px}
+.yr-prizes b{display:block;font-size:19px;line-height:1.3;font-weight:900;color:var(--yr-pop);word-break:keep-all}
+@keyframes yr-grow{from{transform:scaleY(0)}}
+@keyframes yr-in{from{transform:translateY(18px);opacity:0}}
+@media(max-width:760px){
+.yr-page{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:18px;align-content:start;margin:0 auto}
+.yr-stage{grid-column:1;grid-row:auto;order:1;align-self:auto}
+.yr-data{order:2}
+.yr-page:has(.yr-cover){align-content:center}
+.yr-big{margin:6px 0 0}
+.yr-crew{flex-wrap:wrap}
+.yr-stage{grid-template-columns:minmax(0,1fr) 38%;align-items:end;gap:14px;padding-bottom:14px}
+.yr-stage .yr-art{height:auto;width:100%;max-height:210px}
+.yr-stage .yr-art.is-photo{max-height:none}
+.yr-say{padding:14px 16px;align-self:center}
+.yr-say::after{left:auto;right:-13px;bottom:34px;border:12px solid transparent;border-right:0;border-left-color:#fffdf7;transform:none}
+.yr-award{right:0;bottom:4px;font-size:15px;padding:7px 10px}
+.yr-crew .yr-art{height:112px;margin:0 -6px}
+.yr-crew .yr-art.is-photo{height:70px;margin:0 6px 6px}
+.yr-cal{gap:2px;grid-template-columns:18px repeat(31,minmax(0,1fr))}
+.yr-cal i{border-radius:2px}
+.yr-prizes{gap:10px 12px;margin-top:0}
+.yr-prizes .yr-art{height:52px;width:44px}
+.yr-prizes .yr-art.is-photo{height:44px;width:44px;margin:0}
+.yr-prizes b{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.yr,.yr *{animation:none!important;transition:none!important}}
+/* 초대장: 홈(12/20~1/10)과 컨퍼런스 룸 연간 보고 */
+#app #homeYearReview{order:-29}
+#app .yr-invite[hidden]{display:none!important}
+#app .yr-invite{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:16px 0;padding:22px 26px 0;border-radius:22px;background:#123c36;color:#fff6e3;overflow:hidden}
+#app .yr-invite>div{padding-bottom:22px;min-width:0}
+#app .yr-invite small{font-size:14px;font-weight:700;color:#fff6e3}
+#app .yr-invite h3{margin:2px 0 6px;font:400 clamp(34px,4vw,52px)/1.05 "Black Han Sans","SUIT Variable",sans-serif;color:#f3b63f;letter-spacing:-.02em}
+#app .yr-invite p{margin:0 0 14px;font-size:16px;line-height:1.5;color:#fff6e3;word-break:keep-all}
+#app .yr-invite button{min-height:46px;padding:0 20px;border:0;border-radius:12px;background:#fff6e3;color:#123c36;font-size:16px;font-weight:800;box-shadow:none;cursor:pointer}
+#app .yr-invite button:focus-visible{outline:3px solid #f3b63f;outline-offset:3px}
+#app .yr-invite>span{display:flex;align-items:flex-end;flex:none}
+#app .yr-invite img{height:172px;width:auto;margin:0 -10px -8px}
+@media(max-width:760px){
+#app .yr-invite{padding:18px 18px 0;gap:0}
+#app .yr-invite img{height:132px}
+#app .yr-invite img:not(:nth-child(2)){display:none}
+}

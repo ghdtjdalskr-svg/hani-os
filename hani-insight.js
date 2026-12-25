@@ -506,6 +506,7 @@
     const cover = past?.item && mediaImage(past.item, past.go === 'reading' ? 'cover' : 'poster'), art = panel.querySelector('.ins-memory img'); if (cover && art.getAttribute('src') !== cover) { art.src = cover; art.className = 'is-cover'; }
   }
   function refresh() {
+    try { window.HaniYearReview?.refresh(); } catch (error) { console.warn('year-review', error); }
     refreshMoney();
     refreshLearning();
     if (typeof state !== 'object' || !state) return;
@@ -687,4 +688,153 @@
   }
   window.HaniGrowth = Object.freeze({project, markup, dayDetail, refresh});
   if (typeof matchMedia === 'function') matchMedia('(max-width:760px)').addEventListener?.('change', refresh);
+})();
+
+/* HANI 송년의 밤 — 한 해 기록을 담당자들이 한 장씩 발표하는 연말결산. 이미 적은 기록을 읽기만 하고 저장하지 않아요. */
+(() => {
+  'use strict';
+  const rows = v => Array.isArray(v) ? v.filter(Boolean) : [], num = v => { const x = Number(v); return Number.isFinite(x) ? x : 0; };
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const isDay = v => /^\d{4}-\d{2}-\d{2}$/.test(v), fmt = v => Math.round(v).toLocaleString('ko-KR');
+  const dayOf = v => { const s = String(v || ''); if (isDay(s)) return s; const t = Date.parse(s); return Number.isFinite(t) ? new Date(t + 32400000).toISOString().slice(0, 10) : ''; };
+  const korean = d => +d.slice(5, 7) + '월 ' + +d.slice(8) + '일', sum = list => list.reduce((a, x) => a + x, 0);
+  const won = v => { const m = Math.round(Math.abs(v) / 10000), s = v < 0 ? '−' : ''; if (m < 10000) return s + fmt(m) + '만원'; const rest = m % 10000; return s + Math.floor(m / 10000) + '억' + (rest ? ' ' + fmt(rest) + '만원' : '원'); };
+  const FOOD = /맛집|음식|식당|카페/, stars = v => num(v) > 0 ? '★' + num(v).toFixed(1) : '';
+  const COPY = {
+    naeun:{many:["회장님, 올해 운동화가 제일 고생했네요! 밑창 한번 봐 주세요 👟","회장님, 이만큼 챙기신 게 숫자로 다 보여요. 저까지 힘이 나요!"], some:["회장님, 움직인 날의 리듬이 참 좋았어요. 뜸했던 달만 조금 덜 비면 더 든든하겠어요.","회장님, 바쁜 중에도 몸을 살핀 흔적이 보여요. 쉬어 간 날도 저는 좋아요."], few:["회장님, 여기 적힌 건 조금이에요. 안 움직이셨다는 뜻은 아니니까 괜찮아요 🌿","회장님, 적어 주신 날들만 모았어요. 짧아도 시작은 시작이에요!"], next:["걸음 숫자만 톡 남겨 주세요. 긴 메모는 없어도 충분해요!","다녀온 날 버튼 한 번이면 돼요. 나머지는 제가 셀게요."]},
+    jieun:{many:["회장님, 장부가 탄탄합니다. 제가 잔소리할 틈이 거의 없었어요 📒","회장님, 영수증들이 제자리를 잘 찾아갔네요. 이런 해는 드뭅니다."], some:["회장님, 큰 흐름은 잘 잡으셨어요. 사라진 영수증 몇 장의 행방만 궁금합니다.","회장님, 장부에 남은 달이 제법 됩니다. 듬성듬성한 빈칸만 줄면 장부가 편안해지겠어요."], few:["회장님, 장부가 꽤 가볍습니다. 머릿속 계산기가 바쁘셨나 봐요 ☕","회장님, 있는 숫자만 정직하게 보여 드렸어요. 빈칸은 추측하지 않았습니다."], next:["한 달에 한 번, 결산만 거르지 말아 주세요. 커피값까지는 안 묻겠습니다.","큰 지출만 바로 적어 두세요. 작은 건 제가 눈감아 드릴게요."]},
+    minji:{many:["회장님, 책장이 꽤 묵직해졌어요! 이야기 부자가 따로 없으시네요 📖","회장님, 이만큼 넘기시다니요. 제 책갈피가 다 부러워해요!"], some:["회장님, 고르신 책들의 결이 참 좋았어요. 책갈피가 조금만 더 바빴으면 했어요.","회장님, 취향이 또렷한 서재예요. 빈자리가 있어서 더 기대돼요."], few:["회장님, 서재가 아직 조용해요. 읽다 접어 둔 책이 어딘가 있을 것 같은데요? 🔖","회장님, 몇 권이어도 끝까지 읽은 책이잖아요. 저는 그게 제일 좋아요."], next:["다 읽은 책은 제목만 쓱 꽂아 두세요. 감상문은 없어도 멋져요!","표지에 끌리면 제목부터 저장해 두세요. 고르는 재미가 반이에요."]},
+    haru:{many:["회장님, 올해 상영관이 쉬질 않았네요! 팝콘 리필권 드려야겠어요 🍿","회장님, 이 정도면 단골이 아니라 지정석이에요. 이름표 붙여 둘게요!"], some:["회장님, 작품 고르는 눈은 역시예요! 엔딩 크레딧을 조금만 더 자주 보고 싶어요.","회장님, 재밌는 것만 쏙쏙 보셨네요. 뜸했던 달엔 뭐 하셨어요?"], few:["회장님, 티켓함이 한적하네요. 소파에서 몰아 본 작품, 혹시 적는 걸 깜빡하셨어요? 🎬","회장님, 짧은 목록이지만 고르고 고른 작품들이네요!"], next:["끝나면 별점만 콕 찍어 주세요. 긴 후기는 건너뛰어도 돼요!","보고 싶은 건 제목만 담아 두세요. 퇴근하고 고르는 시간이 확 줄어요."]},
+    yoonseul:{many:["회장님, 채점하는 제 손이 다 뿌듯했습니다. 깐깐한 저도 박수예요 📝","회장님, 이 정도 꾸준함이면 제가 배워야겠어요. 진심입니다."], some:["회장님, 집중하신 날의 흔적은 아주 정확했어요. 중간에 끊긴 구간만 이어 붙이면 됩니다.","회장님, 감을 놓지 않으신 점이 좋았어요. 복습이 조금 더 쌓이면 든든하겠어요."], few:["회장님, 노트가 아직 얇아요. 적힌 만큼만 채점했으니 억울해하지 않으셔도 돼요 📏","회장님, 기록은 짧지만 시작한 날짜가 남았어요. 이어 적으면 됩니다."], next:["책 펴기 전에 체크인 버튼부터 눌러 보세요. 열 분도 공부입니다.","가벼운 퀴즈 하나로 시작해 보세요. 틀린 문제는 제가 챙길게요."]},
+    yuna:{many:["회장님, 맛집 기록이 엄청나요! 이대로 사내 맛집 지도 만들어도 되겠어요! 🍜","회장님, 수첩이 빼곡해서 입이 떡 벌어졌어요! 단골집이 이렇게 많으셨어요?!"], some:["회장님, 알짜만 딱 골라 적으셨네요! 조금만 더 쌓이면 제 점심 고민이 끝나요!","회장님, 보물 같은 집들이 벌써 보여요! 혼자만 아시는 곳도 있으시죠?"], few:["회장님, 맛집 수첩에 빈칸이 많아요! 맛있게 드시느라 깜빡하신 거죠? 🥟","회장님, 첫 장은 채웠어요! 이 집들은 제가 꼭 외워 둘게요!"], next:["가게 이름만 적어 주시면 나머지는… 제가요?! 네, 제가 할게요!","맛있게 드신 날 사진 한 장만 남겨 주세요! 보기만 해도 배불러요!"]},
+    sooyeon:{many:["회장님, 올해는 제가 끌고 나갈 일이 없었네요. 스스로 짐 싸는 분은 처음이에요! 🎒","회장님, 현장 가 보면 안다고 했죠? 올해가 증거예요."], some:["회장님, 나간 날마다 이야깃거리가 생겼네요. 한 번만 더 나갔으면 딱 좋았어요!","회장님, 코스 좋았어요. 고민은 짧게, 출발은 빠르게. 이것만 고치면 완벽해요."], few:["회장님, 한 번을 가도 간 건 간 거예요. 다음 짐은 제가 쌀게요! 🧳","회장님, 여행 칸이 심심하네요. 머릿속 계획은 이미 여러 번 다녀오셨죠?"], next:["가고 싶은 곳 이름만 던져 주세요. 그럼 가자, 그건 제가 할게요!","당일치기 한 번부터예요. 일단 신발부터 신으세요!"]},
+    gaeun:{many:["회장님, 체크 표시가 쉴 틈이 없었네요. 제가 재촉할 일이 거의 없었습니다 📋","회장님, 목록이 이렇게 깔끔하게 지워지면 비서실은 할 말이 없습니다."], some:["회장님, 끝낸 일이 제법 쌓였습니다. 자잘한 것 몇 개만 덜 미루시면 됩니다.","회장님, 하나씩 차분히 지워 오셨습니다. 일정 사이 쉬는 칸도 챙겨 주세요."], few:["회장님, 목록이 단출하네요. 머릿속에서 처리하신 일은 제가 셀 수가 없습니다.","회장님, 끝낸 일만 모아 봤습니다. 이 정도면 충분한 출발입니다 📅"], next:["떠오른 일은 한 줄만 던져 두세요. 날짜는 제가 다시 여쭐게요.","꼭 지킬 약속만 적으셔도 됩니다. 길게 정리하실 필요는 없어요."]},
+    hani:{many:["회장님, 이 많은 칸을 하루하루 켜신 거예요. 올해 운영, 제 기준으로는 합격입니다! 🎉","회장님, 바쁜 날에도 불을 끄지 않으셨네요. 팀 전원이 박수 보냅니다."], some:["회장님, 켜진 날들이 군데군데 별처럼 보여요. 꺼진 날은 쉬신 날로 적어 둘게요.","회장님, 중심은 잘 지키셨어요. 빈칸은 실패가 아니라 여백이에요."], few:["회장님, 적는 대신 살아내는 데 집중하신 해였나 봐요. 켜진 날만으로도 충분해요.","회장님, 불이 켜진 날이 여기서부터 시작이에요. 천천히 가요 🌟"], next:["회장님, 올해도 저희와 함께해 주셔서 고맙습니다. 새해에도 건강하고, 많이 웃으세요 🌅","회장님, 한 해 정말 수고 많으셨어요. 내년 송년의 밤에도 이 자리에서 뵐게요!"]}
+  };
+  const CAST = {
+    hani:['하니', 'milestones/hani-award-v1'], naeun:['나은', 'exercise/naeun-hike-v1'], jieun:['지은', 'ledger/jieun-captain-v1'], minji:['민지', 'reading/minji-read-v1'], haru:['하루', 'movie/haru-usher-v1'],
+    yoonseul:['윤슬', 'study/yoonseul-climb-v1'], yuna:['유나', 'food/yuna-explore-v1'], sooyeon:['수연', 'travel/sooyeon-travel-v1'], gaeun:['가은', 'tasks/gaeun-clipboard-v1']
+  };
+  const art = who => CAST[who][1] ? './content/worlds/' + CAST[who][1] + '.webp' : './assets/profiles/hani-profile-' + who + '.webp';
+
+  // ---------- 계산: 그해 1월 1일부터 오늘까지. 기록이 없는 분야는 무대에 올리지 않아요 ----------
+  function build(saved, year, today, money = {}) {
+    const s = saved || {}, inYear = d => isDay(d) && d.startsWith(year) && d <= today, months = () => Array(12).fill(0), mi = d => +d.slice(5, 7) - 1;
+    // 하루에 여러 번 적었으면 더 나중에 고친 것 하나만 세요.
+    const daily = (list, ok) => { const map = new Map(), stamp = r => Date.parse(r.updatedAt || r.createdAt || '') || 0; for (const r of rows(list)) if (inYear(r.date) && ok(r)) { const old = map.get(r.date); if (!old || stamp(r) >= stamp(old)) map.set(r.date, r); } return [...map.values()].sort((a, b) => a.date.localeCompare(b.date)); };
+    const by = (list, date, value = () => 1) => { const m = months(); for (const x of list) m[mi(date(x))] += value(x); return m; };
+    const peak = m => m.indexOf(Math.max(...m)) + 1 + '월', best = (list, n) => [...list].filter(x => num(x.rating) > 0).sort((a, b) => num(b.rating) - num(a.rating)).slice(0, n);
+    const level = (v, many, some) => v >= many ? 'many' : v >= some ? 'some' : 'few', acts = [];
+
+    const walks = daily(s.exercise, r => num(r.steps) > 0), strong = new Set(rows(s.exercise).filter(r => inYear(r.date) && r.strength === true).map(r => r.date)), weights = daily(s.body, r => num(r.weight) > 0);
+    if (walks.length || strong.size || weights.length) {
+      const total = sum(walks.map(r => num(r.steps))), top = walks.reduce((a, r) => !a || num(r.steps) > num(a.steps) ? r : a, null), a = weights[0], z = weights.at(-1);
+      acts.push({id:'health', who:'naeun', title:'두 발로 쓴 한 해', award:'두 발로 뛴 상', level:level(Math.max(walks.length, strong.size), 120, 30),
+        big:total ? fmt(total) : strong.size ? String(strong.size) : String(weights.length), unit:total ? '보' : strong.size ? '일 운동' : '번 체중 기록', bars:total ? by(walks, r => r.date, r => num(r.steps)) : null, barName:'달마다 걸음',
+        facts:[total && ['한 걸음 70cm로 치면', '약 ' + fmt(total * .0007) + 'km'], top && ['가장 많이 걸은 날', korean(top.date) + ' ' + fmt(num(top.steps)) + '보'], strong.size && ['근력운동', strong.size + '일'], a && a !== z && ['체중', num(a.weight).toFixed(1) + ' → ' + num(z.weight).toFixed(1) + 'kg']]});
+    }
+    const ledgers = rows(money.ledgers).filter(m => String(m.month).startsWith(year) && rows(m.items).length).sort((a, b) => a.month.localeCompare(b.month)), assets = rows(money.assets).filter(m => String(m.period).startsWith(year) && Number.isFinite(m.total)).sort((a, b) => a.period.localeCompare(b.period));
+    if (ledgers.length || assets.length) {
+      const m = months(), subs = new Map(); for (const x of ledgers) { m[+x.month.slice(5) - 1] = Math.max(0, x.spent); for (const i of rows(x.items)) if (i.category === 'variable') { const k = i.subcategory || '기타'; subs.set(k, (subs.get(k) || 0) + num(i.amount) - num(i.reimbursement)); } }
+      const top = [...subs].sort((a, b) => b[1] - a[1])[0], from = assets[0], to = assets.at(-1), spent = sum(ledgers.map(x => x.spent));
+      acts.push({id:'money', who:'jieun', title:'숫자로 남은 살림', award:'살림 장부상', level:level(Math.max(ledgers.length, assets.length), 8, 3),
+        big:ledgers.length ? won(spent) : won(to.total), unit:ledgers.length ? '생활비 · ' + ledgers.length + '달' : '최근 투자 자산', bars:ledgers.length ? m : null, barName:'달마다 생활비',
+        facts:[ledgers.length > 1 && ['한 달 평균', won(spent / ledgers.length)], ledgers.length > 1 && ['가장 많이 쓴 달', peak(m)], top && top[1] > 0 && ['유동비 1위', top[0] + ' ' + won(top[1])], from && from !== to && ['투자 자산', +from.period.slice(5) + '월 ' + won(from.total) + ' → ' + +to.period.slice(5) + '월 ' + won(to.total)]],
+        foot:from && from !== to ? '자산 변화에는 새로 넣은 돈도 들어 있어요. 수익률이 아니에요.' : ''});
+    }
+    const books = rows(s.books).filter(b => b.status === 'read').map(b => ({...b, day:dayOf(b.completedDate || b.readDate)})).filter(b => inYear(b.day)), movies = rows(s.movies).filter(m => m.status === 'watched').map(m => ({...m, day:dayOf(m.watchedDate)})).filter(m => inYear(m.day));
+    const works = (list, base) => { const m = by(list, x => x.day), good = best(list, 3); return {...base, big:String(list.length), list:good.map(x => [x.title, stars(x.rating)]), listName:'별점이 가장 높았던 작품', bars:good.length ? null : m, barName:'달마다', facts:[['가장 많았던 달', peak(m) + ' · ' + Math.max(...m) + base.each], good.length && ['평균 별점', '★' + (sum(list.filter(x => num(x.rating) > 0).map(x => num(x.rating))) / list.filter(x => num(x.rating) > 0).length).toFixed(1)]]}; };
+    if (books.length) acts.push(works(books, {id:'books', who:'minji', title:'다 읽고 덮은 책', award:'마지막 장까지 상', level:level(books.length, 20, 6), unit:'권 완독', each:'권'}));
+    if (movies.length) acts.push(works(movies, {id:'movies', who:'haru', title:'불 꺼진 극장에서', award:'명예 관객상', level:level(movies.length, 25, 8), unit:'편 감상', each:'편'}));
+
+    const checks = rows(s.studyCheckins).filter(r => inYear(r.date) && num(r.minutes) > 0), quizzes = rows(s.learningQuizzes).filter(q => q.status === 'completed').map(q => ({...q, day:dayOf(q.completedAt)})).filter(q => inYear(q.day)), scored = quizzes.filter(q => num(q.total) > 0 && q.correctCount !== null && q.correctCount !== '' && num(q.correctCount) <= num(q.total));
+    const passes = rows(s.certificates).filter(c => c.status === 'pass' && c.name && inYear(dayOf(c.resultDate || c.examDate))), days = new Set([...checks.map(r => r.date), ...quizzes.map(q => q.day)]);
+    if (days.size || passes.length) {
+      const asked = sum(scored.map(q => num(q.total))), right = sum(scored.map(q => num(q.correctCount))), minutes = sum(checks.map(r => num(r.minutes)));
+      acts.push({id:'study', who:'yoonseul', title:'연필이 짧아진 만큼', award:'연필 닳은 상', level:level(Math.max(days.size, passes.length * 30), 60, 10), big:String(days.size || passes.length), unit:days.size ? '일 공부' : '개 합격', bars:days.size ? by([...days], d => d) : null, barName:'달마다 공부한 날',
+        list:passes.map(c => [c.name, '합격']), listName:'올해의 합격', facts:[asked && ['퀴즈', fmt(asked) + '문제 중 ' + fmt(right) + '개 정답'], minutes && ['체크인한 시간', minutes < 60 ? minutes + '분' : Math.floor(minutes / 60) + '시간' + (minutes % 60 ? ' ' + minutes % 60 + '분' : '')]]});
+    }
+    const places = rows(s.travelPlaces).filter(p => p.name && inYear(dayOf(p.visitDate))), food = places.filter(p => FOOD.test(p.type || '')), trips = rows(s.travelTrips).filter(t => (t.name || t.destination) && inYear(dayOf(t.startDate))).sort((a, b) => a.startDate.localeCompare(b.startDate));
+    if (food.length) { const again = new Map(); for (const p of food) again.set(p.name, (again.get(p.name) || 0) + 1); const most = [...again].sort((a, b) => b[1] - a[1])[0];
+      acts.push({id:'food', who:'yuna', title:'또 가고 싶은 집', award:'맛있는 발견상', level:level(food.length, 15, 4), big:String(food.length), unit:'번 방문', list:best(food, food.length).filter((p, i, all) => all.findIndex(x => x.name === p.name) === i).slice(0, 3).map(p => [p.name, stars(p.rating)]), listName:'별점이 가장 높았던 곳', facts:[['찾아간 곳', again.size + '곳'], most[1] > 1 && ['가장 자주 간 곳', most[0] + ' ' + most[1] + '번']]}); }
+    if (trips.length) { const nights = t => isDay(t.endDate) && t.endDate >= t.startDate ? (Date.parse(t.endDate) - Date.parse(t.startDate)) / 86400000 + 1 : 1;
+      acts.push({id:'travel', who:'sooyeon', title:'짐을 쌌던 날들', award:'그럼 가자 상', level:level(trips.length, 4, 2), big:String(trips.length), unit:'번 여행', list:trips.slice(0, 4).map(t => [t.name || t.destination, +t.startDate.slice(5, 7) + '월']), listName:'올해의 여행', facts:[['길 위에서 보낸 날', sum(trips.map(nights)) + '일']]}); }
+    const tasks = rows(s.tasks).filter(t => t.done === true && inYear(dayOf(t.due || t.date || t.createdAt)));
+    if (tasks.length) { const m = by(tasks, t => dayOf(t.due || t.date || t.createdAt)); acts.push({id:'tasks', who:'gaeun', title:'하나씩 지운 목록', award:'마감 사수상', level:level(tasks.length, 40, 10), big:String(tasks.length), unit:'개 완료', bars:m, barName:'달마다 끝낸 일', facts:[['가장 바빴던 달', peak(m)]]}); }
+    for (const a of acts) { a.facts = a.facts.filter(Boolean); a.say = pick(a.who, a.level, year); a.next = pick(a.who, 'next', year); }
+    const sky = window.HaniGrowth?.project(s, year, today, []) || null, marked = sky?.stars || 0;
+    return {year, today, acts, sky, marked, closed:today.slice(0, 4) > year, say:pick('hani', level(marked, 180, 50), year), next:pick('hani', 'next', year)};
+  }
+  function pick(who, key, year) { const list = COPY[who]?.[key] || []; return list.length ? list[(+year + who.length) % list.length] : ''; }
+
+  // ---------- 무대 그리기 ----------
+  const figure = (who, extra = '') => '<img class="yr-art' + (CAST[who][1] ? '' : ' is-photo') + '" src="' + art(who) + '" alt="' + CAST[who][0] + '" ' + extra + '>';
+  const bars = (list, name) => { const max = Math.max(1, ...list); return '<div class="yr-bars" role="img" aria-label="' + esc(name) + ': ' + list.map((v, i) => i + 1 + '월 ' + fmt(v)).join(', ') + '"><small>' + esc(name) + '</small><div>' + list.map((v, i) => '<i class="' + (v && i === list.indexOf(max) ? 'is-top' : v ? '' : 'is-none') + '" style="--h:' + (v / max).toFixed(3) + '"><b></b><span>' + (i + 1) + '</span></i>').join('') + '</div></div>'; };
+  const table = (list, name) => '<div class="yr-list"><small>' + esc(name) + '</small><ol>' + list.map(([a, b]) => '<li><span>' + esc(a) + '</span><b>' + esc(b) + '</b></li>').join('') + '</ol></div>';
+  const bubble = (who, say, next) => '<blockquote class="yr-say"><small>' + CAST[who][0] + '의 의견</small><p>' + esc(say) + '</p>' + (next ? '<footer><b>내년엔</b> ' + esc(next) + '</footer>' : '') + '</blockquote>';
+  function calendar(v) {
+    const last = m => new Date(Date.UTC(+v.year, m + 1, 0)).getUTCDate(); let out = '';
+    for (let m = 0; m < 12; m++) { out += '<span>' + (m + 1) + '</span>'; for (let d = 1; d <= 31; d++) { const day = v.year + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); out += d > last(m) ? '<i class="is-off"></i>' : '<i data-n="' + (day > v.today ? 'x' : Math.min(4, v.sky.days.get(day) || 0)) + '"></i>'; } }
+    return '<div class="yr-cal" role="img" aria-label="' + v.year + '년에 기록을 남긴 날 ' + v.marked + '일">' + out + '</div>';
+  }
+  const ORDER = ['첫', '두', '세', '네', '다섯', '여섯', '일곱', '여덟'];
+  function pages(v) {
+    const list = [{id:'cover', html:'<div class="yr-cover"><p class="yr-kicker">HANI GROUP</p><h2>송년의 밤</h2><p class="yr-lead">' + v.year + '년, 회장님이 남긴 기록을<br>담당자 ' + v.acts.length + '명이 한 명씩 발표해요.</p><div class="yr-crew">' + v.acts.map(a => figure(a.who, 'loading="eager"')).join('') + '</div></div>'}];
+    if (v.marked) list.push({id:'days', html:'<div class="yr-head"><p class="yr-kicker">개회사 · 하니</p><h2>기록이 켜진 날</h2><p class="yr-big">' + v.marked + '<em>일</em></p></div><div class="yr-data">' + calendar(v) + '<dl><div><dt>가장 환했던 달</dt><dd>' + (v.sky.top + 1) + '월 · ' + v.sky.months[v.sky.top].stars + '일</dd></div>' + (v.sky.streak.n > 1 ? '<div><dt>가장 길게 이어진 기록</dt><dd>' + v.sky.streak.n + '일 연속</dd></div>' : '') + '</dl></div><div class="yr-stage">' + bubble('hani', v.say) + figure('hani') + '</div>'});
+    v.acts.forEach((a, i) => list.push({id:a.id, html:'<div class="yr-head"><p class="yr-kicker">' + ORDER[i] + ' 번째 무대 · ' + CAST[a.who][0] + '</p><h2>' + a.title + '</h2><p class="yr-big' + (a.big.length > 6 ? ' is-long' : '') + '">' + a.big + '<em>' + a.unit + '</em></p></div><div class="yr-data">' + (a.bars ? bars(a.bars, a.barName) : '') + (a.list?.length ? table(a.list, a.listName) : '') + (a.facts.length ? '<dl>' + a.facts.map(([k, t]) => '<div><dt>' + k + '</dt><dd>' + esc(t) + '</dd></div>').join('') + '</dl>' : '') + (a.foot ? '<p class="yr-foot">' + a.foot + '</p>' : '') + '</div><div class="yr-stage">' + bubble(a.who, a.say, a.next) + figure(a.who) + '<span class="yr-award">' + a.award + '</span></div>'}));
+    list.push({id:'end', html:'<div class="yr-head"><p class="yr-kicker">폐회사 · 하니</p><h2>' + v.year + '년의 수상자는<br>모두 회장님이에요</h2></div><div class="yr-data"><ul class="yr-prizes">' + v.acts.map(a => '<li>' + figure(a.who) + '<span><b>' + a.award + '</b><small>' + CAST[a.who][0] + ' 드림</small></span></li>').join('') + '</ul></div><div class="yr-stage">' + bubble('hani', v.next) + figure('hani') + '</div>'});
+    return list;
+  }
+
+  let box = null, deck = [], at = 0, start = null, back = null;
+  const live = fn => { try { return fn(); } catch (error) { console.warn('year-review', error); return null; } };
+  function read(year) {
+    const now = live(() => today()) || dayOf(new Date().toISOString());
+    return build(live(() => state), year, now, {ledgers:live(() => ledgerSorted().map(m => ({month:m.month, items:m.items, spent:ledgerCalc(m).jispiT}))), assets:live(() => officialBrokerSorted().map(x => ({period:x.period, total:brokerCalc(x).total})))});
+  }
+  function show(next) {
+    at = Math.max(0, Math.min(deck.length - 1, next)); const page = deck[at];
+    box.dataset.act = page.id; box.querySelector('.yr-page').innerHTML = page.html; box.querySelector('.yr-page').scrollTop = 0;
+    box.querySelector('.yr-dots').innerHTML = deck.map((_, i) => '<i' + (i <= at ? ' class="is-on"' : '') + '></i>').join('');
+    box.querySelector('.yr-count').textContent = at + 1 + ' / ' + deck.length;
+    box.querySelector('[data-yr="prev"]').disabled = at === 0; box.querySelector('[data-yr="next"]').textContent = at === 0 ? '막을 올려요' : at === deck.length - 1 ? '처음부터 다시' : '다음 무대';
+  }
+  function open(year) {
+    const view = read(String(year)); if (!view.acts.length) { if (typeof toast === 'function') toast(year + '년에 보여 드릴 기록이 아직 없어요'); return false; }
+    if (!box) {
+      box = document.createElement('dialog'); box.className = 'yr'; box.setAttribute('aria-label', 'HANI 송년의 밤');
+      box.innerHTML = '<header><div class="yr-dots" aria-hidden="true"></div><button type="button" data-yr="close" aria-label="닫기">×</button></header><div class="yr-page" aria-live="polite"></div><nav><button type="button" data-yr="prev">이전</button><span class="yr-count"></span><button type="button" data-yr="next"></button></nav>';
+      document.body.append(box);
+      box.addEventListener('click', event => { const act = event.target.closest('[data-yr]')?.dataset.yr; if (act === 'close') box.close(); else if (act === 'prev') show(at - 1); else if (act === 'next') show(at === deck.length - 1 ? 0 : at + 1); });
+      box.addEventListener('keydown', event => { if (event.key === 'ArrowRight') show(at + 1); else if (event.key === 'ArrowLeft') show(at - 1); });
+      box.addEventListener('pointerdown', event => { start = event.pointerType === 'mouse' ? null : [event.clientX, event.clientY]; });
+      box.addEventListener('pointerup', event => { if (!start) return; const x = event.clientX - start[0], y = event.clientY - start[1]; start = null; if (Math.abs(x) > 60 && Math.abs(x) > Math.abs(y) * 2) show(at + (x < 0 ? 1 : -1)); });
+      box.addEventListener('pointercancel', () => { start = null; });
+      box.addEventListener('close', () => { box.querySelector('.yr-page').innerHTML = ''; back?.focus?.({preventScroll:true}); });
+    }
+    back = document.activeElement; deck = pages(view); show(0); if (!box.open) box.showModal(); return true;
+  }
+  // 12월 20일부터 다음 해 1월 10일까지 홈에 초대장이 떠요. 그 밖에는 컨퍼런스 룸의 연간 보고에서 열어요.
+  function season(day) { const md = day.slice(5); return md >= '12-20' ? day.slice(0, 4) : md <= '01-10' ? String(+day.slice(0, 4) - 1) : ''; }
+  const invite = (year, home) => '<div><small>HANI GROUP</small><h3>송년의 밤</h3><p>' + (home ? year + '년 연말결산이 준비됐어요. 담당자들이 무대 뒤에서 기다리고 있어요.' : '한 해 기록을 담당자들이 한 장씩 발표해요.') + '</p><button type="button" data-yr-open>입장하기</button></div><span aria-hidden="true">' + ['naeun', 'hani', 'haru'].map(w => '<img src="' + art(w) + '" alt="" loading="lazy">').join('') + '</span>';
+  // 테마(hani-skins.js)와 같은 방식: 이미 있는 글꼴을 초대장이 처음 보일 때 한 번만 불러요. 실패하면 기본 글꼴로 보여요.
+  let fontAsked = false;
+  function loadFont() {
+    if (fontAsked || typeof FontFace === 'undefined') return;
+    fontAsked = true;
+    if ([...document.fonts].some(f => f.family.replace(/["']/g, '') === 'Black Han Sans')) return;
+    new FontFace('Black Han Sans', 'url(./assets/fonts/blackhansans-v1.woff2)', {display:'swap'}).load().then(face => document.fonts.add(face), () => { fontAsked = false; });
+  }
+  function card(id, place, year, home) {
+    let el = document.getElementById(id); if (!year) { if (el) el.hidden = true; return; }
+    if (!el) { el = document.createElement('section'); el.id = id; el.className = 'yr-invite'; loadFont(); el.setAttribute('aria-label', 'HANI 송년의 밤 초대장'); if (!place(el)) return; el.addEventListener('click', event => { if (event.target.closest('[data-yr-open]')) open(home ? season(today()) : live(() => conferenceCallYear) || today().slice(0, 4)); }); }
+    const html = invite(year, home); if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; } el.hidden = false;
+  }
+  function refresh() {
+    if (!live(() => state)) return; const day = today(), year = season(day), after = document.getElementById('homeToday'), annual = document.getElementById('monthlyReportAnnualPanel');
+    if (after) card('homeYearReview', el => { after.after(el); return true; }, year && live(() => read(year).acts.length) ? year : '', true);
+    if (annual) card('annualYearReview', el => { annual.prepend(el); return true; }, day.slice(0, 4), false);
+  }
+  window.HaniYearReview = Object.freeze({build, pages, season, open, refresh});
+  try { refresh(); } catch (error) { console.warn('year-review', error); }
 })();
