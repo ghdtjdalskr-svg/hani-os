@@ -713,7 +713,7 @@
   };
   const CAST = {
     hani:['하니', 'milestones/hani-award-v1'], naeun:['나은', 'exercise/naeun-hike-v1'], jieun:['지은', 'ledger/jieun-captain-v1'], minji:['민지', 'reading/minji-read-v1'], haru:['하루', 'movie/haru-usher-v1'],
-    yoonseul:['윤슬', 'study/yoonseul-climb-v1'], yuna:['유나', 'food/yuna-explore-v1'], sooyeon:['수연', 'travel/sooyeon-travel-v1'], gaeun:['가은', '']
+    yoonseul:['윤슬', 'study/yoonseul-climb-v1'], yuna:['유나', 'food/yuna-explore-v1'], sooyeon:['수연', 'travel/sooyeon-travel-v1'], gaeun:['가은', 'tasks/gaeun-clipboard-v1']
   };
   const art = who => CAST[who][1] ? './content/worlds/' + CAST[who][1] + '.webp' : './assets/profiles/hani-profile-' + who + '.webp';
 
