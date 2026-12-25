@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.447",
+      "date": "2026-12-25",
+      "status": "released",
+      "title": "송년의 밤 · 연말결산",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.447 송년의 밤 · 연말결산"
+      }
+    },
+    {
       "id": "v2.9.446",
       "date": "2026-12-25",
       "status": "released",
