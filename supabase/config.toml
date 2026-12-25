@@ -9,3 +9,7 @@ verify_jwt = true
 
 [functions.hani-weekly-status]
 verify_jwt = true
+
+# The phone has no login; core.js checks its own revocable key instead.
+[functions.hani-health-sync]
+verify_jwt = false
