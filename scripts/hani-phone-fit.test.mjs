@@ -10,8 +10,8 @@ const box = (left, top, width, height) => ({getBoundingClientRect: () => ({left,
 const run = (top, {left = 398, desktop = false, position = {x: 1}, drag = null, pills = []} = {}) => {
   const proposed = {left, top}, bar = box(24, 19, 432, 48), dock = box(0, 635, 480, 65);
   Function('position', 'desktop', 'drag', 'proposed', 'size', 'viewport', 'root', 'visible', 'controls', 'document', ui.slice(from, to))(
-    position, desktop, drag, proposed, 62, {top: 0, left: 0, width: 480, height: 700}, {contains: () => false}, () => true, [dock],
-    {querySelector: () => bar, querySelectorAll: () => pills});
+    position, desktop, drag, proposed, 62, {top: 0, left: 0, width: 480, height: 700}, {contains: () => false}, () => true, [bar, dock],
+    {querySelectorAll: () => pills});
   return proposed.top;
 };
 

@@ -1951,7 +1951,7 @@ window.HaniMotion = Object.freeze({completion, trackGoal, countUp, refresh:refre
     // A moved helper keeps its saved spot, but on phones it steps off the top and bottom bars.
     if (position && !desktop && !drag) {
       const boxes = els => [...els].filter(el => el && !root.contains(el) && visible(el)).map(el => el.getBoundingClientRect());
-      const bars = boxes([document.querySelector('#app .top'), ...controls]).filter(b => b.width >= viewport.width / 2 && b.height <= viewport.height / 4)
+      const bars = boxes(controls).filter(b => b.width >= viewport.width / 2 && b.height <= viewport.height / 4)
         .concat(boxes(document.querySelectorAll('#tabPills button')).filter(b => b.left < proposed.left + size && b.right > proposed.left)).sort((a, b) => a.top - b.top);
       for (const b of bars) if (proposed.top < b.bottom && proposed.top + size > b.top)
         proposed.top = b.top < viewport.top + viewport.height / 2 ? b.bottom + 8 : b.top - size - 8;
