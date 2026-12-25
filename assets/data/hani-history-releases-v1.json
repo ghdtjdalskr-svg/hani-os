@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.446",
+      "date": "2026-12-25",
+      "status": "released",
+      "title": "휴대폰 화면 다듬기",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.446 휴대폰 화면 다듬기"
+      }
+    },
+    {
       "id": "v2.9.445",
       "date": "2026-12-25",
       "status": "released",
