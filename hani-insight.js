@@ -817,9 +817,17 @@
   // 12월 20일부터 다음 해 1월 10일까지 홈에 초대장이 떠요. 그 밖에는 컨퍼런스 룸의 연간 보고에서 열어요.
   function season(day) { const md = day.slice(5); return md >= '12-20' ? day.slice(0, 4) : md <= '01-10' ? String(+day.slice(0, 4) - 1) : ''; }
   const invite = (year, home) => '<div><small>HANI GROUP</small><h3>송년의 밤</h3><p>' + (home ? year + '년 연말결산이 준비됐어요. 담당자들이 무대 뒤에서 기다리고 있어요.' : '한 해 기록을 담당자들이 한 장씩 발표해요.') + '</p><button type="button" data-yr-open>입장하기</button></div><span aria-hidden="true">' + ['naeun', 'hani', 'haru'].map(w => '<img src="' + art(w) + '" alt="" loading="lazy">').join('') + '</span>';
+  // 테마(hani-skins.js)와 같은 방식: 이미 있는 글꼴을 초대장이 처음 보일 때 한 번만 불러요. 실패하면 기본 글꼴로 보여요.
+  let fontAsked = false;
+  function loadFont() {
+    if (fontAsked || typeof FontFace === 'undefined') return;
+    fontAsked = true;
+    if ([...document.fonts].some(f => f.family.replace(/["']/g, '') === 'Black Han Sans')) return;
+    new FontFace('Black Han Sans', 'url(./assets/fonts/blackhansans-v1.woff2)', {display:'swap'}).load().then(face => document.fonts.add(face), () => { fontAsked = false; });
+  }
   function card(id, place, year, home) {
     let el = document.getElementById(id); if (!year) { if (el) el.hidden = true; return; }
-    if (!el) { el = document.createElement('section'); el.id = id; el.className = 'yr-invite'; el.setAttribute('aria-label', 'HANI 송년의 밤 초대장'); if (!place(el)) return; el.addEventListener('click', event => { if (event.target.closest('[data-yr-open]')) open(home ? season(today()) : live(() => conferenceCallYear) || today().slice(0, 4)); }); }
+    if (!el) { el = document.createElement('section'); el.id = id; el.className = 'yr-invite'; loadFont(); el.setAttribute('aria-label', 'HANI 송년의 밤 초대장'); if (!place(el)) return; el.addEventListener('click', event => { if (event.target.closest('[data-yr-open]')) open(home ? season(today()) : live(() => conferenceCallYear) || today().slice(0, 4)); }); }
     const html = invite(year, home); if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; } el.hidden = false;
   }
   function refresh() {

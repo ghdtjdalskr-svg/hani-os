@@ -264,7 +264,6 @@
 }
 
 /* HANI 송년의 밤 — 연말결산 무대 */
-@font-face{font-family:"Black Han Sans";src:url("./assets/fonts/blackhansans-v1.woff2") format("woff2");font-display:swap}
 .yr{--yr-bg:#123c36;--yr-ink:#fff6e3;--yr-pop:#f3b63f;--yr-soft:#fff6e326;--yr-head:"Black Han Sans","SUIT Variable",sans-serif;border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--yr-bg);color:var(--yr-ink);font-family:"SUIT Variable",sans-serif;overflow:hidden;transition:background .35s}
 .yr[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .yr::backdrop{background:#000}

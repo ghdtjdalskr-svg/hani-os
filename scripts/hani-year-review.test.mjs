@@ -57,4 +57,6 @@ test('reads only: no storage, no saving, no network; every picture exists', () =
   assert.doesNotMatch(source.slice(own), /localStorage|sessionStorage|commit\(|fetch\(|supabase|\.push\(\s*state|state\.\w+\s*=[^=]/i);
   for (const m of pages(build(state, '2026', T, money)).map(p => p.html).join('').matchAll(/src="\.\/([^"]+)"/g)) assert.ok(fs.existsSync(new URL('../' + m[1], import.meta.url)), m[1]);
   assert.match(css, /#homeYearReview\{order:-29\}/);
+  assert.doesNotMatch(css, /@font-face|assets\/fonts/, '글꼴을 CSS에서 부르면 배포 묶음 검사에 막혀요');
+  assert.ok(fs.existsSync(new URL('../assets/fonts/blackhansans-v1.woff2', import.meta.url)));
 });
