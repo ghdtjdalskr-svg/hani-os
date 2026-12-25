@@ -4436,7 +4436,7 @@ function studyCheckinBind(slot){slot.onclick=studyCheckinClick}
 function renderStudyCheckin(){const view=$("study");if(!view)return;let slot=$("studyCheckin");if(!slot){slot=document.createElement("section");slot.id="studyCheckin";slot.className="card study-checkin";slot.setAttribute("aria-label","원클릭 공부 체크인");const head=view.querySelector(".ds-main-character-banner");view.insertBefore(slot,head?head.nextSibling:view.firstChild)}studyCheckinBind(slot);const rows=Array.isArray(state.studyCheckins)?state.studyCheckins:[],day=today(),wk=studyCheckinWeekStart();const subs=studyCheckinSubjects();if(!studyCheckinPick.subject||!subs.includes(studyCheckinPick.subject))studyCheckinPick.subject=subs[0];if(!studyCheckinPick.kind){const last=rows.at(-1);studyCheckinPick.kind=STUDY_CHECKIN_KINDS.some(k=>k[0]===last?.kind)?last.kind:"교재"}const todayRows=rows.filter(r=>r.date===day),todayMin=todayRows.reduce((s,r)=>s+n(r.minutes),0),weekMin=rows.filter(r=>String(r.date||"")>=wk&&String(r.date||"")<=day).reduce((s,r)=>s+n(r.minutes),0);const kindOf=k=>STUDY_CHECKIN_KINDS.find(x=>x[0]===k)||["","📝",""];const html=`<div class="sc-head"><b>⚡ 원클릭 공부 체크인</b><span>오늘 <strong>${todayMin}</strong>분 · 이번 주 <strong>${weekMin}</strong>분</span></div><div class="sc-row"><small>무엇을</small><div class="sc-chips">${subs.map((s,i)=>`<button type="button" class="sc-chip${s===studyCheckinPick.subject?" is-on":""}" data-sc-subj="${i}">${esc(s)}</button>`).join("")}</div></div><div class="sc-row"><small>어떻게</small><div class="sc-chips">${STUDY_CHECKIN_KINDS.map(([k,ic,label])=>`<button type="button" class="sc-chip${k===studyCheckinPick.kind?" is-on":""}" data-sc-kind="${k}">${ic} ${label}</button>`).join("")}</div></div><div class="sc-row"><small>얼마나 · 누르면 저장</small><div class="sc-mins">${STUDY_CHECKIN_MINUTES.map(m=>`<button type="button" class="btn sc-min" data-sc-min="${m}">${m}분</button>`).join("")}</div></div>${todayRows.length?`<ul class="sc-today">${todayRows.slice(-5).reverse().map(r=>`<li><span>${kindOf(r.kind)[1]} ${esc(r.subject||"")} · ${esc(kindOf(r.kind)[2])} ${n(r.minutes)}분</span><button type="button" class="sc-del" data-sc-del="${esc(r.id)}" aria-label="이 기록 지우기">×</button></li>`).join("")}</ul>`:""}`;if(slot.dataset.html!==html){slot.innerHTML=html;slot.dataset.html=html}}
 function renderExercise(){
   try{globalThis.renderExerciseQuick?.();renderQuickNumbers("steps")}catch(e){console.warn("exerciseQuick",e)}
-  try{globalThis.renderStepWorld?.()}catch(e){console.warn("stepWorld",e)}
+  try{globalThis.renderStepWorld?.();renderHealthLink()}catch(e){console.warn("stepWorld",e)}
   if($('exerciseStepJourney'))$('exerciseStepJourney').innerHTML=stepJourneyMarkup(stepJourney((state.exercise||[]).filter(r=>String(r.date||'').startsWith(globalThis.haniYear?.()||today().slice(0,4)))));
   if($('exerciseStepCalendar'))$('exerciseStepCalendar').innerHTML=stepCalendarMarkup(stepCalendarData(state.exercise,state.ui.exercisePeriod||'year'));
   if(!exerciseChanged.size)loadExerciseDate();
@@ -5372,6 +5372,99 @@ function mailboxClick(ev){const b=ev.target?.closest?.("[data-mbx-act]");if(!b)r
 function mailboxRows(){return mailboxRt.items.filter(x=>!mailboxSkipped.has(x.id)&&!mailboxIsDup(x))}
 function mailboxBind(slot){slot.onclick=mailboxClick}
 function renderMailbox(){const notion=$("homeNotionCard");if(!notion)return;let slot=$("homeMailbox");const owner=cloudUser?.id||"";if(!owner||!loginGateUnlocked||(mailboxRt.owner&&mailboxRt.owner!==owner)){mailboxRt={items:[],owner:"",busy:false,lastAt:0,off:false};if(slot)slot.hidden=true;if(!owner||!loginGateUnlocked)return}mailboxLoad(false);const rows=mailboxRows();if(!rows.length){if(slot)slot.hidden=true;return}if(!slot){slot=document.createElement("section");slot.id="homeMailbox";slot.className="card home-mailbox";slot.setAttribute("aria-label","하니 우체통");notion.parentNode.insertBefore(slot,notion);mailboxBind(slot)}const html=mailboxMarkup(rows);if(slot.dataset.html!==html){slot.innerHTML=html;slot.dataset.html=html}slot.hidden=false}
+// 📱 휴대폰 건강 기록(걸음·체중·체지방률). 끝난 날만, 빈칸만 채워요. 회장님이 적거나 고치거나 지운 것은 그대로 둬요.
+// meta.healthTaken = {날짜:{steps,weight,fat}} 는 전에 채운 값이에요. 지금 값이 이것과 같을 때만 더 정확한 값으로 바꿔요.
+const HEALTH_COOLDOWN_MS=600_000,healthFresh=()=>({owner:"",busy:false,lastAt:0,off:false,ready:false,linked:false,seenAt:"",today:"",days:[],code:"",note:""});
+let healthRt=healthFresh();
+function healthPlan(days,todayKst,data){
+  const taken=data.meta?.healthTaken||{},out=[],num=v=>Number(v)||0;
+  for(const d of Array.isArray(days)?days:[]){
+    const date=String(d?.date||"");if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!(date<todayKst)||date>=today())continue;
+    const t=taken[date]||{};
+    const see=(key,row,value)=>{
+      if(!(num(value)>0))return;
+      const now=num(row?.[key]),had=num(t[key]);
+      if(had?!!row&&now===had&&num(value)!==had:!now)out.push({date,key,value:num(value),id:row?.id||""});
+    };
+    const moves=(data.exercise||[]).filter(x=>x.date===date),weighed=(data.body||[]).filter(x=>x.date===date).at(-1);
+    see("steps",moves.find(x=>num(x.steps)>0)||moves[0],d.steps);
+    see("weight",weighed,d.weight);
+    // 체지방률은 체중이 있거나 함께 들어올 때만 채워요.
+    if(weighed||(num(d.weight)>0&&!num(t.weight)))see("fat",weighed,d.fat);
+  }
+  return out;
+}
+function healthApplyPlan(plan){
+  const now=new Date().toISOString(),taken={...(state.meta?.healthTaken||{})},height=state.profile?.heightCm||188;
+  for(const p of plan){
+    const steps=p.key==="steps",list=steps?state.exercise:state.body;
+    const i=list.findIndex(x=>p.id?x.id===p.id:!steps&&x.date===p.date);
+    if(i>=0)list[i]=steps?{...list[i],steps:p.value,updatedAt:now}:normalizeBodyRecord({...list[i],[p.key]:p.value},height);
+    else intakeApplyRow({target:steps?"exercise":"body",data:steps?{date:p.date,steps:p.value,distance:0,strength:false,note:""}:{date:p.date,weight:null,fat:null,muscle:null,[p.key]:p.value}});
+    taken[p.date]={...(taken[p.date]||{}),[p.key]:p.value};
+  }
+  // 서버는 60일만 보관하니, 그보다 오래된 표시는 필요 없어요.
+  const oldest=new Date(Date.parse(`${today()}T00:00:00Z`)-90*864e5).toISOString().slice(0,10);
+  state.meta={...freshState().meta,...(state.meta||{}),healthTaken:Object.fromEntries(Object.entries(taken).filter(([d])=>d>=oldest))};
+}
+function healthCanFill(){
+  const el=document.activeElement;
+  return cloudRuntime.sync==="ON"&&!cloudSyncBusy&&!cloudSyncPending&&!cloudApplyingRemote&&document.visibilityState==="visible"&&!(el&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))&&!document.querySelector("dialog[open]");
+}
+// Cloud 확인이 끝난 직후에만 채워요. 두 기기가 같은 날을 따로 채우지 않게 하려는 거예요.
+function healthFill(){
+  if(!healthRt.days.length||healthRt.owner!==(cloudUser?.id||"")||!healthCanFill())return;
+  const plan=healthPlan(healthRt.days,healthRt.today,state);if(!plan.length)return;
+  const previous=structuredClone(state);
+  try{healthApplyPlan(plan);if(!commit("",false))throw new Error("브라우저 저장 검증을 통과하지 못했어요.");const days=new Set(plan.map(p=>p.date)).size;toast(`📱 휴대폰에서 ${days}일 치 기록을 채웠어요`)}
+  catch(err){state=previous;renderAll();console.warn("health",err)}
+}
+async function healthCall(action){
+  const owner=cloudUser?.id||"",cfg=cloudConfig(),{data:{session}}=await cloudClient.auth.getSession();
+  if(!owner||!session?.access_token||session.user?.id!==owner)throw new Error("로그인 확인");
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),13000);
+  try{
+    const res=await cloudReadFetch(`${cfg.url}/functions/v1/hani-health-sync`,{method:"POST",signal:ac.signal,headers:{"Content-Type":"application/json",apikey:cfg.key,Authorization:`Bearer ${session.access_token}`},body:JSON.stringify({action})});
+    const j=await res.json().catch(()=>null);
+    if(owner!==cloudUser?.id)throw new Error("로그인 바뀜");
+    if(!res.ok||!j?.ok){if([403,404,503].includes(res.status))healthRt.off=true;throw new Error(`health ${res.status}`)}
+    return j;
+  }finally{clearTimeout(tm)}
+}
+async function healthLoad(force){
+  const owner=cloudUser?.id||"";if(healthRt.owner&&healthRt.owner!==owner)healthRt=healthFresh();
+  if(!owner||!loginGateUnlocked||!cloudClient||healthRt.busy||healthRt.off||navigator.onLine===false||(typeof offlineEntry!=="undefined"&&offlineEntry.active))return;
+  if(!force&&healthRt.lastAt&&Date.now()-healthRt.lastAt<HEALTH_COOLDOWN_MS)return healthFill();
+  const rt=healthRt;rt.busy=true;rt.lastAt=Date.now();rt.owner=owner;
+  try{const j=await healthCall("list");Object.assign(rt,{ready:true,linked:!!j.linked,seenAt:String(j.lastSeenAt||""),today:String(j.today||""),days:Array.isArray(j.days)?j.days:[]});if(j.linked)rt.code=""}
+  catch(err){console.warn("health",err)}finally{rt.busy=false}
+  if(rt!==healthRt)return;
+  renderHealthLink();healthFill();
+}
+function healthSeen(at){const t=Date.parse(at);if(!t)return "아직 소식이 없어요";const k=new Date(t+9*36e5).toISOString(),d=k.slice(0,10);return `${d===today()?"오늘":`${Number(d.slice(5,7))}월 ${Number(d.slice(8))}일`} ${k.slice(11,16)}에 소식이 왔어요`}
+function healthMarkup(){
+  const r=healthRt,btn=(act,text)=>`<button type="button" data-health-act="${act}"${r.busy?" disabled":""}>${text}</button>`;
+  if(r.linked)return `<span class="hl-ico" aria-hidden="true">📱</span><div class="hl-copy"><b>휴대폰과 연결됐어요</b><small>${esc(healthSeen(r.seenAt))} · 하루가 끝나면 빈칸만 채워요</small></div>${btn("unlink","연결 끊기")}`;
+  if(!/Android/i.test(navigator.userAgent))return `<span class="hl-ico" aria-hidden="true">📱</span><div class="hl-copy"><b>걸음과 체중을 저절로 채울 수 있어요</b><small>휴대폰에서 HANI OS를 열고 이 자리의 「휴대폰 연결하기」를 눌러 주세요</small></div>`;
+  if(r.code)return `<span class="hl-ico" aria-hidden="true">📱</span><div class="hl-copy"><b>이제 앱을 열면 연결돼요</b><small>10분 안에 눌러 주세요</small></div><a class="hl-open" href="intent://pair?code=${encodeURIComponent(r.code)}#Intent;scheme=hanihealth;package=com.hani.health;end">하니 건강 열기</a>`;
+  return `<span class="hl-ico" aria-hidden="true">📱</span><div class="hl-copy"><b>걸음과 체중을 저절로 채울까요?</b><small>${esc(r.note||"「하니 건강」 앱을 먼저 설치해 주세요")}</small></div>${btn("link","휴대폰 연결하기")}`;
+}
+async function healthClick(ev){
+  const act=ev.target?.closest?.("[data-health-act]")?.dataset.healthAct,rt=healthRt;if(!act||rt.busy)return;
+  if(act==="unlink"&&!confirm("휴대폰 연결을 끊을까요? 이미 채운 기록은 그대로 남아요."))return;
+  rt.busy=true;rt.note="";renderHealthLink();
+  try{if(act==="link"){const j=await healthCall("link_start");rt.code=/^[A-Z2-9]{10}$/.test(j.code)?j.code:""}else{await healthCall("unlink");rt.linked=false;rt.days=[]}}
+  catch(err){rt.note="지금은 연결하지 못했어요. 잠시 뒤 다시 눌러 주세요";console.warn("health",err)}
+  finally{rt.busy=false;if(rt===healthRt)renderHealthLink()}
+}
+function healthBind(slot){slot.onclick=healthClick}
+function renderHealthLink(){
+  const slot=$("exerciseHealth");if(!slot)return;
+  const show=healthRt.ready&&!healthRt.off&&loginGateUnlocked&&!!cloudUser?.id&&healthRt.owner===cloudUser.id;
+  slot.hidden=!show;if(!show)return;
+  if(!slot.dataset.html)healthBind(slot);
+  const html=healthMarkup();if(slot.dataset.html!==html){slot.innerHTML=html;slot.dataset.html=html}
+}
 // Home "오늘의 회장님" Read-Only Notion Card: memory-only state, persistent slot, textContent-only rendering.
 const HOME_NOTION_COOLDOWN_MS = 60_000;
 const HOME_NOTION_MANUAL_DEBOUNCE_MS = 3_000;
@@ -7211,7 +7304,7 @@ function cloudSetRuntime(status,message,tone="warn",extra={}){
   renderCloudPanel();
   dataHubAuditSource();
   // Existing sync completion is a source-change boundary, not a visual paint.
-  if(extra.sync==="ON")queueMicrotask(()=>dataHubRefresh());
+  if(extra.sync==="ON")queueMicrotask(()=>{dataHubRefresh();healthLoad(false)});
   else if(extra.sync&&extra.sync!=="ON")dataHubInvalidate();
 }
 function cloudValidateUrl(url){
@@ -9344,7 +9437,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.448";
+const HANI_DISPLAY_VERSION="2.9.449";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
