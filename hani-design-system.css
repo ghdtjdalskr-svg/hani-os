@@ -5406,6 +5406,15 @@ html[data-theme="dark"] #app #milestones .ach-album .ach-card{background:rgba(25
 .home-mailbox .mbx-take{border:0;background:#e0795a;color:#fff}
 .home-mailbox .mbx-skip{border:1px solid rgba(138,106,92,.35);background:#fff;color:#7a5446}
 .home-mailbox .mbx-more{margin:0;font-size:12px;color:#8a6a5c}
+.health-link{display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px 16px;border-radius:16px;background:linear-gradient(120deg,#eef6e4,#fdf6e3);border:1px solid rgba(110,140,80,.28)}
+.health-link[hidden]{display:none}
+.health-link .hl-ico{flex:none;font-size:22px}
+.health-link .hl-copy{flex:1;min-width:0;display:grid;gap:2px}
+.health-link .hl-copy b{font-size:15px;color:#2f4426}
+.health-link .hl-copy small{font-size:13px;line-height:1.45;color:#5b6b4d}
+.health-link button,.health-link .hl-open{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid rgba(80,115,55,.4);background:#fff;color:#3c5a2c;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+.health-link .hl-open{background:#4f7a3a;color:#fff}
+@media (max-width:520px){.health-link{flex-wrap:wrap}.health-link button,.health-link .hl-open{width:100%;justify-content:center}}
 .home-mailbox .mbx-all{width:100%;min-height:44px}
 html[data-theme="dark"] #app #home .home-mailbox{background:linear-gradient(135deg,#3a2a26,#33262f);border-color:rgba(240,180,150,.22)}
 html[data-theme="dark"] #app #home .home-mailbox :is(.mbx-head h4,.mbx-copy b){color:#fbe9e0}
