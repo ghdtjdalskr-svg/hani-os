@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.449",
+      "date": "2026-12-26",
+      "status": "released",
+      "title": "휴대폰 건강 기록 자동 채우기",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.449 휴대폰 건강 기록 자동 채우기"
+      }
+    },
+    {
       "id": "v2.9.448",
       "date": "2026-12-25",
       "status": "released",
