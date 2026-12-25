@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.445",
+      "date": "2026-12-25",
+      "status": "released",
+      "title": "빨라진 탭 · 별자리 2탄",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.445 빨라진 탭 · 별자리 2탄"
+      }
+    },
+    {
       "id": "v2.9.444",
       "date": "2026-12-25",
       "status": "released",
