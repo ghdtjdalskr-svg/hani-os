@@ -4,6 +4,7 @@ if(!globalThis.HANI_TEST_CURRENT_FILES){
 const fs=require('node:fs'),path=require('node:path');
 const {project,projectHelper,directory,relative,layer,removedBytes,root}=require('./hani-release-span-source.cjs');
 const reviewed=require('./hani-release-span-reviewed-input.cjs');
+require('./hani-test-read-memo.cjs').install(fs,root); // Every later layer keeps its answer for an unchanged file.
 const sync=fs.readFileSync,callback=fs.readFile,promise=fs.promises.readFile;
 function apply(file,bytes){
  const name=relative(file);

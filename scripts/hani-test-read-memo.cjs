@@ -1,0 +1,47 @@
+// Node tests only. Every release layer wraps fs.readFileSync, so one read of a runtime file ran through all
+// of them again, each time hashing the whole file. Each layer's answer is kept while the file on disk is the
+// same (nanosecond modified/changed time, size, identity). Nothing is skipped: the first read through a layer
+// runs that layer's checks in full, errors are never kept, and callers always get their own copy of the bytes.
+const path=require('node:path'),{fileURLToPath}=require('node:url');
+const LIMIT=160*1024*1024; // bytes kept per process; the least recently used answers go first
+function install(fs,root){
+ const stat=fs.statSync.bind(fs),kept=new Map(),inside=root.endsWith(path.sep)?root:root+path.sep;
+ let held=0,active=null,layers=0;
+ const size=value=>typeof value==='string'?value.length*2:value.length;
+ // What a layer received and returned unchanged is one object, counted once per kept answer at worst.
+ function keep(key,stamp,value){
+  const bytes=size(value);if(bytes>LIMIT/8)return;
+  const old=kept.get(key);if(old){held-=old.bytes;kept.delete(key)}
+  kept.set(key,{stamp,value,bytes});held+=bytes;
+  for(const [name,row]of kept){if(held<=LIMIT)break;kept.delete(name);held-=row.bytes}
+ }
+ function encodingOf(options){
+  if(options===undefined||options===null)return '';
+  if(typeof options==='string')return options;
+  const names=Object.keys(options);return names.length===0?'':names.length===1&&names[0]==='encoding'&&(options.encoding===null||typeof options.encoding==='string')?options.encoding||'':null;
+ }
+ function stampOf(file){try{const s=stat(file,{bigint:true});return s.isFile()?[s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':'):null}catch{return null}}
+ const own=value=>Buffer.isBuffer(value)?Buffer.from(value):value;
+ function memoized(fn){
+  const layer=++layers;
+  return function readFileSync(file,options){
+   const plain=arguments.length<=2&&(typeof file==='string'||file instanceof URL),encoding=plain?encodingOf(options):null;
+   if(encoding===null)return fn.apply(this,arguments);
+   let name;try{name=file instanceof URL?fileURLToPath(file):path.resolve(file)}catch{return fn.apply(this,arguments)}
+   if(!name.startsWith(inside))return fn.apply(this,arguments);
+   const outer=active,nested=outer!==null&&outer.name===name,stamp=nested?outer.stamp:stampOf(name);
+   if(stamp===null)return fn.apply(this,arguments); // missing file or directory: the layers decide
+   const key=layer+'|'+encoding+'|'+name,row=kept.get(key);
+   if(row&&row.stamp===stamp){kept.delete(key);kept.set(key,row);return nested?row.value:own(row.value)}
+   active={name,stamp};let value;
+   try{value=fn.apply(this,arguments)}finally{active=outer}
+   if((typeof value==='string'||Buffer.isBuffer(value))&&(nested||stampOf(name)===stamp)){keep(key,stamp,value);return nested?value:own(value)}
+   return value;
+  };
+ }
+ // Later layers assign fs.readFileSync as before; the accessor gives each of them its own memory.
+ let installed=memoized(fs.readFileSync);
+ Object.defineProperty(fs,'readFileSync',{enumerable:true,configurable:true,get:()=>installed,set:fn=>{installed=memoized(fn)}});
+ return {kept:()=>kept.size,held:()=>held};
+}
+module.exports={install};
