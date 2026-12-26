@@ -2,7 +2,7 @@
 // of them again, each time hashing the whole file. Each layer's answer is kept while the file on disk is the
 // same (nanosecond modified/changed time, size, identity). Nothing is skipped: the first read through a layer
 // runs that layer's checks in full, errors are never kept, and callers always get their own copy of the bytes.
-const path=require('node:path'),{fileURLToPath}=require('node:url');
+const path=require('node:path'),crypto=require('node:crypto'),{fileURLToPath}=require('node:url');
 const LIMIT=160*1024*1024; // bytes kept per process; the least recently used answers go first
 function install(fs,root){
  const stat=fs.statSync.bind(fs),kept=new Map(),inside=root.endsWith(path.sep)?root:root+path.sep;
@@ -15,7 +15,7 @@ function install(fs,root){
   if(size(value)>LIMIT/8)return;
   if(kept.has(key))drop(key,kept.get(key));
   const users=shared.get(value)||0;shared.set(value,users+1);if(!users)held+=size(value);
-  kept.set(key,{stamp,value});
+  kept.set(key,{stamp,value});if(Buffer.isBuffer(value)&&!digests.has(value))digests.set(value,null);
   for(const [name,row]of kept){if(held<=LIMIT)break;drop(name,row)}
  }
  function encodingOf(options){
@@ -24,7 +24,25 @@ function install(fs,root){
   const names=Object.keys(options);return names.length===0?'':names.length===1&&names[0]==='encoding'&&(options.encoding===null||typeof options.encoding==='string')?options.encoding||'':null;
  }
  function stampOf(file){try{const s=stat(file,{bigint:true});return s.isFile()?[s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':'):null}catch{return null}}
- const own=value=>Buffer.isBuffer(value)?Buffer.from(value):value;
+ // A caller's copy remembers which kept bytes it came from, so its SHA-256 can be looked up again. The copy is
+ // compared byte for byte first: changed bytes are always hashed for real.
+ const origin=new WeakMap(),digests=new WeakMap(),createHash=crypto.createHash;
+ const own=value=>{if(!Buffer.isBuffer(value))return value;const copy=Buffer.from(value);if(digests.has(value))origin.set(copy,value);return copy};
+ function known(data){
+  if(!Buffer.isBuffer(data))return null;
+  const source=digests.has(data)?data:origin.get(data);if(!source||source!==data&&!source.equals(data))return null;
+  let hex=digests.get(source);if(hex===null)digests.set(source,hex=createHash('sha256').update(source).digest('hex'));return hex;
+ }
+ crypto.createHash=function(algorithm,options){
+  const h=createHash.apply(this,arguments);if(algorithm!=='sha256'||options!==undefined)return h;
+  const {update,digest,copy}=h;let answer=null,first=null;
+  const real=()=>{if(first){const data=first;first=answer=null;update.call(h,data)}};
+  let used=false;
+  h.update=function(data,encoding){if(!used&&encoding===undefined&&(answer=known(data))!==null){used=true;first=Buffer.isBuffer(data)&&origin.get(data)||data;return h}real();used=true;return update.apply(h,arguments)};
+  h.digest=function(encoding){if(answer!==null&&encoding==='hex'){const hex=answer;first=answer=null;digest.call(h);return hex}real();return digest.apply(h,arguments)};
+  h.copy=function(){real();return copy.apply(h,arguments)};
+  return h;
+ };
  function memoized(fn){
   const layer=++layers;
   return function readFileSync(file,options){
