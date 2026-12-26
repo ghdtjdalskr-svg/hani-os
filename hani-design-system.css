@@ -6324,3 +6324,12 @@ body[data-view="food"] #app #aiBanner.ai-banner.ds-integrated-agent{display:none
 .sync-alert button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:12px;background:#a8541a;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
 .sync-alert button:disabled{opacity:.7;cursor:default}
 @media (max-width:520px){.sync-alert{flex-wrap:wrap}.sync-alert button{width:100%}}
+/* TESAT 시험일 고르기 (공부 · 자격증) */
+#app .tesat-rounds:not([hidden]){grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#app .tesat-rounds .tesat-label{flex:0 0 100%;font-size:13px;font-weight:700;color:var(--text-secondary)}
+#app .tesat-rounds .tesat-round{display:grid;gap:2px;min-width:104px;min-height:52px;padding:8px 12px;border:1px solid var(--border-strong,#b9b7c9);border-radius:12px;background:var(--surface-raised,#fff);color:var(--text-primary);font:inherit;text-align:left;cursor:pointer}
+#app .tesat-rounds .tesat-round b{font-size:15px}
+#app .tesat-rounds .tesat-round small{font-size:12px;color:var(--text-secondary)}
+#app .tesat-rounds .tesat-round[aria-pressed="true"]{outline:2px solid var(--structure-accent,#5445a8);outline-offset:-2px}
+#app .tesat-rounds .tesat-round:focus-visible{outline:3px solid var(--structure-accent,#5445a8);outline-offset:2px}
+@media(max-width:520px){#app .tesat-rounds .tesat-round{flex:1 1 calc(50% - 8px);min-width:0}}
