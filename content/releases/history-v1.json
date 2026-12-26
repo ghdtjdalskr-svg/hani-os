@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.453",
+      "date": "2026-12-26",
+      "status": "released",
+      "title": "홈에서 한 줄로 기록하기",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.453 홈에서 한 줄로 기록하기"
+      }
+    },
+    {
       "id": "v2.9.452",
       "date": "2026-12-26",
       "status": "released",
