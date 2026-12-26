@@ -31,7 +31,7 @@ test("a phone links once with a fresh code, sends, and HANI OS reads it", async 
   const push = await w.call({ action: "push", days: [{ date: "2026-12-25", steps: 7000, weight: 70.25, fat: 21.4 }] }, first.body.key);
   assert.deepEqual(push, { status: 200, body: { ok: true, saved: 1 } });
   const list = (await w.call({ action: "list" })).body;
-  assert.deepEqual([list.linked, list.today, list.days], [true, "2026-12-26", [{ date: "2026-12-25", steps: 7000, weight: 70.25, fat: 21.4 }]]);
+  assert.deepEqual([list.linked, list.today, list.days], [true, "2026-12-26", [{ date: "2026-12-25", steps: 7000, weight: 70.25, fat: 21.4, km: null, strength: false }]]);
 });
 
 test("an old code is refused", async () => {
@@ -62,14 +62,17 @@ test("a value the phone leaves out keeps the earlier one", async () => {
   const w = world(), key = await w.pair();
   await w.call({ action: "push", days: [{ date: "2026-12-25", weight: 70, fat: 21 }] }, key);
   await w.call({ action: "push", days: [{ date: "2026-12-25", steps: 5000 }] }, key);
-  assert.deepEqual(w.days.get("2026-12-25"), { date: "2026-12-25", steps: 5000, weight: 70, fat: 21 });
+  assert.deepEqual(w.days.get("2026-12-25"), { date: "2026-12-25", steps: 5000, weight: 70, fat: 21, km: null, strength: null });
+  await w.call({ action: "push", days: [{ date: "2026-12-25", km: 4.256, strength: true }] }, key);
+  await w.call({ action: "push", days: [{ date: "2026-12-25", steps: 5100 }] }, key); // the older app sends no distance
+  assert.deepEqual((await w.call({ action: "list" })).body.days, [{ date: "2026-12-25", steps: 5100, weight: 70, fat: 21, km: 4.26, strength: true }]);
 });
 
 test("odd numbers and dates refuse the whole batch", () => {
   const ok = { date: "2026-12-25", steps: 100 };
   assert.equal(cleanDays([ok], NOW).length, 1);
   for (const bad of [[], null, [ok, ok], [{ date: "2026-12-27", steps: 1 }], [{ date: "2026-02-30", steps: 1 }], [{ date: "2026-10-01", steps: 1 }],
-    [{ date: "2026-12-25", steps: 100001 }], [{ date: "2026-12-25", steps: "7000" }], [{ date: "2026-12-25", weight: 700 }], [{ date: "2026-12-25", fat: 0 }],
+    [{ date: "2026-12-25", steps: 100001 }], [{ date: "2026-12-25", steps: "7000" }], [{ date: "2026-12-25", weight: 700 }], [{ date: "2026-12-25", fat: 0 }], [{ date: "2026-12-25", km: 201 }], [{ date: "2026-12-25", km: "4" }], [{ date: "2026-12-25", strength: "yes" }], [{ date: "2026-12-25", strength: false }],
     Array.from({ length: 15 }, (_, i) => ({ date: `2026-12-${String(i + 1).padStart(2, "0")}`, steps: 1 }))]) assert.equal(cleanDays(bad, NOW), null);
 });
 

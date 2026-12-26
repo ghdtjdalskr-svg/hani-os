@@ -1,4 +1,4 @@
-// Receives daily steps, weight and body fat from the owner's phone. Rules live in core.js.
+// Receives daily steps, distance, strength training, weight and body fat from the owner's phone. Rules live in core.js.
 // verify_jwt is off because the phone has no login: it proves itself with its own revocable key.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { handle } from "./core.js";
@@ -49,7 +49,7 @@ function makeStore() {
     unlink: async (user_id: string) =>
       void ok(await links().update({ key_hash: null, code_hash: null, code_expires_at: null }).eq("user_id", user_id)),
     days: async (user_id: string, dates?: string[]) => {
-      const q = daily().select("date,steps,weight,fat").eq("user_id", user_id).order("date");
+      const q = daily().select("date,steps,weight,fat,km,strength").eq("user_id", user_id).order("date");
       return ok(await (dates ? q.in("date", dates) : q.limit(80)));
     },
     save: async (user_id: string, rows: any[], updated_at: string) => {
