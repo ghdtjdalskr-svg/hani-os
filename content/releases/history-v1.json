@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.450",
+      "date": "2026-12-26",
+      "status": "released",
+      "title": "동기화 멈춤 수정과 휴대폰 기록 바로 채우기",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.450 동기화 멈춤 수정과 휴대폰 기록 바로 채우기"
+      }
+    },
+    {
       "id": "v2.9.449",
       "date": "2026-12-26",
       "status": "released",
