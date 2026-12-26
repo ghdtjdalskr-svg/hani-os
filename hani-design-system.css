@@ -6288,3 +6288,12 @@ body[data-view="food"] #app #aiBanner.ai-banner.ds-integrated-agent{display:none
 #app #campaignExplore .cp-step{grid-template-columns:minmax(0,1fr) auto}
 #app #campaignExplore .cp-step>.cp-save,#app #campaignExplore .cp-step>.cp-link{grid-column:1/-1;justify-self:stretch}
 }
+.sync-alert{position:sticky;top:var(--sa-top,64px);z-index:29;display:flex;align-items:center;gap:12px;margin:8px 0 14px;padding:10px 14px;border-radius:14px;border:1px solid #e3b98a;background:#fff4e3;box-shadow:0 6px 18px rgba(120,70,20,.12)}
+.sync-alert[hidden]{display:none}
+.sync-alert .sa-ico{flex:none;font-size:22px}
+.sync-alert .sa-copy{flex:1;min-width:0;display:grid;gap:2px}
+.sync-alert .sa-copy b{font-size:15px;color:#5f3410}
+.sync-alert .sa-copy small{font-size:13px;line-height:1.45;color:#7a5533}
+.sync-alert button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:12px;background:#a8541a;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.sync-alert button:disabled{opacity:.7;cursor:default}
+@media (max-width:520px){.sync-alert{flex-wrap:wrap}.sync-alert button{width:100%}}

@@ -38,6 +38,19 @@
 #app .ins-share .is-on{background:var(--ins-on)}
 #app .ins-name{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--text-primary);overflow-wrap:anywhere}
 #app .ins-vs span{min-width:0;overflow-wrap:anywhere}
+#app .ins-manbo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;margin-top:12px}
+#app .ins-manbo .ins-big{margin:2px 0 0;font-size:28px}
+#app .ins-manbo .ins-note{margin:0;padding-top:4px}
+#app .ins-stamps{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px}
+#app .ins-stamps i,#app .ins-key i{display:grid;place-items:center;height:30px;border-radius:9px;border:1px solid var(--border-subtle);font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;color:var(--text-secondary)}
+#app .ins-manbo .is-l1{border-color:transparent;background:var(--ins-off);color:var(--text-primary);font-weight:700}
+#app .ins-manbo .is-l2{border-color:transparent;background:#f2b632;color:#4a3000;font-size:15px}
+#app .ins-manbo .is-none,#app .ins-manbo .is-later{border-style:dashed}
+#app .ins-key{display:grid;gap:8px;margin:0;font-size:13px;color:var(--text-secondary);white-space:nowrap}
+#app .ins-key span{display:flex;align-items:center;gap:8px}
+#app .ins-key i{width:22px;height:22px;border-radius:7px}
+#app .ins-key b{margin-left:auto;color:var(--text-primary)}
+@container (max-width:760px){#app .ins-manbo{grid-template-columns:minmax(0,1fr) auto;gap:14px}#app .ins-stamps{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(7,minmax(0,1fr))}#app .ins-stamps i:first-child{grid-column-start:var(--first)}}
 #app .ins-line{width:100%;height:auto;overflow:visible}
 #app .ins-line line{stroke:var(--ins-on);stroke-width:2;stroke-linecap:round}
 #app .ins-line circle{fill:var(--text-primary);fill-opacity:.45}

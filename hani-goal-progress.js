@@ -675,8 +675,8 @@ const EXTRA_DEFINITIONS = freeze([
   {...common, metric_id: 'exercise_days_count', name: 'WORKOUT', domain: 'Activity', kind: 'cumulative', aggregation: 'sum',
     quarter_aggregation: 'sum', annual_aggregation: 'sum', unit: 'day', comparison: 'exact_previous_month',
     direction: 'higherBetter', source: 'exercise', adapter: 'exercise_days', goal_semantics: 'cumulative_total',
-    description: 'Days with a workout: positive distance or strength checked. Step-only days are not counted',
-    validation: 'valid_date_distance_positive_or_strength_true', zero_policy: 'zero_count_with_explicit_coverage', sample_basis: 'workout_days'},
+    description: 'Days with a workout: positive distance, strength checked, or at least 6,000 steps',
+    validation: 'valid_date_distance_positive_or_strength_true_or_steps_6000', zero_policy: 'zero_count_with_explicit_coverage', sample_basis: 'workout_days'},
   {...common, metric_id: 'media_watched_count', name: 'WATCH', domain: 'Culture', kind: 'cumulative', aggregation: 'sum',
     quarter_aggregation: 'sum', annual_aggregation: 'sum', unit: 'title', comparison: 'exact_previous_month',
     direction: 'higherBetter', source: 'movies', adapter: 'media_watched', goal_semantics: 'cumulative_total',
@@ -729,8 +729,8 @@ const EXTRA_ADAPTERS = freeze({
   exercise_days(rows, context) {
     const days = new Set();
     for (const {row, date} of inPeriod(rows, context, row => row.date)) {
-      const distance = numeric(row.distance);
-      if ((finite(distance) && distance > 0) || row.strength === true) days.add(date);
+      const distance = numeric(row.distance), steps = numeric(row.steps);
+      if ((finite(distance) && distance > 0) || row.strength === true || (finite(steps) && steps >= 6000)) days.add(date);
     }
     const sorted = [...days].sort();
     return {value: sorted.length, sample_count: sorted.length, as_of: sorted.at(-1) ?? null};

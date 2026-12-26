@@ -52,3 +52,10 @@ test('지방과 근육을 나눠 본다', () => {
   const m = run([], [{date:day(40), weight:100, fat:30, muscle:38}, {date:day(2), weight:97, fat:28, muscle:38}]).makeup;
   assert.equal(m.fat.toFixed(2), '-2.84'); assert.equal(m.muscle, 0);
 });
+test('만보 도장은 1만 보와 6천 보를 나눠 세고 지난달은 같은 날짜까지만 견준다', () => {
+  const rows = [['2026-12-01', 10000], ['2026-12-02', 9999], ['2026-12-03', 6000], ['2026-12-04', 5999], ['2026-12-25', 20000], ['2026-11-20', 12000], ['2026-11-21', 12000]].map(([date, steps]) => ({date, steps}));
+  const r = run(rows), html = I.sheet('exercise', r, asOf);
+  assert.deepEqual([r.manbo.ten, r.manbo.six, r.manbo.prev, r.manbo.days.length], [1, 3, 1, 31]); assert.match(html, /지난달 이맘때와 같아요/); assert.match(html, /만보 1일, 6천 보 이상 3일/);
+  assert.equal(r.manbo.days[24].value, null, '앞날 기록은 세지 않는다'); assert.doesNotMatch(I.sheet('diet', r, asOf), /ins-manbo/);
+  assert.equal(run([]).manbo.prev, null); assert.match(I.sheet('exercise', run([]), asOf), /걸은 날마다 도장이 찍혀요/);
+});
