@@ -7315,6 +7315,7 @@ function cloudSetRuntime(status,message,tone="warn",extra={}){
   // Existing sync completion is a source-change boundary, not a visual paint.
   if(extra.sync==="ON")queueMicrotask(()=>{dataHubRefresh();healthLoad(false)});
   else if(extra.sync&&extra.sync!=="ON")dataHubInvalidate();
+  if(typeof syncAlertCheck==="function")void syncAlertCheck();
 }
 function cloudValidateUrl(url){
   let u;try{u=new URL(url)}catch(e){throw new Error("Project URL 형식을 확인해 주세요.")}
@@ -7867,7 +7868,7 @@ function cloudStartPolling(){
 function cloudQueueSync(delay=650){
   if(typeof offlineEntry!=="undefined"&&offlineEntry.active){offlineEntryQueueProof();return}
   if(loadRecovery.active||importSyncHold)return;
-  if(!cloudUser||!cloudAutoSyncReady||cloudApplyingRemote)return;
+  if(!cloudUser||!cloudAutoSyncReady||cloudApplyingRemote){if(cloudUser&&!cloudAutoSyncReady&&typeof syncAlertCheck==="function")void syncAlertCheck();return}
   if(cloudSyncTimer)clearTimeout(cloudSyncTimer);
   cloudSyncTimer=setTimeout(()=>cloudSyncCycle("local-save"),delay);
 }
@@ -8236,6 +8237,53 @@ async function cloudSyncCycle(reason="manual",checkedMeta=null){
   }
 }
 
+// 📮 기록이 Cloud에 못 올라가고 멈췄을 때 어느 화면에서든 보이는 안내예요. 읽기만 하고, 올리는 일은 원래 동기화가 해요.
+let syncAlert={busy:false,dirty:false,other:false,seq:0};
+function syncAlertKind(){
+  if(!cloudUser||!loginGateUnlocked||cloudAutoSyncReady||cloudOutage.active||loadRecovery.active||importSyncHold||cloudRecoveryMode||lastSaveResult?.ok===false)return "";
+  return ["STOP","OFFLINE"].includes(cloudRuntime.sync)?cloudRuntime.sync:"";
+}
+async function syncAlertCheck(){
+  const seq=++syncAlert.seq;let dirty=false;
+  if(syncAlertKind()){try{dirty=(await cloudStateHash(cloudComparableState(state)))!==String(cloudMeta().lastSyncedHash||"")}catch(_){dirty=true}}
+  else syncAlert.other=false;
+  if(seq!==syncAlert.seq)return;
+  syncAlert.dirty=dirty;renderSyncAlert();
+}
+function syncAlertCopy(kind){
+  if(syncAlert.other)return ["다른 기기에서도 기록이 바뀌었어요","덮어쓰지 않으려고 멈췄어요. 새로고침하기 전에 먼저 비교해 주세요","비교하기"];
+  if(kind==="OFFLINE")return ["연결이 끊겨서 방금 기록을 못 올렸어요","이 기기에는 잘 저장돼 있어요. 연결되면 저절로 올라가요","다시 올리기"];
+  if(syncAlert.dirty)return ["방금 기록이 아직 Cloud에 안 올라갔어요","이 기기에는 잘 저장돼 있어요","다시 올리기"];
+  return ["Cloud 연결이 잠시 멈췄어요","다시 연결하면 다음 기록도 저절로 올라가요","다시 연결하기"];
+}
+function syncAlertClick(event){if(event.target?.closest?.("button"))void syncAlertRetry()}
+function syncAlertBind(slot){slot.onclick=syncAlertClick}
+function renderSyncAlert(){
+  const kind=syncAlertKind(),show=!!kind&&(kind==="STOP"||syncAlert.dirty);let slot=$("syncAlert");
+  if(!show){if(slot)slot.hidden=true;return}
+  if(!slot){
+    const top=document.querySelector(".main>.ui26-top");if(!top)return;
+    slot=document.createElement("section");slot.id="syncAlert";slot.className="sync-alert";slot.setAttribute("role","status");top.after(slot);
+    syncAlertBind(slot);
+  }
+  const [title,note,label]=syncAlertCopy(kind),html=`<span class="sa-ico" aria-hidden="true">📮</span><span class="sa-copy"><b>${title}</b><small>${note}</small></span><button type="button"${syncAlert.busy?" disabled":""}>${syncAlert.busy?"확인하는 중…":label}</button>`;
+  if(slot.dataset.html!==html){slot.innerHTML=html;slot.dataset.html=html}
+  slot.style.setProperty("--sa-top",`${Math.round(slot.previousElementSibling?.offsetHeight||0)+6}px`);slot.hidden=false;
+}
+async function syncAlertRetry(){
+  if(syncAlert.busy)return;
+  syncAlert.busy=true;renderSyncAlert();
+  try{
+    // Cloud가 이 기기가 아는 번호 그대로일 때만 바로 올려요. 다르면 방금 적은 기록이 밀려날 수 있어서 비교 화면을 열어요.
+    const row=await cloudFetchMeta(),meta=cloudMeta();
+    if(!row)throw new Error("Cloud 상태를 확인하지 못했습니다.");
+    if(cloudRevisionNumber(row.revision)===cloudRevisionNumber(meta.appliedRevision)){
+      await cloudManualSync();
+      toast(cloudAutoSyncReady?"다 올렸어요! 이제 저절로 올라가요.":"아직 못 올렸어요. 기록은 이 기기에 그대로 있어요.");
+    }else{syncAlert.other=true;cloudNavigateToRecovery();await cloudCompare()}
+  }catch(_){toast("아직 못 올렸어요. 기록은 이 기기에 그대로 있어요.")}
+  finally{syncAlert.busy=false;await syncAlertCheck()}
+}
 function cloudBindLifecycle(){
   if(cloudLifecycleBound)return;
   cloudLifecycleBound=true;
@@ -9469,7 +9517,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.451";
+const HANI_DISPLAY_VERSION="2.9.452";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];

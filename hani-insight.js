@@ -58,6 +58,14 @@
     const prev = iso(Date.UTC(y, m - 2, 1)).slice(0, 7), before = sum(list.filter(x => x.date.startsWith(prev)));
     return {soFar, end, before, left, prev:Number(prev.slice(5))};
   }
+  // 이번 달 만보: 날마다 1만 보(2) · 6천 보(1) · 그 아래(0) · 안 적음(null). 지난달은 같은 날짜까지만 견줘요
+  function manbo(list, asOf) {
+    const month = asOf.slice(0, 7), [y, m] = month.split('-').map(Number), today = Number(asOf.slice(8)), length = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const by = new Map(list.map(x => [x.date, x.value])), prev = iso(Date.UTC(y, m - 2, 1)).slice(0, 7);
+    const days = Array.from({length}, (_, i) => { const date = month + '-' + String(i + 1).padStart(2, '0'), value = by.get(date) ?? null; return {n:i + 1, date, value, level:value === null ? null : value >= 10000 ? 2 : value >= 6000 ? 1 : 0, later:i + 1 > today}; });
+    const past = list.filter(x => x.date.startsWith(prev) && Number(x.date.slice(8)) <= today);
+    return {days, ten:days.filter(d => d.level === 2).length, six:days.filter(d => d.level >= 1).length, first:weekday(month + '-01'), prev:past.length ? past.filter(x => x.value >= 10000).length : null};
+  }
   // 체중 흐름: 최근 6주 기록에 곧은 선을 맞춰 한 주에 얼마나 움직이는지
   function weightTrend(list, target, asOf) {
     const rows = between(list, shift(asOf, -41), asOf);
@@ -96,7 +104,7 @@
   }
   function analyse({exercise, body, target = null, asOf}) {
     const walks = daily(exercise, 'steps', asOf), weights = daily(body, 'weight', asOf);
-    return {walks:walks.length, weights:weights.length, latest:latestWalk(walks), recent:recentWalk(walks, asOf), week:weekdays(walks, asOf), month:monthEnd(walks, asOf), trend:weightTrend(weights, target, asOf), link:link(walks, weights, asOf), makeup:makeup(body, asOf), lastWeight:weights.at(-1) || null, prevWeight:weights.at(-2) || null};
+    return {walks:walks.length, weights:weights.length, latest:latestWalk(walks), recent:recentWalk(walks, asOf), week:weekdays(walks, asOf), month:monthEnd(walks, asOf), manbo:manbo(walks, asOf), trend:weightTrend(weights, target, asOf), link:link(walks, weights, asOf), makeup:makeup(body, asOf), lastWeight:weights.at(-1) || null, prevWeight:weights.at(-2) || null};
   }
 
   // ---------- 가계부: 고른 달을 "평소"(앞선 최대 6개월의 가운데 값)와 견줘요. 큰 지출 한 달이 평소를 부풀리지 않게요 ----------
@@ -191,6 +199,12 @@
     const rate = m.before ? Math.round((m.end - m.before) / m.before * 100) : null;
     return card('', title, '약 ' + man(m.end), pair(rows), rate === null ? `남은 ${m.left}일도 지금처럼 걸으면` : Math.abs(rate) < 3 ? `${m.prev}월과 비슷해요` : `${m.prev}월보다 ${Math.abs(rate)}% ${rate > 0 ? '많아요' : '적어요'}`);
   }
+  function manboCard(r, asOf) {
+    const m = r.manbo, gap = m.prev === null ? null : m.ten - m.prev;
+    const cells = m.days.map((d, i) => `<i class="${d.later ? 'is-later' : d.level === null ? 'is-none' : 'is-l' + d.level}"${i ? '' : ` style="--first:${m.first + 1}"`} title="${korean(d.date)}${d.value === null ? '' : ' ' + steps(d.value)}">${d.level === 2 ? '★' : d.n}</i>`).join('');
+    const note = gap === null ? '걸은 날마다 도장이 찍혀요' : gap === 0 ? '지난달 이맘때와 같아요' : `지난달 이맘때보다 ${Math.abs(gap)}일 ${gap > 0 ? '많아요' : '적어요'}`;
+    return `<article class="ins-card ins-manbo"><div><h4>${Number(asOf.slice(5, 7))}월 만보</h4><p class="ins-big">${m.ten}일</p><p class="ins-note">${note}</p></div><div class="ins-stamps" role="img" aria-label="만보 ${m.ten}일, 6천 보 이상 ${m.six}일">${cells}</div><p class="ins-key"><span><i class="is-l2">★</i>만보 <b>${m.ten}일</b></span><span><i class="is-l1"></i>6천 보 이상 <b>${m.six}일</b></span></p></article>`;
+  }
   function linkCard(r) {
     const l = r.link, title = '걸음과 체중'; if (l.need) return waiting(title, l.pairs, 8, `둘 다 적은 주가 ${l.need}주 더 모이면 이어 봐요`);
     const change = v => Math.abs(v) < .05 ? '그대로' : signed(v, x => kg(x));
@@ -223,8 +237,8 @@
     return `${korean(a.date)} ${kg(a.value)} · 지난번보다 ${Math.abs(d) < .05 ? '그대로' : signed(d, x => kg(x))}${swing ? ` · 6주 흐름은 여전히 ${t.week < 0 ? '내려가는' : '올라가는'} 중` : ''}`;
   }
   function sheet(tab, r, asOf) {
-    const diet = tab === 'diet', cards = diet ? [trendCard(r), makeupCard(r), linkCard(r)] : [recentCard(r), weekCard(r), monthCard(r, asOf), linkCard(r)];
-    return `<header class="ins-head"><img src="./content/ads/chibi-naeun-v1.webp" alt="" width="76" height="76"><div><small>나은의 분석 한 장</small><h3>${esc(diet ? bodyLine(r) : walkLine(r))}</h3></div></header><div class="ins-cards" style="--ins-n:${cards.length}">${cards.join('')}</div>`;
+    const diet = tab === 'diet', cards = diet ? [trendCard(r), makeupCard(r), linkCard(r)] : [recentCard(r), weekCard(r), monthCard(r, asOf), linkCard(r)], stamps = diet ? '' : manboCard(r, asOf);
+    return `<header class="ins-head"><img src="./content/ads/chibi-naeun-v1.webp" alt="" width="76" height="76"><div><small>나은의 분석 한 장</small><h3>${esc(diet ? bodyLine(r) : walkLine(r))}</h3></div></header><div class="ins-cards" style="--ins-n:${cards.length}">${cards.join('')}</div>${stamps}`;
   }
 
   // ---------- 돈 카드 ----------
