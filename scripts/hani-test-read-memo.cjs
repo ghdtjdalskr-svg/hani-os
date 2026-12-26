@@ -8,12 +8,15 @@ function install(fs,root){
  const stat=fs.statSync.bind(fs),kept=new Map(),inside=root.endsWith(path.sep)?root:root+path.sep;
  let held=0,active=null,layers=0;
  const size=value=>typeof value==='string'?value.length*2:value.length;
- // What a layer received and returned unchanged is one object, counted once per kept answer at worst.
+ // A layer that changes nothing returns the very object it received, so those bytes are counted once.
+ const shared=new Map();
+ function drop(key,row){kept.delete(key);const left=shared.get(row.value)-1;if(left)shared.set(row.value,left);else{shared.delete(row.value);held-=size(row.value)}}
  function keep(key,stamp,value){
-  const bytes=size(value);if(bytes>LIMIT/8)return;
-  const old=kept.get(key);if(old){held-=old.bytes;kept.delete(key)}
-  kept.set(key,{stamp,value,bytes});held+=bytes;
-  for(const [name,row]of kept){if(held<=LIMIT)break;kept.delete(name);held-=row.bytes}
+  if(size(value)>LIMIT/8)return;
+  if(kept.has(key))drop(key,kept.get(key));
+  const users=shared.get(value)||0;shared.set(value,users+1);if(!users)held+=size(value);
+  kept.set(key,{stamp,value});
+  for(const [name,row]of kept){if(held<=LIMIT)break;drop(name,row)}
  }
  function encodingOf(options){
   if(options===undefined||options===null)return '';
