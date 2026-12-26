@@ -3,7 +3,7 @@
 // same (nanosecond modified/changed time, size, identity). Nothing is skipped: the first read through a layer
 // runs that layer's checks in full, errors are never kept, and callers always get their own copy of the bytes.
 const path=require('node:path'),crypto=require('node:crypto'),{fileURLToPath}=require('node:url');
-const LIMIT=160*1024*1024; // bytes kept per process; the least recently used answers go first
+const LIMIT=400*1024*1024; // bytes kept per process; the least recently used answers go first
 function install(fs,root){
  const stat=fs.statSync.bind(fs),kept=new Map(),inside=root.endsWith(path.sep)?root:root+path.sep;
  let held=0,active=null,layers=0;
