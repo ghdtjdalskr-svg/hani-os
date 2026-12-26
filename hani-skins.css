@@ -3,6 +3,9 @@
 
 /* ===== 공통 ===== */
 :root[data-skin] #app .season-frame-band{visibility:hidden!important}
+@media (max-width:700px){:root[data-skin] #app .season-frame-band{display:none!important}}
+:root:is([data-skin="nightbuilding"],[data-skin="arcade"],[data-skin="poster"]) body #app#app#app .hani-remote-mobile-trigger,:root:is([data-skin="nightbuilding"],[data-skin="arcade"],[data-skin="poster"]) body #app#app#app .hani-remote-mobile-trigger *{color:var(--structure-on-accent)!important}
+@media (max-width:700px){:root[data-skin] body #app #intake.yuna-helpdesk{background:transparent!important}}
 :root[data-skin] #app #sidebarSeasonArtwork{filter:none}
 
 /* ===== 1. 하니 문방구 ===== */
@@ -380,3 +383,15 @@
 :root[data-skin="poster"] body #app#app#app :is(div.monthly-report-shell > div.monthly-report-tabs > button.monthly-report-tab > small,#monthlyReportMonthlyPanel > div.monthly-report-controls > label.monthly-report-period,#monthlyReportQuarterlyPanel > div > div.monthly-report-future-head > span,#monthlyReportAnnualPanel > div.monthly-report-future-head > span,#game > p.sports-source-note){color:var(--text-secondary)!important}
 :root[data-skin="bignumber"] body #app#app#app :is(section.ca-visual-story > div.ca-orbit > div.ca-orbit-center > b){color:var(--text-secondary)!important}
 @media (max-width:700px){.sk-keynote[data-scene=price] .sk-say{height:316px}.sk-keynote[data-scene=price] .sk-stage{bottom:356px}}
+/* 휴대폰 잘림 정리 */
+@media (max-width:700px){
+:root[data-skin="bignumber"] #app #home #homeDaily header::before{font-size:122px;top:-8px}
+:root[data-skin="arcade"] #app #home #homeDaily .daily-pane:not([data-pane=lead]) strong{font-size:22px;text-shadow:2px 2px 0 #000}
+:root[data-skin="arcade"] #app #home #homeDaily .daily-pane:not([data-pane=lead],[data-pane=culture])>img{height:42%}
+:root[data-skin="arcade"] #app #home #homeDaily .daily-pane:not([data-pane=lead]) .daily-say{left:8px;max-width:calc(100% - 16px);font-size:13px;padding:5px 7px}
+:root[data-skin] #app #aura #auraFinishes{padding:18px 14px!important}
+:root:is([data-skin="nightbuilding"],[data-skin="arcade"],[data-skin="poster"]) #app #procrastination{box-sizing:border-box;padding:12px 14px}
+:root[data-skin] #app #exercise .sh:has(.exercise-period-control)>div:first-child{flex:1 0 auto}
+}
+@media (min-width:701px) and (max-width:1100px){:root[data-skin="bignumber"] body #app#app .view:not(#home)>.ds-main-character-banner .ds-main-character-banner__title{font-size:40px!important}}
+/* 휴대폰 잘림 정리 끝 */
