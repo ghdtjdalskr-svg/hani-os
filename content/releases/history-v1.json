@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.454",
+      "date": "2026-12-26",
+      "status": "released",
+      "title": "TESAT 공부와 시험 항목",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.454 TESAT 공부와 시험 항목"
+      }
+    },
+    {
       "id": "v2.9.453",
       "date": "2026-12-26",
       "status": "released",
