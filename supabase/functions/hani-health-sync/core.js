@@ -30,10 +30,11 @@ export function cleanDays(days, now) {
     if (!Number.isFinite(t) || new Date(t).toISOString().slice(0, 10) !== d.date) return null;
     if (d.date > today || d.date < oldest || seen.has(d.date)) return null;
     seen.add(d.date);
-    const steps = inRange(d.steps, 1, 100_000, 0), weight = inRange(d.weight, 30, 250, 2), fat = inRange(d.fat, 2, 70, 1);
-    if (steps === undefined || weight === undefined || fat === undefined) return null;
-    if (steps === null && weight === null && fat === null) continue;
-    out.push({ date: d.date, steps, weight, fat });
+    const steps = inRange(d.steps, 1, 100_000, 0), weight = inRange(d.weight, 30, 250, 2), fat = inRange(d.fat, 2, 70, 1), km = inRange(d.km, 0.01, 200, 2);
+    const strength = d.strength === undefined || d.strength === null ? null : d.strength === true ? true : undefined; // only "yes" is ever sent
+    if ([steps, weight, fat, km, strength].includes(undefined)) return null;
+    if ([steps, weight, fat, km, strength].every((v) => v === null)) continue;
+    out.push({ date: d.date, steps, weight, fat, km, strength });
   }
   return out;
 }
@@ -69,7 +70,7 @@ export async function handle(req, deps) {
     const old = new Map((await store.days(deps.ownerId, days.map((d) => d.date))).map((r) => [r.date, r]));
     await store.save(deps.ownerId, days.map((d) => {
       const o = old.get(d.date) || {};
-      return { date: d.date, steps: d.steps ?? o.steps ?? null, weight: d.weight ?? o.weight ?? null, fat: d.fat ?? o.fat ?? null };
+      return { date: d.date, steps: d.steps ?? o.steps ?? null, weight: d.weight ?? o.weight ?? null, fat: d.fat ?? o.fat ?? null, km: d.km ?? o.km ?? null, strength: d.strength ?? o.strength ?? null };
     }), iso(now));
     await store.prune(deps.ownerId, kstToday(now - KEEP_DAYS * DAY_MS));
     return yes({ saved: days.length });
@@ -87,6 +88,6 @@ export async function handle(req, deps) {
   const link = await store.link(deps.ownerId);
   return yes({
     linked: !!link?.key_hash, lastSeenAt: link?.last_seen_at || "", today: kstToday(now),
-    days: (await store.days(deps.ownerId)).map(({ date, steps, weight, fat }) => ({ date, steps, weight: weight === null ? null : Number(weight), fat: fat === null ? null : Number(fat) })),
+    days: (await store.days(deps.ownerId)).map(({ date, steps, weight, fat, km, strength }) => ({ date, steps, weight: weight === null ? null : Number(weight), fat: fat === null ? null : Number(fat), km: km == null ? null : Number(km), strength: strength === true })),
   });
 }
