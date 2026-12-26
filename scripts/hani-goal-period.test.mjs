@@ -234,7 +234,7 @@ test('integration: extra adapters through the real core calculateMonth', () => {
     investmentBrokerSnapshots: [], ledgerMonths: [], books: [], learningQuizzes: [],
     body: [{id: 'b1', date: '2026-03-02', weight: 105, fat: 28.4, bmi: 29.71}, {id: 'b2', date: '2026-03-20', weight: 104, fat: 27.9, bmi: 29.43},
       {id: 'b3', date: '2026-03-25', weight: 104, fat: null, bmi: 29.42}, {id: 'b4', date: '2026-02-10', weight: 106, fat: 29, bmi: 29.99}],
-    exercise: [{id: 'e1', date: '2026-03-01', steps: 9000, distance: 0, strength: false},
+    exercise: [{id: 'e0', date: '2026-02-28', steps: 9000}, {id: 'e1', date: '2026-03-01', steps: 6000, distance: 0, strength: false}, {id: 'e5', date: '2026-03-06', steps: 5999, distance: 0, strength: false},
       {id: 'e2', date: '2026-03-03', steps: 4000, distance: 3.2, strength: false},
       {id: 'e3', date: '2026-03-05', steps: 0, distance: 0, strength: true}, {id: 'e4', date: '2026-02-05', distance: 5}],
     movies: [{id: 'm1', status: 'watched', watchedDate: '2026-03-04'}, {id: 'm2', status: 'watched', watchedDate: '2026-03-28'},
@@ -244,7 +244,7 @@ test('integration: extra adapters through the real core calculateMonth', () => {
   const get = id => rows.find(item => item.metric_id === id);
   assert.equal(get('body_fat_percent').value, 27.9); assert.equal(get('body_fat_percent').status, 'CONFIRMED');
   assert.equal(get('body_bmi').value, 29.42, 'BMI uses the last measured day even when fat is blank');
-  assert.equal(get('exercise_days_count').value, 2, 'step-only day is not a workout day');
+  assert.equal(get('exercise_days_count').value, 3, 'a day with 6,000 steps counts, 5,999 does not');
   assert.equal(get('media_watched_count').value, 2);
   const flagged = calc({...source, movies: [...source.movies, {id: 'm5', status: 'watched', watchedDate: '2026-13-40'}]}, '2026-03', '2026-03-31');
   assert.ok(flagged.find(item => item.metric_id === 'media_watched_count').reasons.includes('INVALID_DATE'));
