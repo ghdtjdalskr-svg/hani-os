@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.452",
+      "date": "2026-12-26",
+      "status": "released",
+      "title": "만보 도장 달력과 안 올라간 기록 알림",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.452 만보 도장 달력과 안 올라간 기록 알림"
+      }
+    },
+    {
       "id": "v2.9.451",
       "date": "2026-12-26",
       "status": "released",
