@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.451",
+      "date": "2026-12-26",
+      "status": "released",
+      "title": "안 적은 날 거리 자동 계산",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.451 안 적은 날 거리 자동 계산"
+      }
+    },
+    {
       "id": "v2.9.450",
       "date": "2026-12-26",
       "status": "released",

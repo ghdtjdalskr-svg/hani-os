@@ -112,7 +112,7 @@ function harness() {
   for (const anchor of ['deployment', 'deployLoginStatus', 'deployGithubStatus', 'deployBaselineStatus', 'deployCandidateStatus', 'deployHinaStatus', 'deployInboxResult', 'bodyJourney', 'exerciseStepJourney', 'taskList', 'wishlistGrid', 'certificateList']) $(anchor);
   for (const status of ['deployLoginStatus', 'deployGithubStatus', 'deployBaselineStatus', 'deployCandidateStatus', 'deployHinaStatus']) find(status).append(new Node('b'));
   vm.runInContext(main.slice(main.indexOf('function taskIsDerived('), main.indexOf('function renderTasks()')), c);
-  for (const name of ['renderChibiNote', 'renderBody', 'renderExercise', 'renderTasks', 'renderWishlist', 'renderCertificates', 'deployCenterRender']) {
+  for (const name of ['renderChibiNote', 'renderBody', 'exerciseWithDistance', 'renderExercise', 'renderTasks', 'renderWishlist', 'renderCertificates', 'deployCenterRender']) {
     vm.runInContext(fn(main, name), c);
   }
   return {
