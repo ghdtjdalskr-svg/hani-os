@@ -80,6 +80,22 @@
     const description = [project.name, project.goal, ...projectFocusAreas(project)].join(' ').normalize('NFKC');
     return /경제|주식|금융|거시|시장해석|기업\s*뉴스|기업\s*소식|econom(?:y|ics)|stock|finance/i.test(description) ? 'economy' : category || 'other';
   }
+  const TESAT_FOCUS = ['경제이론','시사경제','상황판단'];
+  function isTesatProject(project = {}) {
+    return /TESAT|테샛/i.test(String(project?.name || '').normalize('NFKC')) && effectiveProjectCategory(project) === 'economy';
+  }
+  // 실제 시험은 80문제: 경제이론 30 · 시사경제 30 · 상황판단 20.
+  function tesatContract(quizSize) {
+    const theory = Math.round(quizSize * 3 / 8), judgment = Math.round(quizSize / 4), current = quizSize - theory - judgment;
+    return {
+      version:'HANI Question Engine v2', domain:'TESAT', objective:'TESAT(경제이해력검증시험)의 세 영역을 실제 시험 비율과 유형에 맞춰 대비',
+      rotation_pools:['경제이론: 수요·공급과 탄력성','경제이론: 시장구조·게임이론·시장실패','경제이론: 국민소득·총수요와 총공급','경제이론: 통화·재정정책','경제이론: 실업·물가','경제이론: 무역·환율·국제수지','시사경제: 최근 정책·금융·기업 뉴스','시사경제: 경제·경영·금융 용어','상황판단: 표·그래프 자료 해석','상황판단: 이슈 분석과 의사결정'],
+      area_target:{경제이론:theory,시사경제:current,상황판단:judgment},
+      difficulty_mix:['easy','medium','medium','hard'],
+      question_types:['Definition','Cause & Effect','Scenario','Data Interpretation','Current Issue'],
+      rules:['세 영역의 문제 수는 area_target 비율을 따르고, 보충 요청이면 부족한 영역부터 채움','topic은 반드시 "경제이론 · 세부 주제", "시사경제 · 세부 주제", "상황판단 · 세부 주제" 형식','경제이론은 경제원론 수준의 개념·그래프·간단한 계산','뉴스 소재는 시사경제 문제에만 사용하고 자료에 없는 최신 사실은 만들지 않음','상황판단은 필요한 수치나 조건을 발문 안에 모두 제시','실제 기출문제를 복제하지 않고 유형만 본뜬 새 문제로 구성','투자 권유나 포트폴리오 추천 문제는 제외','정답 하나와 해설 일치'],
+    };
+  }
   function hasNewsFocus(project = {}) {
     return projectFocusAreas(project).some(value => /경제\s*뉴스|기업\s*뉴스|시사|주식\s*[·/ㆍ&-]?\s*기업|시장\s*해석|current\s*issue|company\s*news/i.test(value));
   }
@@ -683,7 +699,7 @@
         },
         weaknesses: recentWeaknesses(project.id),
         question_sources: questionSources,
-        engine_contract: category === 'economy' ? {
+        engine_contract: isTesatProject(project) ? tesatContract(quizSize) : category === 'economy' ? {
           version:'HANI Question Engine v2', objective:'경제·시장 사건을 개념과 시장 영향에 연결해 이해하는지 평가',
           rotation_pools:['경제 기초·금융 원리','금리·물가·환율·채권','주식·밸류에이션·실적','기업·산업·정책','포트폴리오·리스크','최근 경제·시장 이슈'],
           difficulty_mix:['easy','medium','medium','hard'],
@@ -866,10 +882,11 @@
                 <div class="span2"><label>프로젝트명</label><input id="studyProjectName" placeholder="예: JLPT N3"></div>
                 <div><label>분류</label><select id="studyProjectCategory"><option value="jlpt">JLPT</option><option value="economy">경제·금융·시장</option><option value="certificate">자격증</option><option value="university">대학교</option><option value="ai">AI/실무</option><option value="other">기타</option></select></div>
                 <div><label>시험일 · 선택</label><input id="studyProjectTargetDate" type="date"></div>
-                <div class="span2"><label>집중영역</label><div class="study-focus-grid" id="studyProjectFocusAreas"><label class="study-focus-chip"><input type="checkbox" value="어휘">어휘</label><label class="study-focus-chip"><input type="checkbox" value="문법">문법</label><label class="study-focus-chip"><input type="checkbox" value="독해">독해</label><label class="study-focus-chip"><input type="checkbox" value="청해">청해</label><label class="study-focus-chip"><input type="checkbox" value="경제기초">경제기초</label><label class="study-focus-chip"><input type="checkbox" value="거시경제">거시경제</label><label class="study-focus-chip"><input type="checkbox" value="주식·기업">주식·기업</label><label class="study-focus-chip"><input type="checkbox" value="시장해석">시장해석</label><label class="study-focus-chip"><input type="checkbox" value="이론">이론</label><label class="study-focus-chip"><input type="checkbox" value="실기">실기</label></div></div>
+                <div class="span2 tesat-rounds" id="studyTesatRounds" role="group" aria-label="TESAT 시험일 고르기" hidden></div>
+                <div class="span2"><label>집중영역</label><div class="study-focus-grid" id="studyProjectFocusAreas"><label class="study-focus-chip"><input type="checkbox" value="어휘">어휘</label><label class="study-focus-chip"><input type="checkbox" value="문법">문법</label><label class="study-focus-chip"><input type="checkbox" value="독해">독해</label><label class="study-focus-chip"><input type="checkbox" value="청해">청해</label><label class="study-focus-chip"><input type="checkbox" value="경제기초">경제기초</label><label class="study-focus-chip"><input type="checkbox" value="거시경제">거시경제</label><label class="study-focus-chip"><input type="checkbox" value="주식·기업">주식·기업</label><label class="study-focus-chip"><input type="checkbox" value="시장해석">시장해석</label><label class="study-focus-chip"><input type="checkbox" value="경제이론">경제이론</label><label class="study-focus-chip"><input type="checkbox" value="시사경제">시사경제</label><label class="study-focus-chip"><input type="checkbox" value="상황판단">상황판단</label><label class="study-focus-chip"><input type="checkbox" value="이론">이론</label><label class="study-focus-chip"><input type="checkbox" value="실기">실기</label></div></div>
                 <div><label>생성주기</label><select id="studyProjectSchedule"><option value="daily">매일</option><option value="mon_wed_fri">월·수·금</option><option value="every_2_days">2일마다</option><option value="every_3_days" selected>3일마다</option><option value="weekly">매주</option><option value="monthly">한 달마다</option><option value="manual">수동</option></select></div>
                 <div><label>문제 수</label><select id="studyProjectQuizSize"><option value="5">5문제</option><option value="10">10문제</option><option value="15">15문제</option><option value="20" selected>20문제</option></select></div>
-                <div class="span2 study-actions-row"><button class="btn primary" type="button" id="studyProjectSave">프로젝트 저장</button><button class="btn" type="button" id="studyProjectPreset">JLPT N3 빠른 시작</button><button class="btn ghost" type="button" id="studyProjectCancel">취소</button></div>
+                <div class="span2 study-actions-row"><button class="btn primary" type="button" id="studyProjectSave">프로젝트 저장</button><button class="btn" type="button" id="studyProjectPreset">JLPT N3 빠른 시작</button><button class="btn" type="button" id="studyProjectTesat">TESAT 빠른 시작</button><button class="btn ghost" type="button" id="studyProjectCancel">취소</button></div>
                 </div>
               </div>
             </details>
@@ -1436,6 +1453,19 @@
     return qa('#studyProjectFocusAreas input[type="checkbox"]:checked').map(input => input.value).filter(Boolean);
   }
 
+  function syncTesatRounds() {
+    const slot = q('#studyTesatRounds'), date = q('#studyProjectTargetDate')?.value || '';
+    if (!slot) return;
+    const html = /TESAT|테샛/i.test(q('#studyProjectName')?.value || '') && typeof tesatRoundsMarkup === 'function' ? tesatRoundsMarkup('시험일 고르기') : '';
+    slot.innerHTML = html;
+    slot.hidden = !html;
+    qa('[data-tesat-round]', slot).forEach(btn => {
+      const round = TESAT_ROUNDS.find(r => r[0] === Number(btn.dataset.tesatRound));
+      btn.setAttribute('aria-pressed', String(round?.[1] === date));
+      btn.onclick = () => { q('#studyProjectTargetDate').value = round[1]; syncTesatRounds(); };
+    });
+  }
+
   function resetProjectForm() {
     projectFormMode = 'create';
     if (q('#studyProjectEditId')) q('#studyProjectEditId').value = '';
@@ -1445,6 +1475,7 @@
     if (q('#studyProjectSchedule')) q('#studyProjectSchedule').value = 'every_3_days';
     if (q('#studyProjectQuizSize')) q('#studyProjectQuizSize').value = String(DEFAULT_QUIZ_SIZE);
     setFocusAreas([]);
+    syncTesatRounds();
   }
 
   function openProjectForm(project = null) {
@@ -1459,6 +1490,7 @@
       q('#studyProjectSchedule').value = view.scheduleType;
       q('#studyProjectQuizSize').value = String(view.quizSize);
       setFocusAreas(view.focusAreas);
+      syncTesatRounds();
     }
     const settings=q('.study-projects-collapsible');if(settings)settings.open=true;
     toggleProjectForm(true);
@@ -1483,6 +1515,17 @@
       setFocusAreas(['어휘','문법','독해','청해']);
       toggleProjectForm(true);
     });
+    q('#studyProjectTesat')?.addEventListener('click', () => {
+      q('#studyProjectName').value = 'TESAT';
+      q('#studyProjectCategory').value = 'economy';
+      q('#studyProjectSchedule').value = 'every_3_days';
+      q('#studyProjectQuizSize').value = String(DEFAULT_QUIZ_SIZE);
+      setFocusAreas(TESAT_FOCUS);
+      syncTesatRounds();
+      toggleProjectForm(true);
+    });
+    q('#studyProjectName')?.addEventListener('input', syncTesatRounds);
+    q('#studyProjectTargetDate')?.addEventListener('change', syncTesatRounds);
     q('#studyProjectSave')?.addEventListener('click', () => {
       const name = String(q('#studyProjectName')?.value || '').trim();
       if (!name) return alert('프로젝트 이름을 입력해 주세요.');
@@ -1736,7 +1779,7 @@
     ensureLearningState, normalizeProject, normalizeQuestion, normalizeQuiz, questionKey,
     openTaskProject(id) { activeProjectId = id; activeQuizId = ""; quickWrongIds = null; renderLearning(); }, quizDate, isScheduledDate, shouldGenerateForDate, nextSequenceNo, derivedLearningTasks, activeProjects, boardProjects, visibleProjects, completedProjects, wrongRows, wrongGroups, renderWrongTab, quickWrongRows, openQuickWrong,
     normalizePromptText, promptFingerprint, promptSimilarity, duplicateLevel, validQuestion, recentQuestionRotation, collectQuizCandidates, useLeastSimilarFallback, replacementBatchSize, tooSimilarPrompt, validateQuestionSet, quizApi,
-    effectiveProjectCategory, projectFocusAreas, hasNewsFocus, usesBasicNewsBalance, questionTypeLabel, questionDifficultyLabel, questionChips,
+    effectiveProjectCategory, isTesatProject, tesatContract, projectFocusAreas, hasNewsFocus, usesBasicNewsBalance, questionTypeLabel, questionDifficultyLabel, questionChips,
     newsroomQuestionSources, loadQuizNewsSources, isBasicEconomyProject, newsMaterialMinimum, hasNewsMaterial, questionFocus,
     upsertWrongAnswer, persistNewProject, persistProjectUpdate, archiveProjectWithConfirmation,
     pauseProject, resumeProject, completeProjectWithConfirmation, confirmWrongAnswer, retryWrongAnswer, masterWrongAnswer,
