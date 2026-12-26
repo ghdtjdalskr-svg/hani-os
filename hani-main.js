@@ -5441,6 +5441,8 @@ async function healthLoad(force){
   if(rt!==healthRt)return;
   renderHealthLink();healthFill();
 }
+// 「하니 건강」 앱에서 연결하고 돌아오면 10분을 기다리지 않고 다시 물어요. 잠깐 두는 건 Cloud 확인이 먼저 끝나게 하려는 거예요.
+function healthReturn(){if(healthRt.code)setTimeout(()=>healthLoad(true),1500)}
 function healthSeen(at){const t=Date.parse(at);if(!t)return "아직 소식이 없어요";const k=new Date(t+9*36e5).toISOString(),d=k.slice(0,10);return `${d===today()?"오늘":`${Number(d.slice(5,7))}월 ${Number(d.slice(8))}일`} ${k.slice(11,16)}에 소식이 왔어요`}
 function healthMarkup(){
   const r=healthRt,btn=(act,text)=>`<button type="button" data-health-act="${act}"${r.busy?" disabled":""}>${text}</button>`;
@@ -8093,6 +8095,26 @@ async function cloudProbeOutage(manual=false){
   return cloudOutage.probe;
 }
 
+// 올리는 1~2초 사이에 이 기기의 기록이 또 바뀌면 멈추지 않고 이어서 올려요(예: 맛집 글 바로 뒤의 사진 이름표).
+// 이미 올라간 뒤라면 Cloud가 정확히 우리가 올린 번호일 때만 그것을 새 기준으로 삼아요. 조금이라도 다르면 원래대로 멈춰요.
+let cloudLocalMoves={n:0,at:0};
+async function cloudResumeAfterLocalMove(error,sent,verifyCycle){
+  const text=String(error?.message||""),wrote=text.startsWith("Cloud 응답을 기다리는 동안 Local이 변경");
+  if(!wrote&&!text.startsWith("Cloud 요청 중 Local이 변경")&&!text.startsWith("Cloud 비교 중 이 기기의 기록이 바뀌어"))return false;
+  try{
+    verifyCycle();
+    if(wrote){
+      const outgoing=cloudMergeProtectedMedia(sent.localState,sent.remoteState),hash=await cloudStateHash(outgoing),row=await cloudFetchMeta(),now=new Date().toISOString();
+      verifyCycle();
+      if(cloudRevisionNumber(row?.revision)!==cloudRevisionNumber(sent.revision)+1)return false;
+      cloudSaveSyncMeta(row,hash,{lastPushAt:now,verifiedAt:now,appliedRevision:cloudRevisionNumber(row.revision)});
+      cloudRememberVerifiedRemote(row,outgoing,hash);
+    }
+  }catch(_){return false}
+  const now=Date.now();if(now-cloudLocalMoves.at>60000)cloudLocalMoves.n=0;
+  cloudLocalMoves={n:cloudLocalMoves.n+1,at:now};if(cloudLocalMoves.n>5)return false;
+  cloudAutoSyncReady=true;cloudSyncPending=true;return true;
+}
 async function cloudSyncCycle(reason="manual",checkedMeta=null){
   if(typeof offlineEntry!=="undefined"&&(offlineEntry.active||cloudMeta().offlinePending))return;
   if(cloudRecoveryMode){cloudStopAutoSync("계정 복구 중에는 Cloud 자동 반영을 보류합니다.","warn");return}
@@ -8114,6 +8136,7 @@ async function cloudSyncCycle(reason="manual",checkedMeta=null){
   cloudSyncBusy=true;
   cloudNetworkRetryPending=false;
   const owner=cloudUser.id,client=cloudClient,epoch=cloudComparisonEpoch,syncPolicy=cloudSyncPolicy();
+  let sent=null;
   const verifyCycle=()=>{
     assertCloudSourceReady();
     if(cloudRecoveryMode||cloudUser?.id!==owner||cloudClient!==client||cloudComparisonEpoch!==epoch||cloudSyncPolicy()!==syncPolicy)throw new Error("로그인·복구 상태나 동기화 정책이 바뀌어 반영을 중단했습니다.");
@@ -8185,6 +8208,7 @@ async function cloudSyncCycle(reason="manual",checkedMeta=null){
       cloudAutoSyncReady=true;cloudStartPolling();return;
     }
     if(decision.action==="push"){
+      sent={localState,remoteState,revision:remote.revision};
       await cloudPushLocalRow(remote,localState,localHash);cloudAutoSyncReady=true;cloudStartPolling();return;
     }
     if(decision.action==="conflict"){
@@ -8194,6 +8218,7 @@ async function cloudSyncCycle(reason="manual",checkedMeta=null){
     cloudAutoSyncReady=false;cloudStopAutoSync(decision.reason||"자동 동기화를 안전하게 진행할 수 없어 중단했습니다.","warn");
   }catch(e){
     if(cloudOutage.active||cloudNoteReadFailure(e)){cloudShowOutage();return}
+    if(typeof cloudResumeAfterLocalMove==="function"&&await cloudResumeAfterLocalMove(e,sent,verifyCycle))return;
     console.error("Cloud sync",reason,e);cloudAutoSyncReady=false;cloudStopAutoSync(e?.message||"Cloud 동기화 중 오류가 발생했습니다.","error");
     if(cloudIsNetworkFailure(e)){
       cloudNetworkRetryPending=true;
@@ -8207,7 +8232,7 @@ async function cloudSyncCycle(reason="manual",checkedMeta=null){
 function cloudBindLifecycle(){
   if(cloudLifecycleBound)return;
   cloudLifecycleBound=true;
-  const resume=reason=>{if(typeof weeklyBoardEnter==="function")weeklyBoardEnter();if(cloudOutage.active){void cloudProbeOutage();return}if(cloudUser&&cloudAutoSyncReady)void cloudSyncCycle(reason);else cloudRetryAfterNetwork(reason)};
+  const resume=reason=>{if(typeof weeklyBoardEnter==="function")weeklyBoardEnter();if(typeof healthReturn==="function")healthReturn();if(cloudOutage.active){void cloudProbeOutage();return}if(cloudUser&&cloudAutoSyncReady)void cloudSyncCycle(reason);else cloudRetryAfterNetwork(reason)};
   window.addEventListener("focus",()=>resume("focus"));
   window.addEventListener("pageshow",()=>resume("pageshow"));
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")resume("visible")});
@@ -9437,7 +9462,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.449";
+const HANI_DISPLAY_VERSION="2.9.450";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];

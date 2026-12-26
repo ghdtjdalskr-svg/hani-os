@@ -78,3 +78,15 @@ test('old marks are cleared and other meta values stay', () => {
   w.fill([day('2026-12-25', {steps:8000})]);
   assert.deepEqual(w.plain().meta, {keep:1, other:5, healthTaken:{'2026-12-25':{steps:8000}}});
 });
+
+test('coming back from the phone app asks again at once, but only while linking', async () => {
+  const w = world(), asked = [], waits = [];
+  const load = main.slice(main.indexOf('async function healthLoad('), main.indexOf('function healthSeen('));
+  Object.assign(w, {loginGateUnlocked:true, cloudClient:{}, navigator:{onLine:true}, renderHealthLink() {}, setTimeout:f => waits.push(f),
+    healthCall:async a => { asked.push(a); return {linked:true, today:'2026-12-26', days:[day('2026-12-25', {steps:8000})]}; }});
+  vm.runInContext(load + ';globalThis.back=healthReturn;globalThis.linking=()=>{healthRt.owner="me";healthRt.lastAt=Date.now();healthRt.code="ABCDEFGH23"};globalThis.code=()=>healthRt.code', w);
+  w.back(); assert.equal(waits.length, 0, 'nothing extra on an ordinary return');
+  w.linking(); w.back(); await waits[0]();
+  assert.deepEqual([asked, w.code(), w.plain().exercise.map(x => x.steps)], [['list'], '', [8000]]);
+  w.back(); assert.equal(waits.length, 1, 'stops once linked');
+});

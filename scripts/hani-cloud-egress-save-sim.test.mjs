@@ -24,9 +24,9 @@ function extractFunction(name){
 const constant=name=>source.match(new RegExp(`const ${name}=([^;\\n]+)`))[0];
 
 const names=["cloudCanonical","cloudSame","cloudComparableState","cloudSyncFingerprintState","cloudHasMeaningfulLocalData","cloudMergeProtectedMedia","cloudStateHash","cloudSaveSyncMeta","cloudReadRow","cloudStopAutoSync","cloudStartPolling","cloudApplyRemoteRow","cloudPushLocalRow","cloudSyncDecision","cloudSyncSelfTest","cloudShouldFetchFullState","cloudSyncCycle","cloudFetchMeta","cloudMeta","cloudSaveJson","cloudLoadJson"];
-const optional=["validateStoredRecords","validateCloudRecords","cloudSyncPolicy","cloudPrepareChoice","cloudCanUseVerifiedRemote","cloudRememberVerifiedRemote","cloudIsLifecycleCheck","cloudRevisionNumber","cloudIsNetworkFailure","cloudRetryAfterNetwork"];
+const optional=["validateStoredRecords","validateCloudRecords","cloudSyncPolicy","cloudPrepareChoice","cloudCanUseVerifiedRemote","cloudRememberVerifiedRemote","cloudIsLifecycleCheck","cloudRevisionNumber","cloudIsNetworkFailure","cloudRetryAfterNetwork","cloudResumeAfterLocalMove"];
 const fns=[...names,...optional.filter(n=>source.includes(`function ${n}(`))].map(extractFunction).join("\n");
-const hasCache=source.includes("let cloudVerifiedRemote=");
+const hasCache=source.includes("let cloudVerifiedRemote="),movesVar=source.includes("let cloudLocalMoves=")?"var cloudLocalMoves={n:0,at:0};":"";
 
 const ls=new Map();
 const sandbox={cloudLifecycleCheck:{at:0,owner:'',client:null},cloudOutage:{active:false},cloudNoteReadFailure:()=>false,console,structuredClone,TextEncoder,crypto:globalThis.crypto,Promise,Date,JSON,Map,Set,Number,String,Array,Object,Math,Error,Uint8Array,
@@ -38,6 +38,7 @@ ${constant("STORAGE_KEY")};${constant("CLOUD_META_KEY")};${constant("CLOUD_HASH_
 const HANI_DISPLAY_VERSION="sim";
 var state={},cloudClient=null,cloudUser=null,cloudRuntime={},cloudAutoSyncReady=false,cloudApplyingRemote=false,cloudSyncBusy=false,cloudSyncPending=false,cloudChoicePreview=null,cloudSyncTimer=null,cloudPollTimer=null${hasCache?",cloudVerifiedRemote=null":""}${source.includes("let cloudSessionFullReads")?",cloudSessionFullReads=0,cloudSessionMetaChecks=0;function renderCloudTransferUsage(){}":";"}
 var loadRecovery={active:false},importSyncHold=false,cloudRecoveryMode=false,cloudComparisonEpoch=0,lastLoadError="",brokerDraft=null,monthlyDraft=null,lastSaveResult=null,runtimeLog=[];
+${movesVar}
 function normalizeState(x){return x}
 function writeProtectedState(s){localStorage.setItem(STORAGE_KEY,s)}
 function removeProtectedState(){localStorage.removeItem(STORAGE_KEY)}
@@ -136,6 +137,43 @@ if(hasCache){
   api.set("user",{id:"u2"});db3.row={...db3.row,user_id:"u2"};
   const r=db3.fullReads;edit(7);await api.cloudSyncCycle("local-save");
   assert.ok(db3.fullReads>r,"different account forces a full read");
+}
+
+// 6. A record changes on this device while its save is on the way (a photo tag right after the text).
+const race=async(during,after)=>{
+  const d=makeDb();d.row={user_id:"u1",state:structuredClone(base),revision:40,updated_at:"t0",device:"x"};
+  api.set("user",{id:"u1"});api.set("client",d.client);api.set("state",structuredClone(base));localStorage_set(JSON.stringify(base));
+  ls.delete(vm.runInContext("CLOUD_META_KEY",sandbox));vm.runInContext("cloudSyncPending=false;if(typeof cloudLocalMoves!=='undefined')cloudLocalMoves={n:0,at:0}",sandbox);
+  await api.cloudSyncCycle("manual");edit("text");d.beforeUpdate=()=>during(d);
+  const run=api.cloudSyncCycle("local-save");await run;after?.(d);
+  return d;
+};
+{
+  const d=await race(()=>edit("photo")),reads=d.fullReads;
+  assert.equal(api.get().cloudAutoSyncReady,true,"sync stays on: "+api.get().runtimeLog.at(-1));
+  assert.deepEqual(d.row.state.transactions.map(t=>t.id),["t1","ttext"],"the first save arrived");
+  await api.cloudSyncCycle("queued");
+  assert.deepEqual([d.row.revision,d.row.state.transactions.map(t=>t.id)],[42,["t1","ttext","tphoto"]],"the change made meanwhile follows");
+  assert.deepEqual(api.get().state.transactions.map(t=>t.id),["t1","ttext","tphoto"],"nothing is lost on this device");
+  assert.equal(d.fullReads,reads,"no extra full download");
+}
+// Another device writes right after our save: our number no longer matches, so stop as before.
+{
+  let d;const fetchMeta=vm.runInContext("cloudFetchMeta",sandbox);
+  sandbox.other=()=>{d.row={...d.row,revision:d.row.revision+1,state:{...d.row.state,instruments:[{id:"other"}]}}};
+  let armed=false;sandbox.realMeta=fetchMeta;sandbox.arm=()=>armed&&(armed=false,sandbox.other(),true);
+  vm.runInContext("cloudFetchMeta=async function(...a){arm();return realMeta(...a)}",sandbox);
+  await race(x=>{d=x;armed=true;edit("photo")});
+  vm.runInContext("cloudFetchMeta=realMeta",sandbox);
+  assert.equal(api.get().cloudAutoSyncReady,false,"another device in between still stops");
+  assert.deepEqual(d.row.state.instruments,[{id:"other"}],"the other device's record is not overwritten");
+  assert.ok(api.get().state.transactions.some(t=>t.id==="tphoto"),"this device keeps its record");
+}
+// Something that never settles must not loop forever.
+{
+  const d=await race(()=>edit("a"));let n=1;
+  for(;n<20&&api.get().cloudAutoSyncReady;n++){d.beforeUpdate=()=>edit("again"+n);await api.cloudSyncCycle("queued")}
+  assert.ok(n<=7,"stops after a few rounds: "+n);
 }
 
 console.log(JSON.stringify({file:String(file),cacheBuild:hasCache,threeSavesEgressBytes:saveEgress,threeSavesFullReads:saveFullReads,stateBytes:JSON.stringify(base).length}));
