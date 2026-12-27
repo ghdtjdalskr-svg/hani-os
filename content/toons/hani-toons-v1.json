@@ -80,6 +80,86 @@
       "width": 800,
       "height": 6600,
       "bytes": 819176
+    },
+    {
+      "id": "daily-8",
+      "series": "HANI 오피스 일상",
+      "episode": "8화",
+      "title": "회장님 몰래 야식 파티",
+      "date": "2026-12-27",
+      "parts": [
+        "daily-8-1",
+        "daily-8-2",
+        "daily-8-3"
+      ],
+      "thumb": "daily-8",
+      "width": 800,
+      "height": 5955,
+      "bytes": 719656
+    },
+    {
+      "id": "daily-7",
+      "series": "HANI 오피스 일상",
+      "episode": "7화",
+      "title": "인포데스크 유나의 하루",
+      "date": "2026-12-27",
+      "parts": [
+        "daily-7-1",
+        "daily-7-2",
+        "daily-7-3"
+      ],
+      "thumb": "daily-7",
+      "width": 800,
+      "height": 5955,
+      "bytes": 766780
+    },
+    {
+      "id": "daily-6",
+      "series": "HANI 오피스 일상",
+      "episode": "6화",
+      "title": "점심 메뉴 정하기 3시간",
+      "date": "2026-12-27",
+      "parts": [
+        "daily-6-1",
+        "daily-6-2",
+        "daily-6-3"
+      ],
+      "thumb": "daily-6",
+      "width": 800,
+      "height": 5850,
+      "bytes": 754752
+    },
+    {
+      "id": "daily-5",
+      "series": "HANI 오피스 일상",
+      "episode": "5화",
+      "title": "4층 복사기의 저주",
+      "date": "2026-12-27",
+      "parts": [
+        "daily-5-1",
+        "daily-5-2",
+        "daily-5-3"
+      ],
+      "thumb": "daily-5",
+      "width": 800,
+      "height": 5955,
+      "bytes": 600986
+    },
+    {
+      "id": "daily-4",
+      "series": "HANI 오피스 일상",
+      "episode": "4화",
+      "title": "탕비실 푸딩 실종 사건",
+      "date": "2026-12-27",
+      "parts": [
+        "daily-4-1",
+        "daily-4-2",
+        "daily-4-3"
+      ],
+      "thumb": "daily-4",
+      "width": 800,
+      "height": 6426,
+      "bytes": 774748
     }
   ]
 }
