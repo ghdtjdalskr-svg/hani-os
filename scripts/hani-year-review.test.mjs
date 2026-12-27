@@ -60,3 +60,11 @@ test('reads only: no storage, no saving, no network; every picture exists', () =
   assert.doesNotMatch(css, /@font-face|assets\/fonts/, '글꼴을 CSS에서 부르면 배포 묶음 검사에 막혀요');
   assert.ok(fs.existsSync(new URL('../assets/fonts/blackhansans-v1.woff2', import.meta.url)));
 });
+test('the new-year greeting shows on 1/1-1/3 and the Seollal holiday only, and stores nothing', () => {
+  const on = window.HaniYearReview.greeting;
+  for (const day of ['2027-01-01', '2027-01-03', '2027-02-05', '2027-02-09']) assert.ok(on(day), day);
+  for (const day of ['2026-12-31', '2027-01-04', '2027-02-04', '2027-02-10', '2028-01-01']) assert.equal(on(day), '', day);
+  const block = source.slice(source.indexOf('const GREET ='), source.indexOf('function refresh() {', source.indexOf('const GREET =')));
+  assert.doesNotMatch(block, /localStorage|sessionStorage|commit\(|save\(/);
+  for (const size of ['wide', 'tall']) assert.ok(fs.existsSync(new URL('../content/seasons/holiday/newyear-2027-' + size + '-v1.webp', import.meta.url)), size);
+});

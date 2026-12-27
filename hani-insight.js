@@ -844,11 +844,26 @@
     if (!el) { el = document.createElement('section'); el.id = id; el.className = 'yr-invite'; loadFont(); el.setAttribute('aria-label', 'HANI 송년의 밤 초대장'); if (!place(el)) return; el.addEventListener('click', event => { if (event.target.closest('[data-yr-open]')) open(home ? season(today()) : live(() => conferenceCallYear) || today().slice(0, 4)); }); }
     const html = invite(year, home); if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; } el.hidden = false;
   }
+  // 새해 첫 사흘과 설 연휴에는 직원들이 한복을 입고 홈 맨 위에서 인사해요. ×는 앱을 다시 열 때까지만 숨기고 아무것도 저장하지 않아요.
+  const GREET = [['2027-01-01', '2027-01-03'], ['2027-02-05', '2027-02-09']], GREET_ART = './content/seasons/holiday/newyear-2027-'; let greetShut = '';
+  const greeting = day => GREET.find(([from, to]) => day >= from && day <= to)?.[0] || '';
+  function shutGreeting() { greetShut = greeting(today()); greet(); }
+  function greet() {
+    const on = greeting(today()), home = document.getElementById('home'); let el = document.getElementById('homeGreeting');
+    if (!on || on === greetShut || !home) { if (el) el.hidden = true; return; }
+    if (!el) {
+      el = document.createElement('section'); el.id = 'homeGreeting'; el.setAttribute('aria-label', '새해 인사'); loadFont();
+      el.innerHTML = '<picture><source media="(max-width:760px)" srcset="' + GREET_ART + 'tall-v1.webp" width="1000" height="1000"><img src="' + GREET_ART + 'wide-v1.webp" width="1800" height="707" alt="한옥 마당에서 한복을 입고 인사하는 회장님과 직원들, 수현·수연, 식빵"></picture><div><p>회장님,</p><h3>새해 복 많이 <br>받으세요!</h3><small>HANI 식구 모두 드림</small></div><button type="button" aria-label="새해 인사 닫기">×</button>';
+      el.querySelector('button').onclick = shutGreeting; home.append(el);
+    }
+    el.hidden = false;
+  }
   function refresh() {
+    greet();
     if (!live(() => state)) return; const day = today(), year = season(day), after = document.getElementById('homeToday'), annual = document.getElementById('monthlyReportAnnualPanel');
     if (after) card('homeYearReview', el => { after.after(el); return true; }, year && live(() => read(year).acts.length) ? year : '', true);
     if (annual) card('annualYearReview', el => { annual.prepend(el); return true; }, day.slice(0, 4), false);
   }
-  window.HaniYearReview = Object.freeze({build, pages, season, open, refresh});
+  window.HaniYearReview = Object.freeze({build, pages, season, greeting, open, refresh});
   try { refresh(); } catch (error) { console.warn('year-review', error); }
 })();
