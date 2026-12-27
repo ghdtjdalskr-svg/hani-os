@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.457",
+      "date": "2026-12-28",
+      "status": "released",
+      "title": "2027 목표 추천",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.457 2027 목표 추천"
+      }
+    },
+    {
       "id": "v2.9.456",
       "date": "2026-12-27",
       "status": "released",
