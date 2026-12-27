@@ -419,3 +419,47 @@
 #app #homeGreeting h3 br{display:none}
 #app #homeGreeting>div small{padding:3px 12px;font-size:clamp(13px,3.2vw,18px)}
 }
+
+/* 새해 목표 추천 (설정의 목표 관리 맨 위, 홈 한 줄) */
+#app #goalPick{scroll-margin-top:100px;margin:0 0 18px;padding:20px;border-radius:20px;background:#fff8ea;color:#2f2440;font-family:"SUIT Variable",sans-serif}
+#app #goalPick[hidden],#app #home>#homeGoalPick[hidden]{display:none!important}
+#app #goalPick :is(h3,b,small,span,p){background:none;color:#2f2440!important;-webkit-text-fill-color:currentColor;text-shadow:none}
+#app #goalPick header small{font-size:14px;font-weight:700}
+#app #goalPick h3{margin:2px 0 12px;font-size:26px;line-height:1.2}
+#app #goalPick .gp-row{display:grid;grid-template-columns:52px minmax(120px,1fr) minmax(0,3fr);align-items:center;gap:12px;padding:12px 0;border-top:1px solid #2f244022}
+#app #goalPick .gp-row img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#fff}
+#app #goalPick .gp-name b{display:block;font-size:17px}
+#app #goalPick .gp-name span{font-size:14px}
+#app #goalPick .gp-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 76px;gap:8px}
+#app #goalPick .gp-pick button{min-width:0;min-height:58px;padding:6px 4px;border:2px solid #2f244033;border-radius:14px;background:#fff;color:#2f2440!important;box-shadow:none;cursor:pointer;white-space:normal}
+#app #goalPick .gp-pick button small{display:block;font-size:13px;font-weight:600}
+#app #goalPick .gp-pick button b{font-size:17px;white-space:nowrap}
+#app #goalPick .gp-pick .gp-skip{grid-column:4;font-size:14px;border-style:dashed}
+#app #goalPick .gp-pick button[aria-pressed="true"]{border-color:#2f2440;background:#2f2440;color:#fff!important}
+#app #goalPick .gp-pick button[aria-pressed="true"] :is(b,small){color:#fff!important}
+#app #goalPick .gp-done,#app #goalPick .gp-later{margin:12px 0 0;font-size:15px;line-height:1.6;word-break:keep-all}
+#app #goalPick .gp-go{display:block;width:100%;min-height:52px;margin:14px 0 0;border:0;border-radius:14px;background:#b93418;color:#fff!important;font-size:18px;font-weight:800;box-shadow:none;cursor:pointer}
+#app #goalPick .gp-go:disabled{background:#ddd3c4;color:#5b5048!important;cursor:default}
+#app :is(#goalPick,#homeGoalPick) button:focus-visible{outline:3px solid #7a5cff;outline-offset:2px}
+#app .gp-check ul{margin:8px 0;padding-left:20px;line-height:1.7}
+#app #home>#homeGoalPick{order:-31;grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:10px 12px;border-radius:18px;background:#fff0c9;color:#2f2440}
+#app #homeGoalPick img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#fff}
+#app #homeGoalPick b{flex:1;min-width:0;color:#2f2440!important;font:700 16px/1.35 "SUIT Variable",sans-serif;word-break:keep-all}
+#app #homeGoalPick button{flex:none;min-width:44px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#2f2440;color:#fff!important;font-size:15px;font-weight:700;box-shadow:none;cursor:pointer}
+#app #homeGoalPick [data-gp-shut]{padding:0;background:none;color:#2f2440!important;font-size:22px}
+@media (max-width:760px){
+#app #goalPick{padding:16px 14px}
+#app #goalPick .gp-row{grid-template-columns:44px minmax(0,1fr);gap:8px 10px}
+#app #goalPick .gp-row img{width:44px;height:44px}
+#app #goalPick .gp-pick{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr)) 58px;gap:6px}
+#app #goalPick .gp-pick button b{font-size:15px}
+#app #homeGoalPick{gap:8px}
+#app #homeGoalPick b{font-size:15px}
+#app #homeGoalPick button{padding:0 12px;font-size:14px}
+#app #homeGoalPick [data-gp-shut]{min-width:36px}
+}
+@media (max-width:420px){
+#app #goalPick .gp-pick{grid-template-columns:repeat(3,minmax(0,1fr))}
+#app #goalPick .gp-pick .gp-skip{grid-column:1/-1;min-height:44px}
+#app #goalPick .gp-pick button b{font-size:14px;letter-spacing:-.02em}
+}
