@@ -859,11 +859,130 @@
     el.hidden = false;
   }
   function refresh() {
-    greet();
+    greet(); window.HaniGoalPick?.homeLine();
     if (!live(() => state)) return; const day = today(), year = season(day), after = document.getElementById('homeToday'), annual = document.getElementById('monthlyReportAnnualPanel');
     if (after) card('homeYearReview', el => { after.after(el); return true; }, year && live(() => read(year).acts.length) ? year : '', true);
     if (annual) card('annualYearReview', el => { annual.prepend(el); return true; }, day.slice(0, 4), false);
   }
   window.HaniYearReview = Object.freeze({build, pages, season, greeting, open, refresh});
   try { refresh(); } catch (error) { console.warn('year-review', error); }
+})();
+
+/* 새해 목표 추천 — 올해 기록으로 목표 후보를 세 개씩 보여 줘요. 저장은 목표 관리의 승인 버튼(bindGoalRegistryPreview)이 해요. */
+(() => {
+  'use strict';
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
+  const DAY = 86400000, at = d => Date.parse(d + 'T00:00:00Z'), isDay = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && Number.isFinite(at(d));
+  const list = v => (Array.isArray(v) ? v : []).filter(Boolean), round = (v, step) => Number((Math.round(v / step) * step).toFixed(2)), comma = v => v.toLocaleString('ko-KR', {maximumFractionDigits:1});
+  const UNIT = {books_completed_count:v => comma(v) + '권', media_watched_count:v => comma(v) + '편', steps_daily_average:v => comma(v) + '보', body_weight_kg:v => comma(v) + 'kg', body_fat_percent:v => comma(v) + '%', spending_jispi_krw:v => comma(Math.round(v / 1e4)) + '만원', quiz_accuracy_percent:v => comma(v) + '%'};
+  const WHO = [['steps_daily_average', '하루 걸음', 'naeun'], ['body_weight_kg', '체중', 'naeun'], ['body_fat_percent', '체지방률', 'naeun'], ['books_completed_count', '완독', 'minji'], ['media_watched_count', '시청', 'haru'], ['quiz_accuracy_percent', '퀴즈 정답률', 'hina'], ['spending_jispi_krw', '월 지출 예산', 'jieun']];
+  const NAMES = ['편하게', '추천', '도전'];
+
+  // 12월 28일부터는 다음 해, 3월 말까지는 올해 목표를 물어봐요.
+  function targetYear(day) { const md = day.slice(5); return md >= '12-28' ? Number(day.slice(0, 4)) + 1 : md <= '03-31' ? Number(day.slice(0, 4)) : 0; }
+  // 같은 날 기록이 둘이면 나중에 고친 것 하나만 써요.
+  function daily(rows, key, from, to) {
+    const days = new Map(), stamp = r => Date.parse(r.updatedAt || r.createdAt || '') || 0;
+    for (const r of list(rows)) if (isDay(r.date) && r.date >= from && r.date <= to && Number(r[key]) > 0 && (!days.has(r.date) || stamp(r) >= stamp(days.get(r.date)))) days.set(r.date, r);
+    return [...days.values()].sort((a, b) => a.date.localeCompare(b.date)).map(r => Number(r[key]));
+  }
+  // 한 해를 다 적었으면 +10%, +25%. 중간부터 적었으면 실제 개수와 1년으로 늘린 개수 사이에서 골라요.
+  function count(dates, from, to, unit) {
+    if (dates.length < 5) return null;
+    const first = [...dates].sort()[0], span = (at(to) - at(first)) / DAY + 1, n = dates.length;
+    if (span < 60) return null;
+    const full = (at(first) - at(from)) / DAY < 45, year = Math.round(n / span * 365);
+    return full ? {base:'올해 ' + n + unit, values:[n, Math.max(n + 1, Math.round(n * 1.1)), Math.max(n + 2, Math.round(n * 1.25))]}
+      : {base:Number(first.slice(5, 7)) + '월부터 ' + n + unit, values:[n, Math.round((n + year) / 2), year]};
+  }
+  function body(source, from, to) {
+    const now = daily(source.body, 'weight', from, to).at(-1); if (!now) return null;
+    const cm = Number(source.profile?.heightCm), floor = cm > 0 ? 22 * (cm / 100) ** 2 : 0;
+    if (!floor || now <= floor * 1.05) return {base:'지금 ' + comma(now) + 'kg', values:[round(now, .5)], notes:['지금처럼']};
+    const values = [.97, .95, .92].map(r => Math.max(round(now * r, .5), Math.ceil(floor * 2) / 2)), notes = [];
+    // 회장님이 이미 정해 둔 1차·2차 목표가 닿을 만한 거리면 그 숫자를 먼저 써요.
+    [source.goals?.weight1, source.goals?.weight2].map(Number).forEach((own, i) => {
+      if (!(own < now && own >= now * .9 && own >= floor)) return;
+      const k = values.map((v, j) => [Math.abs(v - own), j]).filter(([, j]) => !notes[j]).sort((a, b) => a[0] - b[0])[0][1]; values[k] = own; notes[k] = (i + 1) + '차 목표';
+    });
+    const order = values.map((v, i) => [v, notes[i]]).sort((a, b) => b[0] - a[0]);
+    return {base:'지금 ' + comma(now) + 'kg', values:order.map(x => x[0]), notes:order.map(x => x[1])};
+  }
+  function build(source, day, spending) {
+    const year = targetYear(day); if (!year) return null;
+    const from = (year - 1) + '-01-01', to = day < year + '-01-01' ? day : (year - 1) + '-12-31', inside = d => isDay(d) && d >= from && d <= to;
+    const walk = daily(source.exercise, 'steps', from, to), fat = daily(source.body, 'fat', from, to).at(-1);
+    const quiz = list(source.learningQuizzes).filter(q => q.status === 'completed' && Number(q.total) > 0 && Number.isFinite(Date.parse(q.completedAt)) && inside(new Date(Date.parse(q.completedAt) + 9 * 36e5).toISOString().slice(0, 10)));
+    const asked = quiz.reduce((s, q) => s + Number(q.total), 0), rate = asked ? quiz.reduce((s, q) => s + (Number(q.correctCount) || 0), 0) / asked * 100 : 0;
+    const spent = list(spending).filter(m => m.month >= from.slice(0, 7) && m.month <= to.slice(0, 7) && (m.month < day.slice(0, 7) || day.slice(8) >= '18') && m.spent > 0).map(m => m.spent), pay = spent.reduce((s, v) => s + v, 0) / (spent.length || 1);
+    const mean = walk.reduce((s, v) => s + v, 0) / (walk.length || 1), step = Math.max(1000, Math.ceil(mean / 500) * 500);
+    const found = {
+      steps_daily_average:walk.length < 14 ? null : {base:'올해 평균 ' + comma(Math.round(mean)) + '보', values:mean >= 12000 ? [step] : [step, step + 500, step + 1500]},
+      body_weight_kg:body(source, from, to),
+      body_fat_percent:!fat ? null : {base:'지금 ' + comma(fat) + '%', values:fat < 20 ? [round(fat, .5)] : [1, 2, 3].map(v => round(fat - v, .5))},
+      books_completed_count:count(list(source.books).filter(b => b.status === 'read').map(b => b.readDate || b.completedDate).filter(inside), from, to, '권'),
+      media_watched_count:count(list(source.movies).filter(m => m.status === 'watched').map(m => m.watchedDate).filter(inside), from, to, '편'),
+      quiz_accuracy_percent:asked < 30 ? null : {base:'올해 ' + comma(rate) + '%', values:[0, 3, 6].map(v => Math.min(95, Math.round(rate) + v))},
+      spending_jispi_krw:spent.length < 3 ? null : {base:'월평균 ' + UNIT.spending_jispi_krw(pay), values:[1, .95, .9].map(r => round(pay * r, 1e4))}
+    };
+    const set = new Map(list(source.goalRegistry).filter(g => g.status === 'active' && g.goal_type === 'annual' && g.year === year).map(g => [g.metric_id, Number(g.value)]));
+    return {year, start:day > year + '-01-01' ? day : year + '-01-01', items:WHO.map(([id, name, who]) => {
+      const f = found[id], seen = new Set(), options = !f ? [] : f.values.map((value, i) => ({value, name:f.notes?.[i] || (f.values.length === 1 ? '지금처럼' : NAMES[i])})).filter(o => o.value > 0 && !seen.has(o.value) && seen.add(o.value));
+      return {id, name, who, base:f?.base || '', options, best:(options.find(o => o.name.endsWith('차 목표')) || options[Math.min(1, options.length - 1)])?.value ?? null, set:set.get(id) ?? null};
+    })};
+  }
+
+  let picked = new Map(), pickedYear = 0, shut = false;
+  const live = () => { try { return build(state, today(), list(state.ledgerMonths).map(row => ({month:row.month, spent:Number(ledgerCalc(row).jispiT) || 0}))); } catch (error) { console.warn('goal-pick', error); return null; } };
+  const choice = item => picked.has(item.id) ? picked.get(item.id) : item.best;
+  const chosen = view => view.items.filter(i => i.set === null && choice(i) !== null && i.options.length);
+  function markup(view) {
+    const open = view.items.filter(i => i.set === null && i.options.length), done = view.items.filter(i => i.set !== null), later = view.items.filter(i => i.set === null && !i.options.length), n = chosen(view).length;
+    return '<header><div><small>올해 기록으로 골라 봤어요</small><h3>' + view.year + ' 목표 정하기</h3></div></header>' +
+      open.map(i => '<div class="gp-row"><img src="./assets/profiles/hani-profile-' + i.who + '.webp" alt="" loading="lazy"><div class="gp-name"><b>' + esc(i.name) + '</b><span>' + esc(i.base) + '</span></div><div class="gp-pick" role="group" aria-label="' + esc(i.name) + ' 목표">' +
+        i.options.map(o => '<button type="button" data-gp="' + i.id + '" data-value="' + o.value + '" aria-pressed="' + (choice(i) === o.value) + '"><small>' + esc(o.name) + '</small><b>' + esc(UNIT[i.id](o.value)) + '</b></button>').join('') +
+        '<button type="button" class="gp-skip" data-gp="' + i.id + '" data-value="" aria-pressed="' + (choice(i) === null) + '">안 정함</button></div></div>').join('') +
+      (done.length ? '<p class="gp-done">✅ 정한 목표 · ' + done.map(i => esc(i.name) + ' <b>' + esc(UNIT[i.id](i.set)) + '</b>').join(' · ') + '</p>' : '') +
+      (later.length ? '<p class="gp-later">기록이 더 쌓이면 추천할게요 · ' + later.map(i => esc(i.name)).join(', ') + '</p>' : '') +
+      (open.length ? '<button type="button" class="gp-go" data-gp-go' + (n ? '' : ' disabled') + '>' + (n ? n + '개 확인하기' : '하나 이상 골라 주세요') + '</button>' : '');
+  }
+  function review(view) {
+    const box = document.getElementById('goalRegistryPreview'), items = chosen(view), registry = state.goalRegistry === undefined ? [] : state.goalRegistry; if (!box || !items.length) return;
+    try {
+      let next = registry; const now = new Date().toISOString();
+      for (const i of items) next = goalRegistryBuildDraft(next, {metric_id:i.id, goal_type:'annual', year:view.year, value:choice(i), effective_from:view.start}, now, uid()).next;
+      goalRegistryDraft = {before:JSON.stringify(registry), next};
+      box.innerHTML = '<div class="note gp-check"><b>' + view.year + ' 목표 ' + items.length + '개, 이대로 저장할까요?</b><ul>' + items.map(i => '<li>' + esc(i.name) + ' <b>' + esc(UNIT[i.id](choice(i))) + '</b></li>').join('') + '</ul><p>' + view.start + '부터 적용해요. 지금까지의 기록은 바뀌지 않아요.</p>' + goalRegistryActions('승인하고 저장') + '</div>';
+      bindGoalRegistryPreview();
+    } catch (error) { goalRegistryDraft = null; box.textContent = error.message; }
+    box.scrollIntoView({block:'center'});
+  }
+  function pickClick(event) {
+    const view = live(), b = event.target.closest('button'); if (!view || !b) return;
+    if (b.dataset.gp) { picked.set(b.dataset.gp, b.dataset.value === '' ? null : Number(b.dataset.value)); goalRegistryDraft = null; document.getElementById('goalRegistryPreview').textContent = ''; const {gp, value} = b.dataset; mount(); document.querySelector('#goalPick [data-gp="' + gp + '"][data-value="' + value + '"]')?.focus({preventScroll:true}); }
+    else if (b.hasAttribute('data-gp-go')) review(view);
+  }
+  function mount() {
+    const host = document.getElementById('goalRegistryContent'), view = host && document.getElementById('goalRegistryForm') ? live() : null; let el = document.getElementById('goalPick');
+    if (!view || !view.items.some(i => i.options.length || i.set !== null)) { if (el) el.hidden = true; return; }
+    if (pickedYear !== view.year) { picked = new Map(); pickedYear = view.year; }
+    if (!el) { el = document.createElement('section'); el.id = 'goalPick'; el.setAttribute('aria-label', '새해 목표 추천'); el.onclick = pickClick; host.prepend(el); }
+    el.innerHTML = markup(view); el.hidden = false; homeLine();
+  }
+  function openPick() {
+    showView('settings'); renderGoalRegistry(); mount(); const el = document.getElementById('goalPick');
+    for (let p = el?.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+    el?.scrollIntoView({block:'start'});
+  }
+  function homeClick(event) { if (event.target.closest('[data-gp-open]')) openPick(); else if (event.target.closest('[data-gp-shut]')) { shut = true; homeLine(); } }
+  // 홈에는 1월 말까지, 새해 목표를 하나도 안 정했을 때만 한 줄로 알려요.
+  function homeLine() {
+    const home = document.getElementById('home'), day = today(), view = !shut && home && !(day.slice(5) > '01-31' && day.slice(5) < '12-28') ? live() : null; let el = document.getElementById('homeGoalPick');
+    if (!view || view.items.some(i => i.set !== null) || !view.items.some(i => i.options.length)) { if (el) el.hidden = true; return; }
+    if (!el) { el = document.createElement('section'); el.id = 'homeGoalPick'; el.setAttribute('aria-label', '새해 목표 안내'); el.onclick = homeClick; home.append(el); }
+    const html = '<img src="./assets/profiles/hani-profile-naeun.webp" alt="" loading="lazy"><b>' + view.year + ' 목표, 올해 기록으로 골라 봤어요</b><button type="button" data-gp-open>정하러 가기</button><button type="button" data-gp-shut aria-label="목표 안내 닫기">×</button>';
+    if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; } el.hidden = false;
+  }
+  window.HaniGoalPick = Object.freeze({build, targetYear, mount, homeLine, open:openPick});
+  try { mount(); homeLine(); } catch (error) { console.warn('goal-pick', error); }
 })();
