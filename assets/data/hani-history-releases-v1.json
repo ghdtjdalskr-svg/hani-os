@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.456",
+      "date": "2026-12-27",
+      "status": "released",
+      "title": "새해 인사 한복 카드",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.456 새해 인사 한복 카드"
+      }
+    },
+    {
       "id": "v2.9.455",
       "date": "2026-12-27",
       "status": "released",
