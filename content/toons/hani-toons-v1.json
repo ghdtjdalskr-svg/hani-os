@@ -16,6 +16,70 @@
       "width": 800,
       "height": 8178,
       "bytes": 1185028
+    },
+    {
+      "id": "newyear-making-1",
+      "series": "새해 대작전 비하인드",
+      "episode": "1편",
+      "title": "계절은 이제 그만!",
+      "date": "2027-01-02",
+      "parts": [
+        "making-1-1",
+        "making-1-2",
+        "making-1-3"
+      ],
+      "thumb": "making-1",
+      "width": 800,
+      "height": 6489,
+      "bytes": 622854
+    },
+    {
+      "id": "newyear-making-2",
+      "series": "새해 대작전 비하인드",
+      "episode": "2편",
+      "title": "송년의 밤 섭외 전쟁",
+      "date": "2027-01-03",
+      "parts": [
+        "making-2-1",
+        "making-2-2",
+        "making-2-3"
+      ],
+      "thumb": "making-2",
+      "width": 800,
+      "height": 6489,
+      "bytes": 651708
+    },
+    {
+      "id": "newyear-making-3",
+      "series": "새해 대작전 비하인드",
+      "episode": "3편",
+      "title": "1월 1일을 미리 가 보다",
+      "date": "2027-01-04",
+      "parts": [
+        "making-3-1",
+        "making-3-2",
+        "making-3-3"
+      ],
+      "thumb": "making-3",
+      "width": 800,
+      "height": 6264,
+      "bytes": 969660
+    },
+    {
+      "id": "newyear-making-4",
+      "series": "새해 대작전 비하인드",
+      "episode": "4편",
+      "title": "자정까지 10초",
+      "date": "2027-01-05",
+      "parts": [
+        "making-4-1",
+        "making-4-2",
+        "making-4-3"
+      ],
+      "thumb": "making-4",
+      "width": 800,
+      "height": 6600,
+      "bytes": 819176
     }
   ]
 }
