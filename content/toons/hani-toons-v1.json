@@ -82,6 +82,38 @@
       "bytes": 819176
     },
     {
+      "id": "daily-12",
+      "series": "HANI 오피스 일상",
+      "episode": "12화",
+      "title": "수상한 마니또 뽑기",
+      "date": "2026-12-28",
+      "parts": [
+        "daily-12-1",
+        "daily-12-2",
+        "daily-12-3"
+      ],
+      "thumb": "daily-12",
+      "width": 800,
+      "height": 7095,
+      "bytes": 931058
+    },
+    {
+      "id": "daily-11",
+      "series": "HANI 오피스 일상",
+      "episode": "11화",
+      "title": "회장님의 「음...」",
+      "date": "2026-12-28",
+      "parts": [
+        "daily-11-1",
+        "daily-11-2",
+        "daily-11-3"
+      ],
+      "thumb": "daily-11",
+      "width": 800,
+      "height": 6585,
+      "bytes": 722282
+    },
+    {
       "id": "daily-10",
       "series": "HANI 오피스 일상",
       "episode": "10화",
