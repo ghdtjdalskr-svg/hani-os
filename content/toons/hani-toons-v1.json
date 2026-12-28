@@ -82,6 +82,38 @@
       "bytes": 819176
     },
     {
+      "id": "daily-10",
+      "series": "HANI 오피스 일상",
+      "episode": "10화",
+      "title": "반려동물 파업",
+      "date": "2026-12-28",
+      "parts": [
+        "daily-10-1",
+        "daily-10-2",
+        "daily-10-3"
+      ],
+      "thumb": "daily-10",
+      "width": 800,
+      "height": 6591,
+      "bytes": 922432
+    },
+    {
+      "id": "daily-9",
+      "series": "HANI 오피스 일상",
+      "episode": "9화",
+      "title": "엘리베이터에 회장님과 단둘이",
+      "date": "2026-12-28",
+      "parts": [
+        "daily-9-1",
+        "daily-9-2",
+        "daily-9-3"
+      ],
+      "thumb": "daily-9",
+      "width": 800,
+      "height": 7095,
+      "bytes": 678186
+    },
+    {
       "id": "daily-8",
       "series": "HANI 오피스 일상",
       "episode": "8화",
