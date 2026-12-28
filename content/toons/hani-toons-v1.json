@@ -82,6 +82,38 @@
       "bytes": 819176
     },
     {
+      "id": "daily-14",
+      "series": "HANI 오피스 일상",
+      "episode": "14화",
+      "title": "그 옷, 어디서 샀어요?",
+      "date": "2026-12-28",
+      "parts": [
+        "daily-14-1",
+        "daily-14-2",
+        "daily-14-3"
+      ],
+      "thumb": "daily-14",
+      "width": 800,
+      "height": 7095,
+      "bytes": 863224
+    },
+    {
+      "id": "daily-13",
+      "series": "HANI 오피스 일상",
+      "episode": "13화",
+      "title": "30분 침묵 내기",
+      "date": "2026-12-28",
+      "parts": [
+        "daily-13-1",
+        "daily-13-2",
+        "daily-13-3"
+      ],
+      "thumb": "daily-13",
+      "width": 800,
+      "height": 7095,
+      "bytes": 977900
+    },
+    {
       "id": "daily-12",
       "series": "HANI 오피스 일상",
       "episode": "12화",
