@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.459",
+      "date": "2026-12-30",
+      "status": "released",
+      "title": "다이어트·운동 탭 새 단장",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.459 다이어트·운동 탭 새 단장"
+      }
+    },
+    {
       "id": "v2.9.458",
       "date": "2026-12-29",
       "status": "released",
