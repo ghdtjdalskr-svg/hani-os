@@ -463,3 +463,92 @@
 #app #goalPick .gp-pick .gp-skip{grid-column:1/-1;min-height:44px}
 #app #goalPick .gp-pick button b{font-size:14px;letter-spacing:-.02em}
 }
+
+/* 올해 목표 탭 — 목표 카드, 분기 소비 계단, 1년 길 */
+body[data-view="yearGoals"] #app #aiBanner.ai-banner.ds-integrated-agent{display:none!important}
+#app #yearGoalsMain{display:grid;gap:18px;color:var(--text-primary);word-break:keep-all}
+#app #yearGoalsMain .card{margin:0;min-width:0}
+#app #yearGoalsMain h3{margin:0;font-size:20px;line-height:1.35}
+#app #yearGoalsMain button{cursor:pointer}
+#app #yearGoalsMain button:focus-visible{outline:3px solid #7a5cff;outline-offset:3px}
+#app #yearGoalsMain .yg-go{min-height:46px;padding:0 20px;border:0;border-radius:13px;background:var(--structure-accent);color:var(--structure-on-accent)!important;font-size:15px;font-weight:800;box-shadow:none}
+#app #yearGoalsMain .yg-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#app #yearGoalsMain .yg-head small{font-size:14px;color:var(--text-secondary)}
+#app #yearGoalsMain .yg-head h3{font-size:30px;letter-spacing:-.04em}
+#app #yearGoalsMain .yg-head h3 i{font-style:normal;font-size:18px;color:var(--text-secondary)}
+#app #yearGoalsMain .yg-note{margin:0;font-weight:700}
+#app #yearGoalsMain .yg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+#app #yearGoalsMain .yg-card{display:grid;align-content:start;gap:10px;width:100%;height:auto;padding:18px;text-align:left;white-space:normal;color:var(--text-primary)!important;font:inherit}
+#app #yearGoalsMain .yg-who{display:flex;align-items:center;gap:10px}
+#app #yearGoalsMain .yg-who img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#f3eadb}
+#app #yearGoalsMain .yg-card small{font-size:14px;font-weight:600;color:var(--text-secondary)}
+#app #yearGoalsMain .yg-who em{margin-left:auto;padding:3px 10px;border-radius:99px;background:var(--yg);color:#fff;font-size:12px;font-style:normal;font-weight:800}
+#app #yearGoalsMain .yg-big{font-size:25px;line-height:1.2;letter-spacing:-.04em;overflow-wrap:anywhere}
+#app #yearGoalsMain .yg-bar{height:10px;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--text-primary) 14%,transparent)}
+#app #yearGoalsMain .yg-bar i{display:block;height:100%;border-radius:10px;background:var(--yg)}
+#app #yearGoalsMain .yg-dots{display:flex;flex-wrap:wrap;gap:6px}
+#app #yearGoalsMain .yg-dots span{flex:1 1 auto;min-height:32px;display:grid;place-items:center;padding:4px 8px;border:1.5px dashed var(--border-strong);border-radius:10px;font-size:13px;font-weight:600;color:var(--text-secondary);overflow-wrap:anywhere}
+#app #yearGoalsMain .yg-card .yg-dots span:first-child:nth-last-child(4),#app #yearGoalsMain .yg-card .yg-dots span:first-child:nth-last-child(4)~span{flex-basis:40%}
+#app #yearGoalsMain .yg-dots .is-on{border-style:solid;border-color:var(--yg,#3d6f68);background:var(--yg,#3d6f68);color:#fff}
+#app #yearGoalsMain .yg-dots .is-over,#app #yearGoalsMain .yg-caps .is-over{border:1.5px solid #a8442f;background:#a8442f;color:#fff}
+#app #yearGoalsMain .yg-money-in{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:center;margin-top:14px}
+#app #yearGoalsMain .yg-money-in>img{width:100%;max-height:220px;object-fit:contain}
+#app #yearGoalsMain .yg-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+#app #yearGoalsMain .yg-steps button{display:grid;align-content:space-between;justify-items:start;min-width:0;padding:12px;border:1px solid #bcd0ca;border-radius:14px 14px 6px 6px;background:#e6efec;color:#28433e!important;text-align:left;white-space:normal;box-shadow:none}
+#app #yearGoalsMain .yg-steps :is(small,b){color:inherit!important}
+#app #yearGoalsMain .yg-steps small{font-size:13px;font-weight:600}
+#app #yearGoalsMain .yg-steps b{font-size:23px;letter-spacing:-.04em}
+#app #yearGoalsMain .yg-steps [aria-pressed="true"]{border-color:#3d6f68;background:#3d6f68;color:#fff!important}
+#app #yearGoalsMain .yg-months{margin-top:10px}
+#app #yearGoalsMain .yg-caps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#app #yearGoalsMain .yg-caps span{padding:7px 13px;border:1.5px solid var(--border-subtle);border-radius:99px;font-size:14px;color:var(--text-primary)}
+#app #yearGoalsMain .yg-caps .is-over,#app #yearGoalsMain .yg-caps .is-over b{color:#fff}
+#app #yearGoalsMain .yg-road{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:16px}
+#app #yearGoalsMain .yg-road>div{display:grid;align-content:start;gap:5px;min-height:92px;padding-top:7px;border-top:4px solid var(--border-strong);text-align:center}
+#app #yearGoalsMain .yg-road>.is-now{border-top-color:var(--structure-accent)}
+#app #yearGoalsMain .yg-road small{font-size:13px;color:var(--text-secondary)}
+#app #yearGoalsMain .yg-road .is-now small{font-weight:800;color:var(--text-primary)}
+#app #yearGoalsMain .yg-road span{padding:5px 4px;border-radius:9px;background:#f3dcae;color:#3b2d12;font-size:12px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+#app #yearGoalsMain .yg-road span i{display:block;color:inherit;font-style:normal;font-weight:600}
+#app #yearGoalsMain .yg-road .is-school{background:#dcdcf2;color:#2b2c52}
+#app #yearGoalsMain .yg-road .is-trip{background:#cfe4f1;color:#173a4d}
+#app #yearGoalsMain .yg-year p{margin:12px 0 0;color:var(--text-secondary)}
+#app #yearGoalsMain .yg-empty{display:grid;justify-items:center;gap:10px;padding:34px 20px;text-align:center}
+#app #yearGoalsMain .yg-empty img{height:190px}
+#app #yearGoalsMain .yg-empty h3{font-size:26px}
+#app #yearGoalsMain .yg-empty p{margin:0 0 6px;color:var(--text-secondary)}
+#app #yearGoalsMain .yg-form{display:grid;gap:18px}
+#app #yearGoalsMain fieldset{min-width:0;margin:0;padding:0;border:0}
+#app #yearGoalsMain :is(legend,summary){padding:0;font-size:16px;font-weight:800;color:var(--text-primary)}
+#app #yearGoalsMain summary{min-height:38px;line-height:38px;cursor:pointer}
+#app #yearGoalsMain textarea{display:block;width:100%;margin:8px 0;padding:12px;border-radius:12px;font-size:15px;line-height:1.6}
+#app #yearGoalsMain .yg-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:10px}
+#app #yearGoalsMain .yg-fields label{display:grid;gap:5px;min-width:0;font-size:14px;font-weight:600;color:var(--text-primary)}
+#app #yearGoalsMain .yg-in{display:flex;align-items:center;gap:8px}
+#app #yearGoalsMain .yg-in input{flex:1;width:100%;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-raised);color:var(--text-primary);font-size:16px}
+#app #yearGoalsMain .yg-in input:disabled{border-style:dashed;background:none}
+#app #yearGoalsMain .yg-in em{flex:none;font-style:normal;color:var(--text-secondary)}
+#app #yearGoalsMain .yg-msg{margin:0;font-weight:700;color:var(--text-primary)}
+#app #yearGoalsMain .yg-msg:empty{display:none}
+#app #yearGoalsMain .yg-end{display:flex;gap:10px}
+#app #yearGoalsMain :is([data-yg-fill],[data-yg-close]){min-height:44px;padding:0 16px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-raised);color:var(--text-primary)!important;font-size:15px;font-weight:700;box-shadow:none}
+@media(max-width:760px){
+#app #yearGoalsMain{gap:12px}
+#app #yearGoalsMain .yg-head h3{font-size:25px}
+#app #yearGoalsMain .yg-head h3 i{font-size:15px}
+#app #yearGoalsMain .yg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#app #yearGoalsMain .yg-card{padding:13px;gap:8px}
+#app #yearGoalsMain .yg-who{gap:7px;flex-wrap:wrap}
+#app #yearGoalsMain .yg-who img{width:36px;height:36px}
+#app #yearGoalsMain .yg-card small{font-size:13px}
+#app #yearGoalsMain .yg-big{font-size:19px}
+#app #yearGoalsMain .yg-money-in{grid-template-columns:1fr;gap:10px}
+#app #yearGoalsMain .yg-money-in>img{height:110px}
+#app #yearGoalsMain .yg-steps{gap:6px}
+#app #yearGoalsMain .yg-steps button{padding:9px 7px}
+#app #yearGoalsMain .yg-steps b{font-size:18px}
+#app #yearGoalsMain .yg-steps small{font-size:12px}
+#app #yearGoalsMain .yg-road{grid-template-columns:repeat(4,minmax(0,1fr))}
+#app #yearGoalsMain .yg-road>div{min-height:74px}
+#app #yearGoalsMain .yg-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

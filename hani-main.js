@@ -1288,6 +1288,7 @@ function validateStoredRecords(raw){
   lists.push("studyCheckins");
   lists.push("morningRoutine");
   lists.push("campaignEntries");
+  lists.push("yearGoals");
   for(const key of lists){
     if(raw[key]===undefined)continue;
     if(!Array.isArray(raw[key])||raw[key].some(row=>!row||typeof row!=="object"||Array.isArray(row)))throw new Error("Invalid saved record list");
@@ -1632,6 +1633,7 @@ const pageMeta={
  ilbo:["HANI 일보","민지 대리가 전하는 한 주의 우리 이야기","team"],
  hanitoon:["하니툰","회장님 회사의 소소한 이야기를 웹툰으로 모아 봐요.","team"],
  home:["대시보드","오늘의 기록과 흐름을 한눈에 확인합니다.","home"],
+ yearGoals:["올해 목표","한 해 목표와 지금까지의 진행을 한곳에서 봅니다.","home"],
  milestones:["마일스톤","삶에 남은 의미 있는 변화를 오래 기억할 수 있게 기록합니다.","milestones"],
  investment:["투자","월간 스냅샷으로 계좌별 자산과 자금 흐름을 기록합니다.","finance"],
  investmentCommittee:["HANI 투자 리포트","종목 리포트와 월간 리포트에서 투자 판단의 근거를 살펴봅니다.","finance"],
@@ -2023,6 +2025,7 @@ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",
   if(id==="ilbo")window.HaniIlbo?.enter();
   if(id==="hanitoon")window.HaniToons?.enter();
   if(id==="food")window.HaniFood?.enter();
+  if(id==="yearGoals")window.HaniYearGoals?.enter();
   if(id==="milestones"){window.HaniMilestones?.enter();window.HaniLifeBadges?.render(state)}
   if(id==="weeklyBoard"&&typeof weeklyBoardEnter==="function")weeklyBoardEnter();
   // BEGIN PROCRASTINATION ENTER
@@ -2043,6 +2046,7 @@ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",
 }
 
 const QUICK_JUMP_ITEMS=[
+  ["yearGoals","올해 목표","올해 목표 새해 목표 연간 분기 소비 목표 체성분 학점"],
   ["ilbo","HANI 일보","하니일보 하니 일보 신문 사보 아카이브"],
   ["hanitoon","하니툰","하니툰 웹툰 만화 치비툰 대공사 남매"],
   ["board","HANI 라운지","하니 라운지 HANI GROUP BOARD WORK LIFE MEMORY LOUNGE"],
@@ -4570,7 +4574,7 @@ function achieveBind(slot){slot.onclick=achieveClick}
 function renderAchieve(){const host=document.querySelector("#milestones [data-ms-archive]");if(!host)return;let slot=$("achieveAlbum");const on=stepWorldOn();if(on&&achieveState==="idle")achieveLoad();if(!on||achieveState!=="ready"){if(slot)slot.hidden=true;return}if(!slot){slot=document.createElement("section");slot.id="achieveAlbum";slot.className="ach-album";slot.setAttribute("aria-label","올해 업적 도감");const motto=host.querySelector(".ms-motto");host.insertBefore(slot,motto?motto.nextSibling:host.firstChild);achieveBind(slot);slot.style.setProperty("--ach-sheet",'url("./content/worlds/milestones/stickers-v1.webp")')}const year=String(globalThis.haniYear?.()||today().slice(0,4)),html=achieveMarkup(year);if(slot.dataset.html!==html){slot.innerHTML=html;slot.dataset.html=html}slot.hidden=false}
 // 2027 탭 구성 1단계 — 휴대폰 아래쪽 큰 탭 6개(오늘·건강·성장·돈·라이프·오피스)와 위쪽 작은 탭 줄. 화면은 그대로 두고 가는 길만 묶어요. 저장 없음, 마지막으로 본 작은 탭은 이번 실행 중에만 기억해요.
 const TAB_DOCK_GROUPS=[
- {id:"today",emoji:"🏠",name:"오늘",views:[["home","오늘"],["tasks","할 일"],["procrastination","미룬 일"],["calendar","캘린더"],["intake","빠른 기록"]]},
+ {id:"today",emoji:"🏠",name:"오늘",views:[["home","오늘"],["yearGoals","올해 목표"],["tasks","할 일"],["procrastination","미룬 일"],["calendar","캘린더"],["intake","빠른 기록"]]},
  {id:"health",emoji:"💪",name:"건강",views:[["exercise","걸음·운동"],["diet","체중·몸"]]},
  {id:"growth",emoji:"📚",name:"성장",views:[["reading","독서"],["study","공부"],["certificate","자격증"],["university","대학교"]]},
  {id:"money",emoji:"💰",name:"돈",views:[["investment","투자"],["asset","자산"],["investmentIntake","자산 입력"],["investmentCommittee","투자 리포트"],["ledger","가계부"],["newsroom","뉴스룸"]]},
@@ -7191,7 +7195,7 @@ const HANI_AD_SLOTS={home:"#lifeMarketGrid",investment:"",newsroom:".newsroom-4c
 let haniAdsClosed=false;
 function haniAdFor(view,now=new Date()){const names=Object.keys(HANI_AD_SLOTS),list=HANI_ADS.filter(a=>a.go!==view),day=Math.floor((now.getTime()+9*36e5)/864e5);const n=day+names.indexOf(view)*3,ad=list[n%list.length];return ad.alt&&Math.floor(n/list.length)%2?{...ad,html:ad.alt}:ad}
 // 깔끔한 스튜디오 · 탭 머리띠에 담당 치비 한 명 (저장 없음)
-const STUDIO_CHIBI={investment:"ads/chibi-jieun",investmentCommittee:"ads/chibi-jieun",asset:"ads/chibi-jieun",monthEnd:"ads/chibi-jieun",investmentIntake:"ads/chibi-jieun",ledger:"worlds/ledger/jieun-captain",reading:"ads/chibi-minji",newsroom:"ads/chibi-minji",movie:"worlds/movie/haru-usher",wishlist:"ads/chibi-haru",diary:"ads/chibi-haru",exercise:"worlds/exercise/naeun-hike",diet:"ads/chibi-naeun",health:"ads/chibi-naeun",study:"worlds/study/yoonseul-climb",certificate:"ads/chibi-yoonseul",university:"ads/chibi-yoonseul",tasks:"ads/chibi-yuna",calendar:"ads/chibi-yuna",intake:"ads/chibi-yuna",drive:"ads/chibi-yuna",travel:"worlds/travel/sooyeon-travel",food:"ads/chibi-yuna",milestones:"worlds/milestones/hani-award",game:"ads/chibi-hina2",dev:"ads/chibi-hina",deployment:"ads/chibi-hina",work:"ads/chibi-sua",policy:"ads/chibi-sua",settings:"ads/chibi-hyejin"};
+const STUDIO_CHIBI={yearGoals:"worlds/milestones/hani-award",investment:"ads/chibi-jieun",investmentCommittee:"ads/chibi-jieun",asset:"ads/chibi-jieun",monthEnd:"ads/chibi-jieun",investmentIntake:"ads/chibi-jieun",ledger:"worlds/ledger/jieun-captain",reading:"ads/chibi-minji",newsroom:"ads/chibi-minji",movie:"worlds/movie/haru-usher",wishlist:"ads/chibi-haru",diary:"ads/chibi-haru",exercise:"worlds/exercise/naeun-hike",diet:"ads/chibi-naeun",health:"ads/chibi-naeun",study:"worlds/study/yoonseul-climb",certificate:"ads/chibi-yoonseul",university:"ads/chibi-yoonseul",tasks:"ads/chibi-yuna",calendar:"ads/chibi-yuna",intake:"ads/chibi-yuna",drive:"ads/chibi-yuna",travel:"worlds/travel/sooyeon-travel",food:"ads/chibi-yuna",milestones:"worlds/milestones/hani-award",game:"ads/chibi-hina2",dev:"ads/chibi-hina",deployment:"ads/chibi-hina",work:"ads/chibi-sua",policy:"ads/chibi-sua",settings:"ads/chibi-hyejin"};
 function renderStudioBar(view){
   const bar=view!=="home"&&$(view)?.querySelector(":scope>.ds-main-character-banner");if(!bar)return;
   let chibi=bar.querySelector(":scope>.studio-chibi");if(!chibi){chibi=document.createElement("img");chibi.className="studio-chibi";chibi.alt="";chibi.decoding="async";bar.append(chibi)}
@@ -7647,6 +7651,7 @@ function cloudHasMeaningfulLocalData(value=state){
   arrays.push("studyCheckins");
   arrays.push("morningRoutine");
   arrays.push("campaignEntries");
+  arrays.push("yearGoals");
   if(arrays.some(k=>Array.isArray(d[k])&&d[k].length>0))return true;
   if(String(d.calendarUrl||"").trim())return true;
   if(d.pageNotes&&Object.values(d.pageNotes).some(v=>String(v||"").trim()))return true;
@@ -9591,7 +9596,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.457";
+const HANI_DISPLAY_VERSION="2.9.458";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
@@ -10837,7 +10842,7 @@ function renderMonthlyReport(){
 }
 
 
-function renderAll(){try{window.HaniFood?.refresh()}catch(e){console.warn("food",e)}try{globalThis.renderHaniYearSwitch?.()}catch(e){console.warn("yearSwitch",e)}try{globalThis.renderStudyCheckin?.()}catch(e){console.warn("studyCheckin",e)}try{globalThis.renderLevelUp?.()}catch(e){console.warn("levelUp",e)}try{globalThis.renderStudyWorld?.()}catch(e){console.warn("studyWorld",e)}try{globalThis.renderMailbox?.()}catch(e){console.warn("mailbox",e)}try{globalThis.renderQuickLine?.()}catch(e){console.warn("quickLine",e)}try{globalThis.renderAchieve?.()}catch(e){console.warn("achieve",e)}try{globalThis.renderCertBoard?.()}catch(e){console.warn("certBoard",e)}try{globalThis.renderMorningRoutine?.()}catch(e){console.warn("morning",e)}try{globalThis.renderCineWorld?.()}catch(e){console.warn("cineWorld",e)}try{globalThis.renderGardenWorld?.()}catch(e){console.warn("gardenWorld",e)}try{globalThis.renderVoyageWorld?.()}catch(e){console.warn("voyageWorld",e)}try{globalThis.renderQuickReview?.()}catch(e){console.warn("quickReview",e)}try{globalThis.renderTasksPraise?.()}catch(e){console.warn("tasksPraise",e)}dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges();renderCrossLinks();try{globalThis.renderBusyWeek?.()}catch(e){console.warn("busyWeek",e)}try{window.HaniInsight?.refresh()}catch(e){console.warn("insight",e)}try{window.HaniCampaign?.refresh()}catch(e){console.warn("campaign",e)}try{globalThis.renderHaniAd?.()}catch(e){console.warn("haniAd",e)}}
+function renderAll(){try{window.HaniFood?.refresh()}catch(e){console.warn("food",e)}try{window.HaniYearGoals?.refresh()}catch(e){console.warn("yearGoals",e)}try{globalThis.renderHaniYearSwitch?.()}catch(e){console.warn("yearSwitch",e)}try{globalThis.renderStudyCheckin?.()}catch(e){console.warn("studyCheckin",e)}try{globalThis.renderLevelUp?.()}catch(e){console.warn("levelUp",e)}try{globalThis.renderStudyWorld?.()}catch(e){console.warn("studyWorld",e)}try{globalThis.renderMailbox?.()}catch(e){console.warn("mailbox",e)}try{globalThis.renderQuickLine?.()}catch(e){console.warn("quickLine",e)}try{globalThis.renderAchieve?.()}catch(e){console.warn("achieve",e)}try{globalThis.renderCertBoard?.()}catch(e){console.warn("certBoard",e)}try{globalThis.renderMorningRoutine?.()}catch(e){console.warn("morning",e)}try{globalThis.renderCineWorld?.()}catch(e){console.warn("cineWorld",e)}try{globalThis.renderGardenWorld?.()}catch(e){console.warn("gardenWorld",e)}try{globalThis.renderVoyageWorld?.()}catch(e){console.warn("voyageWorld",e)}try{globalThis.renderQuickReview?.()}catch(e){console.warn("quickReview",e)}try{globalThis.renderTasksPraise?.()}catch(e){console.warn("tasksPraise",e)}dataHubAuditSource();syncHaniDisplayVersion();normalizeHaniBrandLogos();refreshSelects();renderAccounts();renderInstruments();renderHoldings();renderTransactions();renderMonthlySnapshots();renderInvestmentQuickSuite();renderInvestmentHighlights();renderInvestmentAccountOverview();renderInvestmentNews();syncOverviewYearMirror();renderPortfolio();renderAssets();renderLedger();renderWishlist();renderBody();renderExercise();renderReading();renderMovies();renderDiary();renderCampus();renderTravel();renderCertificates();renderTasks();renderCalendar();renderTeam();renderNotes();renderHome();renderMonthlyReport();renderStoragePanel();window.HaniInvestmentCommittee?.render();/* PROCRASTINATION REFRESH */if(document.body.dataset.view==="procrastination")window.HaniProcrastination?.render(state);if(typeof renderNavNewBadges==="function")renderNavNewBadges();renderCrossLinks();try{globalThis.renderBusyWeek?.()}catch(e){console.warn("busyWeek",e)}try{window.HaniInsight?.refresh()}catch(e){console.warn("insight",e)}try{window.HaniCampaign?.refresh()}catch(e){console.warn("campaign",e)}try{globalThis.renderHaniAd?.()}catch(e){console.warn("haniAd",e)}}
 function downloadJson(serialized,filename){const blob=new Blob([serialized],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function buildBackupPayload(value,exportedAt,mediaState=null){
   const payload={...value,meta:{...value.meta,lastBackupAt:exportedAt},version:VERSION,exportedAt,
@@ -11016,14 +11021,14 @@ $("ledgerImportRaw").oninput=()=>{ledgerImportPreview=null;$("ledgerImportApply"
 $("ledgerImportPreview").onclick=()=>{
   const parsed=parseLedgerTsv($("ledgerImportRaw").value),existing=parsed.month?ledgerFind(parsed.month):null;
   ledgerImportPreview=parsed.valid?parsed:null;$("ledgerImportApply").disabled=!parsed.valid;
-  const targets=ledgerLatestTargets(),calc=ledgerCalc(parsed.valid?{items:parsed.items,...targets}:null),excluded=`제외 ${parsed.excludedCount}건 · ${won(parsed.excludedAmount)}`;
+  const targets={...ledgerLatestTargets(),...globalThis.HaniYearGoals?.ledgerTargets(parsed.month)},calc=ledgerCalc(parsed.valid?{items:parsed.items,...targets}:null),excluded=`제외 ${parsed.excludedCount}건 · ${won(parsed.excludedAmount)}`;
   $("ledgerImportResult").textContent=parsed.valid?`${ledgerMonthLabel(parsed.month)} · 수락 ${parsed.items.length}건 · ${excluded}\n적용 목표 · JISPI-T ${won(targets.targetT)} · JISPI-C ${won(targets.targetC)}\n총지출 ${won(calc.total)} · 고정 ${won(calc.fixed)} · 유동 ${won(calc.variable)} · 특별 ${won(calc.special)} · 금융·자산 ${won(calc.finance)}\nJISPI-T ${won(calc.jispiT)} · JISPI-C ${won(calc.jispiC)}${existing?.items?.length?"\n주의: 해당 결산 월에 기존 항목이 있어 확정 반영할 수 없습니다.":""}`:`미리보기 차단 · ${excluded}\n${parsed.errors.join("\n")}`;
 };
 $("ledgerImportApply").onclick=saveEntry($("ledgerImportApply"),()=>{
   const parsed=ledgerImportPreview;if(!parsed?.valid)return alert("유효한 미리보기를 먼저 실행해 주세요.");
   if(ledgerFind(parsed.month)?.items?.length)return alert("해당 결산 월에 기존 항목이 있어 반영할 수 없습니다.");
   if(!confirm(`${ledgerMonthLabel(parsed.month)}에 ${parsed.items.length}건을 확정 반영할까요?`))return;
-  const period=ledgerSettlementPeriod(parsed.month),targets=ledgerLatestTargets(),now=new Date().toISOString(),rec=normalizeLedgerMonth({month:parsed.month,...period,...targets,importVersion:"LEDGER_FINAL_V1",importedAt:now,items:parsed.items,createdAt:now,updatedAt:now});
+  const period=ledgerSettlementPeriod(parsed.month),targets={...ledgerLatestTargets(),...globalThis.HaniYearGoals?.ledgerTargets(parsed.month)},now=new Date().toISOString(),rec=normalizeLedgerMonth({month:parsed.month,...period,...targets,importVersion:"LEDGER_FINAL_V1",importedAt:now,items:parsed.items,createdAt:now,updatedAt:now});
   const prevLedgerMonths=state.ledgerMonths,prevLedgerUiMonth=state.ui.ledgerMonth,prevLedgerPreview=ledgerImportPreview;
   state.ledgerMonths=state.ledgerMonths.filter(x=>x.month!==parsed.month);state.ledgerMonths.push(rec);state.ui.ledgerMonth=parsed.month;ledgerImportPreview=null;
   if(!commit("확정본 가계부를 반영했습니다.")){state.ledgerMonths=prevLedgerMonths;state.ui.ledgerMonth=prevLedgerUiMonth;ledgerImportPreview=prevLedgerPreview;$("ledgerImportResult").textContent="저장에 실패해 반영하지 않았습니다. 붙여 넣은 원문은 그대로 두었어요.";return}

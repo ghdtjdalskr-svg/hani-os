@@ -1568,6 +1568,7 @@ window.HaniMotion = Object.freeze({completion, trackGoal, countUp, refresh:refre
     work: '업무와 진행 상황을 정리하는 공간이에요. 지금 필요한 항목부터 확인해 보세요.',
     drive: '연결된 드라이브의 파일을 찾는 공간이에요. 연결 상태와 대상 폴더를 확인해 보세요.',
     monthlyReport: '월간·분기·연간 흐름을 보고서로 살펴볼 수 있어요. 먼저 기간을 골라 보세요.',
+    yearGoals: '한 해 목표와 지금까지의 진행을 한곳에서 봐요. 목표 고치기를 누르면 글로 한 번에 넣을 수 있어요.',
     milestones: '함께 쌓아 온 주요 기록을 볼 수 있어요. 관심 있는 항목을 펼쳐 보세요.',
     weeklyBoard: '노션의 주간 보고와 고객별 현황을 읽기만 하는 공간이에요. 내용은 노션에서 바꿔 주세요.',
     aiWork: 'AI 직원의 업무와 결과를 확인하는 공간이에요. 담당자와 작업 내용을 함께 살펴보세요.',
@@ -1582,6 +1583,7 @@ window.HaniMotion = Object.freeze({completion, trackGoal, countUp, refresh:refre
   const BUBBLE_MS = 6000;
   const BUBBLE_LINES = Object.freeze({
     home: Object.freeze(['오늘 도장 찍으셨어요?', '회장님, 오늘 한 칸 채워볼까요?', '오늘의 흐름을 한눈에 볼 수 있어요.']),
+    yearGoals: Object.freeze(['올해 목표, 어디까지 왔는지 볼까요?', '밀려도 괜찮아요. 다시 채우면 돼요.']),
     milestones: Object.freeze(['소중한 변화가 여기 모여 있어요.', '빛나는 순간을 하나씩 꺼내봐요.']),
     intake: Object.freeze(['떠오른 생각, 유나에게 맡겨봐요!', '짧은 메모도 깔끔하게 정리돼요.']),
     agentReview: Object.freeze(['사무실 식구들이 인사 기다려요!', '층마다 누가 있는지 둘러볼까요?']),
