@@ -552,3 +552,43 @@ body[data-view="yearGoals"] #app #aiBanner.ai-banner.ds-integrated-agent{display
 #app #yearGoalsMain .yg-road>div{min-height:74px}
 #app #yearGoalsMain .yg-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* 다이어트: 정원 옆에 근육·지방 / 운동: 이번 주 근력운동 */
+#app #diet .gw-body{display:grid;gap:14px}
+#app #diet .gw-side{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+#app #diet .gw-card{display:grid;gap:4px;padding:16px;border-radius:18px;background:#fffffff0;color:#2f4a26;border:2px solid transparent}
+#app #diet .gw-card.is-ok{border-color:#7fb562}
+#app #diet .gw-card small{font-size:14px;color:#4c6640}
+#app #diet .gw-card b{font-size:clamp(26px,4vw,38px);line-height:1.15;color:#2f6a1f}
+#app #diet .gw-card b i{font-style:normal;font-size:.5em;margin-left:3px}
+#app #diet .gw-card span,#app #diet .gw-card em{font-style:normal;font-size:14px;color:#3f5a34}
+#app #diet .gw-card em{padding-top:6px;border-top:1px dashed #a9c597}
+#app #diet .gw-weight{grid-column:1/-1;margin:0;padding:10px 16px;border-radius:14px;background:#fffffff0;font-size:14px;color:#3f5a34}
+#app #diet .gw-weight b{color:#2f4a26}
+@media (min-width:1100px){
+  #app #diet .gw-body{grid-template-columns:minmax(0,640px) minmax(240px,1fr)}
+  #app #diet .gw-side{grid-template-columns:1fr;grid-template-rows:1fr 1fr auto;align-content:stretch}
+  #app #diet .gw-card{padding:22px;gap:8px;align-content:center}
+}
+#app #diet #dietStats .stat-move{margin:4px 0 0;font-size:13px;color:inherit}
+#app #exercise .strength-week{display:grid;gap:14px;margin:0 0 16px;padding:22px;border-radius:20px}
+#app #exercise .strength-week[hidden]{display:none}
+#app #exercise .sg-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+#app #exercise .sg-head small{font-size:13px;color:var(--text-secondary)}
+#app #exercise .sg-head h3{margin:2px 0 0;font-size:20px}
+#app #exercise .sg-head h3 b{color:var(--accent-ink,var(--text-primary));margin-left:4px}
+#app #exercise .sg-weeks{display:flex;gap:12px}
+#app #exercise .sg-weeks span{display:grid;grid-template-rows:34px auto;justify-items:center;gap:4px}
+#app #exercise .sg-weeks i{align-self:end;width:18px;height:max(4px,var(--h));border-radius:6px 6px 3px 3px;background:var(--border-strong,#b9bec9)}
+#app #exercise .sg-weeks .is-now i{background:#2f8f63}
+#app #exercise .sg-weeks small b{margin-left:4px;color:var(--text-primary)}
+#app #exercise .sg-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+#app #exercise .sg-days button{display:grid;justify-items:center;gap:4px;min-width:0;min-height:68px;padding:8px 0;border-radius:14px;border:1px solid var(--border-subtle,#d9dde5);background:var(--surface-raised);color:var(--text-primary);font:inherit;cursor:pointer}
+#app #exercise .sg-days button small{font-size:13px;color:var(--text-secondary)}
+#app #exercise .sg-days button b{font-size:18px}
+#app #exercise .sg-days .is-today{border:2px solid #2f8f63}
+#app #exercise .sg-days .is-on{background:#256f4c;border-color:#256f4c;color:#fff}
+#app #exercise .sg-days .is-on small{color:#fff}
+#app #exercise .sg-days button:disabled{opacity:1;cursor:default;border-style:dashed;background:transparent}
+#app #exercise .sg-note{margin:0;font-size:13px;color:var(--text-secondary)}
+html:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #gardenWorld>div.gw-head>div>h4:not(#x):not(#x):not(#x){color:#cfe6bf!important}

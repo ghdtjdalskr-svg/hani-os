@@ -172,7 +172,10 @@
     return Math.abs(rate) < 5 ? '요즘 일주일, 평소만큼 꾸준해요' : rate > 0 ? `요즘 일주일, 평소보다 ${rate}% 더 걸으셨어요` : `요즘 일주일은 평소보다 ${-rate}% 덜 걸으셨어요`;
   }
   function bodyLine(r) {
-    const t = r.trend;
+    const t = r.trend, m = r.makeup;
+    // 몸 구성이 두 번 이상 있으면 체중보다 근육과 지방을 먼저 말해요.
+    if (m && !m.need && m.fat < -.05 && m.muscle > -.5) return m.muscle >= .25 ? `근육은 늘고 지방은 ${kg(-m.fat)} 줄었어요` : `근육을 지키면서 지방이 ${kg(-m.fat)} 줄었어요`;
+    if (m && !m.need && m.muscle <= -.5) return `근육이 ${kg(-m.muscle)} 줄었어요. 근력운동을 챙길 때예요`;
     if (!r.weights) return '체중을 적어 주시면 제가 흐름을 찾아 드릴게요';
     if (t.week === undefined) return '조금만 더 모이면 흐름을 보여 드릴게요';
     if (t.reached) return '목표 체중 근처에 도착했어요';
@@ -216,12 +219,12 @@
     const ys = t.rows.map(x => x.value), days = (at(t.rows.at(-1).date) - at(t.rows[0].date)) / DAY, lo = Math.min(...ys, t.now, t.start), hi = Math.max(...ys, t.now, t.start), X = d => 6 + d / days * 248, Y = v => 10 + (hi - v) / (hi - lo || 1) * 60;
     const dots = t.rows.map(x => `<circle cx="${X((at(x.date) - at(t.rows[0].date)) / DAY).toFixed(1)}" cy="${Y(x.value).toFixed(1)}" r="3"><title>${x.date} · ${kg(x.value)}</title></circle>`).join('');
     const art = `<svg class="ins-line" viewBox="0 0 260 80" role="img" aria-label="최근 6주 체중 ${kg(t.start)}에서 ${kg(t.now)}"><line x1="${X(0)}" y1="${Y(t.start).toFixed(1)}" x2="${X(days)}" y2="${Y(t.now).toFixed(1)}"/>${dots}</svg>`;
-    const note = t.target === null ? '목표 체중을 정하면 도착 날짜도 보여요' : t.reached ? '목표 근처예요' : t.eta ? `목표 ${kg(t.target)}까지 ${kg(Math.abs(t.gap))}` : flat(t.week) ? `목표까지 ${kg(Math.abs(t.gap))}, 지금은 쉬어 가는 중` : `목표까지 ${kg(Math.abs(t.gap))} 남았어요`;
+    const note = t.target === null ? '목표 체중을 정하면 도착 날짜도 보여요' : t.reached ? '목표 근처예요' : t.eta ? `목표까지 ${kg(Math.abs(t.gap))} · ${t.eta.slice(0, 4) === t.last.date.slice(0, 4) ? '' : t.eta.slice(0, 4) + '년 '}${korean(t.eta)}쯤` : flat(t.week) ? `목표까지 ${kg(Math.abs(t.gap))}, 지금은 쉬어 가는 중` : `목표까지 ${kg(Math.abs(t.gap))} 남았어요`;
     return card('', '체중 흐름', flat(t.week) ? '거의 그대로' : '일주일에 ' + signed(t.week, v => kg(v)), art, note);
   }
   function makeupCard(r) {
     const m = r.makeup; if (m.need) return waiting('지방과 근육', 2 - Math.min(2, m.need), 2, '체지방률·근육량도 2주 간격으로 두 번 적으면 보여요');
-    const show = v => Math.abs(v) < .05 ? '그대로' : signed(v, x => kg(x)), good = m.fat < -.05 && m.muscle > -.25;
+    const show = v => Math.abs(v) < .05 ? '그대로' : signed(v, x => kg(x)), good = m.fat < -.05 && m.muscle > -.5;
     return card('', '지방과 근육', good ? '지방 위주로 빠졌어요' : m.fat < -.05 ? '근육도 같이 줄었어요' : '지방은 줄지 않았어요', `<div class="ins-vs"><div><span>체지방</span><b>${show(m.fat)}</b></div><div><span>골격근</span><b>${show(m.muscle)}</b></div></div>`, `${korean(m.from)} → ${korean(m.to)}`);
   }
   function walkReaction(r) {
@@ -237,7 +240,7 @@
     return `${korean(a.date)} ${kg(a.value)} · 지난번보다 ${Math.abs(d) < .05 ? '그대로' : signed(d, x => kg(x))}${swing ? ` · 6주 흐름은 여전히 ${t.week < 0 ? '내려가는' : '올라가는'} 중` : ''}`;
   }
   function sheet(tab, r, asOf) {
-    const diet = tab === 'diet', cards = diet ? [trendCard(r), makeupCard(r), linkCard(r)] : [recentCard(r), weekCard(r), monthCard(r, asOf), linkCard(r)], stamps = diet ? '' : manboCard(r, asOf);
+    const diet = tab === 'diet', cards = diet ? [makeupCard(r), trendCard(r), linkCard(r)] : [recentCard(r), weekCard(r), monthCard(r, asOf), linkCard(r)], stamps = diet ? '' : manboCard(r, asOf);
     return `<header class="ins-head"><img src="./content/ads/chibi-naeun-v1.webp" alt="" width="76" height="76"><div><small>나은의 분석 한 장</small><h3>${esc(diet ? bodyLine(r) : walkLine(r))}</h3></div></header><div class="ins-cards" style="--ins-n:${cards.length}">${cards.join('')}</div>${stamps}`;
   }
 
