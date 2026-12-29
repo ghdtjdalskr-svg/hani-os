@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.461",
+      "date": "2026-12-30",
+      "status": "released",
+      "title": "기본 계좌 목록 정리",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.461 기본 계좌 목록 정리"
+      }
+    },
+    {
       "id": "v2.9.460",
       "date": "2026-12-30",
       "status": "released",
