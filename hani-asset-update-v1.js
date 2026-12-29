@@ -213,7 +213,9 @@ function validation(d){
   return {ok:true,blocking:false,severity:rounding?"WARNING":"INFO",mismatch:rounding?.difference||0,ratio:rounding?.ratio,message:(messages.join(" · ")+(rounding?" · 저장 가능 · 화면 원본값을 그대로 보존합니다.":""))||"숫자 검산 완료 · 미확인 값은 추정하지 않으며 기존 저장값을 유지합니다.",messages};
 }
 const identity=v=>text(v).toLocaleLowerCase("ko-KR").replace(/주식회사|㈜|증권사|증권|은행|금융투자|계좌|상품/g,"").replace(/[^0-9a-z가-힣]/g,"");
-const genericName=v=>/^(홍성민|종합|위탁종합|종합계좌|위탁계좌)$/.test(text(v).replace(/\s/g,""));
+// 캡처의 계좌명 자리에 예금주 이름만 찍힌 경우: 성씨로 시작하는 세 글자이고 금융 낱말이 없으면 계좌명으로 보지 않음
+const holderName=v=>/^[김이박최정강조윤장임한오서신권황안송류유전홍고문양손배백허남심노하곽성차구민진지엄채원천방현함변염여추도소석선설마길][가-힣]{2}$/.test(v)&&!/[금주식용형권]|저축|연금|종합|위탁|투자|자산|계좌|통장|해외|한국|국내|미국|장기|단기|배당|성장/.test(v);
+const genericName=v=>{const s=text(v).replace(/\s/g,"");return /^(종합|위탁종합|종합계좌|위탁계좌)$/.test(s)||holderName(s)};
 const typeTokens=v=>new Set(text(v).toLocaleLowerCase("ko-KR").replace(/[^0-9a-z가-힣]+/g," ").split(" ").filter(x=>x.length>1&&!/^(계좌|증권|종합|상품)$/.test(x)));
 function typeMatch(a,b){const aa=typeTokens(a),bb=typeTokens(b);if(!aa.size||!bb.size)return false;for(const x of aa)for(const y of bb)if(x===y||x.includes(y)||y.includes(x))return true;return false}
 function resolveAccountMatch(d,accounts=[]){
