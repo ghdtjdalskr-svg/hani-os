@@ -649,3 +649,67 @@ html:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #garde
 #app #travel .tw-talk img{flex:none;width:92px;height:auto}
 #app #travel .tw-talk p{margin:0;padding:12px 14px;border-radius:14px;background:#fff;color:#4a3520;font-size:15px;line-height:1.5}
 @media(max-width:900px){#app #travel .tw-body{grid-template-columns:minmax(0,1fr)}#app #travel .travel-world,#app #investment .invest-goal{padding:16px}#app #travel .tw-talk img{width:76px}}
+
+/* 대학교 · 학점 목표, 등굣길, 성적 버튼 */
+#app #university .campus-goal{display:grid;gap:14px;margin:0 0 16px;padding:22px;border-radius:20px}
+#app #university .cg-head{display:flex;align-items:end;justify-content:space-between;gap:12px}
+#app #university .cg-head small{font-size:13px;color:var(--text-secondary)}
+#app #university .cg-head h3{margin:2px 0 0;font-size:20px}
+#app #university .cg-now{flex:none;font-size:40px;line-height:1;color:var(--text-primary)}
+#app #university .cg-now i{margin-left:6px;font-size:15px;font-style:normal;color:var(--text-secondary)}
+#app #university .cg-bar{position:relative;height:16px;border-radius:999px;background:var(--surface-inset,rgba(120,130,150,.2))}
+#app #university .cg-bar i{display:block;height:100%;border-radius:999px;background:#6f7fd6}
+#app #university .cg-bar u{position:absolute;top:-5px;bottom:-5px;width:4px;margin-left:-2px;border-radius:4px;background:#e08a3c;text-decoration:none}
+#app #university .cg-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#app #university .cg-line b{margin-right:auto;font-size:18px;color:var(--text-primary)}
+#app #university .cg-road{position:relative;aspect-ratio:8/3;border-radius:16px;overflow:hidden}
+#app #university .cg-scene{position:absolute;inset:0;background:#dfeed8}
+#app #university .cg-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+#app #university .cg-step{position:absolute;display:grid;place-items:center;width:28px;height:28px;border:2px solid #fff;border-radius:50%;background:rgba(255,255,255,.82);color:#6b5a45;font-size:12px;font-weight:800;font-style:normal;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(60,40,20,.25)}
+#app #university .cg-step.half{background:#ffe3b8}
+#app #university .cg-step.on{background:#b8590f;color:#fff}
+#app #university .cg-step.now{outline:3px solid #6f7fd6;outline-offset:1px}
+#app #university .cg-hina{position:absolute;width:12.5%;transform:translate(-50%,-96%);pointer-events:none}
+#app #university .cg-hina img{display:block;width:100%;height:auto;aspect-ratio:.88;object-fit:fill}
+#app #university .cg-hina em{position:absolute;left:78%;top:4%;padding:7px 11px;border-radius:14px 14px 14px 3px;background:#fff;color:#4a3520;font-size:14px;font-style:normal;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(60,40,20,.18)}
+#app #university .cg-hina em.left{left:auto;right:78%;border-radius:14px 14px 3px 14px}
+#app #university .cg-trend{display:flex;align-items:end;gap:14px;margin:0;padding:0;list-style:none;overflow-x:auto}
+#app #university .cg-trend li{display:grid;justify-items:center;gap:5px;min-width:64px;font-size:13px;color:var(--text-secondary)}
+#app #university .cg-trend b{color:var(--text-primary)}
+#app #university .cg-trend i{display:block;width:30px;border-radius:8px 8px 3px 3px;background:var(--border-strong,#b8bccb)}
+#app #university .cg-trend .on i{background:#6f7fd6}
+#app #university .cg-trend small{white-space:nowrap}
+#app #university #campusKpis .module-kpi{min-width:0}
+#app #university #campusKpis .sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app #university #campusKpis .btn{margin-top:8px}
+#app #university .campus-week-bar{display:flex;gap:3px;flex:1;min-width:90px}
+#app #university .campus-week-bar i{flex:1;height:8px;border-radius:3px;background:var(--surface-inset,rgba(120,130,150,.22))}
+#app #university .campus-week-bar i.fill{background:color-mix(in srgb,var(--course,#6f7fd6) 32%,transparent)}
+#app #university .campus-week-bar i.on{background:var(--course,#6f7fd6)}
+#app #university .cp-fold{margin-bottom:12px}
+#app #university .cp-fold>summary{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border:1px solid var(--border-strong);border-radius:11px;font-size:14px;font-weight:700;color:var(--text-primary);cursor:pointer;list-style:none}
+#app #university .cp-fold>summary::-webkit-details-marker{display:none}
+#app #university .cp-fold[open]>summary{margin-bottom:12px}
+#app #university .campus-grade-row{grid-template-columns:minmax(150px,1.2fr) minmax(0,3fr);align-items:center}
+#app #university .campus-grade-row>:is(.field,.campus-grade-save){display:none}
+#app #university .campus-grade-row.cg-open>.field{display:block}
+#app #university .campus-grade-row.cg-open>.campus-grade-save{display:inline-flex;align-items:center;justify-content:center}
+#app #university .cg-chips{display:flex;flex-wrap:wrap;gap:6px}
+#app #university .cg-chips button{min-width:44px;min-height:38px;padding:0 10px;border:1px solid var(--border-strong);border-radius:11px;background:var(--surface-panel);color:var(--text-primary);font-size:14px;font-weight:700;cursor:pointer}
+#app #university .cg-chips button[aria-pressed=true]{border-color:#5a69c4;background:#5a69c4;color:#fff}
+#app #university .cg-chips .cg-more{border-style:dashed;font-weight:600;color:var(--text-secondary)}
+#app #university .card[data-hani-info-tone]{background:var(--surface-panel)!important}
+#app #university .module-toolbar{background:transparent!important}
+#app #university .campus-course-card{justify-items:start}
+#app #university .campus-course-card .topic-tag{justify-self:start;align-self:start;width:max-content}
+#app #university .campus-course-footer{width:100%}
+#app #university #campusQuickNote{width:100%;min-height:96px;box-sizing:border-box}
+#app #university .campus-grade-course b{font-size:15px;color:var(--text-primary)!important}
+#app #university .campus-grade-course span{font-size:13px;color:var(--text-secondary)}
+#app #university .campus-course-card h4,#app #university .campus-course-section-head b,#app #university .campus-grade-kpi b{color:var(--text-primary)!important}
+#app #university #campusKpis .module-kpi>small{color:var(--text-secondary)!important}
+#app #university :is(.topic-tag,.campus-credit-chip,.campus-event-type,.campus-event-date,#campusCourseCount){color:var(--text-primary)!important}
+#app #university :is(.campus-credit-chip,#campusCourseCount){background:transparent!important;border:1px solid var(--border-strong)!important}
+#app #university .campus-event-type{background:color-mix(in srgb,var(--event,#d78b39) 20%,var(--surface-panel))!important}
+@media(min-width:901px){#app #university .campus-course-sections{grid-template-columns:1fr 1fr}#app #university .campus-course-section{grid-column:1/-1}#app #university .campus-course-section:has(.campus-course-card:only-child){grid-column:auto}#app #university .campus-course-section:has(.campus-course-card:only-child) .campus-course-grid{grid-template-columns:1fr}#app #university .campus-event{grid-template-columns:1fr}}
+@media(max-width:900px){#app #university .campus-goal{padding:16px}#app #university .cg-road{aspect-ratio:auto;height:230px}#app #university .cg-scene{inset:0 auto 0 0;aspect-ratio:8/3;height:100%;left:clamp(calc(100cqw - 613px),calc(50cqw - var(--cx)*613px),0px)}#app #university .cg-road{container-type:inline-size}#app #university .cg-step{width:13px;height:13px;border-width:1px;font-size:0}#app #university .cg-hina{width:19%}#app #university .campus-grade-row{grid-template-columns:1fr 1fr}#app #university .campus-grade-row>:is(.campus-grade-course,.cg-chips){grid-column:1/-1}}
