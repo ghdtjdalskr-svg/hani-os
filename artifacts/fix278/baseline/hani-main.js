@@ -1127,11 +1127,11 @@ const optionalNumber=v=>{if(v===null||v===undefined||String(v).trim()==="")retur
 function compressImage(file,maxW=420,maxH=600,quality=.76){return new Promise((resolve,reject)=>{if(!file)return resolve("");if(file.size>10*1024*1024)return reject(new Error("이미지는 10MB 이하만 사용할 수 있습니다."));const reader=new FileReader();reader.onerror=()=>reject(new Error("이미지를 읽지 못했습니다."));reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error("이미지 형식을 확인해주세요."));img.onload=()=>{const scale=Math.min(1,maxW/img.width,maxH/img.height),w=Math.max(1,Math.round(img.width*scale)),h=Math.max(1,Math.round(img.height*scale)),canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;canvas.getContext("2d").drawImage(img,0,0,w,h);resolve(canvas.toDataURL("image/jpeg",quality))};img.src=reader.result};reader.readAsDataURL(file)})}
 
 const seedAccounts=[
-  {id:"isa",name:"ISA",type:"중개형 ISA",broker:"키움증권",number:"6699-7655",openingCash:0},
-  {id:"pension",name:"연금",type:"연금저축",broker:"키움증권",number:"6703-9356",openingCash:0},
-  {id:"irp",name:"IRP",type:"개인형 IRP",broker:"키움증권",number:"6705-6199",openingCash:0},
-  {id:"brokerage",name:"위탁",type:"위탁종합",broker:"키움증권",number:"6699-7639",openingCash:0},
-  {id:"toss",name:"토스",type:"미국투자용",broker:"토스증권",number:"136-01-003374",openingCash:0}
+  {id:"isa",name:"ISA",type:"중개형 ISA",broker:"키움증권",number:"0000-0000",openingCash:0},
+  {id:"pension",name:"연금",type:"연금저축",broker:"키움증권",number:"0000-0000",openingCash:0},
+  {id:"irp",name:"IRP",type:"개인형 IRP",broker:"키움증권",number:"0000-0000",openingCash:0},
+  {id:"brokerage",name:"위탁",type:"위탁종합",broker:"키움증권",number:"0000-0000",openingCash:0},
+  {id:"toss",name:"토스",type:"미국투자용",broker:"토스증권",number:"000-00-000000",openingCash:0}
 ];
 const SERIES_COLORS={total:"#7569e8",isa:"#4285f4",pension:"#2faa77",irp:"#ef9d3c",brokerage:"#58bce8",toss:"#8b63dc"};
 const EXTRA_SERIES_COLORS=["#dc6279","#00a6a6","#a66b3d","#607d8b","#d65db1","#6f8f3d"];

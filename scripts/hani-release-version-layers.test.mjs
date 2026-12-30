@@ -9,6 +9,7 @@ import os from 'node:os';
 import outer from './hani-save-guard-source.cjs';
 import {restoreNewsroom288Source} from './hani-newsroom-288-source.cjs';
 import layers from './hani-release-version-layers.cjs';
+import personal from './hani-personal-mask.cjs';
 import joinInverse from './hani-join-ieum-source.cjs';
 import contrast from './hani-contrast-291-source.cjs';
 import repository from './hani-test-repository-evidence.cjs';
@@ -20,7 +21,8 @@ test('287 outer projection matches the supplied 286 baselines without accepting 
  // This frozen contract sees 287 only after the exact 288 version/feature layer.
  const raw=file=>projectReleaseSource(read(new URL('../'+file,import.meta.url),'utf8'),file,'2.9.287');
  for(const file of ['index.html','hani-main.js']){
-  const source=raw(file),baseline=read(new URL('../artifacts/save-guard/baseline/'+file,import.meta.url),'utf8');
+  const source=raw(file),baseline=restore(source,file,'2.9.287'); // 원본은 되돌려 만들고, 공개 보관본은 가린 두 자리만 빼고 같아야 해요.
+   assert.equal(read(new URL('../artifacts/save-guard/baseline/'+file,import.meta.url),'utf8'),personal.maskPersonal(baseline));
   assert.equal(hash(baseline),layers.getLayer('2.9.287').files[file].before,'independent supplied 286 bytes');
   assert.equal(restore(source,file,'2.9.287'),baseline);
   assert.deepEqual(restore(Buffer.from(source),file,'2.9.287'),Buffer.from(baseline));
