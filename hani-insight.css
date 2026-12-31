@@ -736,3 +736,19 @@ html:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) #garde
 #app .ins-do:hover{border-color:var(--ins-on)}
 #app .ins-do:focus-visible{outline:3px solid var(--ins-on);outline-offset:2px}
 #app #insight-exam{margin-bottom:16px}
+/* 자동 표지 — 그림이 없는 책·작품. 표지 자체가 그림이라 색은 테마와 상관없이 고정이에요. */
+#app .media-work-identity:has(>img,>.auto-cover){grid-template-columns:64px minmax(0,1fr)}
+#app .media-work-identity>img,#app .media-work-identity>.auto-cover{width:64px;height:92px;border-radius:10px}
+#app .auto-cover{--c1:#23395b;--c2:#e9a13b;--ink:#fff;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;padding:8px 7px;border:0;background:var(--c1);color:var(--ink);text-align:left}
+#app .auto-cover:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 78% 16%,var(--c2) 0 21%,transparent 22%)}
+#app .auto-cover[data-art="1"]:before{background:linear-gradient(155deg,var(--c2) 0 24%,transparent 24.5%)}
+#app .auto-cover[data-art="2"]:before{background:radial-gradient(circle at 50% 4%,transparent 0 14%,var(--c2) 14.5% 20%,transparent 20.5% 26%,var(--c2) 26.5% 29%,transparent 29.5%)}
+#app .auto-cover[data-art="3"]:before{background:linear-gradient(var(--c2) 0 0) 50% 13%/44% 9% no-repeat,linear-gradient(var(--c2) 0 0) 50% 25%/74% 4% no-repeat}
+#app .auto-cover[data-tone="1"]{--c1:#7a2e3a;--c2:#f0b7a4}
+#app .auto-cover[data-tone="2"]{--c1:#1f5546;--c2:#d9c05a}
+#app .auto-cover[data-tone="3"]{--c1:#4b3b7c;--c2:#ef8f7a}
+#app .auto-cover[data-tone="4"]{--c1:#f1e3c6;--c2:#d4573b;--ink:#33261d}
+#app .auto-cover[data-tone="5"]{--c1:#1d1f27;--c2:#5fa8b8}
+#app .auto-cover b{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;color:var(--ink);font-size:12px;font-weight:800;line-height:1.25;letter-spacing:-.04em;overflow-wrap:anywhere;word-break:keep-all}
+#app .auto-cover.is-book{padding-left:12px;border-radius:4px 10px 10px 4px}
+#app .auto-cover.is-book:after{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:rgba(0,0,0,.22)}
