@@ -60,3 +60,15 @@ test('the tab has one menu entry, one section and a place in the phone dock', ()
   assert.equal(html.split('data-view="yearGoals"').length, 2); assert.equal(html.split('id="yearGoals"').length, 2); assert.equal(html.split('id="yearGoalsMain"').length, 2);
   assert.match(main, /\["home","오늘"\],\["yearGoals","올해 목표"\]/); assert.match(main, /if\(id==="yearGoals"\)window\.HaniYearGoals\?\.enter\(\);/);
 });
+test('the home line shows each goal once, opens the tab, never saves, and hides without a goal', () => {
+  const made = [], slots = {homeTodayDday:{insertAdjacentElement:(_, e) => { made.push(e); slots[e.id] = e; }}}, went = [], w2 = {};
+  const c2 = vm.createContext({window:w2, console, structuredClone, Intl, Date, today:() => '2027-04-14', showView:v => went.push(v), commit:() => assert.fail('no save'), ledgerCalc:() => ({}), brokerCalc:x => ({total:x.total}), officialBrokerSorted:() => [{period:'2027-03', total:25e5}],
+    document:{body:null, getElementById:k => slots[k] || null, createElement:() => ({dataset:{}, hidden:false, innerHTML:''})}});
+  c2.state = {}; vm.runInContext(cut('const GOAL_METRICS=[', 'const goalRegistryUnit') + cut('function goalRegistryBuildDraft(', 'function goalBudgetReference(') + own, c2); assert.equal(made.length, 0, 'no goal, no line');
+  const set = after(save({}, {books:2, invest:5e6, muscle:36, fatMass:18, trips:3}));
+  c2.state = {...set, books:[{status:'read', completedDate:'2027-02-01'}, {status:'read', completedDate:'2027-02-02'}], travelTrips:[{startDate:'2027-02-01', endDate:'2027-02-03'}], body:[{date:'2027-01-02', muscle:34, fatMass:22}, {date:'2027-04-01', muscle:35, fatMass:20}]};
+  const kept = plain(c2.state); w2.HaniYearGoals.refresh(); w2.HaniYearGoals.refresh();
+  assert.equal(made.length, 1); assert.deepEqual([...made[0].innerHTML.matchAll(/<small>([^<]+)<em> ([^<]+)</g)].map(m => [m[1], m[2]]), [['책', '달성'], ['체성분', '50%'], ['투자총액', '50%'], ['여행', '33%']]);
+  assert.match(made[0].innerHTML, /1 \/ 4 달성/); made[0].onclick(); assert.deepEqual(went, ['yearGoals']); assert.deepEqual(plain(c2.state), kept);
+  c2.state = {}; w2.HaniYearGoals.refresh(); assert.equal(made[0].hidden, true);
+});
