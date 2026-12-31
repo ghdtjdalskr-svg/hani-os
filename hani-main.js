@@ -4601,6 +4601,8 @@ function tesatRoundsMarkup(label,day=today()){const rows=tesatRoundsOpen(day);re
 function tesatCertClick(e){const b=e.target.closest("[data-tesat-round]"),r=b&&TESAT_ROUNDS.find(x=>x[0]===Number(b.dataset.tesatRound));if(!r)return;$("certificateName").value="TESAT";$("certificateIssuer").value="한국경제신문";$("certificateExamDate").value=r[1];$("certificateResultDate").value=r[4]}
 function tesatCertBind(slot){slot.onclick=tesatCertClick}
 function renderTesatCert(){const grid=document.querySelector("#certificate .certificate-form-grid");if(!grid)return;let slot=$("tesatCertRounds");if(!slot){slot=document.createElement("div");slot.id="tesatCertRounds";slot.className="field span2 tesat-rounds";slot.setAttribute("role","group");slot.setAttribute("aria-label","TESAT 시험일 고르기");tesatCertBind(slot);grid.prepend(slot)}const html=tesatRoundsMarkup("TESAT 시험일");if(slot.dataset.html!==html){slot.innerHTML=html;slot.dataset.html=html}slot.hidden=!html}
+// 공부에 적어 둔 시험일(읽기만). 자격증 탭에 같은 날 시험을 등록하면 거기 것만 써요. TESAT은 접수 마감도 같이 알려요.
+function studyExamDays(day=today()){const own=new Set((state.certificates||[]).map(c=>String(c?.examDate||"").slice(0,10)));return (state.learningProjects||[]).filter(p=>["active","paused"].includes(p?.status)).flatMap(p=>{const d=String(p.examDate||p.targetDate||"").slice(0,10),name=p.name||"시험";if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d<day||own.has(d))return [];const r=/TESAT|테샛/i.test(name)?TESAT_ROUNDS.find(x=>x[1]===d):null;return [{d,name},...(r&&r[3]>=day?[{d:r[3],name:`${name} 접수 마감`}]:[])]})}
 const CERT_STEPS=["준비","접수","시험","합격"];
 function certBoardStep(c,day){if(c?.status==="pass")return 3;if(c?.status==="fail"||c?.status==="taken")return 2;if(!c?.examDate)return 0;const d=certificateDays(c,day);return Number.isFinite(d)&&d<0?2:1}
 function certBoardRows(year,day){return certificateCareSorted(day).filter(c=>{const s=c?.status;if(s==="pass"||s==="fail")return String(c.resultDate||c.examDate||"").startsWith(year)||!(c.resultDate||c.examDate);return true})}
@@ -7145,7 +7147,7 @@ function homeTodayModel(now=new Date()){
   const ddays=[],near=(rows,label)=>{const r=rows.filter(x=>x.d&&diff(x.d)>=0).sort((a,b)=>diff(a.d)-diff(b.d))[0];if(r)ddays.push({k:diff(r.d),label,name:r.name})};
   near(dues.map(x=>({d:x.d,name:x.t.text})),"할 일 마감");
   near(campusSemestersSorted().filter(s=>s.status!=="archived").flatMap(s=>(s.events||[]).filter(e=>!e.done&&/^\d{4}-\d{2}-\d{2}$/.test(String(e.date||""))).map(e=>({d:e.date,name:e.title}))),"대학교");
-  near((state.certificates||[]).filter(c=>/^\d{4}-\d{2}-\d{2}/.test(String(c.examDate||""))).map(c=>({d:String(c.examDate).slice(0,10),name:c.name})),"자격증");
+  near((state.certificates||[]).filter(c=>/^\d{4}-\d{2}-\d{2}/.test(String(c.examDate||""))).map(c=>({d:String(c.examDate).slice(0,10),name:c.name})).concat(globalThis.studyExamDays?.(day)||[]),"자격증");
   ddays.sort((a,b)=>a.k-b.k);
   const nextDay=m=>m.find(x=>x.label!=="할 일 마감"),quiz=pb.find(i=>i.id==="quiz"),quizN=quiz&&Number.isInteger(quiz.pending)?quiz.pending:0,first=picks[0];
   const brief=[
@@ -9675,7 +9677,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.463";
+const HANI_DISPLAY_VERSION="2.9.464";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];

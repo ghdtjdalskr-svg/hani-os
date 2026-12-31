@@ -72,3 +72,9 @@ test('the home line shows each goal once, opens the tab, never saves, and hides 
   assert.match(made[0].innerHTML, /1 \/ 4 달성/); made[0].onclick(); assert.deepEqual(went, ['yearGoals']); assert.deepEqual(plain(c2.state), kept);
   c2.state = {}; w2.HaniYearGoals.refresh(); assert.equal(made[0].hidden, true);
 });
+test('an exam written in the study tab counts once and joins the year map', () => {
+  assert.equal([...own.matchAll(/studyExams\(source, year\)/g)].length, 2, 'both the card and the map use it');
+  const pick = vm.runInNewContext("const list = v => Array.isArray(v) ? v.filter(Boolean) : [], isDay = d => /^\\d{4}-\\d{2}-\\d{2}$/.test(d);" + own.slice(own.indexOf('const studyExams ='), own.indexOf('function progress(')) + ';studyExams');
+  const study = {learningProjects:[{name:'시험 가', status:'active', examDate:'2027-02-20'}, {name:'끝난 공부', status:'completed', examDate:'2027-03-01'}, {name:'작년', status:'active', examDate:'2026-12-06'}]};
+  assert.deepEqual(plain(pick(study, 2027)), [{name:'시험 가', examDate:'2027-02-20'}]); assert.deepEqual(plain(pick({...study, certificates:[{name:'시험 가', examDate:'2027-02-20'}]}, 2027)), []);
+});
