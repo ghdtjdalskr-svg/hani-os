@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.465",
+      "date": "2026-12-31",
+      "status": "released",
+      "title": "책과 영화 자동 표지",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.465 책과 영화 자동 표지"
+      }
+    },
+    {
       "id": "v2.9.464",
       "date": "2026-12-31",
       "status": "released",
