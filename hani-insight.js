@@ -368,6 +368,41 @@
       : card('', '퀴즈 실력', Math.abs(q.diff) < 3 ? '비슷하게 유지 중' : Math.round(Math.abs(q.diff)) + '점 ' + (q.diff > 0 ? '올랐어요' : '내려갔어요'), pair([{name:'최근 ' + q.half + '번', size:q.now, text:Math.round(q.now) + '점', on:true}, {name:'그 전', size:q.past, text:Math.round(q.past) + '점'}]), esc(q.name) + ' 퀴즈끼리 비교');
     return [recent, week, subject, quiz];
   }
+  // ---------- 시험 준비판: 공부에 적어 둔 시험일까지 남은 날, 접수, 영역별 정답률 ----------
+  const AREAS = [['경제이론', 30], ['시사경제', 30], ['상황판단', 20]];
+  function analyseExam({projects, quizzes, certificates, rounds, asOf}) {
+    const list = value => Array.isArray(value) ? value.filter(Boolean) : [];
+    const project = list(projects).filter(p => p.status === 'active' && isDay(p.examDate || p.targetDate) && (p.examDate || p.targetDate) >= asOf).sort((a, b) => (a.examDate || a.targetDate).localeCompare(b.examDate || b.targetDate))[0];
+    if (!project) return null;
+    const date = project.examDate || project.targetDate, tesat = /TESAT|테샛/i.test(project.name || ''), round = tesat && list(rounds).find(r => r[1] === date);
+    const own = list(quizzes).filter(q => q.projectId === project.id && list(q.questions).length), done = own.filter(q => q.status === 'completed' && Number.isFinite(Date.parse(q.completedAt))).sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt));
+    // 정답률은 가장 최근에 푼 다섯 세트로만 봐요. 한 영역에 다섯 문제는 풀어야 점수를 말해요.
+    const solved = done.slice(0, 5).flatMap(q => q.questions.map((x, i) => ({topic:String(x?.topic || ''), ok:Number.isInteger(q.answers?.[i]) && q.answers[i] === x?.answerIndex})));
+    const rate = rows => ({count:rows.length, rate:rows.length >= 5 ? rows.filter(x => x.ok).length / rows.length * 100 : null});
+    const areas = tesat ? AREAS.map(([name, size]) => ({name, size, ...rate(solved.filter(x => x.topic.trim().startsWith(name)))})) : [{name:'전체', size:0, ...rate(solved)}];
+    const known = areas.filter(a => a.rate !== null).sort((a, b) => a.rate - b.rate), weak = tesat && known.length === AREAS.length && known.at(-1).rate - known[0].rate >= 10 ? known[0] : null;
+    const days = (at(date) - at(asOf)) / DAY;
+    return {id:project.id, name:project.name || '시험', date, days, areas, weak, done:done.length, waiting:own.length - own.filter(q => q.status === 'completed').length, more:Math.floor(days / 7) * 2,
+      applied:list(certificates).some(c => c.examDate === date), round:round ? {no:round[0], close:round[3], result:round[4], left:(at(round[3]) - at(asOf)) / DAY, open:round[2] <= asOf, opens:round[2]} : null};
+  }
+  const examDay = date => Number(date.slice(5, 7)) + '/' + Number(date.slice(8));
+  function examLine(r) {
+    if (!r.days) return '오늘이 시험이에요, 잘 다녀오세요!';
+    const left = '시험까지 ' + r.days + '일, ';
+    if (r.round && !r.applied && r.round.left >= 0 && r.round.left <= 7) return r.round.left ? '접수 마감이 ' + r.round.left + '일 남았어요' : '오늘이 접수 마감이에요!';
+    if (!r.done) return left + (r.waiting ? '첫 세트부터 풀어 볼까요?' : '천천히 시작해요');
+    return left + (r.weak ? r.weak.name + '부터 챙겨요' : r.areas.every(a => a.rate !== null) ? '고르게 잘 가고 있어요' : '이대로 한 세트씩이요');
+  }
+  function examSheet(r) {
+    const x = r.round, go = (what, text) => '<button type="button" class="ins-do" data-exam-go="' + what + '">' + text + '</button>', cards = [];
+    if (x) cards.push(r.applied ? card('', '접수', '접수했어요 ✓', '', '성적 발표 ' + examDay(x.result)) : x.left < 0 ? card('is-waiting', '접수', '접수가 끝났어요', go('apply', '접수했어요'), examDay(x.close) + '에 마감')
+      : card('', '접수', x.open ? '마감 ' + (x.left ? 'D-' + x.left : 'D-DAY') : examDay(x.opens) + '부터', go('apply', '접수했어요'), examDay(x.close) + '까지'));
+    const top = r.areas.filter(a => a.rate !== null).sort((a, b) => b.rate - a.rate)[0];
+    cards.push(card(top ? '' : 'is-waiting', x || r.areas.length > 1 ? '영역별 정답률' : '정답률', r.weak ? r.weak.name + ' ' + Math.round(r.weak.rate) + '%' : top ? (r.areas.length > 1 ? top.name + ' ' : '') + Math.round(top.rate) + '%' : '첫 세트를 풀면 보여요',
+      '<div class="ins-areas">' + r.areas.map(a => '<div' + (a === r.weak ? ' class="is-weak"' : '') + '><span>' + a.name + '</span><div class="ins-fill"><i style="width:' + (a.rate === null ? 0 : a.rate.toFixed(0)) + '%"></i></div><b>' + (a.rate === null ? '–' : Math.round(a.rate) + '%') + '</b></div>').join('') + '</div>', r.areas.length > 1 ? '실제 시험은 ' + r.areas.map(a => a.size).join(' · ') + '문제' : '최근 5세트'));
+    cards.push(card(r.waiting ? '' : 'is-waiting', '풀 문제', r.waiting ? r.waiting + '세트 기다려요' : '다 풀었어요', r.waiting ? go('quiz', '풀러 가기') : '', '지금까지 ' + r.done + '세트' + (r.more ? ' · 주 2세트면 ' + r.more + '세트 더' : '')));
+    return personSheet('yoonseul', esc(r.name) + ' ' + examDay(r.date) + ' 시험', examLine(r), cards);
+  }
   function readingLine(r, asOf) {
     const p = r.pace; if (!r.count) return '완독한 책을 남기면 제가 흐름을 찾아 드릴게요';
     if (p.need) return '최근 반년 완독이 ' + p.need + '권 더 모이면 속도를 알려 드릴게요';
@@ -497,10 +532,18 @@
       fill(slot('insight-asset', 'section', 'card full insight-sheet', '분석 한 장', el => grid.prepend(el)), assetSheet(analyseAsset({months:assetMonths()})));
     }
   }
+  // 접수했어요: 자격증 탭 입력칸만 채워 줘요. 저장은 회장님이 직접 눌러요.
+  function examClick(event) {
+    const go = event.target.closest('[data-exam-go]')?.dataset.examGo; if (!go) return;
+    if (go === 'quiz') { const study = window.HANI_STUDY_V02984_TEST; study?.openPendingQuiz(study.pendingLearningQuizzes().find(q => q.projectId === this.dataset.project)?.id); return; }
+    showView('certificate'); document.querySelector('#tesatCertRounds [data-tesat-round="' + this.dataset.round + '"]')?.click(); $('certificateSave')?.scrollIntoView({block:'center'}); $('certificateSave')?.focus({preventScroll:true});
+  }
   function refreshLearning() {
     if (typeof state !== 'object' || !state) return;
     const past = !!globalThis.haniYearPast?.(), asOf = today(), check = $('studyCheckin'), grid = document.querySelector('#reading>.grid');
     if (check) {
+      const exam = past ? null : analyseExam({projects:state.learningProjects, quizzes:state.learningQuizzes, certificates:state.certificates, rounds:typeof TESAT_ROUNDS === 'undefined' ? [] : TESAT_ROUNDS, asOf});
+      if (exam || $('insight-exam')) { const board = slot('insight-exam', 'section', 'card insight-sheet', '시험 준비판', el => { el.onclick = examClick; check.before(el); }); board.hidden = !exam; if (exam) { board.dataset.round = exam.round?.no || ''; board.dataset.project = exam.id; fill(board, examSheet(exam)); } }
       const panel = slot('insight-study', 'section', 'card insight-sheet', '분석 한 장', el => check.after(el)); panel.hidden = past;
       if (!past) fill(panel, studySheet(studyNow(asOf)));
     }
@@ -544,7 +587,7 @@
       line.hidden = !text; fill(line, esc(text));
     }
   }
-  window.HaniInsight = Object.freeze({refresh, refreshMoney, court, courtCases, memory, memorySheet, findings, findsSheet, analyseStudy, analyseReading, studySheet, readingSheet, analyseLedger, analyseAsset, ledgerSheet, assetSheet, analyse, walkLine, bodyLine, walkReaction, weighReaction, sheet});
+  window.HaniInsight = Object.freeze({refresh, refreshMoney, court, courtCases, memory, memorySheet, findings, findsSheet, analyseExam, examSheet, analyseStudy, analyseReading, studySheet, readingSheet, analyseLedger, analyseAsset, ledgerSheet, assetSheet, analyse, walkLine, bodyLine, walkReaction, weighReaction, sheet});
   try { refresh(); } catch (error) { console.warn('insight', error); }
 })();
 /* 나의 별자리 — 마일스톤 탭 맨 위. 이미 적은 기록을 읽어 하루에 별 하나를 켜요. 저장 없음. */

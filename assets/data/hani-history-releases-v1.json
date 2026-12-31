@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.464",
+      "date": "2026-12-31",
+      "status": "released",
+      "title": "TESAT 시험 준비판",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.464 TESAT 시험 준비판"
+      }
+    },
+    {
       "id": "v2.9.463",
       "date": "2026-12-31",
       "status": "released",

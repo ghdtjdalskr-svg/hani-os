@@ -52,3 +52,26 @@ test('기록이 없거나 이름에 기호가 있어도 안전하고, 읽은 기
   for (const html of [I.studySheet(I.analyseStudy({checkins, quizzes, asOf})), I.readingSheet(I.analyseReading({books, goal:30, asOf}), asOf)]) { assert.doesNotMatch(html, /<b>나쁜/); assert.doesNotMatch(html, BAD); }
   assert.equal(JSON.stringify([checkins, quizzes, books]), before);
 });
+
+const ROUNDS = [[111, '2027-02-20', '2026-12-22', '2027-02-08', '2027-02-26']], TOPICS = ['경제이론 · 가', '시사경제 · 나', '상황판단 · 다'];
+const project = (extra = {}) => ({id:'p', name:'TESAT', status:'active', examDate:'2027-02-20', ...extra});
+// 영역마다 다섯 문제, good만큼 맞힌 세트
+const set = (id, good, done = true) => ({id, projectId:'p', status:done ? 'completed' : 'ready', completedAt:done ? '2026-12-2' + id + 'T00:00:00Z' : '', questions:TOPICS.flatMap(topic => range(0, 4).map(() => ({topic, answerIndex:2}))), answers:TOPICS.flatMap((_, t) => range(0, 4).map(i => done ? (i < good[t] ? 2 : 0) : null))});
+const exam = (extra = {}, now = '2026-12-31') => I.analyseExam({projects:[project()], quizzes:[], certificates:[], rounds:ROUNDS, asOf:now, ...extra});
+test('시험 준비판은 남은 날과 접수 마감을 세고, 푼 게 없으면 점수를 지어내지 않는다', () => {
+  const r = exam({quizzes:[set(1, [0, 0, 0], false)]}); assert.deepEqual([r.days, r.round.left, r.waiting, r.done, r.weak], [51, 39, 1, 0, null]); assert.ok(r.areas.every(a => a.rate === null));
+  const html = I.examSheet(r); assert.match(html, /마감 D-39/); assert.match(html, /첫 세트부터/); assert.doesNotMatch(html, /\d%<\/b>/); assert.doesNotMatch(html.replaceAll('width:0%', ''), BAD);
+});
+test('영역별 정답률과 먼저 챙길 영역은 실제 답에서만 나온다', () => {
+  const r = exam({quizzes:[set(1, [4, 4, 2])]}); assert.deepEqual([...r.areas].map(a => a.rate), [80, 80, 40]); assert.equal(r.weak.name, '상황판단'); assert.match(I.examSheet(r), /상황판단부터 챙겨요/);
+  assert.equal(exam({quizzes:[set(1, [4, 4, 4])]}).weak, null); assert.equal(exam({quizzes:[{...set(1, [5, 5, 5]), projectId:'다른 과목'}]}).done, 0);
+  assert.equal(exam({quizzes:range(1, 7).map(i => set(i, i < 3 ? [0, 0, 0] : [5, 5, 5]))}).areas[0].rate, 100, '최근 다섯 세트만');
+});
+test('자격증에 등록하면 접수 안내가 끝나고, 마감이 가깝거나 지나면 그대로 말한다', () => {
+  const done = I.examSheet(exam({certificates:[{examDate:'2027-02-20'}]})); assert.match(done, /접수했어요 ✓/); assert.doesNotMatch(done, /data-exam-go="apply"/);
+  assert.match(I.examSheet(exam({}, '2027-02-05')), /접수 마감이 3일 남았어요/); assert.match(I.examSheet(exam({}, '2027-02-08')), /오늘이 접수 마감/); assert.match(I.examSheet(exam({}, '2027-02-09')), /접수가 끝났어요/); assert.match(I.examSheet(exam({}, '2027-02-20')), /오늘이 시험/);
+});
+test('지난 시험, 쉬는 공부, 시험일 없는 공부는 준비판을 만들지 않고, 다른 시험은 접수 칸 없이 보여 준다', () => {
+  assert.equal(exam({}, '2027-02-21'), null); assert.equal(exam({projects:[project({status:'paused'}), project({examDate:''}), null]}), null); assert.equal(I.analyseExam({asOf}), null);
+  const other = exam({projects:[project({name:'한<능>검', examDate:'2027-05-23'})]}); assert.equal(other.round, null); assert.deepEqual([...other.areas].map(a => a.name), ['전체']); assert.match(I.examSheet(other), /한&lt;능&gt;검 5\/23 시험/);
+});

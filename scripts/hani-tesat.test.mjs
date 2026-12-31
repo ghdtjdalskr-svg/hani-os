@@ -48,3 +48,13 @@ test('TESAT만 새 배합을 쓰고, 다른 프로젝트는 그대로예요', ()
   assert.equal(engine.usesBasicNewsBalance(tesat), false);
   assert.equal(engine.hasNewsFocus(tesat), true);
 });
+
+test('공부에 적은 시험일은 홈에 접수 마감까지 알려 주고, 자격증에 등록하면 겹치지 않는다', () => {
+  const box = {today:() => '2026-12-31', state:{learningProjects:[{name:'TESAT', status:'active', examDate:'2027-02-20'}, {name:'쉬는 공부', status:'archived', examDate:'2027-03-01'}, {name:'지난 시험', status:'active', examDate:'2026-12-06'}, {name:'날짜 없음', status:'active'}, null]}};
+  vm.createContext(box); vm.runInContext(cut(main, 'const TESAT_ROUNDS=', 'const CERT_STEPS=['), box);
+  const plain = day => JSON.parse(JSON.stringify(box.studyExamDays(day)));
+  assert.deepEqual(plain('2026-12-31'), [{d:'2027-02-20', name:'TESAT'}, {d:'2027-02-08', name:'TESAT 접수 마감'}]);
+  assert.deepEqual(plain('2027-02-09'), [{d:'2027-02-20', name:'TESAT'}]); assert.deepEqual(plain('2027-02-21'), []);
+  box.state.certificates = [{examDate:'2027-02-20'}]; assert.deepEqual(plain('2026-12-31'), []);
+  assert.match(main, /studyExamDays\?\.\(day\)\|\|\[\]\),"자격증"\)/);
+});

@@ -22,12 +22,14 @@
   /* ---- 진행 계산 (읽기만) ---- */
   const gpaOf = sem => { const rows = list(sem?.courses).filter(c => Number.isFinite(c.gradePoint) && Number(c.credits) > 0), credits = rows.reduce((s, c) => s + Number(c.credits), 0); return credits ? rows.reduce((s, c) => s + c.gradePoint * Number(c.credits), 0) / credits : null; };
   function semester(source, year, half) { return list(source.campusSemesters).find(s => { const m = String(s.term || '').match(/(20\d{2})\D*([12])\s*(?:학기)?\s*$/); return m && Number(m[1]) === year && Number(m[2]) === half; }) || null; }
+  // 공부에 적어 둔 시험일. 자격증 탭에 같은 날 시험이 있으면 그쪽만 세요.
+  const studyExams = (source, year) => { const own = new Set(list(source.certificates).map(c => c.examDate)); return list(source.learningProjects).filter(p => ['active', 'paused'].includes(p.status)).map(p => ({name:p.name || '시험', examDate:p.examDate || p.targetDate || ''})).filter(p => isDay(p.examDate) && p.examDate.startsWith(year + '-') && !own.has(p.examDate)); };
   function progress(source, year, day, extra = {}) {
     const inYear = d => isDay(d) && d.startsWith(year + '-') && d <= day, g = goals(source, year);
     const body = key => list(source.body).filter(r => isDay(r.date) && r.date <= day && Number(r[key]) > 0).sort((a, b) => a.date.localeCompare(b.date));
     const now = key => { const rows = body(key), last = rows.at(-1), first = rows.find(r => r.date.startsWith(year + '-')) || last; return last ? {now:Number(last[key]), from:Number(first[key]), date:last.date} : null; };
     const trips = list(source.travelTrips).filter(t => isDay(t.startDate) && t.startDate.startsWith(year + '-')), over = t => (isDay(t.endDate) ? t.endDate : t.startDate) <= day;
-    const certs = list(source.certificates).filter(c => String((c.status === 'pass' && c.resultDate) || c.examDate || '').startsWith(year + '-'));
+    const certs = [...list(source.certificates).filter(c => String((c.status === 'pass' && c.resultDate) || c.examDate || '').startsWith(year + '-')), ...studyExams(source, year)];
     return {goals:g, year, day, books:list(source.books).filter(b => b.status === 'read' && inYear(b.completedDate || b.readDate)).length, movies:list(source.movies).filter(m => m.status === 'watched' && inYear(m.watchedDate)).length,
       invest:extra.invest ?? null, muscle:now('muscle'), fatMass:now('fatMass'), gpa:[1, 2].map(h => gpaOf(semester(source, year, h))), closed:[1, 2].map(h => { const end = semester(source, year, h)?.endDate; return isDay(end) && end <= day; }),
       certs:certs.map(c => ({name:c.name, date:c.examDate || '', pass:c.status === 'pass'})).sort((a, b) => a.date.localeCompare(b.date)), trips:{done:trips.filter(over), next:trips.filter(t => !over(t))},
@@ -35,7 +37,7 @@
   }
   function road(source, year) {
     const out = Array.from({length:12}, () => []), put = (d, kind, text) => { if (isDay(d) && d.startsWith(year + '-')) out[Number(d.slice(5, 7)) - 1].push({kind, day:Number(d.slice(8)), text}); };
-    for (const c of list(source.certificates)) put(c.examDate, 'cert', c.name);
+    for (const c of [...list(source.certificates), ...studyExams(source, year)]) put(c.examDate, 'cert', c.name);
     for (const s of list(source.campusSemesters)) { const half = String(s.term || '').match(/([12])\s*(?:학기)?\s*$/)?.[1]; if (half) { put(s.startDate, 'school', half + '학기 시작'); put(s.endDate, 'school', half + '학기 끝'); } }
     for (const t of list(source.travelTrips)) put(t.startDate, 'trip', t.destination || t.title || '여행');
     return out.map(m => m.sort((a, b) => a.day - b.day));
