@@ -217,9 +217,11 @@ root.listeners.error({target:broken});assert.equal(broken.hidden,true,"failed po
 console.log("PASS: table columns/pinned/current row, KST dates, avatars/fallback, title/hash/close/back/refresh, mobile class contract");
 
 api.setState({...api.getState(),boardPosts:[roster.chairman,...roster.people].map((p,i)=>({
-  id:"avatar-"+p.id,authorId:p.id,category:"LIFE",title:p.name+" 프로필",body:"예시",createdAt:new Date().toISOString(),likes:i
+  id:"avatar-"+p.id,authorId:p.id,category:"LIFE",title:p.name+" 프로필",body:"예시",createdAt:new Date(Date.UTC(2026,9,10)-i*60000).toISOString(),likes:i
 })),boardComments:[]});
 vm.runInContext(board,context);
+// 목록은 20명씩 열려요. 전원을 보려면 끝까지 펼쳐요.
+for(let page=0;!slots.get("more").hidden;page++){assert.ok(page<20,"더보기가 끝나야 해요");click({board:"more"})}
 for(const p of [roster.chairman,...roster.people]){
   const expected=p.id===roster.chairman.id?"assets/sprites-v2/seongmin.webp":
     "assets/profiles/thumb/hani-profile-"+p.id+({sua:"-id",daon:"-v2",yoonseul:"-v2"}[p.id]||"")+"-128.webp";
