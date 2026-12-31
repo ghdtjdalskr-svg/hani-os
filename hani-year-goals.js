@@ -93,21 +93,21 @@
   function latestInvest(year) { const last = officialBrokerSorted().filter(s => String(s.period).startsWith(year + '-') || String(s.period) < year + '-01').at(-1), total = last ? brokerCalc(last).total : null; return Number.isFinite(total) ? total : null; }
   function spending() { return list(state.ledgerMonths).filter(m => list(m.items).length).map(m => { const c = ledgerCalc(m), subs = {}; for (const i of m.items) if (i.category !== 'finance') { const k = i.subcategory || i.detail; subs[k] = (subs[k] || 0) + i.amount - (Number(i.reimbursement) || 0); } return {month:m.month, t:c.jispiT, c:c.jispiC, subs}; }); }
   function cards(p) {
-    const g = p.goals, out = [], add = (who, name, go, color, big, body, done = false) => out.push({who, name, go, color, big, body, done});
-    const tally = (key, who, name, go, color, unit) => g[key] > 0 && add(who, name, go, color, comma(g[key]) + unit, bar(p[key] / g[key] * 100) + '<small>' + p[key] + unit + (p[key] > g[key] ? ' · 보너스 +' + (p[key] - g[key]) : p[key] >= g[key] ? ' · 다 채웠어요' : ' · ' + comma(g[key] - p[key]) + unit + ' 남음') + '</small>', p[key] >= g[key]);
+    const g = p.goals, out = [], ratio = rows => rows.length ? rows.filter(r => r[1]).length / rows.length * 100 : 0, add = (who, name, go, color, big, body, done = false, pct = 0) => out.push({who, name, go, color, big, body, done, pct:done ? 100 : Math.max(0, Math.min(99, Math.round(pct) || 0))});
+    const tally = (key, who, name, go, color, unit) => g[key] > 0 && add(who, name, go, color, comma(g[key]) + unit, bar(p[key] / g[key] * 100) + '<small>' + p[key] + unit + (p[key] > g[key] ? ' · 보너스 +' + (p[key] - g[key]) : p[key] >= g[key] ? ' · 다 채웠어요' : ' · ' + comma(g[key] - p[key]) + unit + ' 남음') + '</small>', p[key] >= g[key], p[key] / g[key] * 100);
     tally('books', 'minji', '📚 책', 'reading', '#a5795b', '권'); tally('movies', 'haru', '🎬 영화·드라마', 'movie', '#b0596b', '편');
     if (g.muscle > 0 || g.fatMass > 0) {
       const m = p.muscle, f = p.fatMass, okM = !!m && m.now >= g.muscle, okF = !!f && f.now <= g.fatMass, rows = [];
       if (g.muscle > 0) rows.push(['근육 ' + (m ? m.now.toFixed(1) + ' / ' : '') + comma(g.muscle), okM]); if (g.fatMass > 0) rows.push(['지방 ' + (f ? f.now.toFixed(1) + ' → ' : '') + comma(g.fatMass), okF]);
-      add('naeun', '💪 체성분', 'diet', '#43734c', g.muscle > 0 ? '근육 ' + comma(g.muscle) + 'kg' : '지방 ' + comma(g.fatMass) + 'kg', dots(rows), (!(g.muscle > 0) || okM) && (!(g.fatMass > 0) || okF));
+      add('naeun', '💪 체성분', 'diet', '#43734c', g.muscle > 0 ? '근육 ' + comma(g.muscle) + 'kg' : '지방 ' + comma(g.fatMass) + 'kg', dots(rows), (!(g.muscle > 0) || okM) && (!(g.fatMass > 0) || okF), [[m, g.muscle, okM], [f, g.fatMass, okF]].filter(r => r[1] > 0).reduce((sum, [x, goal, ok], i, all) => sum + (ok ? 100 : x && x.from !== goal ? Math.max(0, (x.now - x.from) / (goal - x.from) * 100) : 0) / all.length, 0));
     }
-    if (g.invest > 0) add('jieun', '📈 투자총액', 'investment', '#4c7f78', man(g.invest) + ' 원', bar((p.invest || 0) / g.invest * 100) + '<small>' + (p.invest === null ? '월간 투자 기록을 기다려요' : p.invest >= g.invest ? man(p.invest) + ' 원 · 다 모았어요' : '지금 ' + man(p.invest) + ' 원') + '</small>', p.invest !== null && p.invest >= g.invest);
-    if (g.gpa1 > 0 || g.gpa2 > 0) { const want = [g.gpa1, g.gpa2], rows = [0, 1].filter(i => want[i] > 0).map(i => [(i + 1) + '학기 ' + (p.gpa[i] === null ? want[i].toFixed(1) : p.gpa[i].toFixed(2)), p.closed[i] && p.gpa[i] !== null && p.gpa[i] >= want[i] - 1e-9]); add('hina', '🎓 대학교', 'university', '#6266a8', '평점 ' + Math.max(...want.filter(v => v > 0)).toFixed(1), dots(rows), rows.every(r => r[1])); }
+    if (g.invest > 0) add('jieun', '📈 투자총액', 'investment', '#4c7f78', man(g.invest) + ' 원', bar((p.invest || 0) / g.invest * 100) + '<small>' + (p.invest === null ? '월간 투자 기록을 기다려요' : p.invest >= g.invest ? man(p.invest) + ' 원 · 다 모았어요' : '지금 ' + man(p.invest) + ' 원') + '</small>', p.invest !== null && p.invest >= g.invest, (p.invest || 0) / g.invest * 100);
+    if (g.gpa1 > 0 || g.gpa2 > 0) { const want = [g.gpa1, g.gpa2], rows = [0, 1].filter(i => want[i] > 0).map(i => [(i + 1) + '학기 ' + (p.gpa[i] === null ? want[i].toFixed(1) : p.gpa[i].toFixed(2)), p.closed[i] && p.gpa[i] !== null && p.gpa[i] >= want[i] - 1e-9]); add('hina', '🎓 대학교', 'university', '#6266a8', '평점 ' + Math.max(...want.filter(v => v > 0)).toFixed(1), dots(rows), rows.every(r => r[1]), ratio(rows)); }
     const passed = p.certs.filter(c => c.pass).length;
-    if (g.certs > 0 || p.certs.length) { const next = p.certs.find(c => !c.pass), rows = p.certs.slice(0, 3).map(c => [c.name, c.pass]); while (rows.length < Math.min(3, g.certs || 0)) rows.push(['?', false]); add('yoonseul-v2', '🏅 자격증', 'certificate', '#9a6b22', next ? next.name : g.certs > 0 ? comma(g.certs) + '개' : passed + '개 합격', dots(rows), passed > 0 && passed >= (g.certs || p.certs.length)); }
-    if (g.trips > 0) { const n = p.trips.done.length, rows = Array.from({length:Math.min(4, g.trips)}, (_, i) => { const t = [...p.trips.done, ...p.trips.next][i]; return [t ? t.destination || t.title || '여행' : i + 1 + '번째', i < n]; }); add('sooyeon', '✈️ 여행', 'travel', '#3f7a9f', comma(g.trips) + '번 떠나기', dots(rows), n >= g.trips); }
+    if (g.certs > 0 || p.certs.length) { const next = p.certs.find(c => !c.pass), rows = p.certs.slice(0, 3).map(c => [c.name, c.pass]); while (rows.length < Math.min(3, g.certs || 0)) rows.push(['?', false]); add('yoonseul-v2', '🏅 자격증', 'certificate', '#9a6b22', next ? next.name : g.certs > 0 ? comma(g.certs) + '개' : passed + '개 합격', dots(rows), passed > 0 && passed >= (g.certs || p.certs.length), passed / (g.certs || p.certs.length) * 100); }
+    if (g.trips > 0) { const n = p.trips.done.length, rows = Array.from({length:Math.min(4, g.trips)}, (_, i) => { const t = [...p.trips.done, ...p.trips.next][i]; return [t ? t.destination || t.title || '여행' : i + 1 + '번째', i < n]; }); add('sooyeon', '✈️ 여행', 'travel', '#3f7a9f', comma(g.trips) + '번 떠나기', dots(rows), n >= g.trips, n / g.trips * 100); }
     const q = quarterNow(p.year, p.day), limit = [1, 2, 3, 4].map(n => g['t' + n] || 0), kept = n => { const rows = p.spending.filter(m => Math.ceil(Number(m.month.slice(5)) / 3) === n); return rows.length === 3 && rows.every(m => m.t <= limit[n - 1]); };
-    if (limit.some(v => v)) { const rows = [1, 2, 3, 4].filter(n => limit[n - 1]).map(n => [n + '분기', kept(n)]); add('jieun', '💳 가계부', 'ledger', '#3d6f68', limit[q - 1] ? '한 달 ' + man(limit[q - 1]) : '분기 목표', dots(rows), rows.every(r => r[1])); }
+    if (limit.some(v => v)) { const rows = [1, 2, 3, 4].filter(n => limit[n - 1]).map(n => [n + '분기', kept(n)]); add('jieun', '💳 가계부', 'ledger', '#3d6f68', limit[q - 1] ? '한 달 ' + man(limit[q - 1]) : '분기 목표', dots(rows), rows.every(r => r[1]), ratio(rows)); }
     return out;
   }
   const quarterNow = (year, day) => Number(day.slice(0, 4)) < year ? 1 : Number(day.slice(0, 4)) > year ? 4 : Math.ceil(Number(day.slice(5, 7)) / 3);
@@ -139,9 +139,10 @@
     for (const [key, , , unit] of FIELDS) get(key, unit); for (const q of [1, 2, 3, 4]) { get('t' + q, 1e4); get('c' + q, 1e4); }
     const caps = {}; for (const line of f.elements.caps.value.split(/\r?\n/)) { if (!line.trim()) continue; const got = parse(line).caps, name = Object.keys(got)[0]; if (!name) throw Error('「' + line.trim() + '」를 「이름 10만」처럼 적어 주세요.'); caps[name] = got[name]; } values.caps = caps; return values;
   }
+  const nowProgress = (year, day) => progress(state, year, day, {invest:latestInvest(year), spending:spending()});
   function draw() {
     const h = host(); if (!h) return; const day = today(), year = targetYear(day);
-    const p = progress(state, year, day, {invest:latestInvest(year), spending:spending()}), html = ui.edit ? form(p, year, day) : board(p, year, day); if (h.dataset.html !== html) { h.innerHTML = html; h.dataset.html = html; }
+    const p = nowProgress(year, day), html = ui.edit ? form(p, year, day) : board(p, year, day); if (h.dataset.html !== html) { h.innerHTML = html; h.dataset.html = html; }
   }
   function fill(f) {
     const got = parse(f.elements.paste.value), n = Object.keys(got.values).length + Object.keys(got.caps).length, unit = key => FIELDS.find(x => x[0] === key)?.[3] || 1e4;
@@ -167,8 +168,20 @@
   function submit(event) { event.preventDefault(); save(event.target); }
   function bind(h) { h.onclick = click; h.onsubmit = submit; }
   function enter() { const h = host(); if (!h) return; bind(h); ui.edit = false; ui.note = ''; ui.quarter = 0; draw(); }
+  /* ---- 홈 「오늘」 카드 안의 목표 한 줄 (읽기만) ---- */
+  function homeLine(all, year) {
+    return '<span class="yh-t"><b>' + year + ' 올해 목표</b><small>' + all.filter(c => c.done).length + ' / ' + all.length + ' 달성</small></span><span class="yh-row">' + all.map(c => { const at = c.name.indexOf(' '), name = c.name.slice(at + 1), short = name.split('·')[0]; return '<span class="yh-one' + (c.done ? ' is-done' : '') + '" style="--yg:' + c.color + ';--p:' + c.pct + '%"><i aria-hidden="true">' + c.name.slice(0, at) + '</i><small>' + esc(short) + '<em> ' + (c.done ? '달성' : c.pct + '%') + '</em></small></span>'; }).join('') + '</span>';
+  }
+  function homeOpen() { showView('yearGoals'); }
+  function home() {
+    const anchor = document.getElementById('homeTodayDday'); if (!anchor) return; let slot = document.getElementById('homeYearGoals');
+    const day = today(), year = targetYear(day), all = count(goals(state, year)) ? cards(nowProgress(year, day)) : [];
+    if (!all.length) { if (slot) slot.hidden = true; return; }
+    if (!slot) { slot = document.createElement('button'); slot.type = 'button'; slot.id = 'homeYearGoals'; anchor.insertAdjacentElement('afterend', slot); }
+    slot.onclick = homeOpen; slot.hidden = false; const html = homeLine(all, year); if (slot.dataset.html !== html) { slot.innerHTML = html; slot.dataset.html = html; }
+  }
   // 고치는 중에는 다른 저장이나 동기화가 화면을 다시 그리지 않아요.
-  function refresh() { const h = host(); if (h && !ui.edit && h.closest('.view')?.classList.contains('active')) draw(); }
+  function refresh() { home(); const h = host(); if (h && !ui.edit && h.closest('.view')?.classList.contains('active')) draw(); }
   window.HaniYearGoals = Object.freeze({targetYear, goals, progress, road, plan, parse, ledgerTargets, enter, refresh});
-  try { if (document.body?.dataset.view === 'yearGoals') enter(); } catch (error) { console.warn('year-goals', error); }
+  try { home(); if (document.body?.dataset.view === 'yearGoals') enter(); } catch (error) { console.warn('year-goals', error); }
 })();
