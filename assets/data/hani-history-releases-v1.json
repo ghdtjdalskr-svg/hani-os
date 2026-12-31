@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.466",
+      "date": "2027-01-01",
+      "status": "released",
+      "title": "시험 결과 물어보기",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.466 시험 결과 물어보기"
+      }
+    },
+    {
       "id": "v2.9.465",
       "date": "2026-12-31",
       "status": "released",
