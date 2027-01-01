@@ -680,7 +680,7 @@ const EXTRA_DEFINITIONS = freeze([
   {...common, metric_id: 'media_watched_count', name: 'WATCH', domain: 'Culture', kind: 'cumulative', aggregation: 'sum',
     quarter_aggregation: 'sum', annual_aggregation: 'sum', unit: 'title', comparison: 'exact_previous_month',
     direction: 'higherBetter', source: 'movies', adapter: 'media_watched', goal_semantics: 'cumulative_total',
-    description: 'Watched entries with a valid watched date; one saved entry counts once (same rule as the monthly report)',
+    description: 'Watched entries with a valid watched date; one saved entry counts once; drama entries with episode numbers count half per episode',
     validation: 'status_watched_valid_watched_date', zero_policy: 'zero_count_with_explicit_coverage', sample_basis: 'watched_entries'}
 ]);
 
@@ -745,7 +745,8 @@ const EXTRA_ADAPTERS = freeze({
       if (!ids.has(key) || stamp(entry.row) >= stamp(ids.get(key).row)) ids.set(key, entry);
     }
     const dates = [...ids.values()].map(entry => entry.date).sort();
-    return {value: dates.length, sample_count: dates.length, as_of: dates.at(-1) ?? null};
+    // 드라마는 2화를 1편으로 세요 (hani-main.js의 movieWatchWeight).
+    return {value: [...ids.values()].reduce((sum, entry) => sum + (globalThis.movieWatchWeight?.(entry.row) ?? 1), 0), sample_count: dates.length, as_of: dates.at(-1) ?? null};
   }
 });
 

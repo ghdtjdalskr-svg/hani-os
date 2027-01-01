@@ -30,7 +30,7 @@
     const now = key => { const rows = body(key), last = rows.at(-1), first = rows.find(r => r.date.startsWith(year + '-')) || last; return last ? {now:Number(last[key]), from:Number(first[key]), date:last.date} : null; };
     const trips = list(source.travelTrips).filter(t => isDay(t.startDate) && t.startDate.startsWith(year + '-')), over = t => (isDay(t.endDate) ? t.endDate : t.startDate) <= day;
     const certs = [...list(source.certificates).filter(c => String((c.status === 'pass' && c.resultDate) || c.examDate || '').startsWith(year + '-')), ...studyExams(source, year)];
-    return {goals:g, year, day, books:list(source.books).filter(b => b.status === 'read' && inYear(b.completedDate || b.readDate)).length, movies:list(source.movies).filter(m => m.status === 'watched' && inYear(m.watchedDate)).length,
+    return {goals:g, year, day, books:list(source.books).filter(b => b.status === 'read' && inYear(b.completedDate || b.readDate)).length, movies:list(source.movies).filter(m => m.status === 'watched' && inYear(m.watchedDate)).reduce((sum, m) => sum + (globalThis.movieWatchWeight?.(m) ?? 1), 0),
       invest:extra.invest ?? null, muscle:now('muscle'), fatMass:now('fatMass'), gpa:[1, 2].map(h => gpaOf(semester(source, year, h))), closed:[1, 2].map(h => { const end = semester(source, year, h)?.endDate; return isDay(end) && end <= day; }),
       certs:certs.map(c => ({name:c.name, date:c.examDate || '', pass:c.status === 'pass'})).sort((a, b) => a.date.localeCompare(b.date)), trips:{done:trips.filter(over), next:trips.filter(t => !over(t))},
       spending:list(extra.spending).filter(m => String(m.month).startsWith(year + '-')).sort((a, b) => a.month.localeCompare(b.month))};
