@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.467",
+      "date": "2027-01-02",
+      "status": "released",
+      "title": "드라마 2화는 1편",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.467 드라마 2화는 1편"
+      }
+    },
+    {
       "id": "v2.9.466",
       "date": "2027-01-01",
       "status": "released",

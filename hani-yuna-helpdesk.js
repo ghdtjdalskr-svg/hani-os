@@ -39,8 +39,8 @@ function inferKind(text,hint="auto"){
 }
 
 function parseMovie(text){
-  const s=clean(text),season=firstMatch(s,/시즌\s*(\d+)/),episode=firstMatch(s,/(\d+)\s*화(?:까지)?/),rating=ratingFrom(s),watchedDate=explicitDate(s);
-  let title=s.replace(/(?:오늘|어제)\s*/g,"").replace(/(?:별점|평점)\s*\d(?:\.\d)?(?:\s*점)?[.!]?|\d(?:\.\d)?\s*점[.!]?/g,"").replace(/시즌\s*\d+/g,"").replace(/\d+\s*화(?:까지)?/g,"").replace(/(?:영화|드라마|애니|시리즈)?\s*(?:을|를)?\s*(?:봤어|봤다|봤음|시청했어|시청했다).*$/g,"").replace(/[.!]+$/g,"").trim();
+  const s=clean(text),season=firstMatch(s,/시즌\s*(\d+)/),episode=firstMatch(s,/(\d+(?:\s*[~,-]\s*\d+)*)\s*화(?:까지)?/),rating=ratingFrom(s),watchedDate=explicitDate(s);
+  let title=s.replace(/(?:오늘|어제)\s*/g,"").replace(/(?:별점|평점)\s*\d(?:\.\d)?(?:\s*점)?[.!]?|\d(?:\.\d)?\s*점[.!]?/g,"").replace(/시즌\s*\d+/g,"").replace(/\d+(?:\s*[~,-]\s*\d+)*\s*화(?:까지)?/g,"").replace(/(?:영화|드라마|애니|시리즈)?\s*(?:을|를)?\s*(?:봤어|봤다|봤음|시청했어|시청했다).*$/g,"").replace(/[.!]+$/g,"").trim();
   title=title.replace(/^(?:넷플릭스|티빙|왓챠|웨이브|디즈니\+?)\s*/i,"").trim();
   const data={status:"watched",contentType:season||episode?"시리즈":/드라마/.test(s)?"드라마":"영화",origin:"",title,director:"",actors:"",rating,watchedDate,review:[season&&`시즌 ${season}`,episode&&`${episode}화까지`].filter(Boolean).join(" · ")};
   return {target:"movie",data,entities:{season,episode},missing:[!title&&"title",!watchedDate&&"watchedDate"].filter(Boolean)};
@@ -404,7 +404,7 @@ async function aiTextDraftInner(text,kind){
     if(!title||title.length>60||title===cleanedInput||rawTitle===trimmedInput)return null;
     const seasonRaw=clean(payload.season),episodeRaw=clean(payload.episode);
     const season=seasonRaw&&seasonRaw!=="0"?(firstMatch(seasonRaw,/(\d+)/)||""):"";
-    const episode=episodeRaw&&episodeRaw!=="0"?(firstMatch(episodeRaw,/(\d+)/)||""):"";
+    const episode=episodeRaw&&episodeRaw!=="0"?(firstMatch(episodeRaw,/(\d+(?:\s*[~,-]\s*\d+)*)/)||""):"";
     const rawType=clean(payload.contentType||payload.content_type);
     const typeMap={series:"시리즈",drama:"드라마",movie:"영화",film:"영화",animation:"애니",anime:"애니",documentary:"다큐",variety:"예능"};
     const contentType=typeMap[rawType.toLowerCase()]||rawType||(season||episode?"시리즈":/드라마/.test(cleanedInput)?"드라마":"영화");
