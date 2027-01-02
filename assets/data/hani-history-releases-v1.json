@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.468",
+      "date": "2027-01-02",
+      "status": "released",
+      "title": "차분한 메뉴와 모둠 대시보드",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.468 차분한 메뉴와 모둠 대시보드"
+      }
+    },
+    {
       "id": "v2.9.467",
       "date": "2027-01-02",
       "status": "released",
