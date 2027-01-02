@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.471",
+      "date": "2027-01-02",
+      "status": "released",
+      "title": "숫자부터 보이는 자산과 잘리지 않는 표",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.471 숫자부터 보이는 자산과 잘리지 않는 표"
+      }
+    },
+    {
       "id": "v2.9.470",
       "date": "2027-01-02",
       "status": "released",
