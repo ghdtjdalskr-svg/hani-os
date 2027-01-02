@@ -6370,3 +6370,52 @@ body[data-view="food"] #app #aiBanner.ai-banner.ds-integrated-agent{display:none
 #app#app #diet table:has(>#bodyRows)>tbody>tr>td:last-child{grid-column:3}
 }
 /* 휴대폰 잘림 · 글씨 정리 끝 */
+/* 화면 다듬기 — 메뉴는 차분하게, 위쪽 줄은 한 줄로, 대시보드는 모둠 카드로 */
+#app :is(#reading,#movie) .phase1-collapsible-form>summary{min-height:56px;border-left:0;background:none}
+#app :is(#reading,#movie) .phase1-collapsible-form>summary span:before{display:none;content:none}
+#app :is(#reading,#movie) .phase1-collapsible-form>summary b{font-size:16px!important}
+@media (min-width:901px){
+#app #sidebar#sidebar .dashboard-nav-copy small{display:none!important}
+#app #sidebar#sidebar .nav-home .dashboard-arrow{display:none!important}
+#app #sidebar#sidebar .nav-home .nav-btn{min-height:38px!important;height:38px!important;padding:0 9px!important;margin:0 0 2px!important;align-items:center!important}
+:root:not([data-skin]) body #app #sidebar#sidebar .nav-btn{border-color:transparent!important;background:transparent!important;box-shadow:none!important}
+:root:not([data-skin]) body #app #sidebar#sidebar .nav-btn::before{display:none!important}
+:root:not([data-skin]) body #app #sidebar#sidebar .nav-btn .txt{color:var(--text-secondary)!important;font-weight:600!important;font-size:14px!important}
+:root:not([data-skin]) body #app #sidebar#sidebar .nav-btn .ico{color:var(--text-secondary)!important;background:none!important;border-color:transparent!important;box-shadow:none!important}
+:root:not([data-skin]) body #app #sidebar#sidebar .nav-btn:not(.active) .ico{filter:grayscale(1);opacity:.75}
+:root:not([data-skin]) body #app #sidebar#sidebar .nav-btn:hover{background:color-mix(in srgb,var(--text-primary) 5%,transparent)!important}
+:root:not([data-skin]) body #app #sidebar#sidebar .nav-btn.active{background:color-mix(in srgb,var(--text-primary) 9%,transparent)!important;border-radius:10px!important}
+:root:not([data-skin]) body #app #sidebar#sidebar .nav-btn.active .txt{color:var(--text-primary)!important;font-weight:800!important}
+:root:not([data-skin]) body #app #sidebar#sidebar .nav-btn.active .ico{color:var(--text-primary)!important}
+:root:not([data-skin]) body #app #sidebar#sidebar :is(.group,.group-head){border-color:transparent!important;background:transparent!important;box-shadow:none!important}
+:root:not([data-skin]) body #app #sidebar#sidebar .group-head .name{color:var(--text-secondary)!important;font-size:13px!important;font-weight:700!important;letter-spacing:0!important}
+:root:not([data-skin]) body #app #sidebar#sidebar .group-body{border-color:transparent!important}
+:root:not([data-skin]) body #app #sidebar#sidebar :is(.brand,.sidebar-team-mini){border-color:transparent!important;background:transparent!important;box-shadow:none!important}
+#app header.top.ui26-top{display:flex!important;align-items:center;gap:16px}
+#app header.top.ui26-top .top-left{order:2;flex:none;margin:0 6px 0 auto}
+#app header.top.ui26-top .top-actions{order:1;flex:1 1 auto;min-width:0;justify-content:flex-start!important}
+:root:not([data-skin]) body #app #sidebar#sidebar .brand::before{display:none!important}
+:root:not([data-skin]) body #app #sidebar#sidebar .brand::after{display:none!important}
+#app header.top.ui26-top .storage-strip>span:nth-child(3){display:none!important}
+}
+@media (min-width:1320px){
+#app #home.active{flex-flow:row wrap;align-items:stretch;gap:18px}
+#app #home.active>*{flex:1 1 100%;min-width:0;margin-top:0!important;margin-bottom:0!important}
+#app #home.active>.hani-care-chip{flex:0 1 auto}
+#app #home.active>:is(#homeToday,#attendanceBoard,.ds-main-character-banner,.home-dialogue-shell,#homeAiFuelCard,#haniDevelopmentSnapshot){flex:1 1 calc(50% - 9px)}
+#app #home.active>#homeToday{order:-29}
+#app #home.active>#attendanceBoard{order:-29;justify-content:space-between}
+#app #home.active>#homeLevelUp{order:-28}
+#app #home.active>.ds-main-character-banner{order:-27;height:auto}
+#app #home.active>.home-dialogue-shell{order:-27}
+#app #home.active>.home-dialogue-shell .home-dialogue-line{max-width:100%}
+#app #home.active>.home-dialogue-shell .home-dialogue-line span{white-space:normal!important;min-width:0}
+#app #home.active>:is(#homeAiFuelCard,#haniDevelopmentSnapshot){order:2}
+#app #home.active .home-today-quick{grid-template-columns:repeat(2,minmax(0,1fr));flex:1}
+#app #home.active>#homeLevelUp .lu-lanes{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#app #home.active>#lifeMarketGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#app #home.active>#lifeMarketGrid>#lifeMarketBanner{grid-column:1/-1!important}
+#app #home.active>#haniDevelopmentSnapshot .hani-history-compact{grid-template-columns:minmax(0,1fr)}
+#app #home.active>#haniDevelopmentSnapshot .hani-history-compact>:nth-child(n+3){display:none}
+}
+/* 화면 다듬기 끝 */
