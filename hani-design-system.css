@@ -6477,4 +6477,46 @@ body[data-view="food"] #app #aiBanner.ai-banner.ds-integrated-agent{display:none
 #app #ledger .ledger-jieun-comment #ledgerJieunComment{font-size:17px!important;line-height:1.55!important}
 #app #ledger>#ledgerMonthly.active>#insight-ledger .ins-card :is(small,em,span){white-space:nowrap;letter-spacing:-.02em}
 }
+/* 다이어트·투자 — 첫 기록 앞의 빈 달과 기록 없는 해의 빈 그래프는 쉬고, 넓은 화면에서는 짝이 맞는 카드를 나란히 */
+#app #exercise .step-months>section:not(:has([data-step-level]:not([data-step-level=empty]))):not(section:has([data-step-level]:not([data-step-level=empty]))~section){display:none}
+#app #investOverviewAll>.grid:has(#annualMonthList>.empty)>.card:has(#annualAssetChart,#annualMonthList){display:none}
+#app #investOverviewAll:not(#x):not(#x)>#brokerDashboardStats{background:none!important;border-color:transparent!important;box-shadow:none!important}
+@media (min-width:1320px){
+#app :is(#exercise>.grid>.card.wide,#diet>.grid>.body-chart-card,#investOverviewAll>.grid>.card:has(#annualAssetChart)) .chart>canvas{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+#app :is(#diet,#exercise,#investment)>.xlink .xlink-chip{flex-direction:row;align-items:baseline;gap:10px;padding:9px 18px}
+#app :is(#diet,#exercise,#investment)>.xlink .xlink-chip b{font-size:16px}
+#app #diet>.grid>.body-quick-input{order:-2;grid-column:span 5}
+#app #diet>.grid>.body-chart-card{order:-1;grid-column:span 7;display:flex;flex-direction:column}
+#app #diet>.grid>.body-chart-card .chart{flex:1;min-height:250px}
+#app #diet>.grid:has(>#gardenWorld:not([hidden]))>#gardenWorld{grid-column:span 7}
+#app #diet>.grid:has(>#gardenWorld:not([hidden]))>.card:has(>#dietStats){grid-column:span 5}
+#app #diet>.grid>.card:has(>#dietStats){display:flex;flex-direction:column}
+#app #diet>.grid>#gardenWorld{align-content:start}
+#app #diet>.grid>#gardenWorld .gw-body{grid-template-columns:minmax(0,1fr)}
+#app #diet>.grid>#gardenWorld .gw-side{display:none}
+#app #diet>.grid:has(>#gardenWorld:not([hidden]))>.card>#dietStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app #diet>.grid:has(>#gardenWorld:not([hidden]))>.card>#dietStats>:last-child:nth-child(odd){grid-column:1/-1}
+#app #diet>.grid:has(>#gardenWorld:not([hidden]))>.card>#bodyJourney .journey-values{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app #investment.active{display:flex;flex-flow:row wrap;gap:14px 18px}
+#app #investment.active>*{flex:1 1 100%;min-width:0;margin:0}
+#app #investment.active>.ds-main-character-banner{order:-3}
+#app #investment.active>:is(.invest-goal,.investment-gx){order:-2;flex:1 1 calc(50% - 9px);margin:0}
+#app #investment.active>.investment-gx{padding:16px 22px;align-content:center}
+#app #investment.active>.invest-review{order:-1;flex:1 1 0}
+#app #investment.active>.invest-review .xlink-chip{align-items:center;white-space:nowrap;min-width:max-content}
+#app #investment.active>.invest-review .invest-review-head{flex:none}
+#app #investment.active>.acts{flex:none;align-self:center;margin-left:auto}
+#app #investment.active>.acts .btn{min-height:42px}
+#app #investOverviewAll .chart{height:250px}
+#app #investOverviewAll #annualInvestmentStats{grid-template-columns:repeat(4,minmax(0,1fr))}
+#app #investOverviewAll>.grid>.card:has(#annualAssetChart){grid-column:span 7;display:flex;flex-direction:column}
+#app #investOverviewAll>.grid>.card:has(#annualAssetChart) .chart{flex:1;min-height:250px}
+#app #investOverviewAll>.grid>.card:has(#annualMonthList){grid-column:span 5}
+#app #annualMonthList .annual-month-card :is(div,b){white-space:nowrap;letter-spacing:-.02em}
+#app #annualMonthList .annual-month-card{grid-template-columns:auto 1fr auto;column-gap:14px}
+#app header.top.ui26-top .top-actions :is(button,.btn){white-space:nowrap;flex-shrink:0}
+#app header.top.ui26-top .top-actions .header-search.quick-jump{flex:0 1 290px;min-width:160px!important}
+#app #investment #investmentHoldingsTable :is(th,td:not(:first-child)){white-space:nowrap;padding-left:6px!important;padding-right:6px!important;font-size:13px!important;letter-spacing:-.02em}
+#app #investment #investmentHoldingsTable :is(th,td):first-child{min-width:190px!important}
+}
 /* 화면 다듬기 끝 */
