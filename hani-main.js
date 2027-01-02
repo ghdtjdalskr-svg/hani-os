@@ -4451,7 +4451,7 @@ function renderExercise(){
   try{globalThis.renderExerciseQuick?.();renderQuickNumbers("steps")}catch(e){console.warn("exerciseQuick",e)}
   try{globalThis.renderStrengthWeek?.();globalThis.renderStepWorld?.();renderHealthLink()}catch(e){console.warn("stepWorld",e)}
   if($('exerciseStepJourney'))$('exerciseStepJourney').innerHTML=stepJourneyMarkup(stepJourney(exerciseWithDistance((state.exercise||[]).filter(r=>String(r.date||'').startsWith(globalThis.haniYear?.()||today().slice(0,4))))));
-  if($('exerciseStepCalendar'))$('exerciseStepCalendar').innerHTML=stepCalendarMarkup(stepCalendarData(state.exercise,state.ui.exercisePeriod||'year'));
+  if($('exerciseStepCalendar'))$('exerciseStepCalendar').innerHTML=stepCalendarMarkup(stepCalendarData(state.exercise,state.ui.exercisePeriod||'year',(state.ui.exercisePeriod||'year')==='year'&&globalThis.haniYearPast?.()?haniYearAsOf():undefined));
   if(!exerciseChanged.size)loadExerciseDate();
   const allRows=[...(state.exercise||[])].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))),period=state.ui.exercisePeriod||'year',rows=exerciseWithDistance(exercisePeriodRows(allRows)),totalSteps=rows.reduce((s,r)=>s+n(r.steps),0),totalDistance=rows.reduce((s,r)=>s+n(r.distance),0),strengthDays=rows.filter(r=>r.strength).length,stepDays=rows.filter(r=>n(r.steps)>0),avgSteps=stepDays.length?Math.round(totalSteps/stepDays.length):0;
   if($('exercisePeriod'))$('exercisePeriod').value=period;if($('exerciseSummaryPeriod'))$('exerciseSummaryPeriod').textContent=`${lifePeriodLabel(period)} 기준`;if($('exercisePeriodBasis'))$('exercisePeriodBasis').textContent=`${lifePeriodBasis(period)} · 전체 기록 ${allRows.length}건`;
@@ -9703,7 +9703,7 @@ let agentPolicyRegistryCache={base_policy:{},policies:[],counts:{total:0,draft:0
 const AGENT_STATUS_LABELS={DRAFT:"접수",ANALYZING:"분석 중",REVIEW_COMPLETE:"심의 완료",AWAITING_APPROVAL:"대표 결재 대기",APPROVED:"승인",HELD:"보류",REJECTED:"반려",COMMITTING:"Commit 중",COMMITTED:"Commit 완료",COMMIT_FAILED:"Commit 실패"};
 const AGENT_VERDICT_LABELS={PROCEED:"진행",CONDITIONAL:"조건부",DELAY:"보류 권고",REJECT:"반대",NEEDS_DATA:"정보 필요"};
 const AGENT_DECISION_LABELS={APPROVE:"승인",HOLD:"보류",REJECT:"반려",REVISION_REQUESTED:"수정 요청"};
-const HANI_DISPLAY_VERSION="2.9.469";
+const HANI_DISPLAY_VERSION="2.9.470";
 function syncHaniDisplayVersion(){
   const rx=/v\d+\.\d+\.\d+/g;
   const selectors=[".login-brand p",".sidebar-brand-hero small",".side .foot",".footer"];
