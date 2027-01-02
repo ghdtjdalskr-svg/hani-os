@@ -6418,4 +6418,63 @@ body[data-view="food"] #app #aiBanner.ai-banner.ds-integrated-agent{display:none
 #app #home.active>#haniDevelopmentSnapshot .hani-history-compact{grid-template-columns:minmax(0,1fr)}
 #app #home.active>#haniDevelopmentSnapshot .hani-history-compact>:nth-child(n+3){display:none}
 }
+/* 운동·가계부 — 마지막 기록 뒤의 빈 달은 달력에서 쉬고, 넓은 화면에서는 짝이 맞는 카드를 나란히 */
+#app #exercise .step-months>section:not(:has([data-step-level]:not([data-step-level=empty]))):not(:has(~section [data-step-level]:not([data-step-level=empty]))){display:none}
+#app #exerciseWorld .sw-scene{overflow:visible;margin-bottom:76px;clip-path:inset(0 0 -90px 0)}
+#app #exerciseWorld .sw-bg{border-radius:18px}
+#app #exerciseWorld .sw-say{left:0;right:0;bottom:auto;top:calc(100% + 10px);font-size:13px;box-shadow:none;border:1px solid var(--border-subtle)}
+#app #exercise .sh:has(>.exercise-period-control) :is(h3,.sub,label){white-space:nowrap}
+#app #exerciseWorld .sw-scene:has(g:nth-of-type(11).is-on) .sw-me{transform:translate(-50%,-70%)}
+#app #exerciseWorld .sw-scene:has(g:nth-of-type(12).is-on) .sw-me{transform:translate(-50%,-44%)}
+#app #ledger .voyage-world.voyage-world:not(#x) :is(.vw-head small,.vw-head h4,.vw-note){color:var(--text-primary)!important}
+@media (max-width:650px){#app #exercise .exercise-period-control label{display:none}#app #exercise .exercise-period-control{display:block;margin-left:auto}}
+@media (min-width:1320px){
+#app #exercise>.grid>.card>#exerciseStats>.stat{display:grid;align-content:center}
+#app #exercise>.morning-routine:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:18px}
+#app #exercise>.morning-routine>*{grid-column:1/-1}
+#app #exercise>.morning-routine>.mr-row{grid-column:1}
+#app #exercise>.morning-routine>.mr-week{grid-column:2}
+#app #exercise>.morning-routine .mr-list{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+#app #exercise>.grid>.card.sidec{grid-column:span 5}
+#app #exercise>.grid>.card.wide{grid-column:span 7;display:flex;flex-direction:column}
+#app #exercise>.grid>.card.wide .chart{flex:1;min-height:310px}
+#app #exercise>.grid>.card:has(>#exerciseStats){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:16px 22px}
+#app #exercise>.grid>.card>#exerciseStats~*,#app #exercise>.grid>.card:has(>#exerciseStats)>.sh{grid-column:1/-1;margin:0}
+#app #exercise>.grid>.card>#exerciseStats{grid-column:2;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+#app #exercise>.grid>.card>:is(#exerciseWorld,#exerciseStepJourney){grid-column:1;grid-row:2/4;align-self:start}
+#app #exercise>.grid>.card>#exerciseStats>:nth-child(5){grid-column:1/-1}
+#app #exercise>.grid>.card>#exerciseStepCalendar{grid-column:2;grid-row:3;padding-top:14px}
+#app #exercise>.grid>.card>#exerciseStepCalendar .step-months{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#app #exercise>.grid>.card:has(.step-months>section:nth-child(n+3) [data-step-level]:not([data-step-level=empty]))>#exerciseStats{grid-row:2/4}
+#app #exercise>.grid>.card:has(.step-months>section:nth-child(n+3) [data-step-level]:not([data-step-level=empty]))>#exerciseStepCalendar{grid-column:1/-1;grid-row:4}
+#app #exercise>.grid>.card>#exerciseStepCalendar~*{grid-column:1/-1}
+#app #ledger.active{display:flex;flex-flow:row wrap;align-items:flex-start;column-gap:14px}
+#app #ledger.active>*{flex:1 1 100%;min-width:0}
+#app #ledger.active>.ledger-practical{flex:1 1 0;padding:9px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+#app #ledger.active>.ledger-practical>details{margin:0}
+#app #ledger.active>.ledger-practical>details[open]{grid-column:1/-1}
+#app #ledger.active>.ledger-import-entry{flex:none;min-height:58px;margin:0}
+#app #ledger>#ledgerMonthly.active{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:18px}
+#app #ledger>#ledgerMonthly.active>*{grid-column:1/-1;min-width:0;margin:0!important}
+#app #ledger>#ledgerMonthly.active>.ledger-market-board{grid-row:1}
+#app #ledger>#ledgerMonthly.active>#ledgerCategoryKpis{grid-row:2}
+#app #ledger>#ledgerMonthly.active>#ledgerFlowDetail{grid-row:3}
+#app #ledger>#ledgerMonthly.active>#ledgerFlowDetail:empty{display:none}
+#app #ledger>#ledgerMonthly.active>#insight-ledger{grid-row:4}
+#app #ledger>#ledgerMonthly.active>.ledger-trend-card{grid-row:5}
+#app #ledger>#ledgerMonthly.active>.ledger-detail-card{grid-row:6}
+#app #ledger>#ledgerMonthly.active>#voyageWorld:not([hidden]){grid-column:1;grid-row:3/5;align-content:space-between;row-gap:16px}
+#app #ledger>#ledgerMonthly.active>#voyageWorld .vw-head{align-self:start}
+#app #ledger>#ledgerMonthly.active>#insight-ledger .ins-card{padding:13px 16px}
+#app #ledger>#ledgerMonthly.active:has(>#voyageWorld:not([hidden]))>:is(#ledgerFlowDetail,#insight-ledger){grid-column:2}
+#app #ledger>#ledgerMonthly.active:has(>#voyageWorld:not([hidden])):has(>#ledgerFlowDetail:empty)>#insight-ledger{grid-row:3/5}
+#app #ledger>#ledgerMonthly.active:has(>#voyageWorld:not([hidden]))>#insight-ledger{display:flex;flex-direction:column}
+#app #ledger>#ledgerMonthly.active:has(>#voyageWorld:not([hidden]))>#insight-ledger .ins-cards[style]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1;margin:0;padding:0;overflow:visible}
+#app #ledger .ledger-jispi-card.has-gauge .ledger-breaker-line strong{font-size:clamp(20px,calc((100cqw - 110px) / 6),30px)!important}
+#app #ledger .ledger-jispi-card .ledger-jispi-head{padding-left:0!important}
+#app #ledger .ledger-jispi-card .ledger-jispi-head span{font-size:13px;letter-spacing:0;white-space:nowrap}
+#app #ledger .ledger-jispi-card.has-gauge .ledger-jispi-status b{font-size:12px;padding:7px 10px;white-space:nowrap}
+#app #ledger .ledger-jieun-comment #ledgerJieunComment{font-size:17px!important;line-height:1.55!important}
+#app #ledger>#ledgerMonthly.active>#insight-ledger .ins-card :is(small,em,span){white-space:nowrap;letter-spacing:-.02em}
+}
 /* 화면 다듬기 끝 */

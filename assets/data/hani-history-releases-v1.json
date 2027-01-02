@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.469",
+      "date": "2027-01-02",
+      "status": "released",
+      "title": "숫자가 먼저 보이는 운동과 가계부",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.469 숫자가 먼저 보이는 운동과 가계부"
+      }
+    },
+    {
       "id": "v2.9.468",
       "date": "2027-01-02",
       "status": "released",
