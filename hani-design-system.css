@@ -6544,4 +6544,49 @@ body[data-view="food"] #app #aiBanner.ai-banner.ds-integrated-agent{display:none
 #app #ledger .ledger-detail-wrap td:is(:nth-child(2),:nth-child(6),:nth-child(9)){white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 #app #ledger .ledger-detail-wrap :is(th,td):is(:nth-child(7),:nth-child(8)){text-align:right}
 }
+/* 서재·시청 — 입력이 맨 위, 책장과 극장은 옆 칸과 나란히, 작품은 세 칸씩. 홈 할 일 요약은 한 줄로 */
+#app #home .home-task-summary :is(span,b,.btn){white-space:nowrap}
+#app #home .home-task-summary>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#app #home .home-task-summary :is(b,.btn){flex:none}
+#app #reading .book-thanks summary{white-space:nowrap}
+#app #reading .book-thanks:not([open]){justify-self:start;width:fit-content;min-width:0;border-color:var(--border-subtle,#dedcd6);font-size:13px}
+#app :is(#readBooks,#wishBooks,#watchedMovies,#wishMovies) .archive-actions{align-self:end;align-items:center;flex-wrap:nowrap}
+#app :is(#readBooks,#wishBooks,#watchedMovies,#wishMovies) .archive-actions .btn{white-space:nowrap;padding-inline:10px}
+#app #cineWorld .cw-screen b{word-break:keep-all}
+:root:is([data-finish="midnight-black"],[data-finish="titanium-graphite"]) body[data-finish-active] #app :is(#reading,#movie) .phase1-collapsible-form>summary b:not(#x):not(#x){color:#f4f4f5!important}
+@media (min-width:1320px){
+#app :is(#readBooks,#wishBooks,#watchedMovies,#wishMovies){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#app :is(#reading .reading-wish-card,#movie .movie-wish-card){grid-column:1/-1}
+#app #reading>.grid{grid-template-rows:auto auto 1fr}
+#app #reading>.grid>#readingWorld{grid-column:1/span 6;grid-row:1/span 3;align-content:start}
+#app #reading>.grid>#qr-book{grid-column:7/-1;grid-row:1}
+#app #reading>.grid>.phase1-collapsible-form{grid-column:7/-1!important;grid-row:2}
+#app #reading>.grid>#readingActivityTrend{grid-column:7/-1;grid-row:3}
+#app :is(#reading,#movie) .activity-trend-card .activity-trend-visual{grid-template-columns:minmax(0,1fr) 104px;gap:14px}
+#app #reading .reading-summary-card{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+#app #reading .reading-summary-card>.sh{grid-column:1/-1}
+#app #reading #bookStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app #reading .reading-summary-card .goal-box>.row>.field{width:72px!important}
+#app #reading .reading-summary-card .goal-box>.row>b{white-space:nowrap}
+#app #movie>.grid>#qr-movie{grid-column:span 8;order:-3}
+#app #movie>.grid>.phase1-collapsible-form:not([open]){grid-column:span 4!important}
+#app #movie>.grid>.phase1-collapsible-form{order:-3}
+#app #movie>.grid>.phase1-collapsible-form:not([open])>summary{height:100%;box-sizing:border-box}
+#app #movie>.grid>#cineWorld{order:-2}
+#app #movie>.grid>#movieActivityTrend{grid-column:span 7;order:-1}
+#app #movie>.grid>.movie-summary-card{grid-column:span 5!important;order:0;align-content:start}
+#app #movie .movie-summary-card{display:flex;flex-direction:column}
+#app #movie #movieStats{grid-template-columns:repeat(2,minmax(0,1fr))!important;flex:1}
+#app #movie #movieStats>.stat{display:flex;flex-direction:column;justify-content:center}
+#app #cineWorld>.cw-scene{width:100%;max-width:600px;justify-self:center}
+#app #cineWorld:has(>ul:not(.cw-stats)){grid-template-columns:minmax(0,54fr) minmax(0,46fr);grid-template-rows:auto auto auto auto 1fr;gap:12px 20px}
+#app #cineWorld:has(>ul)>.cw-head{grid-column:1/-1}
+#app #cineWorld:has(>ul)>.cw-scene{grid-column:1;grid-row:2/span 4;align-self:start}
+#app #cineWorld:has(>ul)>:is(h5,ul){grid-column:2}
+#app #cineWorld:has(.cw-ticket:nth-child(3)){grid-template-rows:auto auto 1fr}
+#app #cineWorld:has(.cw-ticket:nth-child(3))>.cw-scene{grid-row:2/span 2}
+#app #cineWorld:has(.cw-ticket:nth-child(3))>:is(h5:has(+.cw-posters),.cw-posters){grid-column:1/-1}
+#app #cineWorld:has(.cw-ticket:nth-child(3)) .cw-poster{grid-template-columns:104px minmax(0,1fr);align-items:center;justify-items:start;gap:14px}
+#app #cineWorld:has(.cw-ticket:nth-child(3)) .cw-poster b{font-size:15px;text-align:left;white-space:normal}
+}
 /* 화면 다듬기 끝 */
