@@ -26,6 +26,18 @@
   ],
   "entries": [
     {
+      "id": "v2.9.472",
+      "date": "2027-01-02",
+      "status": "released",
+      "title": "나란히 보는 서재와 작은 극장",
+      "category": "화면·기능",
+      "credits": [],
+      "source": {
+        "commit": "",
+        "subject": "release: v2.9.472 나란히 보는 서재와 작은 극장"
+      }
+    },
+    {
       "id": "v2.9.471",
       "date": "2027-01-02",
       "status": "released",
